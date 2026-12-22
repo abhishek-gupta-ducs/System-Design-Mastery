@@ -18,6 +18,7 @@ import {
 } from "../lib/lessonMeta";
 import { LessonCard } from "../components/LessonCard";
 import { LessonCover } from "../components/LessonCover";
+import { ProgressTransfer } from "../components/ProgressTransfer";
 import type { CourseProgress, ModuleMeta } from "../types";
 
 function moduleDone(progress: CourseProgress, mod: ModuleMeta): number {
@@ -256,6 +257,8 @@ export function Dashboard() {
           and it will be taken down.
         </p>
       </section>
+
+      <ProgressTransfer />
 
       <details className="panel settings-panel">
         <summary>Settings</summary>

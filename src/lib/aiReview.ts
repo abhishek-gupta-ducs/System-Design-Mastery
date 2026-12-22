@@ -268,7 +268,15 @@ export function parseReport(text: string, sheet: ReviewSheet): ParseResult {
 
 const STORE_KEY = "system-design-mastery-ai-reviews";
 
-function readStore(): Record<string, ReviewReport> {
+export function writeAllReviews(reviews: Record<string, ReviewReport>): void {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(reviews));
+  } catch {
+    // Storage full or disabled.
+  }
+}
+
+export function readStore(): Record<string, ReviewReport> {
   try {
     return JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}") as Record<string, ReviewReport>;
   } catch {

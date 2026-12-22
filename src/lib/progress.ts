@@ -3,26 +3,30 @@ import { emptyLessonProgress } from "../types";
 
 const STORAGE_KEY = "system-design-mastery-progress";
 
+/** Validates stored or imported progress; returns null if it isn't course progress. */
+export function normalizeProgress(value: unknown): CourseProgress | null {
+  if (!value || typeof value !== "object") return null;
+  const parsed = value as CourseProgress;
+  // Migrate v1 → v2 without wiping lesson scores
+  if (parsed.version !== 1 && parsed.version !== 2) return null;
+  return {
+    version: 2,
+    lessons: parsed.lessons ?? {},
+    moduleExams: parsed.moduleExams ?? {},
+    finalExam: parsed.finalExam,
+    unlockOverride: parsed.unlockOverride,
+    lastVisited: parsed.lastVisited,
+    videoSpeed: parsed.videoSpeed ?? 1,
+  };
+}
+
 export function loadProgress(): CourseProgress {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return { version: 2, lessons: {}, moduleExams: {} };
     }
-    const parsed = JSON.parse(raw) as CourseProgress;
-    // Migrate v1 → v2 without wiping lesson scores
-    if (parsed.version !== 1 && parsed.version !== 2) {
-      return { version: 2, lessons: {}, moduleExams: {} };
-    }
-    return {
-      version: 2,
-      lessons: parsed.lessons ?? {},
-      moduleExams: parsed.moduleExams ?? {},
-      finalExam: parsed.finalExam,
-      unlockOverride: parsed.unlockOverride,
-      lastVisited: parsed.lastVisited,
-      videoSpeed: parsed.videoSpeed ?? 1,
-    };
+    return normalizeProgress(JSON.parse(raw)) ?? { version: 2, lessons: {}, moduleExams: {} };
   } catch {
     return { version: 2, lessons: {}, moduleExams: {} };
   }
