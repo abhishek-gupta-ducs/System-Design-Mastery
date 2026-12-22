@@ -14,6 +14,8 @@ import {
 } from "../lib/progress";
 import { useProgress } from "../hooks/useProgress";
 import { stableShuffle } from "../lib/shuffle";
+import { loadReview, type ReviewReport } from "../lib/aiReview";
+import { AiReviewCallout, AiReviewDialog, type AiReviewOpen } from "./AiReview";
 
 export type DifficultyFilter = Difficulty | "all";
 
@@ -22,11 +24,19 @@ type Props = {
   title: string;
   questions: Question[];
   onComplete?: () => void;
+  /** Course material included in the AI answer sheet. */
+  getContext?: () => string;
 };
 
 const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 
-export function QuizRunner({ lessonId, title, questions, onComplete }: Props) {
+export function QuizRunner({
+  lessonId,
+  title,
+  questions,
+  onComplete,
+  getContext,
+}: Props) {
   const { progress, setProgress } = useProgress();
   const [filter, setFilter] = useState<DifficultyFilter>("all");
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, string>>({});
@@ -42,6 +52,11 @@ export function QuizRunner({ lessonId, title, questions, onComplete }: Props) {
   const [scoreBarVisible, setScoreBarVisible] = useState(false);
   const [explExpanded, setExplExpanded] = useState<Record<string, boolean>>({});
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const sheetId = `quiz:${lessonId}`;
+  const [aiOpen, setAiOpen] = useState<AiReviewOpen>(false);
+  const [aiReport, setAiReport] = useState<ReviewReport | undefined>(() =>
+    loadReview(sheetId)
+  );
 
   const filtered = useMemo(() => {
     if (filter === "all") return questions;
@@ -51,6 +66,14 @@ export function QuizRunner({ lessonId, title, questions, onComplete }: Props) {
   const mcqs = filtered.filter((q): q is McqQuestion => q.type === "mcq");
   const descriptors = filtered.filter(
     (q): q is DescriptiveQuestion => q.type === "descriptive"
+  );
+
+  const allDescriptive = useMemo(
+    () =>
+      questions.filter(
+        (q): q is DescriptiveQuestion => q.type === "descriptive"
+      ),
+    [questions]
   );
 
   const allMcqsByDiff = useMemo(() => {
@@ -332,6 +355,32 @@ export function QuizRunner({ lessonId, title, questions, onComplete }: Props) {
             );
           })}
         </section>
+      )}
+
+      {allDescriptive.length > 0 && (
+        <>
+          <AiReviewCallout
+            report={aiReport}
+            prompt="Done writing? Submit your descriptive answers and get them checked by AI."
+            onStart={() => setAiOpen("start")}
+            onView={() => setAiOpen("result")}
+          />
+          <AiReviewDialog
+            open={aiOpen}
+            onClose={() => setAiOpen(false)}
+            getSheet={() => ({
+              sheetId,
+              title,
+              questions: allDescriptive,
+              answers: drafts,
+              context: getContext?.() ?? "",
+            })}
+            questions={allDescriptive}
+            answers={drafts}
+            report={aiReport}
+            onReport={setAiReport}
+          />
+        </>
       )}
 
       {onComplete && (

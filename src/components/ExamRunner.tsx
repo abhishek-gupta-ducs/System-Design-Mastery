@@ -15,11 +15,15 @@ import { useProgress } from "../hooks/useProgress";
 import { stableShuffle } from "../lib/shuffle";
 import type { CourseProgress } from "../types";
 import { ExamResults } from "./ExamResults";
+import { loadReview, type ReviewReport } from "../lib/aiReview";
+import { AiReviewCallout, AiReviewDialog, type AiReviewOpen } from "./AiReview";
 
 type Props = {
   exam: ExamFile;
   storageKey: "module" | "final";
   moduleId?: string;
+  /** Course material included in the AI answer sheet. */
+  getContext?: () => string;
 };
 
 const DRAFT_PREFIX = "exam-draft";
@@ -62,7 +66,7 @@ function isAnswered(
   return !!rub?.some(Boolean);
 }
 
-export function ExamRunner({ exam, storageKey, moduleId }: Props) {
+export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
   const { progress, setProgress } = useProgress();
   const descriptors = useMemo(
     () =>
@@ -87,6 +91,11 @@ export function ExamRunner({ exam, storageKey, moduleId }: Props) {
   const [timerEnabled, setTimerEnabled] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+  const sheetId = `exam:${exam.id}`;
+  const [aiOpen, setAiOpen] = useState<AiReviewOpen>(false);
+  const [aiReport, setAiReport] = useState<ReviewReport | undefined>(() =>
+    loadReview(sheetId)
+  );
 
   useEffect(() => {
     if (!timerEnabled || submitted) return;
@@ -161,6 +170,7 @@ export function ExamRunner({ exam, storageKey, moduleId }: Props) {
     }
     setProgress(next);
     setSubmitted(true);
+    if (descriptors.length > 0) setAiOpen("start");
   };
 
   const handleSubmitClick = () => {
@@ -222,6 +232,33 @@ export function ExamRunner({ exam, storageKey, moduleId }: Props) {
           questions={exam.questions}
           mcqAnswers={mcqAnswers}
           rubricChecked={rubricChecked}
+        />
+      )}
+
+      {submitted && descriptors.length > 0 && (
+        <AiReviewCallout
+          report={aiReport}
+          prompt="Get your descriptive answers checked by AI for a score and feedback."
+          onStart={() => setAiOpen("start")}
+          onView={() => setAiOpen("result")}
+        />
+      )}
+
+      {descriptors.length > 0 && (
+        <AiReviewDialog
+          open={aiOpen}
+          onClose={() => setAiOpen(false)}
+          getSheet={() => ({
+            sheetId,
+            title: exam.title,
+            questions: descriptors,
+            answers: drafts,
+            context: getContext?.() ?? "",
+          })}
+          questions={descriptors}
+          answers={drafts}
+          report={aiReport}
+          onReport={setAiReport}
         />
       )}
 

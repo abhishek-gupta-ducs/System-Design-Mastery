@@ -1,5 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { getModuleBySlug, getModuleExamBySlug } from "../lib/content";
+import {
+  getLessonMarkdown,
+  getModuleBySlug,
+  getModuleExamBySlug,
+} from "../lib/content";
+import { transcriptContext } from "../lib/aiReview";
 import { ExamRunner } from "../components/ExamRunner";
 import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
@@ -58,7 +63,24 @@ export function ModuleExamPage() {
           </button>
         </div>
       ) : (
-        <ExamRunner exam={exam} storageKey="module" moduleId={mod.id} />
+        <ExamRunner
+          exam={exam}
+          storageKey="module"
+          moduleId={mod.id}
+          getContext={() =>
+            [...mod.lessons]
+              .sort((a, b) => a.order - b.order)
+              .map((lesson) =>
+                lesson.clips.length > 0
+                  ? transcriptContext(lesson.clips)
+                  : `--- Lesson notes: ${lesson.title} ---\n${
+                      getLessonMarkdown(mod.slug, lesson.slug) ?? ""
+                    }`
+              )
+              .filter((part) => part.trim())
+              .join("\n\n")
+          }
+        />
       )}
     </div>
   );

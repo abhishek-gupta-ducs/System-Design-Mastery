@@ -1,5 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { getModuleBySlug, getQuizForLesson } from "../lib/content";
+import {
+  getLessonMarkdown,
+  getModuleBySlug,
+  getQuizForLesson,
+} from "../lib/content";
+import { transcriptContext } from "../lib/aiReview";
 import { QuizRunner } from "../components/QuizRunner";
 import { useProgress } from "../hooks/useProgress";
 
@@ -30,6 +35,16 @@ export function QuizPage() {
         title={quiz.title}
         questions={quiz.questions}
         onComplete={() => patchLesson(lesson.id, { completed: true })}
+        getContext={() =>
+          [
+            `--- Lesson notes: ${lesson.title} ---\n${
+              getLessonMarkdown(moduleSlug, lessonSlug) ?? ""
+            }`,
+            transcriptContext(lesson.clips ?? []),
+          ]
+            .filter((part) => part.trim())
+            .join("\n\n")
+        }
       />
     </div>
   );
