@@ -1,0 +1,347 @@
+{
+  "slug": "12-domain-name-service",
+  "title": "Domain Name Service (DNS)",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.32,
+      "text": "requirements that will help you and me also in order to understand that we are learning"
+    },
+    {
+      "start": 5.32,
+      "end": 7.08,
+      "text": "on a similar pace."
+    },
+    {
+      "start": 7.08,
+      "end": 10.04,
+      "text": "How does our browser know which web page to hit?"
+    },
+    {
+      "start": 10.04,
+      "end": 15.32,
+      "text": "Do they know by domain name or do they get these things through IP addresses?"
+    },
+    {
+      "start": 15.32,
+      "end": 16.32,
+      "text": "Let's find out."
+    },
+    {
+      "start": 16.32,
+      "end": 22.56,
+      "text": "So whenever on our browser or on our machine, whenever we write any address, let's say"
+    },
+    {
+      "start": 22.56,
+      "end": 29.04,
+      "text": "telescope.com, it is going to redirect us to the telescope page, which is our home"
+    },
+    {
+      "start": 29.04,
+      "end": 33.28,
+      "text": "page, maybe some banners here, maybe some courses section here."
+    },
+    {
+      "start": 33.28,
+      "end": 34.8,
+      "text": "It is like this only."
+    },
+    {
+      "start": 34.8,
+      "end": 39.92,
+      "text": "Now how do our browser figure out which page to show?"
+    },
+    {
+      "start": 39.92,
+      "end": 44.2,
+      "text": "Because as humans, we communicate through names, but systems don't communicate"
+    },
+    {
+      "start": 44.2,
+      "end": 45.32,
+      "text": "through names."
+    },
+    {
+      "start": 45.32,
+      "end": 50.32,
+      "text": "In order to establish the communication between one system to another system, we need IP"
+    },
+    {
+      "start": 50.32,
+      "end": 51.48,
+      "text": "addresses."
+    },
+    {
+      "start": 51.48,
+      "end": 56.16,
+      "text": "So that means there should be some place in between or some system in between our"
+    },
+    {
+      "start": 56.16,
+      "end": 62.56,
+      "text": "browser or our OS through which we are going to get the correct IP addresses of each and"
+    },
+    {
+      "start": 62.56,
+      "end": 63.56,
+      "text": "every site."
+    },
+    {
+      "start": 63.56,
+      "end": 69.24,
+      "text": "So we will send telescope.com and in return we will get some IP addresses."
+    },
+    {
+      "start": 69.24,
+      "end": 71.08,
+      "text": "So this can be the IP address of telescope."
+    },
+    {
+      "start": 71.08,
+      "end": 74.36,
+      "text": "I am not exactly sure about the IP address, but yeah."
+    },
+    {
+      "start": 74.36,
+      "end": 76.76,
+      "text": "Like this our DNS works."
+    },
+    {
+      "start": 76.76,
+      "end": 81.84,
+      "text": "So DNS basically stands for domain name system."
+    },
+    {
+      "start": 81.84,
+      "end": 87.76,
+      "text": "Domain means any specific URL or any specific domain, domain is this only telescope.com."
+    },
+    {
+      "start": 87.76,
+      "end": 93.16,
+      "text": "There can be multiple domains telescope.net, google.com, facebook.com, whatsapp.com,"
+    },
+    {
+      "start": 93.16,
+      "end": 96.28,
+      "text": "dot web I think, but yeah, you get the point."
+    },
+    {
+      "start": 96.28,
+      "end": 99.28,
+      "text": "These all things are domain and what is subdomain?"
+    },
+    {
+      "start": 99.28,
+      "end": 106.32,
+      "text": "If I write any subdomain, let's say docs.telescope.com or any other subdomain, let's say"
+    },
+    {
+      "start": 106.32,
+      "end": 111.8,
+      "text": "course, so they both are subdomains of telescope.com, where telescope.com"
+    },
+    {
+      "start": 112.16,
+      "end": 118.12,
+      "text": "acts as an umbrella and under which we can create multiple subdomains if and when required."
+    },
+    {
+      "start": 118.12,
+      "end": 123.84,
+      "text": "So these are the domain and subdomains, but mind it the machines, the computers doesn't"
+    },
+    {
+      "start": 123.84,
+      "end": 126.84,
+      "text": "communicate with each other through these domain names."
+    },
+    {
+      "start": 126.84,
+      "end": 129.08,
+      "text": "So they need IP addresses."
+    },
+    {
+      "start": 129.08,
+      "end": 133.16,
+      "text": "Let's figure out ways on which our system can handle the IP addresses."
+    },
+    {
+      "start": 133.16,
+      "end": 138.08,
+      "text": "Let's say we are building a browser, why do we need DNS, why do we need another"
+    },
+    {
+      "start": 138.08,
+      "end": 141.4,
+      "text": "system for maintaining the domains?"
+    },
+    {
+      "start": 141.4,
+      "end": 147.2,
+      "text": "We can basically install or store all the domain name list on our browser only."
+    },
+    {
+      "start": 147.2,
+      "end": 149.56,
+      "text": "Now is this even possible?"
+    },
+    {
+      "start": 149.56,
+      "end": 154.88,
+      "text": "Let's say if we have only 2 or 3 websites, maybe 10 websites, we can store their names,"
+    },
+    {
+      "start": 154.88,
+      "end": 156.48,
+      "text": "even 100 also."
+    },
+    {
+      "start": 156.48,
+      "end": 162.84,
+      "text": "But the current number of domains which exist in our world is more than 350 million and"
+    },
+    {
+      "start": 162.84,
+      "end": 167.32,
+      "text": "as a browser, browser doesn't know which sites I am going to use, whether I am going to"
+    },
+    {
+      "start": 167.32,
+      "end": 170.44,
+      "text": "use Tagore, Flow1Day, NGEM and I the other."
+    },
+    {
+      "start": 170.44,
+      "end": 176.32,
+      "text": "So we can't store all the 350 plus domains into our browser, that will crash our system."
+    },
+    {
+      "start": 176.32,
+      "end": 182.28,
+      "text": "So two reasons because of which we can't store the entire domain list on our browser are"
+    },
+    {
+      "start": 182.28,
+      "end": 187.32,
+      "text": "first thing is it will get heavier and to store such amount of information we need a"
+    },
+    {
+      "start": 187.32,
+      "end": 189.16,
+      "text": "high storage browser."
+    },
+    {
+      "start": 189.16,
+      "end": 191.96,
+      "text": "So that will also impact the performance of the system."
+    },
+    {
+      "start": 191.96,
+      "end": 197.28,
+      "text": "Now the other point is what if the IP changes after some time?"
+    },
+    {
+      "start": 197.28,
+      "end": 203.12,
+      "text": "What if let's say I am running an site Telesco.com, I have purchased my domain from"
+    },
+    {
+      "start": 203.12,
+      "end": 208.72,
+      "text": "maybe GoDaddy and tomorrow I decide to discontinue my service from GoDaddy and I will move to"
+    },
+    {
+      "start": 208.72,
+      "end": 210.24,
+      "text": "Google domains."
+    },
+    {
+      "start": 210.24,
+      "end": 213.24,
+      "text": "So I will purchase or renew the domain from there."
+    },
+    {
+      "start": 213.24,
+      "end": 219.96,
+      "text": "In that case my IP can be changed and if it restores I need to reassure that in all"
+    },
+    {
+      "start": 219.96,
+      "end": 224.96,
+      "text": "the browsers where Telesco.com is running I need to update them, I need to send them"
+    },
+    {
+      "start": 224.96,
+      "end": 225.96,
+      "text": "some updates."
+    },
+    {
+      "start": 225.96,
+      "end": 230.88,
+      "text": "But through this we can estimate that it can't be stored in one browser and also it can't"
+    },
+    {
+      "start": 230.88,
+      "end": 234.6,
+      "text": "be stored in a single server also because it will also get heavier."
+    },
+    {
+      "start": 234.6,
+      "end": 236.88,
+      "text": "There are more than 350 million domains."
+    },
+    {
+      "start": 236.88,
+      "end": 241.64,
+      "text": "That means if we are going to store it in a tabular manner so here will be the domain"
+    },
+    {
+      "start": 241.64,
+      "end": 245.6,
+      "text": "name and the corresponding IP addresses accordingly."
+    },
+    {
+      "start": 245.6,
+      "end": 249.68,
+      "text": "So here we will have any domain names such as Google.com and here we will have the"
+    },
+    {
+      "start": 249.68,
+      "end": 254.28,
+      "text": "IP address 1.2.3.4 for example."
+    },
+    {
+      "start": 254.28,
+      "end": 256.4,
+      "text": "So by this we will create the entire list."
+    },
+    {
+      "start": 256.4,
+      "end": 261.36,
+      "text": "This is not possible for a single machine to handle because if that machine breaks then"
+    },
+    {
+      "start": 261.36,
+      "end": 264.68,
+      "text": "the entire system the entire internet will break."
+    },
+    {
+      "start": 264.68,
+      "end": 269.88,
+      "text": "Anyone in the world will not be able to use any internet services or any web pages for"
+    },
+    {
+      "start": 269.88,
+      "end": 270.88,
+      "text": "that matter."
+    },
+    {
+      "start": 270.88,
+      "end": 274.16,
+      "text": "No APIs will get because it all depends on the DNS."
+    }
+  ]
+}

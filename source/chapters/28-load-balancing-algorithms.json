@@ -1,0 +1,1207 @@
+{
+  "slug": "28-load-balancing-algorithms",
+  "title": "Load Balancing Algorithms",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.32,
+      "text": "plus can handle that request pretty well. So now let's discuss these both points one"
+    },
+    {
+      "start": 5.32,
+      "end": 10.8,
+      "text": "by one. So in order to do the server we need some algorithms right. So there are various"
+    },
+    {
+      "start": 10.8,
+      "end": 17.2,
+      "text": "algorithms and hybrids also from which our load server decides where the request should"
+    },
+    {
+      "start": 17.2,
+      "end": 24.12,
+      "text": "go. So let's discuss those algorithms. The first algorithm here is round robin. Round"
+    },
+    {
+      "start": 24.12,
+      "end": 27.92,
+      "text": "robin is the most simplistic approach in order to pick the web server for the next"
+    },
+    {
+      "start": 27.92,
+      "end": 33.52,
+      "text": "request. So in round robin what do we do? Suppose this is our load balancer and we"
+    },
+    {
+      "start": 33.52,
+      "end": 40.16,
+      "text": "have our server 1 here, server 2 here and server 3 here. Load balancer is now going"
+    },
+    {
+      "start": 40.16,
+      "end": 45.32,
+      "text": "to pick server 1 for the first request. For second request it is going to pick"
+    },
+    {
+      "start": 45.32,
+      "end": 50.0,
+      "text": "server 2. For third request it is going to pick server 3 and where will the fourth"
+    },
+    {
+      "start": 50.0,
+      "end": 55.32,
+      "text": "request go? It will again go to server 1. Then 5 for server 2 and 6 for"
+    },
+    {
+      "start": 55.32,
+      "end": 59.88,
+      "text": "server 3. And this is how every request will keep generating and going to the"
+    },
+    {
+      "start": 59.88,
+      "end": 64.2,
+      "text": "next server which is in the list. So there is no much calculation needed here."
+    },
+    {
+      "start": 64.2,
+      "end": 68.92,
+      "text": "We only need to know that we are following the sequence of S1, S2 and S3."
+    },
+    {
+      "start": 68.92,
+      "end": 73.68,
+      "text": "And if the current request is been processed by S2, the next request is"
+    },
+    {
+      "start": 73.68,
+      "end": 79.2,
+      "text": "going to be on S3. This is how round robin works. So that means round robin"
+    },
+    {
+      "start": 79.2,
+      "end": 85.08,
+      "text": "send request one by one right. Apart from this it doesn't check anything."
+    },
+    {
+      "start": 85.28,
+      "end": 90.36,
+      "text": "Which makes the round robin very easy to implement. That means if we are using"
+    },
+    {
+      "start": 90.36,
+      "end": 95.12,
+      "text": "round robin algorithm, each server are going to handle almost equal number of"
+    },
+    {
+      "start": 95.12,
+      "end": 101.72,
+      "text": "requests. So we can say the distribution of requests are equal. And as in this"
+    },
+    {
+      "start": 101.72,
+      "end": 106.96,
+      "text": "algorithm we are not managing any state of any server, basically we will manage"
+    },
+    {
+      "start": 106.96,
+      "end": 111.64,
+      "text": "only a single counter from which we are going to decide where the next"
+    },
+    {
+      "start": 111.68,
+      "end": 115.76,
+      "text": "request is going to be. And also we need to manage where the current"
+    },
+    {
+      "start": 115.76,
+      "end": 120.76,
+      "text": "request is. So with simple implementation we can easily set up round robin"
+    },
+    {
+      "start": 120.76,
+      "end": 125.92,
+      "text": "into a load balancer. But there are some demerits to it. What if server 1,"
+    },
+    {
+      "start": 125.92,
+      "end": 131.04,
+      "text": "server 2, server 3 doesn't have equal configurations? What if the RAM"
+    },
+    {
+      "start": 131.04,
+      "end": 136.52,
+      "text": "configuration between them is different? What if the storage is different?"
+    },
+    {
+      "start": 136.52,
+      "end": 144.16,
+      "text": "What if the CPU power is different? Let's say for S1 RAM is 4 GB. For S2 it"
+    },
+    {
+      "start": 144.16,
+      "end": 152.16,
+      "text": "is 8 GB. For S3 it is 16 GB. Again the storage let's say for server 1 we"
+    },
+    {
+      "start": 152.16,
+      "end": 158.8,
+      "text": "are using maybe 100 GB storage. For server 2 we are using 200 GB storage."
+    },
+    {
+      "start": 158.8,
+      "end": 164.08,
+      "text": "And for server 3 we are using 500 GB of storage. Also the CPU let's say it"
+    },
+    {
+      "start": 164.12,
+      "end": 170.12,
+      "text": "is 16 core, it is 32, it is 64 core. So the configurations are entirely different"
+    },
+    {
+      "start": 170.12,
+      "end": 173.76,
+      "text": "and what we are doing in round robin? We are not checking any of these"
+    },
+    {
+      "start": 173.76,
+      "end": 179.8,
+      "text": "metrics but we are simply following the next counter. So that means even if with"
+    },
+    {
+      "start": 179.8,
+      "end": 185.84,
+      "text": "uneven configurations the load on server 1, server 2 and server 3 are going to be"
+    },
+    {
+      "start": 185.84,
+      "end": 190.6,
+      "text": "same and this is unfair because the server 3 may do all the tasks very"
+    },
+    {
+      "start": 190.64,
+      "end": 196.96,
+      "text": "frequently and can sit idle. Whereas server 1 will struggle to complete the task"
+    },
+    {
+      "start": 196.96,
+      "end": 201.56,
+      "text": "and it will be over-voted, maybe heat up, maybe stop working. So this is the"
+    },
+    {
+      "start": 201.56,
+      "end": 206.4,
+      "text": "demerits of using round robin. Now let's jump to the second algorithm which is"
+    },
+    {
+      "start": 206.4,
+      "end": 212.32,
+      "text": "geo-based which basically states that suppose this is our load balancer and"
+    },
+    {
+      "start": 212.32,
+      "end": 219.36,
+      "text": "we have our server 1 again and server 2 again. This is in India and this is"
+    },
+    {
+      "start": 219.64,
+      "end": 227.04,
+      "text": "in US. So if the majority of users are from India and some users are from US that"
+    },
+    {
+      "start": 227.04,
+      "end": 231.88,
+      "text": "means they need to hit their respective servers in order to process the information."
+    },
+    {
+      "start": 231.88,
+      "end": 238.32,
+      "text": "That way they will get the response faster because if I am sitting in India and I"
+    },
+    {
+      "start": 238.32,
+      "end": 242.28,
+      "text": "am requesting any information from the Indian server it will be faster to"
+    },
+    {
+      "start": 242.28,
+      "end": 245.64,
+      "text": "process those information in the Indian server as well with respect to"
+    },
+    {
+      "start": 245.76,
+      "end": 250.24,
+      "text": "processing the same information through US servers because the connections are going to"
+    },
+    {
+      "start": 250.24,
+      "end": 254.64,
+      "text": "take time and which will increase the latency of the application which the user"
+    },
+    {
+      "start": 254.64,
+      "end": 260.0,
+      "text": "doesn't want. So this is what our second algorithm implies it is based on geo"
+    },
+    {
+      "start": 260.0,
+      "end": 265.08,
+      "text": "addresses of the particular user. So here also we are not maintaining any"
+    },
+    {
+      "start": 265.08,
+      "end": 270.24,
+      "text": "matrices for servers specifications. We are only maintaining two matrices. The"
+    },
+    {
+      "start": 270.24,
+      "end": 274.96,
+      "text": "number one matrix is where the server is and the second matrix is from"
+    },
+    {
+      "start": 275.0,
+      "end": 280.12,
+      "text": "where are we getting the request or we can say where the user is. Now this"
+    },
+    {
+      "start": 280.12,
+      "end": 284.72,
+      "text": "algorithm is used by many applications across the world which ever have the"
+    },
+    {
+      "start": 284.72,
+      "end": 290.16,
+      "text": "global appearance. Whenever we are trying to hit Google.com or Facebook.com or"
+    },
+    {
+      "start": 290.16,
+      "end": 294.96,
+      "text": "any other global applications our request basically moves to the server"
+    },
+    {
+      "start": 295.32,
+      "end": 300.16,
+      "text": "which ever is closest to us. Maybe we are residing in this area. Here we have"
+    },
+    {
+      "start": 300.2,
+      "end": 304.84,
+      "text": "some server and also here we have some server. Maybe this is US server. This is"
+    },
+    {
+      "start": 304.84,
+      "end": 311.2,
+      "text": "Indian server. So our server needs to be situated near us so that we get the"
+    },
+    {
+      "start": 311.2,
+      "end": 315.52,
+      "text": "response faster and all the requests are maintained through the same server."
+    },
+    {
+      "start": 315.96,
+      "end": 319.68,
+      "text": "So whenever I am trying to access any information they are going to be"
+    },
+    {
+      "start": 319.68,
+      "end": 323.96,
+      "text": "addressed through the same server. So that means our session and other"
+    },
+    {
+      "start": 323.96,
+      "end": 329.28,
+      "text": "information are also will be in sync for this particular user. In this"
+    },
+    {
+      "start": 329.32,
+      "end": 334.36,
+      "text": "algorithm there are some disadvantages as well right because now our load"
+    },
+    {
+      "start": 334.36,
+      "end": 339.56,
+      "text": "server needs to manage more information. Now it needs to know from where the"
+    },
+    {
+      "start": 339.56,
+      "end": 344.36,
+      "text": "requests are coming and it needs to know where each and every server is"
+    },
+    {
+      "start": 344.36,
+      "end": 350.16,
+      "text": "located. So this is a lot of information to be seen by load balancer. And now as"
+    },
+    {
+      "start": 350.16,
+      "end": 354.24,
+      "text": "our servers are distributed across the globe we also need to maintain"
+    },
+    {
+      "start": 354.36,
+      "end": 359.68,
+      "text": "databases accordingly. So every region may have their own databases for"
+    },
+    {
+      "start": 359.68,
+      "end": 363.96,
+      "text": "faster retrieval. So that will include the computation power of replication and"
+    },
+    {
+      "start": 363.96,
+      "end": 369.64,
+      "text": "partitioning which we will be covering in further series. Also let's say if we"
+    },
+    {
+      "start": 369.64,
+      "end": 374.24,
+      "text": "are using Indian server or this server particularly maybe there are two servers"
+    },
+    {
+      "start": 374.24,
+      "end": 379.28,
+      "text": "in India. This is India B server. This is India A server. For some reason"
+    },
+    {
+      "start": 379.32,
+      "end": 384.32,
+      "text": "this server breaks down. Then we need to reroute our request to this"
+    },
+    {
+      "start": 384.32,
+      "end": 388.2,
+      "text": "particular server which is again needs all the information which we are"
+    },
+    {
+      "start": 388.2,
+      "end": 391.04,
+      "text": "accessing through this server. That means the data or the"
+    },
+    {
+      "start": 391.04,
+      "end": 394.28,
+      "text": "application on which we are working on should transfer the data"
+    },
+    {
+      "start": 394.68,
+      "end": 398.64,
+      "text": "immediately to this server as well even if the server A doesn't"
+    },
+    {
+      "start": 398.64,
+      "end": 401.76,
+      "text": "crash. Then we need all the information which is being"
+    },
+    {
+      "start": 401.76,
+      "end": 405.72,
+      "text": "tracked by server A. But this is a necessity in Geo-based"
+    },
+    {
+      "start": 405.72,
+      "end": 410.08,
+      "text": "location algorithm. Now the third point here is if any user is"
+    },
+    {
+      "start": 410.08,
+      "end": 414.44,
+      "text": "using VPN or other proxy servers to change their location that"
+    },
+    {
+      "start": 414.44,
+      "end": 419.08,
+      "text": "means VPN or proxies can mislead the traffic. With this let's"
+    },
+    {
+      "start": 419.08,
+      "end": 422.2,
+      "text": "move to our next algorithm which is least connection"
+    },
+    {
+      "start": 422.24,
+      "end": 425.8,
+      "text": "algorithm. So in this what happens is we have our load"
+    },
+    {
+      "start": 425.8,
+      "end": 430.4,
+      "text": "balancer in place and suppose we have two servers server one"
+    },
+    {
+      "start": 430.6,
+      "end": 435.24,
+      "text": "and server two and server one and server two at current times"
+    },
+    {
+      "start": 435.32,
+      "end": 441.08,
+      "text": "are managing multiple requests. Suppose S1 is maintaining 30"
+    },
+    {
+      "start": 441.08,
+      "end": 444.92,
+      "text": "request or 30 connections at this particular time and S2 is"
+    },
+    {
+      "start": 444.92,
+      "end": 449.52,
+      "text": "maintaining 50 connections. Now whenever we get a new request"
+    },
+    {
+      "start": 449.52,
+      "end": 454.52,
+      "text": "it is going to be addressed by S1. Why? Because S1 currently"
+    },
+    {
+      "start": 454.52,
+      "end": 458.52,
+      "text": "is having least connections. So this is how our least"
+    },
+    {
+      "start": 458.52,
+      "end": 461.72,
+      "text": "connection algorithm works. Whichever server have the"
+    },
+    {
+      "start": 461.72,
+      "end": 464.68,
+      "text": "least connections our next request is going to that"
+    },
+    {
+      "start": 464.76,
+      "end": 468.12,
+      "text": "particular server. In this algorithm also we are not"
+    },
+    {
+      "start": 468.12,
+      "end": 472.28,
+      "text": "considering any of the matrices of server. We are also not"
+    },
+    {
+      "start": 472.28,
+      "end": 476.52,
+      "text": "maintaining any of the requests or response time. We are only"
+    },
+    {
+      "start": 476.52,
+      "end": 480.36,
+      "text": "maintaining the number of connections. Let's say if these"
+    },
+    {
+      "start": 480.36,
+      "end": 485.0,
+      "text": "30 requests are heavy request and these 50 are lightweight"
+    },
+    {
+      "start": 485.0,
+      "end": 488.76,
+      "text": "then also the next request is going to be taken care by"
+    },
+    {
+      "start": 488.76,
+      "end": 492.2,
+      "text": "S1 which is wrong and it is going to take time but this"
+    },
+    {
+      "start": 492.28,
+      "end": 495.8,
+      "text": "is how our least connections work. Then why do we use this?"
+    },
+    {
+      "start": 495.8,
+      "end": 499.16,
+      "text": "Basically the least connection elbows works very well when"
+    },
+    {
+      "start": 499.16,
+      "end": 503.08,
+      "text": "there are sticky sessions. Now what is sticky session?"
+    },
+    {
+      "start": 503.08,
+      "end": 506.52,
+      "text": "Where we have to maintain a proper channel for a"
+    },
+    {
+      "start": 506.52,
+      "end": 509.32,
+      "text": "particular communication. Let's say we are using web"
+    },
+    {
+      "start": 509.32,
+      "end": 512.52,
+      "text": "sockets for maintaining any kind of application. Let's say"
+    },
+    {
+      "start": 512.52,
+      "end": 516.04,
+      "text": "we are maintaining a chat application or a video streaming"
+    },
+    {
+      "start": 516.04,
+      "end": 519.72,
+      "text": "application or maybe we are handling some gaming kind"
+    },
+    {
+      "start": 519.72,
+      "end": 523.56,
+      "text": "of setup. In all of these cases we need the request"
+    },
+    {
+      "start": 523.56,
+      "end": 527.8,
+      "text": "and response to be faster. So we will pass our request to"
+    },
+    {
+      "start": 527.8,
+      "end": 531.72,
+      "text": "those servers who are having least connections currently."
+    },
+    {
+      "start": 531.72,
+      "end": 536.2,
+      "text": "So that we can get the response faster. Now if we talk to"
+    },
+    {
+      "start": 536.2,
+      "end": 539.24,
+      "text": "disadvantages the first disadvantage is this only"
+    },
+    {
+      "start": 539.24,
+      "end": 542.2,
+      "text": "heavy and lightweight. Maybe these calls are for AI"
+    },
+    {
+      "start": 542.2,
+      "end": 545.16,
+      "text": "calls which are going to take time and these calls"
+    },
+    {
+      "start": 545.16,
+      "end": 549.0,
+      "text": "are basically chat calls or maybe some web CTR calls"
+    },
+    {
+      "start": 549.0,
+      "end": 552.76,
+      "text": "or maybe some REST API calls which are lightweighted normally."
+    },
+    {
+      "start": 552.76,
+      "end": 557.32,
+      "text": "So they are working faster then also we will send the next request to 30"
+    },
+    {
+      "start": 557.32,
+      "end": 561.4,
+      "text": "until the number of connections drops from 50 to maybe 29"
+    },
+    {
+      "start": 561.4,
+      "end": 565.4,
+      "text": "then only we will consider S2. So this is how we are going to work."
+    },
+    {
+      "start": 565.4,
+      "end": 569.88,
+      "text": "Now if we talk about disadvantages of least connections the first we already"
+    },
+    {
+      "start": 569.88,
+      "end": 573.0,
+      "text": "discussed. The second disadvantage is that our"
+    },
+    {
+      "start": 573.0,
+      "end": 577.0,
+      "text": "load balancer basically needs to maintain the number of connections for"
+    },
+    {
+      "start": 577.0,
+      "end": 582.36,
+      "text": "each web server. So if S1 is maintaining 50 connections at that time"
+    },
+    {
+      "start": 582.36,
+      "end": 586.92,
+      "text": "and it gives response to one of them that means currently it is maintaining 49"
+    },
+    {
+      "start": 586.92,
+      "end": 591.4,
+      "text": "connections it needs to be updated to load balancer."
+    },
+    {
+      "start": 591.4,
+      "end": 595.8,
+      "text": "So our node balancer will keep updating the number of connections again and"
+    },
+    {
+      "start": 595.8,
+      "end": 600.68,
+      "text": "again which is of course a radius task. The third disadvantage is we are"
+    },
+    {
+      "start": 600.68,
+      "end": 605.4,
+      "text": "only considering least number of connections. What if our server 1"
+    },
+    {
+      "start": 605.4,
+      "end": 609.96,
+      "text": "is of very low configuration than server 2 and it is maintaining"
+    },
+    {
+      "start": 609.96,
+      "end": 613.08,
+      "text": "8 connections at that time or request at that time"
+    },
+    {
+      "start": 613.08,
+      "end": 618.52,
+      "text": "and this is maintaining 16. It is easy for S2 to maintain 16 connections or"
+    },
+    {
+      "start": 618.52,
+      "end": 622.92,
+      "text": "maybe 100 connections and it is hard to maintain 10 connections for S1."
+    },
+    {
+      "start": 622.92,
+      "end": 627.08,
+      "text": "Then also we will send the next request to S1 because we are not checking"
+    },
+    {
+      "start": 627.08,
+      "end": 631.16,
+      "text": "anything apart from number of connections. So this is how our least"
+    },
+    {
+      "start": 631.16,
+      "end": 635.32,
+      "text": "connection algorithm is going to work. After least connections come"
+    },
+    {
+      "start": 635.32,
+      "end": 640.12,
+      "text": "least time. So it is our fourth algorithm least time"
+    },
+    {
+      "start": 640.12,
+      "end": 644.28,
+      "text": "algo. Suppose load balancer is maintaining two"
+    },
+    {
+      "start": 644.28,
+      "end": 651.88,
+      "text": "web servers S1 and S2. The response time of S1 is nearly"
+    },
+    {
+      "start": 651.88,
+      "end": 655.56,
+      "text": "about 50ms. The average response time basically"
+    },
+    {
+      "start": 655.56,
+      "end": 659.24,
+      "text": "it is handling some 1000 requests and for server 2"
+    },
+    {
+      "start": 659.24,
+      "end": 663.48,
+      "text": "it is currently 10ms. So in this scenario the next request"
+    },
+    {
+      "start": 663.48,
+      "end": 668.04,
+      "text": "is going to be handled by server 2 because the average response time"
+    },
+    {
+      "start": 668.04,
+      "end": 671.64,
+      "text": "of server 2 is lesser than the average response time"
+    },
+    {
+      "start": 671.64,
+      "end": 674.92,
+      "text": "of server 1. Now if we talk about response time"
+    },
+    {
+      "start": 674.92,
+      "end": 679.4,
+      "text": "if any server is having less response time that means the configurations"
+    },
+    {
+      "start": 679.4,
+      "end": 684.76,
+      "text": "of those servers are high. Right that's why the response time is low. So this"
+    },
+    {
+      "start": 684.76,
+      "end": 689.0,
+      "text": "algorithm basically takes care of the actual matrices of the server by taking"
+    },
+    {
+      "start": 689.0,
+      "end": 692.84,
+      "text": "the response time into measure. Now the least time algorithm is used"
+    },
+    {
+      "start": 692.84,
+      "end": 696.52,
+      "text": "in those applications where we can't handle more latency."
+    },
+    {
+      "start": 696.52,
+      "end": 700.68,
+      "text": "That can be our real-time applications like the trading app"
+    },
+    {
+      "start": 700.68,
+      "end": 705.4,
+      "text": "or even our search engines. In both of these areas we want the responses to be"
+    },
+    {
+      "start": 705.4,
+      "end": 709.4,
+      "text": "very fast and that's why we use least time algorithms there."
+    },
+    {
+      "start": 709.4,
+      "end": 713.16,
+      "text": "And now if we talk about least time algos disadvantage"
+    },
+    {
+      "start": 713.16,
+      "end": 718.6,
+      "text": "that is our load balancer needs to calculate the average response time."
+    },
+    {
+      "start": 718.6,
+      "end": 721.64,
+      "text": "So with each request they are sending to server"
+    },
+    {
+      "start": 721.64,
+      "end": 726.36,
+      "text": "also the average response time will be calculated and based on this our load"
+    },
+    {
+      "start": 726.36,
+      "end": 730.44,
+      "text": "balancer needs to manage where the next request is going to be."
+    },
+    {
+      "start": 730.44,
+      "end": 733.72,
+      "text": "So calculating these things can be really complex because if we are"
+    },
+    {
+      "start": 733.72,
+      "end": 737.48,
+      "text": "calculating average time that means we need to know number of"
+    },
+    {
+      "start": 737.48,
+      "end": 741.88,
+      "text": "maybe requests and also the response time"
+    },
+    {
+      "start": 741.88,
+      "end": 746.36,
+      "text": "of each and every response then only our load balancer is going to"
+    },
+    {
+      "start": 746.36,
+      "end": 749.64,
+      "text": "calculate the average response time. So this is"
+    },
+    {
+      "start": 749.64,
+      "end": 755.72,
+      "text": "for sure complex. Now in this scenario if our web servers maintain any kind of spike"
+    },
+    {
+      "start": 755.72,
+      "end": 759.8,
+      "text": "it is going to affect the calculations of our load balancer. So we need to be very"
+    },
+    {
+      "start": 759.8,
+      "end": 763.08,
+      "text": "careful there. Now let's talk about the fifth algorithm"
+    },
+    {
+      "start": 763.08,
+      "end": 769.48,
+      "text": "which is ip hash. Here as the name suggests the ip of every request"
+    },
+    {
+      "start": 769.48,
+      "end": 774.04,
+      "text": "is going to be processed by our load balancer and will be given a unique"
+    },
+    {
+      "start": 774.04,
+      "end": 779.16,
+      "text": "number and according to those numbers our servers are going to decide."
+    },
+    {
+      "start": 779.16,
+      "end": 783.32,
+      "text": "Let's say our server one is maintaining the hash values from one to ten"
+    },
+    {
+      "start": 783.32,
+      "end": 787.56,
+      "text": "so that means all the ip's which results between this range are going to be"
+    },
+    {
+      "start": 787.56,
+      "end": 793.88,
+      "text": "addressed by s1 and maybe from 11 to 20 are addressed by s2. So this is how"
+    },
+    {
+      "start": 793.88,
+      "end": 798.76,
+      "text": "ip hash algorithm works. Every request is associated with some of the"
+    },
+    {
+      "start": 798.76,
+      "end": 801.4,
+      "text": "other ip they are going to process through a"
+    },
+    {
+      "start": 801.4,
+      "end": 805.48,
+      "text": "hash function and suppose the result is five then it is going to be"
+    },
+    {
+      "start": 805.48,
+      "end": 809.48,
+      "text": "addressed by s1 because s1 is maintaining one to ten."
+    },
+    {
+      "start": 809.48,
+      "end": 814.52,
+      "text": "As we all know the ip of any user normally doesn't change that means this user"
+    },
+    {
+      "start": 814.52,
+      "end": 818.92,
+      "text": "for at least one session is going to be addressed through the same server and"
+    },
+    {
+      "start": 818.92,
+      "end": 822.04,
+      "text": "it will help basically if we are maintaining any session data"
+    },
+    {
+      "start": 822.04,
+      "end": 825.32,
+      "text": "it is going to help because we don't need to replicate this data to other"
+    },
+    {
+      "start": 825.32,
+      "end": 828.28,
+      "text": "servers we are only handling these requests"
+    },
+    {
+      "start": 828.28,
+      "end": 833.16,
+      "text": "through the same server so it is very easy. Now if the connection breaks in"
+    },
+    {
+      "start": 833.16,
+      "end": 837.16,
+      "text": "between the session then we are in problem in that case"
+    },
+    {
+      "start": 837.16,
+      "end": 842.12,
+      "text": "this next request will go to s2 and we need all the session data here"
+    },
+    {
+      "start": 842.12,
+      "end": 846.28,
+      "text": "and if that data is not maintained our user may need to address"
+    },
+    {
+      "start": 846.28,
+      "end": 850.6,
+      "text": "or add the same data again into server 2 which is a loss case which is not"
+    },
+    {
+      "start": 850.6,
+      "end": 853.8,
+      "text": "recommended at all. So for this to work efficiently our"
+    },
+    {
+      "start": 853.8,
+      "end": 858.2,
+      "text": "server basically needs to be healthy enough to maintain a proper session"
+    },
+    {
+      "start": 858.2,
+      "end": 861.64,
+      "text": "plus even if the session breaks due to any reason"
+    },
+    {
+      "start": 861.64,
+      "end": 865.8,
+      "text": "due to any server crash it is very important to replicate those data"
+    },
+    {
+      "start": 865.8,
+      "end": 870.6,
+      "text": "to other server as well. The major disadvantage of this is as we are"
+    },
+    {
+      "start": 870.6,
+      "end": 874.6,
+      "text": "basically focused on ip functions and hash functions"
+    },
+    {
+      "start": 874.6,
+      "end": 878.84,
+      "text": "so scaling is challenging here let's say we are adding s3 here"
+    },
+    {
+      "start": 878.84,
+      "end": 882.76,
+      "text": "then we again need to reconfigure our hash function"
+    },
+    {
+      "start": 882.76,
+      "end": 888.12,
+      "text": "so that it consider s3 as well and also we need to reassign these values"
+    },
+    {
+      "start": 888.12,
+      "end": 892.12,
+      "text": "also maybe next time it is only handling 1 to 8"
+    },
+    {
+      "start": 892.12,
+      "end": 899.08,
+      "text": "and maybe it is handling 9 to 12 maybe and this one is handling 12 to 20"
+    },
+    {
+      "start": 899.08,
+      "end": 903.16,
+      "text": "so whenever any server is down or we are adding any new server"
+    },
+    {
+      "start": 903.16,
+      "end": 907.56,
+      "text": "basically the function will get affected and it will reassign all the values"
+    },
+    {
+      "start": 907.56,
+      "end": 911.24,
+      "text": "to the entire server this is hard to scale in this manner"
+    },
+    {
+      "start": 911.24,
+      "end": 916.12,
+      "text": "and that's why it is not recommended for most of the microservices architecture"
+    },
+    {
+      "start": 916.12,
+      "end": 920.52,
+      "text": "we have today it is basically used where the data was used in the"
+    },
+    {
+      "start": 920.52,
+      "end": 924.52,
+      "text": "old kind of applications where the applications were monolithic"
+    },
+    {
+      "start": 924.52,
+      "end": 929.56,
+      "text": "and mostly were legacy apps like in today's scenario if you want to maintain a"
+    },
+    {
+      "start": 929.56,
+      "end": 933.08,
+      "text": "session of a particular user we don't only stick for that particular"
+    },
+    {
+      "start": 933.08,
+      "end": 937.72,
+      "text": "session we use many other tools like jwt token we use right"
+    },
+    {
+      "start": 937.72,
+      "end": 941.96,
+      "text": "so this is how we are going to maintain an entire connection through a server"
+    },
+    {
+      "start": 941.96,
+      "end": 944.68,
+      "text": "and a client we don't only rely on giving the"
+    },
+    {
+      "start": 944.68,
+      "end": 948.44,
+      "text": "request to the same server again and again even if the server changes"
+    },
+    {
+      "start": 948.44,
+      "end": 951.48,
+      "text": "it is going to recognize us through our jwt token"
+    },
+    {
+      "start": 951.48,
+      "end": 955.8,
+      "text": "and this is going to work excellently with our distributed systems"
+    },
+    {
+      "start": 955.8,
+      "end": 961.24,
+      "text": "microservices and also if we use redis in all these scenarios we now"
+    },
+    {
+      "start": 961.24,
+      "end": 966.36,
+      "text": "don't need ip hash functions we don't need our request to be handled through"
+    },
+    {
+      "start": 966.36,
+      "end": 970.04,
+      "text": "same server even if the server changes our request"
+    },
+    {
+      "start": 970.04,
+      "end": 974.52,
+      "text": "or our session should be consistent also there is another algorithm which is"
+    },
+    {
+      "start": 974.52,
+      "end": 979.0,
+      "text": "extension of round robin which is called weighted round robin"
+    },
+    {
+      "start": 979.0,
+      "end": 983.4,
+      "text": "so in which the round robin as it was discussed is working same"
+    },
+    {
+      "start": 983.4,
+      "end": 989.08,
+      "text": "but we added weight so that means let's say this is s1 this is s2"
+    },
+    {
+      "start": 989.08,
+      "end": 994.52,
+      "text": "and this is s3 let's say the RAM capacity of s1 is 8 GB"
+    },
+    {
+      "start": 994.52,
+      "end": 1000.84,
+      "text": "for s2 it is 16 and for s3 it is 32 GB now what we are doing we are"
+    },
+    {
+      "start": 1000.84,
+      "end": 1007.48,
+      "text": "adding a weight to our request so more the configuration more is going to be the"
+    },
+    {
+      "start": 1007.48,
+      "end": 1012.44,
+      "text": "weight so if our load balancer basically keeps track of this so it"
+    },
+    {
+      "start": 1012.44,
+      "end": 1019.48,
+      "text": "knows that the s3 may have weight 3, s2 may have weight 2 and s1 may have weight 1"
+    },
+    {
+      "start": 1019.48,
+      "end": 1023.32,
+      "text": "so whenever a new request arrives at load balancer"
+    },
+    {
+      "start": 1023.32,
+      "end": 1029.0,
+      "text": "it is going to be addressed by the one which have the most weight so here the"
+    },
+    {
+      "start": 1029.0,
+      "end": 1033.24,
+      "text": "weight of s3 is maximum so it is going to be addressed by our s3 server"
+    },
+    {
+      "start": 1033.24,
+      "end": 1037.0,
+      "text": "and then based on the weight and round robin fashion"
+    },
+    {
+      "start": 1037.0,
+      "end": 1040.92,
+      "text": "our requests are going to be answered so with weighted round robin algorithm"
+    },
+    {
+      "start": 1040.92,
+      "end": 1044.2,
+      "text": "also added in the list we have now covered all the algorithms major"
+    },
+    {
+      "start": 1044.2,
+      "end": 1049.16,
+      "text": "algorithms basically which we need to know when we talk about load balancers"
+    },
+    {
+      "start": 1049.16,
+      "end": 1054.2,
+      "text": "also in real based no one algorithm basically works we always work with"
+    },
+    {
+      "start": 1054.2,
+      "end": 1058.76,
+      "text": "hybrid approach and load balancer basically balances"
+    },
+    {
+      "start": 1058.76,
+      "end": 1064.44,
+      "text": "multiple algorithms it is very possible that we are using maybe ip hash"
+    },
+    {
+      "start": 1064.44,
+      "end": 1068.76,
+      "text": "with the combination of round robin and also other combinations are also"
+    },
+    {
+      "start": 1068.76,
+      "end": 1071.24,
+      "text": "possible maybe we are combining two maybe we are"
+    },
+    {
+      "start": 1071.24,
+      "end": 1076.28,
+      "text": "combining all six at the same time like here we were talking about least"
+    },
+    {
+      "start": 1076.28,
+      "end": 1080.68,
+      "text": "time algorithm and least connection algorithm we can combine these two"
+    },
+    {
+      "start": 1080.68,
+      "end": 1083.72,
+      "text": "algorithms in order to get a better algorithm so in order to"
+    },
+    {
+      "start": 1083.72,
+      "end": 1088.44,
+      "text": "fulfill our requirement we normally don't rely on a single algorithm we rely"
+    },
+    {
+      "start": 1088.44,
+      "end": 1092.84,
+      "text": "on multiple hybrid algorithms"
+    }
+  ]
+}

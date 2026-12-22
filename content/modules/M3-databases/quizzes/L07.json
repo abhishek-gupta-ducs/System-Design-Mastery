@@ -1,0 +1,599 @@
+{
+  "lessonId": "M3-L07",
+  "title": "Indexing & SQL vs NoSQL — Quiz",
+  "questions": [
+    {
+      "id": "M3-L07-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Indexes primarily speed up:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reads (lookups/filters)"
+        },
+        {
+          "id": "b",
+          "text": "All writes with no cost"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "TLS only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — trade write cost.",
+        "b": "Writes slower.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "B-tree index common in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "PostgreSQL / MySQL"
+        },
+        {
+          "id": "b",
+          "text": "Only CDNs"
+        },
+        {
+          "id": "c",
+          "text": "Only browsers"
+        },
+        {
+          "id": "d",
+          "text": "DNS root"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Composite index (a,b) helps filter:",
+      "options": [
+        {
+          "id": "a",
+          "text": "a=? and a=? AND b=?"
+        },
+        {
+          "id": "b",
+          "text": "Only b=? alone usually"
+        },
+        {
+          "id": "c",
+          "text": "No columns"
+        },
+        {
+          "id": "d",
+          "text": "DNS names"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — prefix rule.",
+        "b": "Often no.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Full table scan means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading all rows/pages"
+        },
+        {
+          "id": "b",
+          "text": "Index-only lookup"
+        },
+        {
+          "id": "c",
+          "text": "DNS query"
+        },
+        {
+          "id": "d",
+          "text": "Cache hit always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "No.",
+        "d": "Not necessarily DB."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Money ledger default store:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relational SQL with transactions"
+        },
+        {
+          "id": "b",
+          "text": "Ephemeral cache only"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "Client localStorage"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not authoritative.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "How do indexes trade read vs write?",
+      "modelAnswer": "Faster selective reads; more work on insert/update and more disk.",
+      "rubric": [
+        "Read benefit",
+        "Write cost"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "One reason pick SQL in interview.",
+      "modelAnswer": "Transactions/joins/ad-hoc queries on structured data.",
+      "rubric": [
+        "Concrete reason"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Too many indexes cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write amplification and planner overhead"
+        },
+        {
+          "id": "b",
+          "text": "Free reads always"
+        },
+        {
+          "id": "c",
+          "text": "No disk use"
+        },
+        {
+          "id": "d",
+          "text": "Removes FK"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Covering index benefit:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Index-only scan avoids heap fetch"
+        },
+        {
+          "id": "b",
+          "text": "Removes need for table"
+        },
+        {
+          "id": "c",
+          "text": "Disables SQL"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Table still exists.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fixed key lookup at 1M RPS might favor:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sharded KV/wide-column"
+        },
+        {
+          "id": "b",
+          "text": "Single SQLite on laptop"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "No store"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct pattern.",
+        "b": "Insufficient.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Ad-hoc analyst SQL reports favor:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relational warehouse/SQL"
+        },
+        {
+          "id": "b",
+          "text": "Pure KV"
+        },
+        {
+          "id": "c",
+          "text": "DNS logs only"
+        },
+        {
+          "id": "d",
+          "text": "In-memory only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Poor fit.",
+        "c": "No.",
+        "d": "Volatile."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Selectivity means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fraction of rows matched by predicate"
+        },
+        {
+          "id": "b",
+          "text": "CSS property"
+        },
+        {
+          "id": "c",
+          "text": "TLS cipher"
+        },
+        {
+          "id": "d",
+          "text": "DNS class"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — index usefulness.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Index for WHERE tenant_id AND status ORDER BY created_at.",
+      "modelAnswer": "Composite (tenant_id, status, created_at) matching filter+sort.",
+      "rubric": [
+        "Column order",
+        "Matches query"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When Redis alone is wrong system of record.",
+      "modelAnswer": "Need durable queries, reporting, complex invariants — use SQL or durable store with clear model.",
+      "rubric": [
+        "Durability/query needs"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "New deploy: p95 DB latency 10x; first step:",
+      "options": [
+        {
+          "id": "a",
+          "text": "EXPLAIN slow queries / missing index"
+        },
+        {
+          "id": "b",
+          "text": "Delete production"
+        },
+        {
+          "id": "c",
+          "text": "Remove all FKs"
+        },
+        {
+          "id": "d",
+          "text": "Disable HTTPS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Bad.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Index (created_at) alone weak for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "WHERE user_id=? ORDER BY created_at if user_id filters"
+        },
+        {
+          "id": "b",
+          "text": "Nothing ever"
+        },
+        {
+          "id": "c",
+          "text": "All queries"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — need user_id leading.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hybrid SQL+Redis answer strength:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Names which data is authoritative"
+        },
+        {
+          "id": "b",
+          "text": "Says cache is ledger"
+        },
+        {
+          "id": "c",
+          "text": "Avoids consistency topic"
+        },
+        {
+          "id": "d",
+          "text": "DNS only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Dangerous.",
+        "c": "Weak.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mongo compound index order rule similar to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQL composite prefix rule"
+        },
+        {
+          "id": "b",
+          "text": "No rules"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Opposite always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Has rules.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Choose document over SQL when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nested entities, rare cross-entity transactions"
+        },
+        {
+          "id": "b",
+          "text": "Core multi-row ledger"
+        },
+        {
+          "id": "c",
+          "text": "Heavy ad-hoc joins"
+        },
+        {
+          "id": "d",
+          "text": "Strict global reports only on normalized schema"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "SQL.",
+        "c": "SQL.",
+        "d": "SQL often."
+      },
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Decision table: entity → store → consistency for notifications app.",
+      "modelAnswer": "Users SQL strong; device tokens KV; delivery log column/SQL; push queue async.",
+      "rubric": [
+        "Multiple entities",
+        "Consistency per path"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    },
+    {
+      "id": "M3-L07-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Black Friday DB CPU spike plan (indexes + architecture).",
+      "modelAnswer": "Slow query log, index fixes, cache hot paths, read replicas, scale connection pool, move analytics off primary.",
+      "rubric": [
+        "Observability",
+        "Index/cache",
+        "Replica/analytics"
+      ],
+      "tags": [
+        "indexing-sql-nosql"
+      ]
+    }
+  ]
+}

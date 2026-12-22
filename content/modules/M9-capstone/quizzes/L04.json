@@ -1,0 +1,602 @@
+{
+  "lessonId": "M9-L04",
+  "title": "News Feed Design — Quiz",
+  "questions": [
+    {
+      "id": "M9-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Home timeline shows posts from:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users you follow"
+        },
+        {
+          "id": "b",
+          "text": "Only yourself always"
+        },
+        {
+          "id": "c",
+          "text": "Random DNS"
+        },
+        {
+          "id": "d",
+          "text": "TLS certs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "That's profile only.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Fan-out on write means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Precomputing follower feeds when someone posts"
+        },
+        {
+          "id": "b",
+          "text": "Deleting followers"
+        },
+        {
+          "id": "c",
+          "text": "Only pull on read always"
+        },
+        {
+          "id": "d",
+          "text": "No cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct push model.",
+        "b": "No.",
+        "c": "Opposite.",
+        "d": "Caches used."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Celebrity with 50M followers breaks naive:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push fan-out on each post"
+        },
+        {
+          "id": "b",
+          "text": "HTTPS"
+        },
+        {
+          "id": "c",
+          "text": "UTF-8"
+        },
+        {
+          "id": "d",
+          "text": "Logging"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — hybrid needed.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Post bodies are often stored:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separately from feed id lists"
+        },
+        {
+          "id": "b",
+          "text": "Inside every follower row duplicated"
+        },
+        {
+          "id": "c",
+          "text": "Only in CDN"
+        },
+        {
+          "id": "d",
+          "text": "Only client memory"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — fetch by id batch.",
+        "b": "Wasteful.",
+        "c": "Metadata DB.",
+        "d": "Not durable."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cursor pagination avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate/skipped rows when feed mutates during paging"
+        },
+        {
+          "id": "b",
+          "text": "All caching"
+        },
+        {
+          "id": "c",
+          "text": "HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Follow graph"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct vs offset.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "500M posts/day is roughly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~6k posts/s average"
+        },
+        {
+          "id": "b",
+          "text": "6 posts/s"
+        },
+        {
+          "id": "c",
+          "text": "600M/s"
+        },
+        {
+          "id": "d",
+          "text": "Zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct BOE.",
+        "b": "Low.",
+        "c": "Absurd.",
+        "d": "Wrong."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Hybrid feed model:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push normal users, pull celebrities at read"
+        },
+        {
+          "id": "b",
+          "text": "Pull everyone always"
+        },
+        {
+          "id": "c",
+          "text": "Push everyone always"
+        },
+        {
+          "id": "d",
+          "text": "No graph"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct industry pattern.",
+        "b": "Slow reads.",
+        "c": "Celebrity fail.",
+        "d": "Need follows."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fan-out workers consume:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post-created events from a bus"
+        },
+        {
+          "id": "b",
+          "text": "Only cron yearly"
+        },
+        {
+          "id": "c",
+          "text": "DNS NOTIFY"
+        },
+        {
+          "id": "d",
+          "text": "Manual fax"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct async fan-out.",
+        "b": "Too slow.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Feed cache commonly stores:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ordered list of post IDs capped at K"
+        },
+        {
+          "id": "b",
+          "text": "Full JPEG bytes per follower row"
+        },
+        {
+          "id": "c",
+          "text": "Private keys"
+        },
+        {
+          "id": "d",
+          "text": "Only comments"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Use object store.",
+        "c": "Never.",
+        "d": "Partial."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Ranking usually runs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "On read over candidate posts"
+        },
+        {
+          "id": "b",
+          "text": "Only at signup"
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "Only on logout"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — can be async features too.",
+        "b": "No.",
+        "c": "Product needs order.",
+        "d": "No."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Push fan-out write amplification for user with 10k followers:",
+      "options": [
+        {
+          "id": "a",
+          "text": "O(followers) cache updates per post"
+        },
+        {
+          "id": "b",
+          "text": "O(1) always regardless"
+        },
+        {
+          "id": "c",
+          "text": "O(log DNS)"
+        },
+        {
+          "id": "d",
+          "text": "Zero writes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Only for pull.",
+        "c": "Nonsense.",
+        "d": "Must write post at least."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Graph service separation helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scale follow relationships independently from posts"
+        },
+        {
+          "id": "b",
+          "text": "Eliminate storage"
+        },
+        {
+          "id": "c",
+          "text": "Remove need for IDs"
+        },
+        {
+          "id": "d",
+          "text": "Disable pagination"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct bounded context.",
+        "b": "Still stored.",
+        "c": "Still need IDs.",
+        "d": "Still need pages."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot post read storm is cushioned by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caching post body by post_id"
+        },
+        {
+          "id": "b",
+          "text": "Deleting post"
+        },
+        {
+          "id": "c",
+          "text": "Offset pagination only"
+        },
+        {
+          "id": "d",
+          "text": "One DB row lock per feed"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Weak for storms.",
+        "d": "Bottleneck."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Eventual consistency on fan-out means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Followers may see post seconds late — often acceptable"
+        },
+        {
+          "id": "b",
+          "text": "Posts never appear"
+        },
+        {
+          "id": "c",
+          "text": "Strong global serializability always required"
+        },
+        {
+          "id": "d",
+          "text": "No workers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct social SLA.",
+        "b": "No.",
+        "c": "Too strict.",
+        "d": "Workers needed."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Cap on feed cache length K implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Older posts fall off cache — fetch from post store/history APIs"
+        },
+        {
+          "id": "b",
+          "text": "Infinite memory"
+        },
+        {
+          "id": "c",
+          "text": "No celebrities"
+        },
+        {
+          "id": "d",
+          "text": "No ranking"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bounded.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define fan-out on write vs fan-out on read.",
+      "modelAnswer": "Write: update each follower feed on post. Read: merge followees' posts at request time.",
+      "rubric": [
+        "Both defined",
+        "Clear contrast"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why separate post service and feed service?",
+      "modelAnswer": "Different scaling profiles: writes/posts vs read-heavy timeline assembly and caching.",
+      "rubric": [
+        "Different concerns",
+        "Scale/caching"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Explain hybrid model for a user following 3 celebrities and 200 normal friends.",
+      "modelAnswer": "Push posts from normals into cache; at read merge cached ids with fresh pulls from celebrity post indices.",
+      "rubric": [
+        "Push for normals",
+        "Pull for celebrities",
+        "Merge at read"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why cursor-based pagination for feeds?",
+      "modelAnswer": "New posts shift offsets; cursors on (score,id) give stable pages.",
+      "rubric": [
+        "Offset problem",
+        "Cursor benefit"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A user with 5k followees — problems with pure pull and mitigations.",
+      "modelAnswer": "Read merges 5k sources — slow; mitigate caps, precomputed slices, ranking filters, caching recent per-followee posts.",
+      "rubric": [
+        "Identifies cost",
+        "Mitigation"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    },
+    {
+      "id": "M9-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design fan-out worker failure handling.",
+      "modelAnswer": "Post already durable; worker retries from bus with idempotent cache prepend; dead-letter + monitoring; lag acceptable briefly.",
+      "rubric": [
+        "Idempotent fan-out",
+        "Retry/DLQ",
+        "Post durable first"
+      ],
+      "tags": [
+        "News Feed Design"
+      ]
+    }
+  ]
+}

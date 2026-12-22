@@ -1,0 +1,39 @@
+{
+  "id": "DEMO-exam",
+  "title": "Demo Module Exam",
+  "description": "Short exam to verify the module exam page and progress storage.",
+  "scope": "DEMO",
+  "questions": [
+    {
+      "id": "DEMO-exam-mcq-1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which artifact best captures component relationships?",
+      "options": [
+        { "id": "a", "text": "A sequence diagram or architecture sketch" },
+        { "id": "b", "text": "A gitignore file" },
+        { "id": "c", "text": "A linter config" },
+        { "id": "d", "text": "A changelog only" }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — diagrams communicate structure quickly.",
+        "b": "Not architectural.",
+        "c": "Tooling, not design.",
+        "d": "History, not structure."
+      }
+    },
+    {
+      "id": "DEMO-exam-desc-1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "List three non-functional requirements you would ask about before designing a video streaming service.",
+      "modelAnswer": "Latency/start-up time, availability during peak events, scalability for concurrent viewers, cost of egress/bandwidth, geographic distribution, DRM/security.",
+      "rubric": [
+        "Names at least three distinct NFR categories",
+        "At least one is specific to streaming (bandwidth, latency, concurrency)",
+        "Shows interview-style clarification mindset"
+      ]
+    }
+  ]
+}

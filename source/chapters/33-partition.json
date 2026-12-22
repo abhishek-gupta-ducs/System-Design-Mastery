@@ -1,0 +1,187 @@
+{
+  "slug": "33-partition",
+  "title": "Partition",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.52,
+      "text": "So yeah, this is all about the replication which we need to know at this point."
+    },
+    {
+      "start": 3.52,
+      "end": 8.52,
+      "text": "So after replication, the other way of segregating our data into multiple nodes in order to scale"
+    },
+    {
+      "start": 8.52,
+      "end": 10.88,
+      "text": "them properly is partition."
+    },
+    {
+      "start": 10.88,
+      "end": 16.2,
+      "text": "Now before moving to partition, first see what can be the issue with replication."
+    },
+    {
+      "start": 16.2,
+      "end": 20.4,
+      "text": "Replication basically suggests that we will copy entire data to other node."
+    },
+    {
+      "start": 20.4,
+      "end": 24.08,
+      "text": "What if the data is so huge that we can't have them in one node?"
+    },
+    {
+      "start": 24.08,
+      "end": 29.36,
+      "text": "With this, the second concern is what if the data is so huge that even with secondary"
+    },
+    {
+      "start": 29.36,
+      "end": 34.88,
+      "text": "indexes, our time of searching any element is getting worse and worse."
+    },
+    {
+      "start": 34.88,
+      "end": 40.4,
+      "text": "So with these two concerns, we can't really have all of the data in one database and same"
+    },
+    {
+      "start": 40.4,
+      "end": 42.44,
+      "text": "data in other database."
+    },
+    {
+      "start": 42.44,
+      "end": 43.68,
+      "text": "What can we do then?"
+    },
+    {
+      "start": 43.68,
+      "end": 47.64,
+      "text": "We can easily or through some logic break the system."
+    },
+    {
+      "start": 47.64,
+      "end": 53.28,
+      "text": "We will do the partitioning of data and maybe place some amount of data here and other"
+    },
+    {
+      "start": 53.28,
+      "end": 55.68,
+      "text": "amount of data in some other node."
+    },
+    {
+      "start": 55.68,
+      "end": 58.72,
+      "text": "And then we can replicate this partition data."
+    },
+    {
+      "start": 58.72,
+      "end": 59.72,
+      "text": "Why?"
+    },
+    {
+      "start": 59.72,
+      "end": 64.6,
+      "text": "Because this data is comparatively smaller and it will be easier to manage."
+    },
+    {
+      "start": 64.6,
+      "end": 71.28,
+      "text": "Let's say in a particular node, we are only saying that we will store up to 10,000 records"
+    },
+    {
+      "start": 71.28,
+      "end": 77.6,
+      "text": "and then once we hit this point, we will again create a new partition and will add the new"
+    },
+    {
+      "start": 77.6,
+      "end": 82.0,
+      "text": "records there or maybe divide these records into 5,000."
+    },
+    {
+      "start": 82.0,
+      "end": 87.0,
+      "text": "So these all things can be done only when we have a way of partitioning the data."
+    },
+    {
+      "start": 87.12,
+      "end": 89.8,
+      "text": "So this is what partition really is."
+    },
+    {
+      "start": 89.8,
+      "end": 93.24,
+      "text": "While partitioning the data, there is only a single rule."
+    },
+    {
+      "start": 93.24,
+      "end": 100.96,
+      "text": "That is if we are doing the partitions like this, then if we combine them, it should give us"
+    },
+    {
+      "start": 100.96,
+      "end": 103.08,
+      "text": "the entire data set."
+    },
+    {
+      "start": 103.08,
+      "end": 107.64,
+      "text": "This is the only condition which is required for partition and this makes sense too."
+    },
+    {
+      "start": 107.64,
+      "end": 109.84,
+      "text": "We don't want to lose any data, right?"
+    },
+    {
+      "start": 109.84,
+      "end": 115.36,
+      "text": "So this is our first condition and the second condition is that let's say we have again"
+    },
+    {
+      "start": 115.36,
+      "end": 116.68,
+      "text": "two partitions."
+    },
+    {
+      "start": 116.68,
+      "end": 120.4,
+      "text": "Now we want our data to be equally distributed among them."
+    },
+    {
+      "start": 120.4,
+      "end": 126.8,
+      "text": "We don't want any nodes to get let's say consumed by 90% of data and here we only have 10%"
+    },
+    {
+      "start": 126.8,
+      "end": 130.36,
+      "text": "of data because this basically beats the reasoning of partitioning."
+    },
+    {
+      "start": 130.36,
+      "end": 135.44,
+      "text": "We are doing partitioning so that every node will be able to access some data and will"
+    },
+    {
+      "start": 135.44,
+      "end": 137.36,
+      "text": "be able to work frequently."
+    },
+    {
+      "start": 137.36,
+      "end": 142.36,
+      "text": "So basically we are saying that the data should be evenly distributed."
+    },
+    {
+      "start": 142.36,
+      "end": 144.4,
+      "text": "So these are the two major conditions."
+    }
+  ]
+}

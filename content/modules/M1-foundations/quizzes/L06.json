@@ -1,0 +1,606 @@
+{
+  "lessonId": "M1-L06",
+  "title": "Back-of-Envelope Estimation \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L06-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Approximate seconds per day for mental math is often taken as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~100,000"
+        },
+        {
+          "id": "b",
+          "text": "~1,000"
+        },
+        {
+          "id": "c",
+          "text": "~1,000,000"
+        },
+        {
+          "id": "d",
+          "text": "~10"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 86,400 rounded.",
+        "b": "Too small.",
+        "c": "Too large.",
+        "d": "Absurd."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Average QPS from 10M operations per day is about:",
+      "options": [
+        {
+          "id": "a",
+          "text": "100"
+        },
+        {
+          "id": "b",
+          "text": "10,000"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "1,000,000"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 10M/100k=100.",
+        "b": "Too high.",
+        "c": "Too low.",
+        "d": "Too high."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Back-of-envelope estimates aim for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Order-of-magnitude correctness"
+        },
+        {
+          "id": "b",
+          "text": "Exact penny cost for 5 years"
+        },
+        {
+          "id": "c",
+          "text": "Replacing load tests forever"
+        },
+        {
+          "id": "d",
+          "text": "No stated assumptions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 ballpark in minutes.",
+        "b": "Too precise for BOE.",
+        "c": "Load tests still valuable.",
+        "d": "Assumptions required."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "1 GB is approximately:",
+      "options": [
+        {
+          "id": "a",
+          "text": "10^9 bytes"
+        },
+        {
+          "id": "b",
+          "text": "10^3 bytes"
+        },
+        {
+          "id": "c",
+          "text": "10^15 bytes"
+        },
+        {
+          "id": "d",
+          "text": "10 bytes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 metric approx.",
+        "b": "KB scale.",
+        "c": "PB scale.",
+        "d": "Tiny."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Peak QPS is often higher than average because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic clusters in peak hours/events"
+        },
+        {
+          "id": "b",
+          "text": "Physics bans peaks"
+        },
+        {
+          "id": "c",
+          "text": "DAU equals peak users always"
+        },
+        {
+          "id": "d",
+          "text": "Storage shrinks at peak"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 use peak multipliers.",
+        "b": "False.",
+        "c": "Not always.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "5M DAU \u00d7 10 reads/day gives reads/day:",
+      "options": [
+        {
+          "id": "a",
+          "text": "50M"
+        },
+        {
+          "id": "b",
+          "text": "5M"
+        },
+        {
+          "id": "c",
+          "text": "500M"
+        },
+        {
+          "id": "d",
+          "text": "50k"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 5M*10.",
+        "b": "Missing factor 10.",
+        "c": "10x too high.",
+        "d": "Too low."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When estimating storage, forgetting replication factor tends to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Underestimate disk need"
+        },
+        {
+          "id": "b",
+          "text": "Overestimate bandwidth only"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate indexes"
+        },
+        {
+          "id": "d",
+          "text": "Increase QPS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 3x replicas mean 3x raw bytes.",
+        "b": "Replication affects storage.",
+        "c": "Indexes separate.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read/write ratio 100:1 with 200 writes/s implies ~read/s:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~20,000 reads/s (before peak multiplier)"
+        },
+        {
+          "id": "b",
+          "text": "~200 reads/s"
+        },
+        {
+          "id": "c",
+          "text": "Zero reads"
+        },
+        {
+          "id": "d",
+          "text": "~2 reads/s"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 200*100.",
+        "b": "Inverted ratio.",
+        "c": "Reads exist.",
+        "d": "Too low."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Bandwidth estimate needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Response size \u00d7 request rate"
+        },
+        {
+          "id": "b",
+          "text": "Only CPU cores"
+        },
+        {
+          "id": "c",
+          "text": "Git commit count"
+        },
+        {
+          "id": "d",
+          "text": "Number of tabs open"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 bytes per second egress.",
+        "b": "CPU insufficient.",
+        "c": "Unrelated.",
+        "d": "Joke."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Using registered users instead of DAU for daily actions usually:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Overestimates traffic"
+        },
+        {
+          "id": "b",
+          "text": "Always underestimates"
+        },
+        {
+          "id": "c",
+          "text": "Has no effect"
+        },
+        {
+          "id": "d",
+          "text": "Fixes consistency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 many registered users inactive.",
+        "b": "Typically over not under.",
+        "c": "Effect large.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "10M transfers/day, 2 ledger lines, 200 bytes each \u2248 raw bytes/day:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~4 GB/day"
+        },
+        {
+          "id": "b",
+          "text": "~4 TB/day"
+        },
+        {
+          "id": "c",
+          "text": "~4 KB/day"
+        },
+        {
+          "id": "d",
+          "text": "~4 PB/day"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 10M*2*200=4e9 B.",
+        "b": "1000x high.",
+        "c": "Too low.",
+        "d": "Absurd."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "After BOE shows 8k peak read RPS with heavy cache, you should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan cache hit ratio and origin load, not 8k DB QPS"
+        },
+        {
+          "id": "b",
+          "text": "Assume all hits DB"
+        },
+        {
+          "id": "c",
+          "text": "Skip load balancers"
+        },
+        {
+          "id": "d",
+          "text": "Use one core only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 effective DB load lower.",
+        "b": "Cache reduces origin.",
+        "c": "LB still useful.",
+        "d": "Likely more cores."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "7-year retention on growing daily volume implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tiered/archival storage planning"
+        },
+        {
+          "id": "b",
+          "text": "RAM-only store"
+        },
+        {
+          "id": "c",
+          "text": "No indexes ever"
+        },
+        {
+          "id": "d",
+          "text": "Zero backup cost"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 cold tiers cheap.",
+        "b": "Not durable.",
+        "c": "Indexes needed.",
+        "d": "Backups cost."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "500M URLs/month \u2248 creates per second average:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~200/s"
+        },
+        {
+          "id": "b",
+          "text": "~200k/s"
+        },
+        {
+          "id": "c",
+          "text": "~2/s"
+        },
+        {
+          "id": "d",
+          "text": "~20M/s"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 500M/(30*100k)\u2248167.",
+        "b": "Too high.",
+        "c": "Too low.",
+        "d": "Absurd."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Best sanity check after BOE:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare to known similar systems and team constraints"
+        },
+        {
+          "id": "b",
+          "text": "Ignore peak"
+        },
+        {
+          "id": "c",
+          "text": "Never revise assumptions"
+        },
+        {
+          "id": "d",
+          "text": "Only check spelling"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 reality check.",
+        "b": "Peak matters.",
+        "c": "Revise as needed.",
+        "d": "Insufficient."
+      },
+      "tags": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Write the formula you use to go from daily operations to average QPS.",
+      "modelAnswer": "avg QPS \u2248 operations_per_day / 100,000 (seconds per day, rounded).",
+      "rubric": [
+        "Formula present",
+        "Uses ~100k or 86400",
+        "Daily to per-second"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why separate read and write QPS in estimates?",
+      "modelAnswer": "Different paths, caching, and DB roles; read-heavy systems optimize replicas/cache while writes hit primary and need consistency.",
+      "rubric": [
+        "Different treatment",
+        "Mentions cache/replica vs primary",
+        "Read vs write distinction"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Given 5M DAU, 10 reads and 2 writes/day, compute average read/write QPS (show work).",
+      "modelAnswer": "Reads: 50M/day \u2192 500 avg QPS. Writes: 10M/day \u2192 100 avg QPS.",
+      "rubric": [
+        "Correct read QPS ~500",
+        "Correct write QPS ~100",
+        "Shows division by ~100k"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Estimate daily egress if 20M API reads/day return 20 KB each (no cache).",
+      "modelAnswer": "20M * 20 KB = 400 GB/day \u2248 400e9/100k \u2248 4 MB/s average.",
+      "rubric": [
+        "Multiplies count \u00d7 size",
+        "GB/day or MB/s result",
+        "Reasonable arithmetic"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Alien Bank: 4 GB ledger/day raw, 7 years, 3x replication, 2x index overhead\u2014ballpark total.",
+      "modelAnswer": "Raw 7yr \u2248 4*365*7 \u2248 10 TB; with index ~20 TB hot; replication 3x \u2248 60 TB plan before archival tiering reduces hot set.",
+      "rubric": [
+        "Starts from daily growth",
+        "Includes retention",
+        "Mentions replication or indexes"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L06-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "BOE shows 20k peak read RPS for URL shortener. Outline scaling sketch (cache, DB, instances).",
+      "modelAnswer": "CDN/edge cache for hot codes; KV cluster sharded; 90% cache hit \u2192 2k origin RPS; stateless redirect pods; replica reads; monitor hot keys.",
+      "rubric": [
+        "Cache/CDN role",
+        "Shard or KV",
+        "Connects hit ratio to origin load"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

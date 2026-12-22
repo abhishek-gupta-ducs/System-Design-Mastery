@@ -1,0 +1,1297 @@
+{
+  "slug": "36-message-queue",
+  "title": "Message Queue",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.32,
+      "text": "to choose between consistency and availability. So this is what cap theorem is. I hope you"
+    },
+    {
+      "start": 5.32,
+      "end": 9.76,
+      "text": "all understand it. Now let's understand one of the most important component of our system"
+    },
+    {
+      "start": 9.76,
+      "end": 14.2,
+      "text": "design which is message queue. Now before going into depth of message queue, let's"
+    },
+    {
+      "start": 14.2,
+      "end": 18.92,
+      "text": "first understand the type of request we deal with. We normally deal with two type of"
+    },
+    {
+      "start": 18.92,
+      "end": 26.04,
+      "text": "request or we can also say request or maybe processes. Some requests are sync. That"
+    },
+    {
+      "start": 26.04,
+      "end": 30.72,
+      "text": "means whenever the request is received, we have to immediately provide them some"
+    },
+    {
+      "start": 30.72,
+      "end": 36.0,
+      "text": "output or response for the system to keep working. On the other hand, we have a"
+    },
+    {
+      "start": 36.0,
+      "end": 41.36,
+      "text": "sync calls, request or processes in which we get the request but there is no"
+    },
+    {
+      "start": 41.36,
+      "end": 46.8,
+      "text": "hurry for our responses. Also it is also possible that we don't give any"
+    },
+    {
+      "start": 46.8,
+      "end": 53.28,
+      "text": "response at all. So that means our system only takes the request and"
+    },
+    {
+      "start": 53.28,
+      "end": 58.4,
+      "text": "basically fulfill the requirement in the backend processes. So in case of sync type"
+    },
+    {
+      "start": 58.4,
+      "end": 63.76,
+      "text": "of calls, request or processes, we can't do anything. Our system needs to be"
+    },
+    {
+      "start": 63.76,
+      "end": 68.32,
+      "text": "concentrated on these requests and have to provide the responses as soon as"
+    },
+    {
+      "start": 68.32,
+      "end": 72.68,
+      "text": "possible which we have discussed throughout this courses. Now comes the"
+    },
+    {
+      "start": 72.68,
+      "end": 77.12,
+      "text": "second part which are async request. So let's understand async process or"
+    },
+    {
+      "start": 77.12,
+      "end": 82.6,
+      "text": "request with some example. Let's say we are an ecommerce application. We have"
+    },
+    {
+      "start": 82.6,
+      "end": 87.24,
+      "text": "some store, maybe some product is there and finally someone purchase this"
+    },
+    {
+      "start": 87.24,
+      "end": 91.36,
+      "text": "particular product. So at the time of purchase, what are the operations we"
+    },
+    {
+      "start": 91.36,
+      "end": 96.96,
+      "text": "need to perform? First is we need to send some email to the user that order is"
+    },
+    {
+      "start": 96.96,
+      "end": 101.96,
+      "text": "confirmed and here are your details. We have to also update the inventory so"
+    },
+    {
+      "start": 101.96,
+      "end": 106.68,
+      "text": "that if let's say only one product is left, that product should immediately be"
+    },
+    {
+      "start": 106.68,
+      "end": 110.68,
+      "text": "out of stock so that there will be no confusion for any other record. Other"
+    },
+    {
+      "start": 110.72,
+      "end": 115.0,
+      "text": "than this, we also have to inform our delivery partner right so that they will"
+    },
+    {
+      "start": 115.0,
+      "end": 119.8,
+      "text": "start packaging and moving the order further. Now out of these three processes"
+    },
+    {
+      "start": 119.8,
+      "end": 125.0,
+      "text": "or requests, which do you think is the most immediate action? So let's see"
+    },
+    {
+      "start": 125.0,
+      "end": 129.36,
+      "text": "updating inventory is one of the crucial tasks which have to be performed"
+    },
+    {
+      "start": 129.36,
+      "end": 134.2,
+      "text": "immediately. We can't wait for it, right? Otherwise it can create blunders. So this"
+    },
+    {
+      "start": 134.2,
+      "end": 140.0,
+      "text": "is definitely a synchronous task. But other than that, we can use some third"
+    },
+    {
+      "start": 140.0,
+      "end": 144.6,
+      "text": "party email service to process the email, right? We don't have to send the"
+    },
+    {
+      "start": 144.6,
+      "end": 149.4,
+      "text": "emails immediately. Even if the email goes let's say one minute late, that is"
+    },
+    {
+      "start": 149.4,
+      "end": 154.4,
+      "text": "also fine and our system will be keep working. Similarly for delivery, we can"
+    },
+    {
+      "start": 154.4,
+      "end": 158.6,
+      "text": "say that delivery also is an async operation because we are not in an"
+    },
+    {
+      "start": 158.6,
+      "end": 163.44,
+      "text": "hurry. Also our system doesn't need to take care of delivery as well. So we"
+    },
+    {
+      "start": 163.44,
+      "end": 167.6,
+      "text": "will simply pass this information to any delivery service and our current"
+    },
+    {
+      "start": 167.6,
+      "end": 171.6,
+      "text": "system can basically focus on some other tasks. So this is how a"
+    },
+    {
+      "start": 171.6,
+      "end": 177.08,
+      "text": "distributed environment works. Basically we have multiple services who"
+    },
+    {
+      "start": 177.08,
+      "end": 181.84,
+      "text": "communicate with each other in order to fulfill the requirement. So if the"
+    },
+    {
+      "start": 181.84,
+      "end": 185.8,
+      "text": "services are different and we have to use let's say email with email, we can"
+    },
+    {
+      "start": 185.8,
+      "end": 192.12,
+      "text": "also use SMS service or maybe WhatsApp service. We can use them and"
+    },
+    {
+      "start": 192.12,
+      "end": 197.56,
+      "text": "these all are async kind of calls. We don't have to stop our system"
+    },
+    {
+      "start": 197.56,
+      "end": 201.32,
+      "text": "in order to process this request. So I hope up to now we have"
+    },
+    {
+      "start": 201.32,
+      "end": 206.76,
+      "text": "understood about async and sync kind of request and in async, why we can use"
+    },
+    {
+      "start": 206.76,
+      "end": 211.12,
+      "text": "some other services and for sync we have to wait for the response in order"
+    },
+    {
+      "start": 211.12,
+      "end": 215.24,
+      "text": "to show some immediate data like out of service product. Now let's talk"
+    },
+    {
+      "start": 215.24,
+      "end": 219.8,
+      "text": "about some of the examples for sync. Every financial application can be an"
+    },
+    {
+      "start": 219.8,
+      "end": 224.68,
+      "text": "example here. Wherever we are concerned about security, we can't rely"
+    },
+    {
+      "start": 224.68,
+      "end": 228.44,
+      "text": "on async kind of operation. We have to basically provide the"
+    },
+    {
+      "start": 228.44,
+      "end": 232.28,
+      "text": "communication immediately. The third area can be dependent."
+    },
+    {
+      "start": 232.28,
+      "end": 236.92,
+      "text": "Wherever there is a dependency on one or the other task to be"
+    },
+    {
+      "start": 236.92,
+      "end": 240.72,
+      "text": "performed after a particular task in a synchronous manner, we have to"
+    },
+    {
+      "start": 240.72,
+      "end": 245.16,
+      "text": "complete this task in a synchronous manner so that the dependent"
+    },
+    {
+      "start": 245.16,
+      "end": 250.0,
+      "text": "processes can also work. For example, we can't process any emails for"
+    },
+    {
+      "start": 250.04,
+      "end": 254.04,
+      "text": "order details before processing the order. Once the order is"
+    },
+    {
+      "start": 254.04,
+      "end": 258.2,
+      "text": "processed and confirmed, then only we can put down the emails or"
+    },
+    {
+      "start": 258.2,
+      "end": 262.0,
+      "text": "other notifications. So after this, let's talk about async"
+    },
+    {
+      "start": 262.0,
+      "end": 266.08,
+      "text": "also. Async request basically works wherever we need to"
+    },
+    {
+      "start": 266.08,
+      "end": 270.6,
+      "text": "simply fire our request and our system can then forget about"
+    },
+    {
+      "start": 270.6,
+      "end": 274.72,
+      "text": "that. So this is the golden rule to understand what system is"
+    },
+    {
+      "start": 274.72,
+      "end": 279.16,
+      "text": "async or what request is async versus sync. Whenever we get"
+    },
+    {
+      "start": 279.2,
+      "end": 282.52,
+      "text": "the feeling or we get the components where we can simply"
+    },
+    {
+      "start": 282.52,
+      "end": 286.52,
+      "text": "fire a request and then our system can forget about that, we can"
+    },
+    {
+      "start": 286.56,
+      "end": 290.2,
+      "text": "easily move to async calls which will not only speed our"
+    },
+    {
+      "start": 290.2,
+      "end": 294.04,
+      "text": "systems but also free our system in order to work on different"
+    },
+    {
+      "start": 294.04,
+      "end": 298.28,
+      "text": "tasks. So some examples on free and forget can be broadcasting."
+    },
+    {
+      "start": 298.48,
+      "end": 301.92,
+      "text": "Broadcasting can be of anything like email broadcasting, even"
+    },
+    {
+      "start": 301.92,
+      "end": 304.92,
+      "text": "the matches, the live matches which we see online on any"
+    },
+    {
+      "start": 304.92,
+      "end": 308.96,
+      "text": "application, there also we can feel some latency. The latency"
+    },
+    {
+      "start": 308.96,
+      "end": 313.6,
+      "text": "can be from 0 seconds to 7 or 8 or 10 seconds also based on the"
+    },
+    {
+      "start": 313.6,
+      "end": 316.08,
+      "text": "network connections you have. So broadcasting we have"
+    },
+    {
+      "start": 316.08,
+      "end": 321.68,
+      "text": "discussed email we can write here also we have seen SMS or"
+    },
+    {
+      "start": 321.68,
+      "end": 324.6,
+      "text": "WhatsApp. Basically any communication can be held"
+    },
+    {
+      "start": 324.64,
+      "end": 329.6,
+      "text": "asynchronously. Also the OTP applications. In all the OTP"
+    },
+    {
+      "start": 329.6,
+      "end": 333.0,
+      "text": "application, there is a timer and that timer is mostly"
+    },
+    {
+      "start": 333.0,
+      "end": 337.0,
+      "text": "more than 30 seconds. Why? Because in 30 seconds, our"
+    },
+    {
+      "start": 337.04,
+      "end": 341.16,
+      "text": "system can handle this request in an async manner. So now we"
+    },
+    {
+      "start": 341.16,
+      "end": 344.0,
+      "text": "have understood sync and async. Let's talk about message"
+    },
+    {
+      "start": 344.0,
+      "end": 346.84,
+      "text": "queues. In order to understand message queue, let's take the"
+    },
+    {
+      "start": 346.84,
+      "end": 350.92,
+      "text": "same example. So this is our e-commerce application and we"
+    },
+    {
+      "start": 350.92,
+      "end": 355.28,
+      "text": "are using the service for emails. Now on our e-commerce"
+    },
+    {
+      "start": 355.28,
+      "end": 358.76,
+      "text": "application, we are getting some order and based on that"
+    },
+    {
+      "start": 358.76,
+      "end": 363.0,
+      "text": "order, we have to send emails. But in between, we will"
+    },
+    {
+      "start": 363.0,
+      "end": 366.76,
+      "text": "implant message queue. In diagrams, message queue is denoted"
+    },
+    {
+      "start": 366.76,
+      "end": 371.24,
+      "text": "like this because it is basically a queue and each of these"
+    },
+    {
+      "start": 371.24,
+      "end": 374.76,
+      "text": "order request or email request can be held in the message"
+    },
+    {
+      "start": 374.76,
+      "end": 378.56,
+      "text": "queue. And then through our message queues, it can go"
+    },
+    {
+      "start": 378.56,
+      "end": 382.28,
+      "text": "directly to our email services. So what our application"
+    },
+    {
+      "start": 382.28,
+      "end": 386.2,
+      "text": "needs to do? It will simply dump all the email request"
+    },
+    {
+      "start": 386.28,
+      "end": 388.96,
+      "text": "to our message queue and from there the message queue"
+    },
+    {
+      "start": 388.96,
+      "end": 391.28,
+      "text": "will take care of those requests. It is like a"
+    },
+    {
+      "start": 391.28,
+      "end": 395.24,
+      "text": "buffer or we can say broker in between two apps or"
+    },
+    {
+      "start": 395.24,
+      "end": 399.36,
+      "text": "services. Now whichever party or application is putting"
+    },
+    {
+      "start": 399.36,
+      "end": 404.28,
+      "text": "the request into message queues are known as producers. And"
+    },
+    {
+      "start": 404.28,
+      "end": 407.72,
+      "text": "whichever service is taking the request from message"
+    },
+    {
+      "start": 407.72,
+      "end": 411.8,
+      "text": "queues are called consumers. With this producers can"
+    },
+    {
+      "start": 411.8,
+      "end": 415.48,
+      "text": "also be called publishers and consumers can also be"
+    },
+    {
+      "start": 415.48,
+      "end": 419.04,
+      "text": "called subscribers because publishers are publishing"
+    },
+    {
+      "start": 419.08,
+      "end": 422.64,
+      "text": "the message to message queue and then subscribers are the"
+    },
+    {
+      "start": 422.64,
+      "end": 426.16,
+      "text": "message who are subscribed to take those requests from"
+    },
+    {
+      "start": 426.16,
+      "end": 429.08,
+      "text": "our message queue. So this is how a message queue"
+    },
+    {
+      "start": 429.08,
+      "end": 431.76,
+      "text": "basically works. You may think now that why are we"
+    },
+    {
+      "start": 431.76,
+      "end": 434.28,
+      "text": "using message queue? Can't we directly call the"
+    },
+    {
+      "start": 434.28,
+      "end": 437.12,
+      "text": "consumer or the email service from our application?"
+    },
+    {
+      "start": 437.32,
+      "end": 440.88,
+      "text": "Yes, we can call but that will keep our system busy."
+    },
+    {
+      "start": 441.0,
+      "end": 443.36,
+      "text": "We don't want to keep our system busy and we"
+    },
+    {
+      "start": 443.36,
+      "end": 446.04,
+      "text": "also want that whatever request we are sending"
+    },
+    {
+      "start": 446.16,
+      "end": 449.72,
+      "text": "should be taken care of. So this two things can"
+    },
+    {
+      "start": 449.72,
+      "end": 452.8,
+      "text": "only be done by a message queue. Now if we talk"
+    },
+    {
+      "start": 452.8,
+      "end": 455.76,
+      "text": "about qualities of message queue before writing"
+    },
+    {
+      "start": 455.76,
+      "end": 458.0,
+      "text": "the qualities I just want to say that if you still"
+    },
+    {
+      "start": 458.0,
+      "end": 460.48,
+      "text": "don't get what message queues are just bear with"
+    },
+    {
+      "start": 460.48,
+      "end": 462.76,
+      "text": "me for some minutes and you will be absolutely"
+    },
+    {
+      "start": 463.04,
+      "end": 465.64,
+      "text": "get why do we use message queues. So the first"
+    },
+    {
+      "start": 465.64,
+      "end": 469.2,
+      "text": "quality here is that our message queues can"
+    },
+    {
+      "start": 469.2,
+      "end": 471.96,
+      "text": "basically hold the request. With holding the"
+    },
+    {
+      "start": 471.96,
+      "end": 474.68,
+      "text": "request our message queues will have to"
+    },
+    {
+      "start": 474.68,
+      "end": 477.04,
+      "text": "communicate those requests to our servers."
+    },
+    {
+      "start": 477.08,
+      "end": 480.2,
+      "text": "So they can communicate to servers or we can"
+    },
+    {
+      "start": 480.2,
+      "end": 482.76,
+      "text": "say services here. With this why do we use"
+    },
+    {
+      "start": 482.76,
+      "end": 485.8,
+      "text": "message queue the reason is it can also be"
+    },
+    {
+      "start": 485.8,
+      "end": 488.64,
+      "text": "used to handle the failed calls. And with"
+    },
+    {
+      "start": 488.64,
+      "end": 490.68,
+      "text": "this one of the major reason of using"
+    },
+    {
+      "start": 490.68,
+      "end": 493.16,
+      "text": "message queue is handles the load which we"
+    },
+    {
+      "start": 493.16,
+      "end": 495.08,
+      "text": "are giving to the third party or the"
+    },
+    {
+      "start": 495.08,
+      "end": 497.88,
+      "text": "service application here email service. At"
+    },
+    {
+      "start": 497.88,
+      "end": 499.64,
+      "text": "this point let's talk about direct"
+    },
+    {
+      "start": 499.64,
+      "end": 502.72,
+      "text": "communication again. If we again send the"
+    },
+    {
+      "start": 502.76,
+      "end": 504.32,
+      "text": "request directly from our e-commerce"
+    },
+    {
+      "start": 504.32,
+      "end": 506.56,
+      "text": "application to email services that means"
+    },
+    {
+      "start": 506.56,
+      "end": 509.2,
+      "text": "every time a new order is placed this"
+    },
+    {
+      "start": 509.2,
+      "end": 511.72,
+      "text": "call is going to be there. If our email"
+    },
+    {
+      "start": 511.72,
+      "end": 514.48,
+      "text": "server is down or anything that call is"
+    },
+    {
+      "start": 514.48,
+      "end": 516.6,
+      "text": "going to handle the failure case also"
+    },
+    {
+      "start": 516.6,
+      "end": 518.84,
+      "text": "that will be the responsibility of our"
+    },
+    {
+      "start": 518.84,
+      "end": 521.36,
+      "text": "e-commerce application. But now since we"
+    },
+    {
+      "start": 521.36,
+      "end": 523.16,
+      "text": "are using message queue these both"
+    },
+    {
+      "start": 523.16,
+      "end": 525.2,
+      "text": "queries and these both troubles will"
+    },
+    {
+      "start": 525.2,
+      "end": 527.24,
+      "text": "be handled by our message queue itself."
+    },
+    {
+      "start": 527.24,
+      "end": 529.24,
+      "text": "So we don't have to care about the"
+    },
+    {
+      "start": 529.24,
+      "end": 531.32,
+      "text": "failed request also. So now what"
+    },
+    {
+      "start": 531.32,
+      "end": 533.28,
+      "text": "happens is there are various ways of"
+    },
+    {
+      "start": 533.28,
+      "end": 535.2,
+      "text": "sending requests from message queue to"
+    },
+    {
+      "start": 535.2,
+      "end": 538.12,
+      "text": "the server. Normally our message queues"
+    },
+    {
+      "start": 538.12,
+      "end": 540.8,
+      "text": "follows FIFA. We all know about FIFA."
+    },
+    {
+      "start": 540.8,
+      "end": 543.16,
+      "text": "FIFA basically means first and first"
+    },
+    {
+      "start": 543.16,
+      "end": 546.12,
+      "text": "out that means whatever request comes"
+    },
+    {
+      "start": 546.12,
+      "end": 549.32,
+      "text": "first will be delivered first to our"
+    },
+    {
+      "start": 549.32,
+      "end": 551.68,
+      "text": "consumer. And this is how the series"
+    },
+    {
+      "start": 551.68,
+      "end": 554.48,
+      "text": "will follow. So in this case the first"
+    },
+    {
+      "start": 554.48,
+      "end": 556.32,
+      "text": "request will be taken care and then"
+    },
+    {
+      "start": 556.32,
+      "end": 559.28,
+      "text": "after that second after then third and"
+    },
+    {
+      "start": 559.28,
+      "end": 561.6,
+      "text": "so forth. So this is what the first and"
+    },
+    {
+      "start": 561.6,
+      "end": 563.64,
+      "text": "first out principle is and it is used"
+    },
+    {
+      "start": 563.64,
+      "end": 565.28,
+      "text": "by our message queue in order to process"
+    },
+    {
+      "start": 565.28,
+      "end": 568.28,
+      "text": "the request. So in FIFA we have two"
+    },
+    {
+      "start": 568.28,
+      "end": 571.36,
+      "text": "approaches. First is strict order"
+    },
+    {
+      "start": 571.36,
+      "end": 573.28,
+      "text": "approach which basically means let's say"
+    },
+    {
+      "start": 573.28,
+      "end": 575.84,
+      "text": "this is our message queue again and"
+    },
+    {
+      "start": 575.84,
+      "end": 578.48,
+      "text": "while processing the orders or request"
+    },
+    {
+      "start": 578.48,
+      "end": 580.64,
+      "text": "let's say first process is processed"
+    },
+    {
+      "start": 580.64,
+      "end": 583.76,
+      "text": "by our consumer. Done. After that we"
+    },
+    {
+      "start": 583.76,
+      "end": 585.44,
+      "text": "will come to the second one. So the"
+    },
+    {
+      "start": 585.44,
+      "end": 588.04,
+      "text": "second one is also processed. Then"
+    },
+    {
+      "start": 588.04,
+      "end": 590.2,
+      "text": "while processing the third request it"
+    },
+    {
+      "start": 590.2,
+      "end": 592.36,
+      "text": "breaks down. So maybe something is wrong"
+    },
+    {
+      "start": 592.36,
+      "end": 595.0,
+      "text": "with the request or maybe our consumer"
+    },
+    {
+      "start": 595.0,
+      "end": 597.52,
+      "text": "is down for some time because of any"
+    },
+    {
+      "start": 597.52,
+      "end": 600.56,
+      "text": "reason our request was not processed."
+    },
+    {
+      "start": 600.56,
+      "end": 603.32,
+      "text": "So if we are following strict order"
+    },
+    {
+      "start": 603.32,
+      "end": 606.36,
+      "text": "even if anything fails at this level"
+    },
+    {
+      "start": 606.36,
+      "end": 609.8,
+      "text": "our queue will not proceed. Our consumer"
+    },
+    {
+      "start": 609.8,
+      "end": 612.56,
+      "text": "even if it starts working again can't"
+    },
+    {
+      "start": 612.56,
+      "end": 615.56,
+      "text": "process the fourth request. So this is"
+    },
+    {
+      "start": 615.56,
+      "end": 617.4,
+      "text": "not recommended at all because of"
+    },
+    {
+      "start": 617.48,
+      "end": 619.88,
+      "text": "obvious reasons because we want our"
+    },
+    {
+      "start": 619.88,
+      "end": 622.68,
+      "text": "process to keep continue even if one"
+    },
+    {
+      "start": 622.68,
+      "end": 626.36,
+      "text": "or other request fails. So the second"
+    },
+    {
+      "start": 626.36,
+      "end": 628.6,
+      "text": "part solve this issue which is"
+    },
+    {
+      "start": 628.6,
+      "end": 631.08,
+      "text": "unordered queue. So in unordered queue"
+    },
+    {
+      "start": 631.08,
+      "end": 633.96,
+      "text": "what we will do we will again create"
+    },
+    {
+      "start": 633.96,
+      "end": 636.44,
+      "text": "like this only structure of our message"
+    },
+    {
+      "start": 636.44,
+      "end": 638.76,
+      "text": "queue. So every time our consumer or"
+    },
+    {
+      "start": 638.76,
+      "end": 642.84,
+      "text": "subscriber takes back a request. So one"
+    },
+    {
+      "start": 642.84,
+      "end": 645.0,
+      "text": "two and even if there is some issue"
+    },
+    {
+      "start": 645.0,
+      "end": 647.88,
+      "text": "with the third request our system will"
+    },
+    {
+      "start": 647.88,
+      "end": 649.96,
+      "text": "jump to the other request in order to"
+    },
+    {
+      "start": 649.96,
+      "end": 652.28,
+      "text": "fulfill that. So our consumer will get"
+    },
+    {
+      "start": 652.28,
+      "end": 654.92,
+      "text": "the request to or found the operations."
+    },
+    {
+      "start": 654.92,
+      "end": 657.08,
+      "text": "Our system will not break. What will"
+    },
+    {
+      "start": 657.08,
+      "end": 658.52,
+      "text": "happen to the third request? Let's"
+    },
+    {
+      "start": 658.52,
+      "end": 660.2,
+      "text": "talk about that in a bit."
+    },
+    {
+      "start": 660.2,
+      "end": 662.2,
+      "text": "So after unordered queue it is also"
+    },
+    {
+      "start": 662.2,
+      "end": 664.04,
+      "text": "possible that the things which we are"
+    },
+    {
+      "start": 664.04,
+      "end": 667.88,
+      "text": "getting in request in the message queues"
+    },
+    {
+      "start": 667.88,
+      "end": 670.84,
+      "text": "maybe our first request, second request,"
+    },
+    {
+      "start": 670.84,
+      "end": 673.32,
+      "text": "third request and fourth request."
+    },
+    {
+      "start": 673.4,
+      "end": 676.2,
+      "text": "Between all of them our fourth request"
+    },
+    {
+      "start": 676.2,
+      "end": 679.08,
+      "text": "is like very important to us is of"
+    },
+    {
+      "start": 679.08,
+      "end": 681.56,
+      "text": "high priority and maybe second request"
+    },
+    {
+      "start": 681.56,
+      "end": 684.04,
+      "text": "is also of high priority but not first"
+    },
+    {
+      "start": 684.04,
+      "end": 686.04,
+      "text": "and third. So in this case we can't"
+    },
+    {
+      "start": 686.04,
+      "end": 688.2,
+      "text": "follow FIFO principle right? So our"
+    },
+    {
+      "start": 688.2,
+      "end": 690.04,
+      "text": "consumer needs to get the second and"
+    },
+    {
+      "start": 690.04,
+      "end": 692.2,
+      "text": "the fourth request first. This is"
+    },
+    {
+      "start": 692.2,
+      "end": 695.16,
+      "text": "where we used priority queue. What we"
+    },
+    {
+      "start": 695.16,
+      "end": 698.2,
+      "text": "will do we will attached a priority"
+    },
+    {
+      "start": 698.2,
+      "end": 701.96,
+      "text": "like number or some ID to every call"
+    },
+    {
+      "start": 701.96,
+      "end": 704.2,
+      "text": "and host priority is higher those"
+    },
+    {
+      "start": 704.2,
+      "end": 705.96,
+      "text": "calls will be picked first by the"
+    },
+    {
+      "start": 705.96,
+      "end": 708.12,
+      "text": "consumers. So in this structure if we"
+    },
+    {
+      "start": 708.12,
+      "end": 710.92,
+      "text": "talk about if the priority of every"
+    },
+    {
+      "start": 710.92,
+      "end": 713.24,
+      "text": "call is set let's say the priority of"
+    },
+    {
+      "start": 713.24,
+      "end": 715.64,
+      "text": "first call is 10, the priority of"
+    },
+    {
+      "start": 715.64,
+      "end": 718.6,
+      "text": "second call is maybe 3, the priority"
+    },
+    {
+      "start": 718.6,
+      "end": 720.84,
+      "text": "of third call is 8 and priority of"
+    },
+    {
+      "start": 720.84,
+      "end": 724.2,
+      "text": "fourth call is 1. So that means the"
+    },
+    {
+      "start": 724.2,
+      "end": 726.28,
+      "text": "first call which are C is going to"
+    },
+    {
+      "start": 726.28,
+      "end": 729.4,
+      "text": "cater is fourth one. After fourth it"
+    },
+    {
+      "start": 729.4,
+      "end": 731.56,
+      "text": "will cater the second call. After"
+    },
+    {
+      "start": 731.56,
+      "end": 734.44,
+      "text": "second it will cater the third call and"
+    },
+    {
+      "start": 734.44,
+      "end": 737.8,
+      "text": "after third it can cater the first call."
+    },
+    {
+      "start": 737.8,
+      "end": 739.72,
+      "text": "Also these numbers are in ascending"
+    },
+    {
+      "start": 739.72,
+      "end": 742.68,
+      "text": "order. I have created my system in that"
+    },
+    {
+      "start": 742.68,
+      "end": 744.52,
+      "text": "way that one will be the most"
+    },
+    {
+      "start": 744.52,
+      "end": 747.32,
+      "text": "important priority request but you can"
+    },
+    {
+      "start": 747.32,
+      "end": 749.56,
+      "text": "reverse the order as well. So this is"
+    },
+    {
+      "start": 749.56,
+      "end": 751.8,
+      "text": "how our priority queue is going to take"
+    },
+    {
+      "start": 751.8,
+      "end": 754.04,
+      "text": "request. After understanding priority"
+    },
+    {
+      "start": 754.04,
+      "end": 756.52,
+      "text": "queue there are two more concepts here."
+    },
+    {
+      "start": 756.52,
+      "end": 759.8,
+      "text": "So the one concept is pull request. So in"
+    },
+    {
+      "start": 759.88,
+      "end": 762.2,
+      "text": "pull request or pull based request what"
+    },
+    {
+      "start": 762.2,
+      "end": 765.32,
+      "text": "happens is whenever we have some data"
+    },
+    {
+      "start": 765.32,
+      "end": 768.76,
+      "text": "in our queue let's again put 1, 2, 3 or"
+    },
+    {
+      "start": 768.76,
+      "end": 771.8,
+      "text": "some random values. Now these requests"
+    },
+    {
+      "start": 771.8,
+      "end": 774.52,
+      "text": "are in queue which means that the queue"
+    },
+    {
+      "start": 774.52,
+      "end": 776.92,
+      "text": "message queue will take care of them"
+    },
+    {
+      "start": 776.92,
+      "end": 780.44,
+      "text": "but the consumer here will decide when"
+    },
+    {
+      "start": 780.44,
+      "end": 782.92,
+      "text": "to pick the request. Maybe our consumer"
+    },
+    {
+      "start": 782.92,
+      "end": 785.0,
+      "text": "is working with some other task and"
+    },
+    {
+      "start": 785.0,
+      "end": 787.56,
+      "text": "the moment it gets free it can pull"
+    },
+    {
+      "start": 787.56,
+      "end": 790.12,
+      "text": "the request. So message queue will not"
+    },
+    {
+      "start": 790.12,
+      "end": 792.44,
+      "text": "send the request to consumers. Our"
+    },
+    {
+      "start": 792.44,
+      "end": 794.92,
+      "text": "consumer will pull the request"
+    },
+    {
+      "start": 794.92,
+      "end": 797.48,
+      "text": "accordingly. Again the reverse of this"
+    },
+    {
+      "start": 797.48,
+      "end": 800.28,
+      "text": "is push based request. In push based"
+    },
+    {
+      "start": 800.28,
+      "end": 802.92,
+      "text": "request what happens is the opposite"
+    },
+    {
+      "start": 802.92,
+      "end": 805.64,
+      "text": "of pull based request which means if"
+    },
+    {
+      "start": 805.64,
+      "end": 808.92,
+      "text": "we have some request in our queue our"
+    },
+    {
+      "start": 808.92,
+      "end": 811.16,
+      "text": "message queue is going to start the"
+    },
+    {
+      "start": 811.16,
+      "end": 813.56,
+      "text": "communication with consumer and going"
+    },
+    {
+      "start": 813.56,
+      "end": 816.44,
+      "text": "to push our request to the consumers."
+    },
+    {
+      "start": 816.44,
+      "end": 818.36,
+      "text": "So here the communication starts from"
+    },
+    {
+      "start": 818.36,
+      "end": 820.76,
+      "text": "message queue and in the previous case"
+    },
+    {
+      "start": 820.76,
+      "end": 822.44,
+      "text": "of pull based it will start with"
+    },
+    {
+      "start": 822.44,
+      "end": 825.64,
+      "text": "consumer. Also I can change the"
+    },
+    {
+      "start": 825.64,
+      "end": 828.28,
+      "text": "direction of our request. So because"
+    },
+    {
+      "start": 828.28,
+      "end": 830.52,
+      "text": "it is pulling so request will come from"
+    },
+    {
+      "start": 830.52,
+      "end": 832.92,
+      "text": "here. So I hope up to now the things"
+    },
+    {
+      "start": 832.92,
+      "end": 835.48,
+      "text": "are clear."
+    }
+  ]
+}

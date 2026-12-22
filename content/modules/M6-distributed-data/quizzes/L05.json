@@ -1,0 +1,605 @@
+{
+  "lessonId": "M6-L05",
+  "title": "CAP Theorem — Quiz",
+  "questions": [
+    {
+      "id": "M6-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CAP stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consistency, Availability, Partition tolerance"
+        },
+        {
+          "id": "b",
+          "text": "Cache, API, Proxy"
+        },
+        {
+          "id": "c",
+          "text": "CPU, AGPU, PCIe"
+        },
+        {
+          "id": "d",
+          "text": "Commit, Abort, Persist"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong expansion.",
+        "c": "Hardware.",
+        "d": "Wrong."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Partition tolerance means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "System continues despite network splits between nodes"
+        },
+        {
+          "id": "b",
+          "text": "Disk partitions formatting"
+        },
+        {
+          "id": "c",
+          "text": "UI panels"
+        },
+        {
+          "id": "d",
+          "text": "Sharding keys only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Disk sense.",
+        "c": "UI.",
+        "d": "Different."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "During a network partition, CAP says you cannot have both:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linearizable consistency and full availability on non-failing nodes"
+        },
+        {
+          "id": "b",
+          "text": "TLS and HTTP"
+        },
+        {
+          "id": "c",
+          "text": "Indexes and tables"
+        },
+        {
+          "id": "d",
+          "text": "CPU and RAM"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct tension.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video, which product is used as an example where availability matters more than consistency (AP)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A banking transfer system"
+        },
+        {
+          "id": "b",
+          "text": "A single-node to-do app"
+        },
+        {
+          "id": "c",
+          "text": "A leader-election service"
+        },
+        {
+          "id": "d",
+          "text": "Instagram photo posts"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Banking is the video's CP example — the recipient waits for the transaction to process.",
+        "b": "A single node is the CA case.",
+        "c": "Leader election needs consistency (CP).",
+        "d": "Correct — followers seeing a new photo a second or two late is acceptable."
+      },
+      "tags": [
+        "cap",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CP-leaning systems during partition may:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block or error requests lacking quorum"
+        },
+        {
+          "id": "b",
+          "text": "Guarantee zero latency"
+        },
+        {
+          "id": "c",
+          "text": "Ignore consistency"
+        },
+        {
+          "id": "d",
+          "text": "Remove replicas"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not goal.",
+        "c": "Opposite.",
+        "d": "Replicas needed."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Common CAP mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'Pick two forever' ignoring that P is mandatory in distributed systems"
+        },
+        {
+          "id": "b",
+          "text": "Mentioning quorum"
+        },
+        {
+          "id": "c",
+          "text": "Discussing failover"
+        },
+        {
+          "id": "d",
+          "text": "Naming staleness"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Valid.",
+        "c": "Valid.",
+        "d": "Valid."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ZooKeeper/etcd during lost quorum typically:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefers not serving writes (CP lean)"
+        },
+        {
+          "id": "b",
+          "text": "Accept all writes on any single node"
+        },
+        {
+          "id": "c",
+          "text": "Deletes all data"
+        },
+        {
+          "id": "d",
+          "text": "Becomes AP cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unsafe.",
+        "c": "No.",
+        "d": "Not primary role."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Social like counter vs wire transfer during partition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Likes AP approximate OK; transfers CP block without quorum"
+        },
+        {
+          "id": "b",
+          "text": "Both must AP"
+        },
+        {
+          "id": "c",
+          "text": "Both must CP always everywhere"
+        },
+        {
+          "id": "d",
+          "text": "CAP irrelevant"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct per-operation.",
+        "b": "Money differs.",
+        "c": "Overkill for likes.",
+        "d": "Relevant."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "'SQL is CA' is wrong because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replicated SQL across AZs faces partition trade-offs"
+        },
+        {
+          "id": "b",
+          "text": "SQL cannot replicate"
+        },
+        {
+          "id": "c",
+          "text": "SQL is only one machine by definition"
+        },
+        {
+          "id": "d",
+          "text": "CAP applies only to NoSQL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "Can be distributed.",
+        "d": "Applies to any distributed store."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Availability in CAP means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non-failing node returns non-error response in reasonable time"
+        },
+        {
+          "id": "b",
+          "text": "Always succeeds even if node dead"
+        },
+        {
+          "id": "c",
+          "text": "100% uptime forever"
+        },
+        {
+          "id": "d",
+          "text": "No timeouts allowed"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct formal sense.",
+        "b": "Failed nodes excluded.",
+        "c": "Marketing SLA ≠ formal A.",
+        "d": "Timeouts exist."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "App reads stale balance from replica while core ledger is CP. This shows:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Different layers choose different guarantees"
+        },
+        {
+          "id": "b",
+          "text": "CAP is false"
+        },
+        {
+          "id": "c",
+          "text": "Replicas are caches only"
+        },
+        {
+          "id": "d",
+          "text": "No consistency exists anywhere"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — composite system.",
+        "b": "CAP still applies per subsystem.",
+        "c": "Replica is DB copy.",
+        "d": "Ledger may be strong."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "During partition, returning HTTP 503 for writes without majority is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "CP-leaning choice preserving safety"
+        },
+        {
+          "id": "b",
+          "text": "Always wrong"
+        },
+        {
+          "id": "c",
+          "text": "AP choice"
+        },
+        {
+          "id": "d",
+          "text": "Cache stampede"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Often right for money.",
+        "c": "AP would accept writes.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "PACELC adds because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latency vs consistency trade-off exists even without partition"
+        },
+        {
+          "id": "b",
+          "text": "CAP is wrong"
+        },
+        {
+          "id": "c",
+          "text": "Partitions never happen"
+        },
+        {
+          "id": "d",
+          "text": "Only for DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "CAP is limited not false.",
+        "c": "Partitions happen.",
+        "d": "Broader than DNS."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video introduces CAP's P as 'dividing our data into multiple nodes'. Why is that misleading?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P stands for performance, not partition"
+        },
+        {
+          "id": "b",
+          "text": "CAP only applies to sharded databases"
+        },
+        {
+          "id": "c",
+          "text": "In CAP, P is a network partition — nodes can't communicate — and it applies even to unsharded, fully replicated systems"
+        },
+        {
+          "id": "d",
+          "text": "Partition tolerance means the database can be resized online"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "P does stand for partition (tolerance).",
+        "b": "Any replicated system across a network faces CAP, sharded or not.",
+        "c": "Correct — CAP is about behavior when messages between nodes are lost, not about sharding.",
+        "d": "Online resizing is unrelated to CAP."
+      },
+      "tags": [
+        "cap",
+        "video",
+        "misconceptions"
+      ]
+    },
+    {
+      "id": "M6-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Dynamo-style tunable R/W during healthy network is mainly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "PACELC latency/consistency tuning"
+        },
+        {
+          "id": "b",
+          "text": "Proof CAP false"
+        },
+        {
+          "id": "c",
+          "text": "Elimination of replication"
+        },
+        {
+          "id": "d",
+          "text": "Single-node CA"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct EL dimension.",
+        "b": "No.",
+        "c": "Still replicated.",
+        "d": "Distributed."
+      },
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define partition tolerance in one sentence.",
+      "modelAnswer": "The system continues operating when messages between nodes are lost or delayed due to network partition.",
+      "rubric": [
+        "Network split",
+        "System still operates"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What trade-off does CAP highlight during a partition?",
+      "modelAnswer": "Cannot simultaneously provide strong consistency (linearizability) and availability on every non-failing node; must choose behavior.",
+      "rubric": [
+        "Names C and A tension",
+        "During partition"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Classify config service vs payment ledger on CP/AP during partition.",
+      "modelAnswer": "Config: AP OK with version numbers/rollback. Payments: CP — refuse writes without quorum/leader.",
+      "rubric": [
+        "Different classification",
+        "User impact"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why is 'pick two of three' misleading?",
+      "modelAnswer": "Partition tolerance is required in real distributed deployments; real choice is how to behave during partition, not whether P exists.",
+      "rubric": [
+        "P mandatory",
+        "Behavior during partition"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Region partition: AP cart service + CP inventory. Describe user-visible outcome.",
+      "modelAnswer": "Cart may accept items on both sides; inventory service rejects oversell via quorum/locks; at merge, cart reconciles unavailable SKUs—explicit conflict UX.",
+      "rubric": [
+        "Both subsystems addressed",
+        "Oversell prevention",
+        "Merge UX"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    },
+    {
+      "id": "M6-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Give CAP-style answer for read API backed by Cassandra LOCAL_ONE vs QUORUM.",
+      "modelAnswer": "LOCAL_ONE: lower latency, staleness risk (EL). QUORUM: stricter consistency within DC at higher latency; during partition behavior follows configured levels and fail policies.",
+      "rubric": [
+        "Mentions consistency level",
+        "Latency trade",
+        "Partition behavior reference"
+      ],
+      "tags": [
+        "cap-theorem"
+      ]
+    }
+  ]
+}

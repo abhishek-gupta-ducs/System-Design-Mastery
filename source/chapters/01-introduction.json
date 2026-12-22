@@ -1,0 +1,72 @@
+{
+  "slug": "01-introduction",
+  "title": "Introduction",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "Welcome back Aliens. My name is Devan Reddy and in this video we will talk about system design."
+    },
+    {
+      "start": 6.0,
+      "end": 13.0,
+      "text": "I know you are waiting for a long time for a system design course on the RISCO and finally we are here."
+    },
+    {
+      "start": 13.0,
+      "end": 17.0,
+      "text": "Now in this course we are going to understand different aspects of system design."
+    },
+    {
+      "start": 17.0,
+      "end": 25.0,
+      "text": "Now what is important? When you go for the interviews most of the companies will ask you for system design knowledge and the question will be based on that."
+    },
+    {
+      "start": 25.0,
+      "end": 34.0,
+      "text": "Now of course they will not be saying this is a system design round but they will expect from you to understand different concepts here and how will you solve a complex problem."
+    },
+    {
+      "start": 34.0,
+      "end": 41.0,
+      "text": "And let me give you a statement which highlights this and I have it here. Anyone can write a code that works."
+    },
+    {
+      "start": 41.0,
+      "end": 49.0,
+      "text": "A system design is what makes it work for million people at once and that's the power of system design."
+    },
+    {
+      "start": 49.0,
+      "end": 57.0,
+      "text": "See when you write a code of course when you learn a language you learn a framework you can build application that framework and the entire project will work."
+    },
+    {
+      "start": 57.0,
+      "end": 72.0,
+      "text": "The moment you deploy it the moment it is in production I mean you have users not just 10 users of course it will work for 10 users and it should work for 10 users but the moment you have 10 million users accessing that at the same time will it work?"
+    },
+    {
+      "start": 72.0,
+      "end": 73.0,
+      "text": "That's the question."
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "When you talk about all your favorite applications it can be WhatsApp, YouTube, Instagram or Amazon for that matter."
+    },
+    {
+      "start": 80.0,
+      "end": 88.0,
+      "text": "There are not few users who are accessing that at one time. There are millions of users but still if you can see they work."
+    },
+    {
+      "start": 88.0,
+      "end": 92.0,
+      "text": "So how do we do it? And that's where system design plays a huge role."
+    }
+  ]
+}

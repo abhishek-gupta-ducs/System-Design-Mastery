@@ -1,0 +1,442 @@
+{
+  "slug": "07-data-intensive-application",
+  "title": "Data Intensive Application",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.36,
+      "text": "So now there are two types of applications as I discussed."
+    },
+    {
+      "start": 3.36,
+      "end": 7.92,
+      "text": "One is data intensive application and one is compute intensive application."
+    },
+    {
+      "start": 7.92,
+      "end": 9.84,
+      "text": "Let's understand them one by one."
+    },
+    {
+      "start": 9.84,
+      "end": 14.72,
+      "text": "The basic difference on which data intensive application is different from a compute intensive"
+    },
+    {
+      "start": 14.72,
+      "end": 20.16,
+      "text": "application is that in data intensive application our core focus is on data."
+    },
+    {
+      "start": 20.16,
+      "end": 23.36,
+      "text": "Now for this data we need to have multiple operations right."
+    },
+    {
+      "start": 23.36,
+      "end": 27.6,
+      "text": "We need to store the data plus we need to gather the data."
+    },
+    {
+      "start": 27.6,
+      "end": 29.92,
+      "text": "We need to move the data into time."
+    },
+    {
+      "start": 29.92,
+      "end": 33.76,
+      "text": "That means we need to keep updating the data because new data is entering"
+    },
+    {
+      "start": 33.76,
+      "end": 38.48,
+      "text": "and also while new data is entering we can also write we need to add a lot of data."
+    },
+    {
+      "start": 38.48,
+      "end": 44.4,
+      "text": "We can take example of any application which can be Instagram because on Instagram we see a lot of"
+    },
+    {
+      "start": 44.4,
+      "end": 49.92,
+      "text": "content and we post a lot of content so that is a data intensive application where the primary"
+    },
+    {
+      "start": 49.92,
+      "end": 55.52,
+      "text": "focus is on gathering the data is on showing the data is on the data you are posting but"
+    },
+    {
+      "start": 55.52,
+      "end": 58.64,
+      "text": "the focus is not on how the data will be calculated."
+    },
+    {
+      "start": 58.64,
+      "end": 63.44,
+      "text": "The calculation part is pretty solid we just need to move the data from our databases to the"
+    },
+    {
+      "start": 63.44,
+      "end": 65.76,
+      "text": "client applications and we are sorted."
+    },
+    {
+      "start": 65.76,
+      "end": 71.12,
+      "text": "So in these kind of systems the data mainly resides in the database so"
+    },
+    {
+      "start": 71.68,
+      "end": 74.88,
+      "text": "first issue can be the database response is low."
+    },
+    {
+      "start": 74.88,
+      "end": 80.08,
+      "text": "Another is since we are using network calls here and there that means our network calls"
+    },
+    {
+      "start": 80.08,
+      "end": 82.72,
+      "text": "are also bulky or we need to optimize them."
+    },
+    {
+      "start": 82.72,
+      "end": 86.96,
+      "text": "The third can be our server itself that our server configuration is pretty low that's why"
+    },
+    {
+      "start": 86.96,
+      "end": 89.36,
+      "text": "we are not able to get the data faster."
+    },
+    {
+      "start": 89.36,
+      "end": 95.6,
+      "text": "So all in all in data intensive applications we are not blaming the client to upgrade their CPU."
+    },
+    {
+      "start": 95.6,
+      "end": 101.52,
+      "text": "We are blaming our circle our database calls our network calls our server configuration"
+    },
+    {
+      "start": 101.52,
+      "end": 103.52,
+      "text": "in order to gather the data fast."
+    },
+    {
+      "start": 103.52,
+      "end": 108.0,
+      "text": "Most of the applications in which you work on are data intensive application."
+    },
+    {
+      "start": 108.0,
+      "end": 111.2,
+      "text": "That's why we use terms like cache enhancement,"
+    },
+    {
+      "start": 111.2,
+      "end": 115.04,
+      "text": "shredding and through all of those things we will be able to solve this issue."
+    },
+    {
+      "start": 115.04,
+      "end": 117.92,
+      "text": "Now let me also write some common examples of this."
+    },
+    {
+      "start": 117.92,
+      "end": 122.56,
+      "text": "So the common examples here are Instagram feed where we see a lot of data as we discussed"
+    },
+    {
+      "start": 122.56,
+      "end": 127.2,
+      "text": "earlier in WhatsApp messages also there is a high amount of data because we are not"
+    },
+    {
+      "start": 127.2,
+      "end": 131.36,
+      "text": "only taking care of one chat we are taking care of entire chat."
+    },
+    {
+      "start": 131.36,
+      "end": 134.96,
+      "text": "The count of chats or the count of messages WhatsApp deal with"
+    },
+    {
+      "start": 134.96,
+      "end": 138.48,
+      "text": "is around 2 to 10 million messages per day."
+    },
+    {
+      "start": 138.48,
+      "end": 142.64,
+      "text": "So this is also a heavy data intensive application."
+    },
+    {
+      "start": 142.64,
+      "end": 147.84,
+      "text": "Now there are bank transactions, analytic dashboard and log process system as well."
+    },
+    {
+      "start": 147.84,
+      "end": 152.96,
+      "text": "In all these applications the primary goal is to serve the data from database"
+    },
+    {
+      "start": 152.96,
+      "end": 154.8,
+      "text": "to our client system faster."
+    },
+    {
+      "start": 154.8,
+      "end": 159.12,
+      "text": "There is not much calculation required for them to show on the client machine."
+    },
+    {
+      "start": 159.12,
+      "end": 164.4,
+      "text": "Now based on the data intensive application what are the worries of a data intensive"
+    },
+    {
+      "start": 164.4,
+      "end": 168.56,
+      "text": "application? The first worry is how fast can we read the data?"
+    },
+    {
+      "start": 168.56,
+      "end": 172.96,
+      "text": "The second point is how safely are we going to store the data?"
+    },
+    {
+      "start": 172.96,
+      "end": 177.12,
+      "text": "The third point as we all know a lot of users are using our application"
+    },
+    {
+      "start": 177.12,
+      "end": 181.12,
+      "text": "so how many users can use the same data simultaneously?"
+    },
+    {
+      "start": 181.12,
+      "end": 185.92,
+      "text": "The next and one of the most important worry of these kind of application is"
+    },
+    {
+      "start": 185.92,
+      "end": 190.72,
+      "text": "what if any server dies? What if any server breaks? What if any network"
+    },
+    {
+      "start": 190.72,
+      "end": 194.88,
+      "text": "call breaks? What if any database machine breaks down?"
+    },
+    {
+      "start": 194.88,
+      "end": 198.16,
+      "text": "So in those cases how we are going to handle the data?"
+    },
+    {
+      "start": 198.16,
+      "end": 202.48,
+      "text": "So these are the most common worries of the data intensive applications"
+    },
+    {
+      "start": 202.48,
+      "end": 206.56,
+      "text": "and now in order to solve them we don't go to our client system."
+    },
+    {
+      "start": 206.56,
+      "end": 210.4,
+      "text": "We talk about the components on which these processes"
+    },
+    {
+      "start": 210.4,
+      "end": 214.4,
+      "text": "lies and those are our databases, caching,"
+    },
+    {
+      "start": 214.4,
+      "end": 219.76,
+      "text": "replication, maybe data sharding or it can be solved through data consistency."
+    },
+    {
+      "start": 219.76,
+      "end": 223.44,
+      "text": "So these are all the components or the terms we use"
+    },
+    {
+      "start": 223.44,
+      "end": 226.4,
+      "text": "in order to improve our data intensive application."
+    },
+    {
+      "start": 226.4,
+      "end": 229.44,
+      "text": "Don't worry about these terms if you don't know them yet."
+    },
+    {
+      "start": 229.44,
+      "end": 233.2,
+      "text": "We are going to cover each and every component in details in the coming videos."
+    },
+    {
+      "start": 233.2,
+      "end": 237.04,
+      "text": "So I hope data intensive applications are pretty clear up to now but"
+    },
+    {
+      "start": 237.04,
+      "end": 240.64,
+      "text": "for the sake of example we are also going to take one more example."
+    },
+    {
+      "start": 240.64,
+      "end": 245.12,
+      "text": "Now think about Instagram feed. We are not solving Instagram feed"
+    },
+    {
+      "start": 245.12,
+      "end": 249.36,
+      "text": "issue through any mathematical equations. We just have to gather a lot of"
+    },
+    {
+      "start": 249.36,
+      "end": 253.68,
+      "text": "data and show you that data. So what we don't do here? We don't do"
+    },
+    {
+      "start": 253.68,
+      "end": 258.48,
+      "text": "any complex maths. What we do then? We normally fetch the posts."
+    },
+    {
+      "start": 258.48,
+      "end": 262.64,
+      "text": "After fetching the posts we sort them through time or relevance."
+    },
+    {
+      "start": 262.64,
+      "end": 268.8,
+      "text": "We show a lot of images or videos and according to those content we normally"
+    },
+    {
+      "start": 268.8,
+      "end": 272.96,
+      "text": "do some operations maybe like or commenting or sharing."
+    },
+    {
+      "start": 272.96,
+      "end": 276.8,
+      "text": "So I'm writing that. So this is all the operations"
+    },
+    {
+      "start": 276.8,
+      "end": 281.68,
+      "text": "loosely we have on the Instagram feed. Now what is the common challenge which"
+    },
+    {
+      "start": 281.68,
+      "end": 286.88,
+      "text": "Instagram is facing daily? That is we have a lot of content. We have"
+    },
+    {
+      "start": 286.88,
+      "end": 291.04,
+      "text": "millions of users and million of content which we have to handle."
+    },
+    {
+      "start": 291.04,
+      "end": 294.48,
+      "text": "So let me write that down. In other words we can also say that"
+    },
+    {
+      "start": 294.48,
+      "end": 298.24,
+      "text": "million of users are reading and writing at the same time."
+    },
+    {
+      "start": 298.24,
+      "end": 301.76,
+      "text": "So with this challenge Instagram still needs to scale right?"
+    },
+    {
+      "start": 301.76,
+      "end": 304.96,
+      "text": "How does Instagram scale? If we think about this"
+    },
+    {
+      "start": 304.96,
+      "end": 308.96,
+      "text": "Instagram adds multiple databases in order to store the data."
+    },
+    {
+      "start": 308.96,
+      "end": 312.64,
+      "text": "And also Instagram uses aggressive caching in order to"
+    },
+    {
+      "start": 312.64,
+      "end": 317.44,
+      "text": "store or get the data fast. Now we also know that Instagram heavily depends"
+    },
+    {
+      "start": 317.44,
+      "end": 322.48,
+      "text": "on the images and the video content form. So in order to handle them we can't"
+    },
+    {
+      "start": 322.48,
+      "end": 326.72,
+      "text": "simply store those kind of data into our databases directly for that in order"
+    },
+    {
+      "start": 326.72,
+      "end": 330.72,
+      "text": "to fetch them faster we need to have certain CDN in place."
+    },
+    {
+      "start": 330.72,
+      "end": 334.88,
+      "text": "And in databases we will only store the location of that particular file"
+    },
+    {
+      "start": 334.88,
+      "end": 339.2,
+      "text": "which we are going to fetch through the CDN. Now think about this in order to fix"
+    },
+    {
+      "start": 339.2,
+      "end": 344.32,
+      "text": "the latency issue on Instagram or in order to help Instagram scale"
+    },
+    {
+      "start": 344.32,
+      "end": 348.08,
+      "text": "we hardly touch the CPU or we hardly touched any GPU."
+    },
+    {
+      "start": 348.08,
+      "end": 352.08,
+      "text": "We only touch the data or the components which are associated with"
+    },
+    {
+      "start": 352.08,
+      "end": 355.92,
+      "text": "them because the issue here is not the CPU"
+    },
+    {
+      "start": 355.92,
+      "end": 359.6,
+      "text": "but the data movements between the components. Now this is all about"
+    }
+  ]
+}

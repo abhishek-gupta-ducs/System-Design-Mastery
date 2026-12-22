@@ -1,0 +1,50 @@
+{
+  "id": "M4",
+  "slug": "M4-caching",
+  "title": "Caching",
+  "description": "Why and where to cache, read/write strategies, eviction policies, invalidation, and cache stampede mitigation.",
+  "order": 4,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M4-L01",
+      "slug": "L01-cache-fundamentals",
+      "title": "Cache Fundamentals",
+      "order": 1,
+      "clips": ["24-cache"],
+      "estimatedMinutes": 20,
+      "lessonPath": "lessons/L01-cache-fundamentals.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M4-L02",
+      "slug": "L02-cache-strategies",
+      "title": "Cache Strategies",
+      "order": 2,
+      "clips": ["25-cache-strategies"],
+      "estimatedMinutes": 18,
+      "lessonPath": "lessons/L02-cache-strategies.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M4-L03",
+      "slug": "L03-eviction-policies",
+      "title": "Eviction Policies",
+      "order": 3,
+      "clips": ["26-cache-eviction-policies"],
+      "estimatedMinutes": 15,
+      "lessonPath": "lessons/L03-eviction-policies.md",
+      "quizPath": "quizzes/L03.json"
+    },
+    {
+      "id": "M4-L04",
+      "slug": "L04-invalidation-cache-stampede",
+      "title": "Invalidation & Cache Stampede",
+      "order": 4,
+      "clips": [],
+      "estimatedMinutes": 25,
+      "lessonPath": "lessons/L04-invalidation-cache-stampede.md",
+      "quizPath": "quizzes/L04.json"
+    }
+  ]
+}

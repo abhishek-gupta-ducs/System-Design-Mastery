@@ -1,0 +1,817 @@
+{
+  "slug": "05-components-of-system-design",
+  "title": "Components of System Design",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.36,
+      "text": "So if we think about the applications we are using in our day to day life, we are using WhatsApp,"
+    },
+    {
+      "start": 5.36,
+      "end": 11.44,
+      "text": "we are using maybe Snapchat, we are using Instagram, we are using YouTube, we are using"
+    },
+    {
+      "start": 11.44,
+      "end": 17.84,
+      "text": "LinkedIn, we are using Netflix, Amazon, maybe Flipkart, all of the applications if we think"
+    },
+    {
+      "start": 17.84,
+      "end": 24.88,
+      "text": "about it are showing us the data either in the form of images or in videos, in audios or in"
+    },
+    {
+      "start": 25.52,
+      "end": 31.6,
+      "text": "So we can say through a large lens the data consists of these four kind of information and"
+    },
+    {
+      "start": 31.6,
+      "end": 36.4,
+      "text": "all of the applications which we are using in our day to day life consist of these data only."
+    },
+    {
+      "start": 36.4,
+      "end": 43.52,
+      "text": "So we can say that in the core of every system we have data and we are then finding ways to"
+    },
+    {
+      "start": 43.52,
+      "end": 48.88,
+      "text": "make it available to the users in the way they are expecting it. So in the center as we discussed"
+    },
+    {
+      "start": 48.88,
+      "end": 56.24,
+      "text": "we have data, data can be of various form, it can be image, video, audio or text."
+    },
+    {
+      "start": 56.24,
+      "end": 61.6,
+      "text": "Now if we think about data it is not like we are seeing the data once only, we have to see that"
+    },
+    {
+      "start": 61.6,
+      "end": 67.68,
+      "text": "data and also while storing also we need to store the large amount of data. Now in order to store"
+    },
+    {
+      "start": 67.68,
+      "end": 74.48,
+      "text": "the data we do have databases. So databases are basically our first component of system design."
+    },
+    {
+      "start": 74.56,
+      "end": 79.84,
+      "text": "What is the functionality of databases? Pretty simple. We need to store our data and whenever we"
+    },
+    {
+      "start": 79.84,
+      "end": 84.96,
+      "text": "want to retrieve some data we need to get the data from our databases only. They are represented by"
+    },
+    {
+      "start": 84.96,
+      "end": 90.8,
+      "text": "this cylindrical figure. Databases can be of multiple ways, it can be categorized into no"
+    },
+    {
+      "start": 90.8,
+      "end": 97.28,
+      "text": "SQL or SQL. Now there are various kinds of databases in both of these categories. In SQL"
+    },
+    {
+      "start": 97.28,
+      "end": 102.08,
+      "text": "also we have various databases from which we can select which database we are going to use."
+    },
+    {
+      "start": 102.08,
+      "end": 107.68,
+      "text": "And similarly in no SQL also we have various kinds of database from which we can pick"
+    },
+    {
+      "start": 107.68,
+      "end": 113.52,
+      "text": "which database we need for our application right now. But the core remains seems that we are"
+    },
+    {
+      "start": 113.52,
+      "end": 119.12,
+      "text": "saving our data in some or the other database. We will discuss about SQL and no SQL databases"
+    },
+    {
+      "start": 119.12,
+      "end": 123.04,
+      "text": "in the coming videos that is why I am not going to deep into this at this moment."
+    },
+    {
+      "start": 123.04,
+      "end": 128.56,
+      "text": "Let us think about the scenario where you and every user on the planet knows the queries of"
+    },
+    {
+      "start": 128.56,
+      "end": 135.04,
+      "text": "database, knows how the tables are structured if we are talking about SQL or how the documents or"
+    },
+    {
+      "start": 135.04,
+      "end": 140.24,
+      "text": "nodes are connected if we are talking about no SQL. If we talk about both of these scenarios,"
+    },
+    {
+      "start": 140.24,
+      "end": 146.88,
+      "text": "if user the end user already know the database query languages and know how to deal with different"
+    },
+    {
+      "start": 146.88,
+      "end": 152.0,
+      "text": "kind of data in that case we might not need any application if you think about it. We will"
+    },
+    {
+      "start": 152.0,
+      "end": 157.6,
+      "text": "simply go to our database or the database will be accessible throughout every application."
+    },
+    {
+      "start": 157.6,
+      "end": 162.8,
+      "text": "Suppose we are seeing the LinkedIn but on LinkedIn we will see an interface on which we will write our"
+    },
+    {
+      "start": 162.8,
+      "end": 170.08,
+      "text": "query and the data will be fetched to us that will be an hectic task. But if users know about that"
+    },
+    {
+      "start": 170.08,
+      "end": 175.36,
+      "text": "and if users start exploring that that will be easier right. In that case we don't need any"
+    },
+    {
+      "start": 175.36,
+      "end": 180.16,
+      "text": "application layer in between us and in that case we don't need any client side application"
+    },
+    {
+      "start": 180.16,
+      "end": 186.24,
+      "text": "also between us. We simply will see a database query it and get the results right. In that case"
+    },
+    {
+      "start": 186.24,
+      "end": 192.08,
+      "text": "what will happen? Each query have to be managed through the users only and these queries when I"
+    },
+    {
+      "start": 192.08,
+      "end": 197.92,
+      "text": "talk about large systems let's say we are talking about LinkedIn there can be multiple tables through"
+    },
+    {
+      "start": 197.92,
+      "end": 203.76,
+      "text": "which our data is curating and coming to us. Every user can't do it right that's why we"
+    },
+    {
+      "start": 203.76,
+      "end": 208.48,
+      "text": "have different layer in front of our database which is our application code. So in application"
+    },
+    {
+      "start": 208.48,
+      "end": 214.32,
+      "text": "code what we do is we hide the complexity of dealing with databases different tables"
+    },
+    {
+      "start": 214.4,
+      "end": 221.6,
+      "text": "different documents and we give the endpoints to our application or to the world so that they can"
+    },
+    {
+      "start": 221.6,
+      "end": 228.4,
+      "text": "access the kind of information they are looking for. For that we create APIs or we can say we create"
+    },
+    {
+      "start": 228.4,
+      "end": 234.32,
+      "text": "endpoints. There can be multiple endpoints based on different features based on different"
+    },
+    {
+      "start": 234.32,
+      "end": 239.76,
+      "text": "operations. So through endpoints we communicate to our application which will again communicate"
+    },
+    {
+      "start": 239.76,
+      "end": 245.76,
+      "text": "to our databases to get the data we are trying to get. There can be various operations like we can"
+    },
+    {
+      "start": 245.76,
+      "end": 251.84,
+      "text": "insert some data, we can update some data, we can retrieve some data, we can delete some data"
+    },
+    {
+      "start": 251.84,
+      "end": 258.64,
+      "text": "based on our request. So the thing becomes little easier to us now we don't have to deal with"
+    },
+    {
+      "start": 258.64,
+      "end": 263.84,
+      "text": "all the database tables but now we have assigned endpoints through which we can do the work"
+    },
+    {
+      "start": 263.84,
+      "end": 269.12,
+      "text": "which we want to do and endpoints are pretty simple. So in order to get some data we have"
+    },
+    {
+      "start": 269.12,
+      "end": 278.56,
+      "text": "a get endpoint let's say HTTPS and here comes our telescoo. So this URL or this endpoint can be used"
+    },
+    {
+      "start": 278.56,
+      "end": 284.48,
+      "text": "to fetch all the students which are there in our telescoo environment but then what we are doing"
+    },
+    {
+      "start": 284.48,
+      "end": 291.44,
+      "text": "by introducing application code we are moving our logic and data separately. That means we need"
+    },
+    {
+      "start": 291.44,
+      "end": 297.04,
+      "text": "some kind of connections between these two in which we can connect through IP addresses,"
+    },
+    {
+      "start": 297.04,
+      "end": 301.92,
+      "text": "we can connect through some HTTP protocols or we can connect through some TCP protocol."
+    },
+    {
+      "start": 301.92,
+      "end": 306.64,
+      "text": "There are many ways of connecting the database from the application code and getting the data"
+    },
+    {
+      "start": 306.64,
+      "end": 312.32,
+      "text": "which we want. So in order to show the APIs on in order to interact with the APIs we have to know"
+    },
+    {
+      "start": 312.32,
+      "end": 318.4,
+      "text": "what is JSON and how we are going to send the data to our APIs and how we are going to fetch"
+    },
+    {
+      "start": 318.4,
+      "end": 325.28,
+      "text": "the data from our API. In this level also if we know how to handle JSON if we know how to"
+    },
+    {
+      "start": 325.28,
+      "end": 330.88,
+      "text": "handle various operations through which endpoint it will make our life little easier than accessing"
+    },
+    {
+      "start": 330.88,
+      "end": 337.84,
+      "text": "the database is right. So in that case we don't need a front end if we know how to hit the endpoints"
+    },
+    {
+      "start": 337.84,
+      "end": 343.44,
+      "text": "through which we will get the data but for our normal users for the users of any applications"
+    },
+    {
+      "start": 343.44,
+      "end": 350.16,
+      "text": "this is also a tedious task. So in order to make this easier we have a different layer between our"
+    },
+    {
+      "start": 350.24,
+      "end": 355.36,
+      "text": "system that is our client application. Client applications are nothing but the applications"
+    },
+    {
+      "start": 355.36,
+      "end": 359.6,
+      "text": "through which we are interacting through the database through which we are getting those"
+    },
+    {
+      "start": 359.6,
+      "end": 365.92,
+      "text": "databases. So our client applications be it a mobile application, be it any web application,"
+    },
+    {
+      "start": 365.92,
+      "end": 372.0,
+      "text": "be it any ATM machine for that matter they are connected with the application code and"
+    },
+    {
+      "start": 372.0,
+      "end": 377.2,
+      "text": "further the data has been consumed by us. So again in order to connect the application"
+    },
+    {
+      "start": 377.2,
+      "end": 382.96,
+      "text": "layer and the client code we again need some kind of communication between them. We either can go to"
+    },
+    {
+      "start": 382.96,
+      "end": 390.72,
+      "text": "the same HTTP or TCP or maybe IP. Now we have our application ready in our hand and we can use it."
+    },
+    {
+      "start": 390.72,
+      "end": 397.6,
+      "text": "So if I draw it like we used to draw it this is represented by our client either a desktop"
+    },
+    {
+      "start": 397.6,
+      "end": 403.68,
+      "text": "or a mobile device. Now they are sending queries to our application code and our"
+    },
+    {
+      "start": 403.68,
+      "end": 410.16,
+      "text": "application code is further getting the data from database. Now for our client to communicate"
+    },
+    {
+      "start": 410.16,
+      "end": 416.24,
+      "text": "with our application code we need to put our application code on any server and now everything"
+    },
+    {
+      "start": 416.24,
+      "end": 423.76,
+      "text": "about it our application code is already exposing the APIs to our client that means it can also"
+    },
+    {
+      "start": 423.76,
+      "end": 431.44,
+      "text": "expose the APIs or any other application can also use our application codes through our APIs"
+    },
+    {
+      "start": 431.44,
+      "end": 437.44,
+      "text": "and do the work which is needed. So it can be connected to any other server also which will"
+    },
+    {
+      "start": 437.44,
+      "end": 443.04,
+      "text": "contain their application code and this will communicate with our data through our application"
+    },
+    {
+      "start": 443.04,
+      "end": 448.4,
+      "text": "code. For every query which we are making we are going to our database and from that we are"
+    },
+    {
+      "start": 448.4,
+      "end": 453.44,
+      "text": "getting the data which we are trying to get. So if we think about it most of the communications"
+    },
+    {
+      "start": 453.44,
+      "end": 458.64,
+      "text": "will start from the client side and they will come to our application code through which we will"
+    },
+    {
+      "start": 458.64,
+      "end": 463.92,
+      "text": "get the data from the database. This is pretty much the easy application or the applications"
+    },
+    {
+      "start": 463.92,
+      "end": 468.72,
+      "text": "which we create on our college projects look like either a to-do application or a simple"
+    },
+    {
+      "start": 468.72,
+      "end": 473.36,
+      "text": "chatting application will look like this. Now in the current scenario what we are doing with"
+    },
+    {
+      "start": 473.36,
+      "end": 479.36,
+      "text": "this kind of architecture is every client is going to ask application code for some or the"
+    },
+    {
+      "start": 479.36,
+      "end": 484.0,
+      "text": "other information and to fetch the data our application code needs to get the data from"
+    },
+    {
+      "start": 484.0,
+      "end": 490.96,
+      "text": "the database only we don't have any other option. In order to make the files accessible to our server"
+    },
+    {
+      "start": 490.96,
+      "end": 497.44,
+      "text": "faster because the databases calls are heavy which will take a lot of time let's say if a database"
+    },
+    {
+      "start": 497.44,
+      "end": 503.76,
+      "text": "query is finding the columns from 12 tables it is going to take time right. Now in order to make"
+    },
+    {
+      "start": 503.76,
+      "end": 510.96,
+      "text": "the frequently used data accessible faster we have a different layer which is called cache."
+    },
+    {
+      "start": 511.04,
+      "end": 517.36,
+      "text": "When we are going to put any data into our cache and when we are supposed to remove the data."
+    },
+    {
+      "start": 517.36,
+      "end": 522.0,
+      "text": "There are different strategies we are going to cover that also in the upcoming videos but for"
+    },
+    {
+      "start": 522.0,
+      "end": 527.84,
+      "text": "now let's see this is our cache and all the frequently used data will be stored here so"
+    },
+    {
+      "start": 527.84,
+      "end": 533.28,
+      "text": "that we don't have to call to our database and they can be easily accessible through our cache only"
+    },
+    {
+      "start": 533.28,
+      "end": 539.04,
+      "text": "which will make our process slightly faster. So this is our fourth component of our system"
+    },
+    {
+      "start": 539.04,
+      "end": 545.76,
+      "text": "which is cache. Now let's move forward let's say our application is big is having multiple servers"
+    },
+    {
+      "start": 545.76,
+      "end": 550.96,
+      "text": "in that case we may have some client or this client either the mobile application or the"
+    },
+    {
+      "start": 550.96,
+      "end": 556.8,
+      "text": "web view and we are getting the data from multiple servers let's say this is server one"
+    },
+    {
+      "start": 556.8,
+      "end": 562.8,
+      "text": "or this is server two now when we have two servers or multiple servers our client have to decide"
+    },
+    {
+      "start": 562.8,
+      "end": 568.72,
+      "text": "where to go from where do we fetch the information. Now in order to take this control we have a"
+    },
+    {
+      "start": 568.72,
+      "end": 573.76,
+      "text": "load balancer in the middle which will take care of each and every request and which will take"
+    },
+    {
+      "start": 573.76,
+      "end": 579.28,
+      "text": "care of each and every connections of the server so our load balancers are responsible for handling"
+    },
+    {
+      "start": 579.28,
+      "end": 585.6,
+      "text": "two tasks first they will check whether the server is healthy or not and second one they will"
+    },
+    {
+      "start": 585.6,
+      "end": 591.04,
+      "text": "divide the request for each servers equally this is what our fifth component looks like."
+    },
+    {
+      "start": 591.04,
+      "end": 596.0,
+      "text": "Now let's come to our next component which is messaging queue so in order to understand"
+    },
+    {
+      "start": 596.08,
+      "end": 601.84,
+      "text": "message queue let's first understand that in order to process one operation there can be multiple"
+    },
+    {
+      "start": 601.84,
+      "end": 607.76,
+      "text": "tasks into that operation right let's say we are ordering something so when we are ordering"
+    },
+    {
+      "start": 607.76,
+      "end": 613.36,
+      "text": "we are going to do multiple tasks right we are first creating an inventory update next is we"
+    },
+    {
+      "start": 613.36,
+      "end": 617.92,
+      "text": "are going to process the order also we are going to talk to the vendor who is going to take the"
+    },
+    {
+      "start": 617.92,
+      "end": 623.04,
+      "text": "delivery so we are going to handle delivery and then we are also trying to send you the"
+    },
+    {
+      "start": 623.04,
+      "end": 627.92,
+      "text": "information the notifications that your order is placed successfully don't worry about it so that"
+    },
+    {
+      "start": 627.92,
+      "end": 633.84,
+      "text": "means we are going to handle the mail service or the SMS service also. Now in order to handle"
+    },
+    {
+      "start": 633.84,
+      "end": 639.44,
+      "text": "multiple services like this we can't wait for every application to respond back there are two"
+    },
+    {
+      "start": 639.44,
+      "end": 644.0,
+      "text": "kind of applications basically first is let's say this is an application and this is another"
+    },
+    {
+      "start": 644.0,
+      "end": 650.4,
+      "text": "application let's say this is SMS application and this is our order application or microservice"
+    },
+    {
+      "start": 650.4,
+      "end": 656.4,
+      "text": "for that matter now whenever an order is placed it is going to speak to the SMS service or SMS"
+    },
+    {
+      "start": 656.4,
+      "end": 661.44,
+      "text": "application to send the message to the user that your order is placed successfully now there can"
+    },
+    {
+      "start": 661.44,
+      "end": 668.24,
+      "text": "be two ways of handling this first way is whenever the SMS is sent they will notify the order"
+    },
+    {
+      "start": 668.24,
+      "end": 673.28,
+      "text": "service or the order application back that we have sent your message done or there can be"
+    },
+    {
+      "start": 673.28,
+      "end": 678.96,
+      "text": "different way of handling it that from our order service we simply say that okay this is our"
+    },
+    {
+      "start": 679.04,
+      "end": 684.8,
+      "text": "order information please send the message to this number and we are done we will not wait for the"
+    },
+    {
+      "start": 684.8,
+      "end": 690.88,
+      "text": "response we will move forward with our application and with different orders so the kind of requests"
+    },
+    {
+      "start": 690.88,
+      "end": 695.92,
+      "text": "in which we are waiting for any information or any feedback from the other service are called"
+    },
+    {
+      "start": 695.92,
+      "end": 700.8,
+      "text": "synchronous calls and the kind of service in which we will simply put down the service and we"
+    },
+    {
+      "start": 700.8,
+      "end": 705.2,
+      "text": "are not waiting for any information we will move forward to do our tasks those are called"
+    },
+    {
+      "start": 705.28,
+      "end": 709.68,
+      "text": "asynchronous services don't worry about this if you don't understand it now we are going to"
+    },
+    {
+      "start": 709.68,
+      "end": 715.36,
+      "text": "dissect each and every component in details in the further coming videos so for asynchronous kind"
+    },
+    {
+      "start": 715.36,
+      "end": 720.72,
+      "text": "of services what we can do we can simply push our notification or push our request to another"
+    },
+    {
+      "start": 720.72,
+      "end": 726.72,
+      "text": "service and move forward so in those kinds of services we have a message queue or message"
+    },
+    {
+      "start": 726.72,
+      "end": 732.8,
+      "text": "broker in middle what it will do we are having our order service here it will put multiple"
+    },
+    {
+      "start": 732.88,
+      "end": 740.0,
+      "text": "requests or can put a request time to time into this message queue and then all the requests"
+    },
+    {
+      "start": 740.0,
+      "end": 744.88,
+      "text": "which our order is processing through message queue they will not take care of it anymore"
+    },
+    {
+      "start": 744.88,
+      "end": 752.0,
+      "text": "our message queues will take care of it they will connect with our sms service or sms applications"
+    },
+    {
+      "start": 752.0,
+      "end": 757.76,
+      "text": "and send the request one by one and they will take care of these all operations so our message"
+    },
+    {
+      "start": 757.84,
+      "end": 764.16,
+      "text": "queue is like a broker who will take the request from one application store inside it they will take"
+    },
+    {
+      "start": 764.16,
+      "end": 769.44,
+      "text": "care of these applications they will take care of the retries or if any request is failing they"
+    },
+    {
+      "start": 769.44,
+      "end": 775.28,
+      "text": "will take care of it maybe they will communicate to our order application in the end or in the"
+    },
+    {
+      "start": 775.28,
+      "end": 782.08,
+      "text": "end of each day we will send some notifications some batch processes to our order application"
+    },
+    {
+      "start": 782.08,
+      "end": 788.8,
+      "text": "in order to show that which requests are fulfilled and which are not fulfilled so in short our messages"
+    },
+    {
+      "start": 788.8,
+      "end": 795.2,
+      "text": "queues are doing two work here they are storing each and every request which are coming from various"
+    },
+    {
+      "start": 795.2,
+      "end": 800.0,
+      "text": "other services or various other applications for that matter they are storing it and they are"
+    },
+    {
+      "start": 800.0,
+      "end": 805.68,
+      "text": "taking care of those requests they are sending those requests finally to sms application or"
+    },
+    {
+      "start": 805.68,
+      "end": 812.32,
+      "text": "service and they are taking charge that okay my first service or my first request is being processed"
+    },
+    {
+      "start": 812.32,
+      "end": 817.84,
+      "text": "nice now I will send the next request now I will send the next request and further on if it is"
+    },
+    {
+      "start": 817.84,
+      "end": 823.84,
+      "text": "failed there are various mechanisms how messages queues work and how they bisect and dissect"
+    },
+    {
+      "start": 823.84,
+      "end": 829.44,
+      "text": "each and every request and make sure that they will provide the latest status of each request"
+    },
+    {
+      "start": 829.44,
+      "end": 835.12,
+      "text": "and in those kinds of environment where we have multiple microservices in those cases message queues"
+    },
+    {
+      "start": 835.12,
+      "end": 841.2,
+      "text": "plays a vital role in between them and with that let us move to our final component which is monitoring"
+    },
+    {
+      "start": 841.2,
+      "end": 847.04,
+      "text": "and logs in monitoring and logs what do we do as we know now we have different components in our"
+    },
+    {
+      "start": 847.04,
+      "end": 854.16,
+      "text": "architecture we have a client system here we may have a mobile application again which is connecting"
+    },
+    {
+      "start": 854.16,
+      "end": 860.4,
+      "text": "through an API to our load balancer which is again further connected to either server one or"
+    },
+    {
+      "start": 860.4,
+      "end": 867.76,
+      "text": "server two our servers are the area in which we have our application code and then they may be"
+    },
+    {
+      "start": 867.76,
+      "end": 874.16,
+      "text": "connected to single database or multiple databases and those databases can also communicate with each"
+    },
+    {
+      "start": 874.16,
+      "end": 879.04,
+      "text": "other in order to maintain the data and also let's say our application is also using some"
+    },
+    {
+      "start": 879.04,
+      "end": 884.96,
+      "text": "third party application for which we are using message queues our message queues are denoted by"
+    },
+    {
+      "start": 884.96,
+      "end": 891.76,
+      "text": "this now this is our architecture we have so many components so it is very important for us to monitor"
+    },
+    {
+      "start": 891.76,
+      "end": 898.24,
+      "text": "those components to monitor whether our load balancer is working finally or not to manage"
+    },
+    {
+      "start": 898.24,
+      "end": 903.76,
+      "text": "whether our application code does have any error or not and if there is an error we need to know"
+    },
+    {
+      "start": 903.76,
+      "end": 909.52,
+      "text": "how to solve it we need to know the complete stack trace of that particular error we need to know"
+    },
+    {
+      "start": 909.52,
+      "end": 915.04,
+      "text": "how to reproduce those errors on our local system in order to fix them and also while working with"
+    },
+    {
+      "start": 915.04,
+      "end": 920.88,
+      "text": "the applications we know that for every each and now we have multiple features which are being attached"
+    },
+    {
+      "start": 920.88,
+      "end": 926.4,
+      "text": "to our applications so we also need to monitor while adding one more feature to our application"
+    },
+    {
+      "start": 926.4,
+      "end": 932.72,
+      "text": "whether any other feature is impacted or not or it is failing or not so in order to do that"
+    },
+    {
+      "start": 932.72,
+      "end": 938.72,
+      "text": "we have a lot of monitoring tools and also logs to check our system there is a complete testing"
+    },
+    {
+      "start": 938.72,
+      "end": 944.72,
+      "text": "department in our team also who takes care of these things this is one of the vital role in our"
+    },
+    {
+      "start": 944.72,
+      "end": 948.16,
+      "text": "application so these are most of the common components which are used in"
+    }
+  ]
+}

@@ -1,0 +1,1167 @@
+{
+  "slug": "24-cache",
+  "title": "Cache",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.92,
+      "text": "This is all about the types of no SQL databases."
+    },
+    {
+      "start": 2.92,
+      "end": 4.92,
+      "text": "After understanding about databases,"
+    },
+    {
+      "start": 4.92,
+      "end": 8.32,
+      "text": "one thing is very sure that each and every important information"
+    },
+    {
+      "start": 8.32,
+      "end": 11.48,
+      "text": "needs to be stored in databases and will be retrieved"
+    },
+    {
+      "start": 11.48,
+      "end": 12.68,
+      "text": "from there itself."
+    },
+    {
+      "start": 12.68,
+      "end": 15.68,
+      "text": "That means if we have any user here who"
+    },
+    {
+      "start": 15.68,
+      "end": 18.92,
+      "text": "is trying to access, let's say, the lsql.com only"
+    },
+    {
+      "start": 18.92,
+      "end": 21.84,
+      "text": "from their mobile application, the request"
+    },
+    {
+      "start": 21.84,
+      "end": 24.56,
+      "text": "eventually go to our backend."
+    },
+    {
+      "start": 24.56,
+      "end": 27.6,
+      "text": "And from backend, if we are showing an information,"
+    },
+    {
+      "start": 27.6,
+      "end": 30.28,
+      "text": "it will be retrieved from the database"
+    },
+    {
+      "start": 30.28,
+      "end": 32.0,
+      "text": "and will be shown to our user."
+    },
+    {
+      "start": 32.0,
+      "end": 34.92,
+      "text": "Now the thing is, for every information,"
+    },
+    {
+      "start": 34.92,
+      "end": 36.72,
+      "text": "we need to hit our database."
+    },
+    {
+      "start": 36.72,
+      "end": 40.4,
+      "text": "So even if we have a home page which"
+    },
+    {
+      "start": 40.4,
+      "end": 44.28,
+      "text": "have, let's say, three most popular courses aligned"
+    },
+    {
+      "start": 44.28,
+      "end": 48.6,
+      "text": "like this, this is our course 1, course 2, and course 3."
+    },
+    {
+      "start": 48.6,
+      "end": 51.96,
+      "text": "Maybe the details of each course are visible."
+    },
+    {
+      "start": 51.96,
+      "end": 54.0,
+      "text": "One, a thumbnail is visible."
+    },
+    {
+      "start": 54.0,
+      "end": 56.64,
+      "text": "Then with that, the name is visible."
+    },
+    {
+      "start": 56.64,
+      "end": 59.72,
+      "text": "Maybe the price is also visible."
+    },
+    {
+      "start": 59.72,
+      "end": 64.48,
+      "text": "And with price, the discounted price is also visible."
+    },
+    {
+      "start": 64.48,
+      "end": 68.76,
+      "text": "Also, let's say we are showing some of the important sections."
+    },
+    {
+      "start": 68.76,
+      "end": 72.52,
+      "text": "So yeah, these are all the details of every course"
+    },
+    {
+      "start": 72.52,
+      "end": 75.0,
+      "text": "which is visible on our home page."
+    },
+    {
+      "start": 75.0,
+      "end": 78.44,
+      "text": "Now, this maybe is coming from an ADNS,"
+    },
+    {
+      "start": 78.44,
+      "end": 81.28,
+      "text": "because that's where we are saving any static files."
+    },
+    {
+      "start": 81.28,
+      "end": 84.76,
+      "text": "Remember, the name will be stored in a table."
+    },
+    {
+      "start": 84.76,
+      "end": 88.44,
+      "text": "Let's say the table name is course or courses."
+    },
+    {
+      "start": 88.44,
+      "end": 92.04,
+      "text": "For price, we may have the prices in the courses table itself,"
+    },
+    {
+      "start": 92.04,
+      "end": 95.28,
+      "text": "but according to area, according to the currency,"
+    },
+    {
+      "start": 95.28,
+      "end": 97.28,
+      "text": "the price keeps on changing."
+    },
+    {
+      "start": 97.28,
+      "end": 101.2,
+      "text": "So we will create a separate tables for prices."
+    },
+    {
+      "start": 101.2,
+      "end": 103.72,
+      "text": "So the price is coming from price."
+    },
+    {
+      "start": 103.72,
+      "end": 106.44,
+      "text": "Then the discount price also based on the locality."
+    },
+    {
+      "start": 106.44,
+      "end": 109.04,
+      "text": "So these both details are coming from the same place."
+    },
+    {
+      "start": 109.04,
+      "end": 110.32,
+      "text": "Price is stable."
+    },
+    {
+      "start": 110.32,
+      "end": 112.12,
+      "text": "And then the important section."
+    },
+    {
+      "start": 112.12,
+      "end": 114.68,
+      "text": "Important section may have some criteria"
+    },
+    {
+      "start": 114.68,
+      "end": 117.24,
+      "text": "or some course content which we need to show."
+    },
+    {
+      "start": 117.24,
+      "end": 120.8,
+      "text": "So this maybe it is coming from courses section only,"
+    },
+    {
+      "start": 120.8,
+      "end": 123.2,
+      "text": "but courses section normally have the course,"
+    },
+    {
+      "start": 123.2,
+      "end": 124.84,
+      "text": "main course detail."
+    },
+    {
+      "start": 124.84,
+      "end": 127.68,
+      "text": "And then accordingly, we can have different sections."
+    },
+    {
+      "start": 127.68,
+      "end": 129.76,
+      "text": "So this is maybe courses table"
+    },
+    {
+      "start": 129.76,
+      "end": 132.12,
+      "text": "and we can create some other table"
+    },
+    {
+      "start": 132.12,
+      "end": 135.4,
+      "text": "which will have all the information for courses."
+    },
+    {
+      "start": 135.4,
+      "end": 137.6,
+      "text": "We can name it as course info."
+    },
+    {
+      "start": 137.6,
+      "end": 142.52,
+      "text": "So here also the things are coming from course info table."
+    },
+    {
+      "start": 142.52,
+      "end": 146.08,
+      "text": "So that means in order to show these three courses,"
+    },
+    {
+      "start": 146.08,
+      "end": 150.16,
+      "text": "we are hitting one, two, three and four resources,"
+    },
+    {
+      "start": 150.16,
+      "end": 152.4,
+      "text": "three tables and one DNS."
+    },
+    {
+      "start": 152.4,
+      "end": 154.84,
+      "text": "And that means that for every user"
+    },
+    {
+      "start": 154.84,
+      "end": 157.8,
+      "text": "who is trying to access our site, telesco.com,"
+    },
+    {
+      "start": 157.8,
+      "end": 160.48,
+      "text": "it is going to hit all of these four resources"
+    },
+    {
+      "start": 160.48,
+      "end": 161.8,
+      "text": "again and again."
+    },
+    {
+      "start": 161.8,
+      "end": 165.12,
+      "text": "So if the count increases to 10,000 maybe,"
+    },
+    {
+      "start": 166.0,
+      "end": 167.88,
+      "text": "daily active users."
+    },
+    {
+      "start": 167.88,
+      "end": 171.0,
+      "text": "That means we are going to hit the database"
+    },
+    {
+      "start": 171.0,
+      "end": 175.28,
+      "text": "and the DNS 10,000 times for each and every user."
+    },
+    {
+      "start": 175.28,
+      "end": 178.68,
+      "text": "Also don't forget that the courses are three."
+    },
+    {
+      "start": 178.68,
+      "end": 182.04,
+      "text": "Maybe in future we will increase the number to six."
+    },
+    {
+      "start": 182.04,
+      "end": 185.96,
+      "text": "So that means 10,000 requests multiplied by six."
+    },
+    {
+      "start": 185.96,
+      "end": 188.8,
+      "text": "That is 60,000 requests."
+    },
+    {
+      "start": 188.8,
+      "end": 193.6,
+      "text": "In short for every view, we are hitting six courses"
+    },
+    {
+      "start": 193.6,
+      "end": 197.4,
+      "text": "and from those six courses we are hitting this four sections."
+    },
+    {
+      "start": 197.4,
+      "end": 201.56,
+      "text": "So for every user we are hitting 24 requests."
+    },
+    {
+      "start": 201.56,
+      "end": 203.88,
+      "text": "This is totally going to break our system"
+    },
+    {
+      "start": 203.88,
+      "end": 208.76,
+      "text": "because 24 requests means it will add latency to our homepage."
+    },
+    {
+      "start": 208.76,
+      "end": 211.4,
+      "text": "And in these fast times where nobody wants to wait"
+    },
+    {
+      "start": 211.4,
+      "end": 215.72,
+      "text": "for any resources, these latency are eventually"
+    },
+    {
+      "start": 215.72,
+      "end": 218.0,
+      "text": "going to affect our business."
+    },
+    {
+      "start": 218.0,
+      "end": 222.04,
+      "text": "Also the more the latency, the poorer the performance."
+    },
+    {
+      "start": 222.04,
+      "end": 224.08,
+      "text": "So this is clearly not a good sign."
+    },
+    {
+      "start": 224.08,
+      "end": 226.64,
+      "text": "We can't keep hitting our databases again and again"
+    },
+    {
+      "start": 226.64,
+      "end": 229.88,
+      "text": "in order to fetch the same information for each user."
+    },
+    {
+      "start": 229.88,
+      "end": 231.68,
+      "text": "We need some other mechanism."
+    },
+    {
+      "start": 231.68,
+      "end": 235.44,
+      "text": "So this is where cache comes into the picture."
+    },
+    {
+      "start": 235.44,
+      "end": 238.4,
+      "text": "Now let's understand what cache is."
+    },
+    {
+      "start": 238.4,
+      "end": 242.2,
+      "text": "Cache is nothing but a memory storage,"
+    },
+    {
+      "start": 242.2,
+      "end": 245.44,
+      "text": "which is away from databases and it can either be"
+    },
+    {
+      "start": 245.44,
+      "end": 247.88,
+      "text": "in our backend or into our front end"
+    },
+    {
+      "start": 247.88,
+      "end": 250.12,
+      "text": "in order to load the resources faster."
+    },
+    {
+      "start": 250.16,
+      "end": 251.2,
+      "text": "Now how does it work?"
+    },
+    {
+      "start": 251.2,
+      "end": 252.88,
+      "text": "Let's take the same example."
+    },
+    {
+      "start": 252.88,
+      "end": 256.28,
+      "text": "Our user is trying to access thelesko.com"
+    },
+    {
+      "start": 256.28,
+      "end": 259.68,
+      "text": "and is hitting backend to get the information"
+    },
+    {
+      "start": 259.68,
+      "end": 262.0,
+      "text": "and backend eventually is hitting database"
+    },
+    {
+      "start": 262.0,
+      "end": 263.36,
+      "text": "to get the information."
+    },
+    {
+      "start": 263.36,
+      "end": 266.84,
+      "text": "Now once we understand that these six courses"
+    },
+    {
+      "start": 266.84,
+      "end": 269.64,
+      "text": "are going to be static on our homepage, right?"
+    },
+    {
+      "start": 269.64,
+      "end": 272.28,
+      "text": "So that means we don't want to fetch this information"
+    },
+    {
+      "start": 272.28,
+      "end": 274.56,
+      "text": "again and again from our databases."
+    },
+    {
+      "start": 274.56,
+      "end": 275.96,
+      "text": "So what will we do?"
+    },
+    {
+      "start": 275.96,
+      "end": 280.2,
+      "text": "We will eventually get that particular information"
+    },
+    {
+      "start": 280.2,
+      "end": 284.08,
+      "text": "and put it onto our backend either"
+    },
+    {
+      "start": 284.08,
+      "end": 286.6,
+      "text": "or we can also put the same information"
+    },
+    {
+      "start": 286.6,
+      "end": 288.84,
+      "text": "on our front end storage as well."
+    },
+    {
+      "start": 288.84,
+      "end": 291.28,
+      "text": "So when the user again comes on thelesko.com"
+    },
+    {
+      "start": 291.28,
+      "end": 294.84,
+      "text": "we don't have to hit the entire database again and again."
+    },
+    {
+      "start": 294.84,
+      "end": 298.48,
+      "text": "We have that information handy on our back end"
+    },
+    {
+      "start": 298.48,
+      "end": 300.8,
+      "text": "or front end or in both the areas."
+    },
+    {
+      "start": 300.8,
+      "end": 303.44,
+      "text": "So whenever we hit our homepage again"
+    },
+    {
+      "start": 303.44,
+      "end": 305.76,
+      "text": "we can get those information directly"
+    },
+    {
+      "start": 305.76,
+      "end": 309.68,
+      "text": "through our cache which is stored either on our front end"
+    },
+    {
+      "start": 309.68,
+      "end": 311.32,
+      "text": "or on our backend."
+    },
+    {
+      "start": 311.32,
+      "end": 314.72,
+      "text": "Here we are saying that our user is accessing mobile device."
+    },
+    {
+      "start": 314.72,
+      "end": 318.48,
+      "text": "Maybe it is accessing our site through any web application."
+    },
+    {
+      "start": 318.48,
+      "end": 321.32,
+      "text": "So there also we can handle cache."
+    },
+    {
+      "start": 321.32,
+      "end": 323.88,
+      "text": "These caches which are on client side"
+    },
+    {
+      "start": 323.88,
+      "end": 326.84,
+      "text": "are normally referred as client side cache"
+    },
+    {
+      "start": 326.84,
+      "end": 329.76,
+      "text": "and the data which we stored in backend systems"
+    },
+    {
+      "start": 329.76,
+      "end": 332.92,
+      "text": "are referred as server side cache."
+    },
+    {
+      "start": 332.92,
+      "end": 336.32,
+      "text": "In databases also there is some mechanisms"
+    },
+    {
+      "start": 336.32,
+      "end": 339.84,
+      "text": "where they can also store the information ahead of time"
+    },
+    {
+      "start": 339.84,
+      "end": 341.64,
+      "text": "that is known as well"
+    },
+    {
+      "start": 341.64,
+      "end": 344.32,
+      "text": "and we can get the most requested information"
+    },
+    {
+      "start": 344.32,
+      "end": 346.48,
+      "text": "from this data only."
+    },
+    {
+      "start": 346.48,
+      "end": 349.36,
+      "text": "We don't need to hit our database tables."
+    },
+    {
+      "start": 349.36,
+      "end": 351.92,
+      "text": "Also we can have cache in dv as well"
+    },
+    {
+      "start": 351.92,
+      "end": 354.36,
+      "text": "which is known as database cache."
+    },
+    {
+      "start": 354.36,
+      "end": 355.92,
+      "text": "Up to this point we have understand"
+    },
+    {
+      "start": 355.92,
+      "end": 359.08,
+      "text": "why do we need cache from a very high level point."
+    },
+    {
+      "start": 359.08,
+      "end": 361.08,
+      "text": "Now let's understand how can we implement"
+    },
+    {
+      "start": 361.08,
+      "end": 362.96,
+      "text": "the caches in the real system."
+    },
+    {
+      "start": 362.96,
+      "end": 364.32,
+      "text": "In order to understand them"
+    },
+    {
+      "start": 364.32,
+      "end": 367.56,
+      "text": "first we have to make sure that we know some of the terms."
+    },
+    {
+      "start": 367.56,
+      "end": 370.84,
+      "text": "The first term which we need to know is cache hit."
+    },
+    {
+      "start": 370.84,
+      "end": 372.44,
+      "text": "Now what is cache hit?"
+    },
+    {
+      "start": 372.44,
+      "end": 375.84,
+      "text": "Cache hit basically means let's say we have any request"
+    },
+    {
+      "start": 375.84,
+      "end": 379.6,
+      "text": "which is coming from our front end to backend."
+    },
+    {
+      "start": 379.6,
+      "end": 382.32,
+      "text": "Let's say we have cache installed here"
+    },
+    {
+      "start": 382.32,
+      "end": 384.2,
+      "text": "and here is our final dv."
+    },
+    {
+      "start": 384.2,
+      "end": 387.04,
+      "text": "Now whenever we are hitting the request"
+    },
+    {
+      "start": 387.04,
+      "end": 389.48,
+      "text": "and we found the data in the cache"
+    },
+    {
+      "start": 389.48,
+      "end": 392.0,
+      "text": "that is known as a cache hit scenario"
+    },
+    {
+      "start": 392.0,
+      "end": 394.32,
+      "text": "where the data is present in the cache"
+    },
+    {
+      "start": 394.32,
+      "end": 396.52,
+      "text": "and we don't need to hit our database."
+    },
+    {
+      "start": 396.52,
+      "end": 399.04,
+      "text": "But if the data which we are trying to get"
+    },
+    {
+      "start": 399.04,
+      "end": 402.24,
+      "text": "is not in cache and we have to hit our database"
+    },
+    {
+      "start": 402.24,
+      "end": 404.44,
+      "text": "that is known as cache miss."
+    },
+    {
+      "start": 404.44,
+      "end": 406.16,
+      "text": "So what is cache miss here?"
+    },
+    {
+      "start": 406.16,
+      "end": 409.32,
+      "text": "Cache miss is again we are trying to access some data"
+    },
+    {
+      "start": 409.32,
+      "end": 410.88,
+      "text": "from our backend"
+    },
+    {
+      "start": 410.88,
+      "end": 414.2,
+      "text": "and we don't find the data in our cache."
+    },
+    {
+      "start": 414.2,
+      "end": 417.12,
+      "text": "Instead we have to get to our database"
+    },
+    {
+      "start": 417.12,
+      "end": 418.84,
+      "text": "to fetch that particular data."
+    },
+    {
+      "start": 418.84,
+      "end": 421.56,
+      "text": "So from where we are getting the data in cache miss"
+    },
+    {
+      "start": 421.56,
+      "end": 423.52,
+      "text": "we are getting it from database"
+    },
+    {
+      "start": 423.52,
+      "end": 425.44,
+      "text": "and from where we are getting the data"
+    },
+    {
+      "start": 425.44,
+      "end": 426.8,
+      "text": "in cache hit situation"
+    },
+    {
+      "start": 426.8,
+      "end": 429.16,
+      "text": "we are getting it from the cache itself."
+    },
+    {
+      "start": 429.16,
+      "end": 432.04,
+      "text": "So whenever we hit a cache hit kind of situation"
+    },
+    {
+      "start": 432.04,
+      "end": 434.0,
+      "text": "our responses will be faster."
+    },
+    {
+      "start": 434.0,
+      "end": 435.8,
+      "text": "And similarly in cache miss"
+    },
+    {
+      "start": 435.8,
+      "end": 437.92,
+      "text": "our responses are going to be slower."
+    },
+    {
+      "start": 437.92,
+      "end": 442.72,
+      "text": "With this the next term which we need to know is TTL."
+    },
+    {
+      "start": 442.72,
+      "end": 444.92,
+      "text": "TTL basically means time to live."
+    },
+    {
+      "start": 444.92,
+      "end": 447.16,
+      "text": "Time to live basically specifies"
+    },
+    {
+      "start": 447.16,
+      "end": 450.44,
+      "text": "for how long the data is going to be in the cache."
+    },
+    {
+      "start": 450.44,
+      "end": 452.52,
+      "text": "In other words we can also say"
+    },
+    {
+      "start": 452.52,
+      "end": 456.72,
+      "text": "after how much time our data is going to expire from cache."
+    },
+    {
+      "start": 456.72,
+      "end": 460.52,
+      "text": "Up to now I hope we have understood what cache really is."
+    },
+    {
+      "start": 460.52,
+      "end": 463.12,
+      "text": "So how do we store data in cache?"
+    },
+    {
+      "start": 463.12,
+      "end": 467.32,
+      "text": "We store the data in cache in normally a key value form."
+    },
+    {
+      "start": 467.32,
+      "end": 470.56,
+      "text": "And we get these data by using the keys obviously"
+    },
+    {
+      "start": 470.56,
+      "end": 474.8,
+      "text": "and by value we also have TTL with them"
+    },
+    {
+      "start": 474.8,
+      "end": 477.48,
+      "text": "in order to check whether the time is expired"
+    },
+    {
+      "start": 477.48,
+      "end": 480.0,
+      "text": "for that particular key value pair or not."
+    },
+    {
+      "start": 480.0,
+      "end": 481.4,
+      "text": "If it is expired"
+    },
+    {
+      "start": 481.4,
+      "end": 484.68,
+      "text": "this key value pair will be eliminated from our cache"
+    },
+    {
+      "start": 484.68,
+      "end": 487.76,
+      "text": "so that it makes room for having more data."
+    },
+    {
+      "start": 487.76,
+      "end": 489.6,
+      "text": "So at this point we understand"
+    },
+    {
+      "start": 489.6,
+      "end": 492.32,
+      "text": "that the cache works faster than our databases."
+    },
+    {
+      "start": 492.32,
+      "end": 496.08,
+      "text": "Then why don't we get all the data from our databases"
+    },
+    {
+      "start": 496.08,
+      "end": 497.48,
+      "text": "and put it in cache"
+    },
+    {
+      "start": 497.48,
+      "end": 500.36,
+      "text": "so that every request which we make will be faster."
+    },
+    {
+      "start": 500.36,
+      "end": 502.12,
+      "text": "If you understand software development"
+    },
+    {
+      "start": 502.12,
+      "end": 504.88,
+      "text": "you understand that I'm asking a silly question"
+    },
+    {
+      "start": 504.88,
+      "end": 507.56,
+      "text": "but if you are new just hear me out."
+    },
+    {
+      "start": 507.56,
+      "end": 509.2,
+      "text": "Now this is those kind of question"
+    },
+    {
+      "start": 509.2,
+      "end": 511.92,
+      "text": "where the answer lies in the question itself."
+    },
+    {
+      "start": 511.92,
+      "end": 514.28,
+      "text": "We are saying that cache is faster."
+    },
+    {
+      "start": 514.28,
+      "end": 516.64,
+      "text": "Now let's understand why it is faster"
+    },
+    {
+      "start": 516.64,
+      "end": 520.48,
+      "text": "because we are only collecting the information"
+    },
+    {
+      "start": 520.48,
+      "end": 522.64,
+      "text": "which is frequently used."
+    },
+    {
+      "start": 522.64,
+      "end": 526.24,
+      "text": "Okay, so that's why the size of our cache"
+    },
+    {
+      "start": 526.24,
+      "end": 529.32,
+      "text": "is way smaller than our DB"
+    },
+    {
+      "start": 529.32,
+      "end": 531.92,
+      "text": "because DB have all the information"
+    },
+    {
+      "start": 531.92,
+      "end": 533.36,
+      "text": "which our site needs."
+    },
+    {
+      "start": 533.36,
+      "end": 536.76,
+      "text": "So that means the size of cache is limited"
+    },
+    {
+      "start": 536.76,
+      "end": 540.04,
+      "text": "and we have to keep refreshing the data in cache"
+    },
+    {
+      "start": 540.04,
+      "end": 542.08,
+      "text": "so that it performs well."
+    },
+    {
+      "start": 542.08,
+      "end": 543.44,
+      "text": "Why do we need to refresh?"
+    },
+    {
+      "start": 543.44,
+      "end": 545.8,
+      "text": "Let's say today we have some campaign"
+    },
+    {
+      "start": 545.8,
+      "end": 548.8,
+      "text": "of maybe selling our most sellable course"
+    },
+    {
+      "start": 548.8,
+      "end": 551.76,
+      "text": "maybe Java we are selling on the LISCO."
+    },
+    {
+      "start": 551.76,
+      "end": 553.44,
+      "text": "We are saying mastering Java."
+    },
+    {
+      "start": 553.44,
+      "end": 554.68,
+      "text": "So you can master Java."
+    },
+    {
+      "start": 554.68,
+      "end": 557.16,
+      "text": "This is our most prominent course today"
+    },
+    {
+      "start": 557.16,
+      "end": 559.4,
+      "text": "but tomorrow we change our focus"
+    },
+    {
+      "start": 559.4,
+      "end": 561.44,
+      "text": "from Java to maybe AI."
+    },
+    {
+      "start": 561.44,
+      "end": 564.2,
+      "text": "Let's say most students are not interested"
+    },
+    {
+      "start": 564.2,
+      "end": 566.08,
+      "text": "to learn Java at that time"
+    },
+    {
+      "start": 566.08,
+      "end": 568.36,
+      "text": "but are interested to learn AI."
+    },
+    {
+      "start": 568.36,
+      "end": 570.68,
+      "text": "At that time we have to replace the content"
+    },
+    {
+      "start": 570.68,
+      "end": 573.08,
+      "text": "of Java to AI"
+    },
+    {
+      "start": 573.08,
+      "end": 576.44,
+      "text": "so that we can get this information faster."
+    },
+    {
+      "start": 576.44,
+      "end": 577.44,
+      "text": "Why it is faster?"
+    },
+    {
+      "start": 577.44,
+      "end": 580.44,
+      "text": "Because it is easy to find something"
+    },
+    {
+      "start": 580.44,
+      "end": 581.8,
+      "text": "in a limited space"
+    },
+    {
+      "start": 581.8,
+      "end": 584.08,
+      "text": "than in the entire database."
+    },
+    {
+      "start": 584.08,
+      "end": 586.24,
+      "text": "That is why cache is faster."
+    },
+    {
+      "start": 586.24,
+      "end": 588.68,
+      "text": "And the second point is if let's say somehow"
+    },
+    {
+      "start": 588.68,
+      "end": 592.2,
+      "text": "we managed to create a large size of cache itself"
+    },
+    {
+      "start": 592.2,
+      "end": 595.44,
+      "text": "and we managed to save our entire database into cache"
+    },
+    {
+      "start": 595.44,
+      "end": 597.6,
+      "text": "in that case, every search query"
+    },
+    {
+      "start": 597.6,
+      "end": 599.4,
+      "text": "or everything which we are trying to find"
+    },
+    {
+      "start": 599.4,
+      "end": 603.12,
+      "text": "is going to take a longer time into our cache itself."
+    },
+    {
+      "start": 603.12,
+      "end": 606.04,
+      "text": "So it defeats the whole purpose of having a cache."
+    },
+    {
+      "start": 606.04,
+      "end": 607.84,
+      "text": "That is to reduce the latency"
+    },
+    {
+      "start": 607.84,
+      "end": 609.92,
+      "text": "and to get the performance better."
+    },
+    {
+      "start": 609.92,
+      "end": 611.96,
+      "text": "So with this two points are very clear."
+    },
+    {
+      "start": 611.96,
+      "end": 615.4,
+      "text": "First is the size of our cache"
+    },
+    {
+      "start": 615.4,
+      "end": 618.96,
+      "text": "needs to be way smaller than the size of our DB"
+    },
+    {
+      "start": 618.96,
+      "end": 621.92,
+      "text": "so that we can get the responses very faster."
+    },
+    {
+      "start": 621.92,
+      "end": 624.52,
+      "text": "And now that we have size constraint"
+    },
+    {
+      "start": 624.52,
+      "end": 626.96,
+      "text": "we need to keep updating the cache data"
+    },
+    {
+      "start": 626.96,
+      "end": 630.96,
+      "text": "in order to get the values which are relevant to our users."
+    },
+    {
+      "start": 630.96,
+      "end": 633.72,
+      "text": "Now I think we are very sure what cache is"
+    },
+    {
+      "start": 633.72,
+      "end": 635.52,
+      "text": "why the size is limited."
+    },
+    {
+      "start": 635.52,
+      "end": 638.72,
+      "text": "Why do we need to refresh the content again and again?"
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "lessonId": "M3-L01",
+  "title": "Database Intro — Quiz",
+  "questions": [
+    {
+      "id": "M3-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the primary role of a database in most backend architectures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Temporary in-memory cache only"
+        },
+        {
+          "id": "b",
+          "text": "Durable system of record for application state"
+        },
+        {
+          "id": "c",
+          "text": "CDN for static assets"
+        },
+        {
+          "id": "d",
+          "text": "Load balancer configuration store"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Caches are ephemeral optimizations.",
+        "b": "Correct — durable storage underpins correctness.",
+        "c": "CDNs serve static content.",
+        "d": "LB config is not the core data plane."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which path is the typical write path for user-created data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client → API → Database"
+        },
+        {
+          "id": "b",
+          "text": "Client → Database directly"
+        },
+        {
+          "id": "c",
+          "text": "Database → Client → API"
+        },
+        {
+          "id": "d",
+          "text": "CDN → Database"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — APIs enforce auth and business rules before persistence.",
+        "b": "Clients rarely talk to DB directly in production.",
+        "c": "Wrong direction.",
+        "d": "CDN does not write OLTP data."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Data that must survive server restarts belongs in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Process heap memory"
+        },
+        {
+          "id": "b",
+          "text": "A thread-local variable"
+        },
+        {
+          "id": "c",
+          "text": "Durable storage such as a database"
+        },
+        {
+          "id": "d",
+          "text": "Browser localStorage only"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Lost on restart.",
+        "b": "Lost on restart.",
+        "c": "Correct — durability is the point of a DB.",
+        "d": "Not authoritative for server-side truth."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which pair lists one SQL database and one NoSQL database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PostgreSQL and MongoDB"
+        },
+        {
+          "id": "b",
+          "text": "MySQL and PostgreSQL"
+        },
+        {
+          "id": "c",
+          "text": "Cassandra and MongoDB"
+        },
+        {
+          "id": "d",
+          "text": "Nginx and Redis Sentinel"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — PostgreSQL is relational (SQL); MongoDB is a document (NoSQL) store.",
+        "b": "Both are relational SQL databases.",
+        "c": "Both are NoSQL (wide-column and document).",
+        "d": "Nginx is a web server/proxy; Sentinel is Redis high-availability tooling."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "OLTP workloads are characterized by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rare, huge batch analytics scans"
+        },
+        {
+          "id": "b",
+          "text": "Many small transactional operations serving live users"
+        },
+        {
+          "id": "c",
+          "text": "Only image rendering"
+        },
+        {
+          "id": "d",
+          "text": "Storing only DNS records"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That describes OLAP/analytics.",
+        "b": "Correct — online transaction processing.",
+        "c": "Unrelated.",
+        "d": "Too narrow."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 3–5 sentences, explain why the database is called the “system of record.”",
+      "modelAnswer": "The system of record is the authoritative place where committed data lives after APIs and caches are gone. Clients and caches may be stale or empty, but the database defines ground truth for accounts, orders, and audit history. That is why outages and data corruption at the DB layer are severe incidents.",
+      "rubric": [
+        "Defines system of record as authoritative truth",
+        "Contrasts with ephemeral layers (cache/memory)",
+        "Links to production impact"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name two clarifying questions you would ask about data before drawing a system diagram.",
+      "modelAnswer": "Examples: expected read vs write ratio; total data size and growth; consistency requirements; retention/compliance; peak QPS; geographic distribution. Good answers show data drives architecture.",
+      "rubric": [
+        "At least two distinct data-focused questions",
+        "Includes scale or access pattern",
+        "Interview-style clarification"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Your API returns 200 but the process crashes before the DB commit finishes. What property do you need from the database layer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Durability after acknowledged commit"
+        },
+        {
+          "id": "b",
+          "text": "Faster CSS"
+        },
+        {
+          "id": "c",
+          "text": "More DNS TTL"
+        },
+        {
+          "id": "d",
+          "text": "Client-side sorting only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — committed work must survive crashes.",
+        "b": "UI concern.",
+        "c": "Networking.",
+        "d": "Not persistence."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "You add Redis in front of PostgreSQL. Redis is best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacement for all relational data"
+        },
+        {
+          "id": "b",
+          "text": "Optimization layer; PostgreSQL remains source of truth"
+        },
+        {
+          "id": "c",
+          "text": "Only for email delivery"
+        },
+        {
+          "id": "d",
+          "text": "A graph database"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Caches rarely replace authoritative ledgers.",
+        "b": "Correct — cache-aside pattern.",
+        "c": "Unrelated.",
+        "d": "Redis is KV/in-memory store."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The instructor says comparing “SQL vs NoSQL” is like comparing “Java vs no-Java.” What is the point of the analogy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NoSQL is an older version of SQL"
+        },
+        {
+          "id": "b",
+          "text": "NoSQL is a single product that competes with SQL"
+        },
+        {
+          "id": "c",
+          "text": "NoSQL covers many different models (key-value, column, graph, document), just as “no-Java” covers many languages"
+        },
+        {
+          "id": "d",
+          "text": "NoSQL databases are written in Java"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "NoSQL is not a version of SQL; the models differ.",
+        "b": "There is no single NoSQL product; it is a family.",
+        "c": "Correct — NoSQL is everything non-relational, with very different strengths per family.",
+        "d": "Implementation language is irrelevant to the analogy."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Alien Bank transfers must not leave money half-moved. Which component enforces that at persistence time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CDN cache headers"
+        },
+        {
+          "id": "b",
+          "text": "Transactional database updates"
+        },
+        {
+          "id": "c",
+          "text": "Client animation frame rate"
+        },
+        {
+          "id": "d",
+          "text": "DNS round-robin"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "CDN irrelevant.",
+        "b": "Correct — atomic transactions on the ledger.",
+        "c": "UI.",
+        "d": "Routing."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A single primary database architecture’s main downside at scale is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too many join types"
+        },
+        {
+          "id": "b",
+          "text": "Vertical scale ceiling and failure blast radius"
+        },
+        {
+          "id": "c",
+          "text": "Cannot store integers"
+        },
+        {
+          "id": "d",
+          "text": "Forbids backups"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Joins are a SQL feature.",
+        "b": "Correct — scaling up hits limits; outage affects all data.",
+        "c": "False.",
+        "d": "Backups are standard."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "A teammate wants every microservice to query one shared PostgreSQL for all entities. Give two benefits and two risks.",
+      "modelAnswer": "Benefits: simpler joins and transactions across entities; one operational skill set; easier reporting. Risks: coupling and schema change contention; blast radius on outage; hard to scale hot services independently; team autonomy suffers.",
+      "rubric": [
+        "One benefit about integrity or simplicity",
+        "One benefit about ops or querying",
+        "One risk about scale or coupling",
+        "One risk about availability or autonomy"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare caching reads vs serving all reads from the primary database for a read-heavy app.",
+      "modelAnswer": "Caching lowers latency and primary load but introduces staleness and invalidation complexity. Primary-only gives fresh reads but limits scale and raises cost. Choice depends on SLO on freshness and tolerance for cache miss latency.",
+      "rubric": [
+        "Mentions staleness or invalidation",
+        "Mentions primary load/latency",
+        "States trade-off depends on freshness SLO"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Payment service uses PostgreSQL; metrics use Cassandra. This is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Polyglot persistence by access pattern"
+        },
+        {
+          "id": "b",
+          "text": "Illegal in cloud"
+        },
+        {
+          "id": "c",
+          "text": "Proof SQL is dead"
+        },
+        {
+          "id": "d",
+          "text": "A DNS failure mode"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — different stores for different bounded contexts.",
+        "b": "Common and legal.",
+        "c": "SQL still holds payments.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "DB connection pool is exhausted while CPU is low. Likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Long-running queries or connection leaks holding slots"
+        },
+        {
+          "id": "b",
+          "text": "Too many indexes on DNS"
+        },
+        {
+          "id": "c",
+          "text": "Mermaid diagrams in docs"
+        },
+        {
+          "id": "d",
+          "text": "HTTP 404 on static files"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — pools saturate from slow/leaked connections.",
+        "b": "Nonsense.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You propose “no database—store everything in S3 JSON.” Best senior pushback?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 cannot store JSON"
+        },
+        {
+          "id": "b",
+          "text": "OLTP queries, consistency, and indexed lookups suffer"
+        },
+        {
+          "id": "c",
+          "text": "S3 is too fast for reads"
+        },
+        {
+          "id": "d",
+          "text": "JSON is not a file format"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "S3 can store objects.",
+        "b": "Correct — wrong tool for transactional indexed workloads.",
+        "c": "S3 latency is not OLTP-class.",
+        "d": "JSON is common."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Read-heavy product with strict financial writes. Pragmatic split?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KV store for ledger; SQL for marketing copy only"
+        },
+        {
+          "id": "b",
+          "text": "SQL for ledger; cache/replicas for read scaling where staleness is bounded"
+        },
+        {
+          "id": "c",
+          "text": "No persistence layer"
+        },
+        {
+          "id": "d",
+          "text": "Only client-side storage"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Inverted risk.",
+        "b": "Correct — correctness on writes, scale reads safely.",
+        "c": "Unrealistic.",
+        "d": "Not authoritative."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "When is the database *not* the first bottleneck you mention?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tiny prototype with 10 users and 1 ms queries"
+        },
+        {
+          "id": "b",
+          "text": "Every system always lists DB first"
+        },
+        {
+          "id": "c",
+          "text": "When data is never read"
+        },
+        {
+          "id": "d",
+          "text": "Never; DB is always slow"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — at negligible scale, other concerns may dominate first.",
+        "b": "Overgeneralization.",
+        "c": "Unrealistic product.",
+        "d": "False stereotype."
+      },
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design the persistence layer for Alien Bank at a high level: what entities live in the DB, and what must never be only in cache?",
+      "modelAnswer": "Core entities: customers, accounts, transactions/transfers, audit entries. Balances and transfer records must be durable in the DB with transactional updates; caches may hold read projections but not be sole storage for balances. Mention backups and replication for availability.",
+      "rubric": [
+        "Names core financial entities",
+        "States atomic/transactional updates for transfers",
+        "Clarifies cache is not authoritative for balances"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    },
+    {
+      "id": "M3-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "An e-commerce site sees DB CPU spike every Black Friday though QPS only doubled. List three investigative angles.",
+      "modelAnswer": "Check new queries missing indexes; lock contention on hot rows; connection pool saturation; replica lag causing retry storms; batch jobs on primary. Senior answers tie to observability (slow query log, EXPLAIN).",
+      "rubric": [
+        "At least three distinct angles",
+        "Includes indexing or query regression",
+        "Mentions locks, pool, or replicas"
+      ],
+      "tags": [
+        "database-intro"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "slug": "32-replication-algorithms",
+  "title": "Replication Algorithms",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.8,
+      "text": "can we achieve replication? So, we are going to talk about three algorithms. The first algorithm is"
+    },
+    {
+      "start": 6.8,
+      "end": 13.92,
+      "text": "single leader replication. That means there will be a database which will be our leader"
+    },
+    {
+      "start": 13.92,
+      "end": 19.12,
+      "text": "and from the leader only we will replicate the data to other follower nodes or follower data"
+    },
+    {
+      "start": 19.12,
+      "end": 26.0,
+      "text": "centers. Suppose there is any user who is maybe updating their profile picture and when they are"
+    },
+    {
+      "start": 26.0,
+      "end": 31.52,
+      "text": "updating their profile picture the request from our client basically moves to a server"
+    },
+    {
+      "start": 31.52,
+      "end": 37.68,
+      "text": "and from server we are only sending that request to our leader only. We don't directly communicate to"
+    },
+    {
+      "start": 37.68,
+      "end": 43.12,
+      "text": "our followers because it is the leader who is going to then replicate our data to followers."
+    },
+    {
+      "start": 43.12,
+      "end": 48.96,
+      "text": "So, every request will go to our leader to be specific every right request will go to our leader"
+    },
+    {
+      "start": 48.96,
+      "end": 54.24,
+      "text": "and then the data will be replicated to our followers. This is how a single leader approach"
+    },
+    {
+      "start": 54.8,
+      "end": 62.0,
+      "text": "let's understand this through another background. This is our user maybe this is our leader and we"
+    },
+    {
+      "start": 62.0,
+      "end": 68.8,
+      "text": "have our F1 follower database and follower 2. Assume this as a timeline okay. Now what we are going"
+    },
+    {
+      "start": 68.8,
+      "end": 75.6,
+      "text": "to do suppose at this point the user is requesting to update the profile picture and this request"
+    },
+    {
+      "start": 75.6,
+      "end": 82.0,
+      "text": "will eventually go to our leader node and once the request is taken care by leader they will"
+    },
+    {
+      "start": 82.08,
+      "end": 88.24,
+      "text": "send the same request to our follower nodes as well. Follower node 1 maybe it is taking longer time"
+    },
+    {
+      "start": 88.24,
+      "end": 94.96,
+      "text": "because it is far so at this point the request went to follower 1 and follower 2. At this point"
+    },
+    {
+      "start": 94.96,
+      "end": 101.92,
+      "text": "two things can happen. First thing is if the calls from leader node to follower node are async"
+    },
+    {
+      "start": 101.92,
+      "end": 108.08,
+      "text": "in that case leader will do its work and update the user that the task is done and in the back"
+    },
+    {
+      "start": 108.16,
+      "end": 114.88,
+      "text": "processes the follower nodes can continue updating the profile picture and will eventually update our"
+    },
+    {
+      "start": 114.88,
+      "end": 120.16,
+      "text": "leader that the task is done. This type of request where leader updates the user directly after"
+    },
+    {
+      "start": 120.16,
+      "end": 125.76,
+      "text": "updating the data without getting the acknowledgement from these follower nodes is called async"
+    },
+    {
+      "start": 125.76,
+      "end": 131.84,
+      "text": "operation. Async basically means once the request is catered by a leader it will directly"
+    },
+    {
+      "start": 131.84,
+      "end": 137.44,
+      "text": "update our user and in the back end it will also share the same request for follower 1 and"
+    },
+    {
+      "start": 137.44,
+      "end": 142.96,
+      "text": "follower 2 node to perform the same task and update our leader in the back end. In this case"
+    },
+    {
+      "start": 142.96,
+      "end": 148.96,
+      "text": "even if our f1 fails to update f2 fails to update on anything went wrong with these other nodes the"
+    },
+    {
+      "start": 148.96,
+      "end": 154.4,
+      "text": "leader have already given the confirmation to our user. So the task is done and eventually"
+    },
+    {
+      "start": 154.4,
+      "end": 160.56,
+      "text": "when the nodes are recovered these operations will be performed again on f1 and f2 to keep the"
+    },
+    {
+      "start": 160.56,
+      "end": 165.6,
+      "text": "sync alive. After async let's also talk about sync approach where the user updates the profile"
+    },
+    {
+      "start": 165.6,
+      "end": 172.48,
+      "text": "picture the request basically carried by our leader and it sends the update request to our"
+    },
+    {
+      "start": 172.48,
+      "end": 180.08,
+      "text": "follower nodes as well f1 and f2 and the leader in this case will not give any confirmation until"
+    },
+    {
+      "start": 180.08,
+      "end": 188.64,
+      "text": "it get the okay response from both of our followers. So this gives okay and again this gives okay."
+    },
+    {
+      "start": 188.64,
+      "end": 194.96,
+      "text": "Once it get confirmation from both of these follower nodes then only our database is going to"
+    },
+    {
+      "start": 194.96,
+      "end": 200.64,
+      "text": "update our server and eventually our user that the task is done. So this kind of approach is called"
+    },
+    {
+      "start": 200.64,
+      "end": 207.2,
+      "text": "sync approach where the leader will provide the same operations to be performed by f1 and f2."
+    },
+    {
+      "start": 207.2,
+      "end": 213.6,
+      "text": "It will wait for the responses and once the response is taken then only it will update the user."
+    },
+    {
+      "start": 213.6,
+      "end": 219.04,
+      "text": "So this is going to take a lot of time because our databases can be placed into multiple places"
+    },
+    {
+      "start": 219.04,
+      "end": 223.36,
+      "text": "there can be two follower nodes as we have mentioned here or more. So in that case"
+    },
+    {
+      "start": 223.44,
+      "end": 229.36,
+      "text": "our time will increase and eventually it will update the user after getting the confirmation from"
+    },
+    {
+      "start": 229.36,
+      "end": 234.96,
+      "text": "each and every follower. Now let's talk about advantages and disadvantages of both of these"
+    },
+    {
+      "start": 234.96,
+      "end": 240.24,
+      "text": "approaches. If we talk about synchronized approach sync approach the advantage is all of"
+    },
+    {
+      "start": 240.24,
+      "end": 246.16,
+      "text": "the followers will always have the updated values. The other advantage of sync can be even if our"
+    },
+    {
+      "start": 246.16,
+      "end": 251.76,
+      "text": "leader fails. It will be easier to select another leader because every node we know"
+    },
+    {
+      "start": 251.76,
+      "end": 257.84,
+      "text": "have the current updated data. So it will be easy to migrate our leader to any of the follower nodes"
+    },
+    {
+      "start": 257.84,
+      "end": 264.72,
+      "text": "maybe follower 1 maybe follower 2. The disadvantages will be it is going to take a longer time and"
+    },
+    {
+      "start": 264.72,
+      "end": 270.8,
+      "text": "also after getting any request our leader is waiting for the responses from other follower nodes."
+    },
+    {
+      "start": 271.36,
+      "end": 276.48,
+      "text": "It is going to block that particular resource and other operations on that particular resource"
+    },
+    {
+      "start": 276.64,
+      "end": 282.64,
+      "text": "also be blocked because of our asset principles right and because of these two disadvantages"
+    },
+    {
+      "start": 282.64,
+      "end": 288.48,
+      "text": "we can say that the sync operation here while replication is an impractical approach."
+    },
+    {
+      "start": 288.48,
+      "end": 293.6,
+      "text": "Any leader can't wait for all the followers to update them first and then they will update the"
+    },
+    {
+      "start": 293.6,
+      "end": 300.08,
+      "text": "user. So we always prefer async approach here. In async approach as we can see clearly"
+    },
+    {
+      "start": 300.08,
+      "end": 305.76,
+      "text": "no resources are blocked right and the responses will also be faster and if we talk about"
+    },
+    {
+      "start": 305.76,
+      "end": 313.52,
+      "text": "disadvantages we are basically trading off our consistency that means our data will be mismatched."
+    },
+    {
+      "start": 313.52,
+      "end": 320.32,
+      "text": "Suppose if a user is updating any data to leader node and leader provides the response to user our"
+    },
+    {
+      "start": 320.32,
+      "end": 326.96,
+      "text": "user will assume that the task is done. So even if they read from any other follower nodes the data"
+    },
+    {
+      "start": 326.96,
+      "end": 332.16,
+      "text": "should be reflected and in the async approach it is very possible that if user is trying to access"
+    },
+    {
+      "start": 332.16,
+      "end": 338.88,
+      "text": "the data and it get connected to any follower nodes it will see the stale data which is eventually going"
+    },
+    {
+      "start": 338.88,
+      "end": 343.36,
+      "text": "to update by our leader but currently they are seeing the stale data. So this is the issue"
+    },
+    {
+      "start": 343.36,
+      "end": 349.28,
+      "text": "in our async approach. Now before moving to the other algorithms let's first talk about how can we"
+    },
+    {
+      "start": 349.28,
+      "end": 356.08,
+      "text": "add a new follower. So let's say we already have a system where we have a leader and we have maybe"
+    },
+    {
+      "start": 356.08,
+      "end": 363.28,
+      "text": "follower 1 and follower 2 already in our system. Now we need to add our follower 3. How can we add it?"
+    },
+    {
+      "start": 363.28,
+      "end": 370.24,
+      "text": "Now in order to add a new node into our system we need to perform some operations. Our follower 3"
+    },
+    {
+      "start": 370.24,
+      "end": 377.04,
+      "text": "will also need to have all the data which our leader have. So for that what we do we create"
+    },
+    {
+      "start": 377.04,
+      "end": 383.68,
+      "text": "snapshot of the data from leader or maybe we can create it from follower as well but we need to"
+    },
+    {
+      "start": 383.68,
+      "end": 390.0,
+      "text": "make sure that if we are picking follower 2 in order to do the replication we will again need to use"
+    },
+    {
+      "start": 390.0,
+      "end": 397.2,
+      "text": "f2 only to update the data. Let's say the current time is 12.55 pm and we are taking the snapshot"
+    },
+    {
+      "start": 397.2,
+      "end": 406.8,
+      "text": "of f1 or f2 at this point. So that means whatever the state of our f2 is at this 12.55 pm we are"
+    },
+    {
+      "start": 406.8,
+      "end": 413.52,
+      "text": "only capturing the current state of that particular database and we are that dumping it into our"
+    },
+    {
+      "start": 413.52,
+      "end": 421.12,
+      "text": "new node which is f3. Now this process is going to take time for sure. So this is our snapshot 1"
+    },
+    {
+      "start": 421.12,
+      "end": 429.52,
+      "text": "which is at 255. So this will contain the entire state of our f2 node. Now what will happen again"
+    },
+    {
+      "start": 429.52,
+      "end": 436.48,
+      "text": "is suppose the replication process took 2 hours or 3 hours maybe because the data is huge and"
+    },
+    {
+      "start": 436.48,
+      "end": 443.76,
+      "text": "everything. Now we need to know what changes did the f2 went through in this 2 and 3 hours. So in"
+    },
+    {
+      "start": 443.76,
+      "end": 448.48,
+      "text": "that case what we will do we will again take the snapshot but this time we don't have to capture"
+    },
+    {
+      "start": 448.48,
+      "end": 454.32,
+      "text": "the entire state. We only need to capture the difference between the snapshot and the current"
+    },
+    {
+      "start": 454.32,
+      "end": 461.6,
+      "text": "time. So we will create another snapshot which will include the changes from 12.55 to current"
+    },
+    {
+      "start": 461.6,
+      "end": 467.28,
+      "text": "time and finally we are going to dump this data also in f3. Once we get to know that the f3 is"
+    },
+    {
+      "start": 467.28,
+      "end": 474.16,
+      "text": "completely in sync with f2 and f2 is already in sync with leader we will make the connections of"
+    },
+    {
+      "start": 474.16,
+      "end": 480.08,
+      "text": "leader to our f3 also and with this we will have a new follower node into our system"
+    },
+    {
+      "start": 480.08,
+      "end": 485.36,
+      "text": "with all the updated data. After this what happens if the leader only fails let's say"
+    },
+    {
+      "start": 485.36,
+      "end": 493.52,
+      "text": "we are having this topology again leader f1 and f2 again we have some databases linking"
+    },
+    {
+      "start": 493.52,
+      "end": 499.92,
+      "text": "the replication process is working fine then suddenly our leader fails. In this case we need"
+    },
+    {
+      "start": 499.92,
+      "end": 506.32,
+      "text": "to elect a new leader. Now how will we elect? Basically we will take care of two factors."
+    },
+    {
+      "start": 506.32,
+      "end": 512.72,
+      "text": "The first factor is which of these f1 and f2 have the latest information. So we can take"
+    },
+    {
+      "start": 512.72,
+      "end": 518.4,
+      "text": "care of that by seeing the timestamp of the latest update. So whichever we will see we will pick from"
+    },
+    {
+      "start": 518.4,
+      "end": 526.4,
+      "text": "f1 and f2 and we will see which one is updated recently and the second step is we need to update"
+    },
+    {
+      "start": 526.4,
+      "end": 533.92,
+      "text": "f1 to become a leader and our f2 to see f1 as a leader now. So this is the process of"
+    },
+    {
+      "start": 533.92,
+      "end": 538.8,
+      "text": "electing a new leader when the leader goes down. With this you may have also heard these terms"
+    },
+    {
+      "start": 538.88,
+      "end": 545.84,
+      "text": "like fs image or maybe edit logs. These things are highly used in the replication process."
+    },
+    {
+      "start": 545.84,
+      "end": 552.32,
+      "text": "fs image basically contains the full metadata snapshot and edit logs is used to update the"
+    },
+    {
+      "start": 552.32,
+      "end": 558.72,
+      "text": "current changes. So these both are also used while doing the replication and while choosing the new"
+    },
+    {
+      "start": 558.72,
+      "end": 564.48,
+      "text": "leader or adding a new follower these two things are also helpful. Now that we understand how to"
+    },
+    {
+      "start": 564.48,
+      "end": 569.76,
+      "text": "add new leader, how to add new follower, how to take care of things. Let's move to our second"
+    },
+    {
+      "start": 569.76,
+      "end": 575.6,
+      "text": "algorithm which is multi-leader algorithm. So as the name suggests it is having multiple leaders"
+    },
+    {
+      "start": 575.6,
+      "end": 582.16,
+      "text": "instead of one. So that means there is a possibility that every data center be it ds1 and ds2 will"
+    },
+    {
+      "start": 582.16,
+      "end": 589.52,
+      "text": "have their bunch of leaders and followers. So maybe for ds1 we have this leader and we have"
+    },
+    {
+      "start": 589.52,
+      "end": 597.36,
+      "text": "follower like f1 here. Also here we have another leader and follower. So for ds2 the leader is"
+    },
+    {
+      "start": 598.0,
+      "end": 604.64,
+      "text": "l2 and for ds1 the leader is l. Now what is going to happen? Let's say the user is maintaining"
+    },
+    {
+      "start": 604.64,
+      "end": 611.68,
+      "text": "their records through ds1. So every record which ds1 handles will eventually first go to their leader"
+    },
+    {
+      "start": 611.68,
+      "end": 617.36,
+      "text": "and then the leader will update their nodes. With this now leader also needs to update"
+    },
+    {
+      "start": 617.36,
+      "end": 623.12,
+      "text": "the other leader into other data centers and then this leader is going to update these nodes."
+    },
+    {
+      "start": 623.12,
+      "end": 629.2,
+      "text": "This is how the process flows and similarly if any request is being made to this data center too,"
+    },
+    {
+      "start": 629.2,
+      "end": 635.68,
+      "text": "our leader too is going to update their followers and also will send some query to other leader"
+    },
+    {
+      "start": 635.68,
+      "end": 641.76,
+      "text": "to update the leader as well as their followers. So this is how a multi-leader replication works"
+    },
+    {
+      "start": 641.76,
+      "end": 647.28,
+      "text": "where the leader will not communicate to each and every nodes but it will communicate to leader"
+    },
+    {
+      "start": 647.28,
+      "end": 653.04,
+      "text": "nodes and maybe their follower nodes. So this is going to increase our performance."
+    },
+    {
+      "start": 653.76,
+      "end": 659.52,
+      "text": "Also we have multiple leaders that means even if a leader node breaks we can use the other"
+    },
+    {
+      "start": 659.52,
+      "end": 665.2,
+      "text": "leaders to update the other nodes. So we have more tolerance to threats. Now since we have two"
+    },
+    {
+      "start": 665.2,
+      "end": 670.8,
+      "text": "leaders we can also perform collaborative operations like they can be working on the same"
+    },
+    {
+      "start": 670.8,
+      "end": 676.48,
+      "text": "file. Now we can work on the same Google file, same Google sheet, those kind of operation also we can"
+    },
+    {
+      "start": 676.48,
+      "end": 681.84,
+      "text": "perform because one request will not block that resource and the two requests can eventually"
+    },
+    {
+      "start": 681.84,
+      "end": 686.56,
+      "text": "work simultaneously. Now when we are saying that both of these resources are going to"
+    },
+    {
+      "start": 686.56,
+      "end": 691.92,
+      "text": "perform actions on a similar table or single data that is going to increase our chances of"
+    },
+    {
+      "start": 691.92,
+      "end": 697.12,
+      "text": "conflicts. Let me explain it through another diagram. Let's say this is user 1, this is"
+    },
+    {
+      "start": 697.2,
+      "end": 702.64,
+      "text": "leader 1, here we have leader 2 and then we have another user. Let me create the timelines again."
+    },
+    {
+      "start": 702.64,
+      "end": 710.0,
+      "text": "Let's say user 1 and user 2 both working on the same file which is named as A. Now user 1"
+    },
+    {
+      "start": 710.0,
+      "end": 717.68,
+      "text": "wants to rename that file to B and user 2 want to rename that file to maybe C. Now these both"
+    },
+    {
+      "start": 717.68,
+      "end": 723.52,
+      "text": "will eventually hit their request to their particular leaders and based on the async"
+    },
+    {
+      "start": 723.52,
+      "end": 730.32,
+      "text": "approaches we have seen our leaders can eventually give the okay response to our users that okay it"
+    },
+    {
+      "start": 730.32,
+      "end": 737.04,
+      "text": "is renamed and here also it can give the response that okay it is renamed. So these two users will"
+    },
+    {
+      "start": 737.04,
+      "end": 742.4,
+      "text": "see two different data. This is not possible and also our leader is going to communicate with"
+    },
+    {
+      "start": 742.4,
+      "end": 748.64,
+      "text": "each other. So this will send the request to update the data with C and also this"
+    },
+    {
+      "start": 748.64,
+      "end": 754.8,
+      "text": "leader will also send the same request to update it to B. Now this is the conflict and how do we"
+    },
+    {
+      "start": 754.8,
+      "end": 760.48,
+      "text": "resolve it? Basically there are three ways of resolving it. The first way of resolving is the"
+    },
+    {
+      "start": 760.48,
+      "end": 766.4,
+      "text": "last write when. So that is this write is performed let's say at this point and this"
+    },
+    {
+      "start": 766.4,
+      "end": 773.52,
+      "text": "write is performed at this point. So as this operation is performed later so that means"
+    },
+    {
+      "start": 773.52,
+      "end": 781.04,
+      "text": "our L2 needs to update our file to C. So eventually the file name will be C. This is our first approach."
+    },
+    {
+      "start": 781.04,
+      "end": 786.48,
+      "text": "The second approach here is while working with different leaders we assign some IDs to each and"
+    },
+    {
+      "start": 786.48,
+      "end": 795.36,
+      "text": "every leader. Suppose leader 1 have ID 10 and leader 2 have ID 11. Now based on the ID we can decide"
+    },
+    {
+      "start": 795.36,
+      "end": 801.44,
+      "text": "which leader is more powerful and which leader we have to follow. Ultimately if leader 2 is"
+    },
+    {
+      "start": 801.44,
+      "end": 806.88,
+      "text": "of higher ID that means we have to follow leader 2 and now it doesn't matter if the last write was"
+    },
+    {
+      "start": 806.88,
+      "end": 814.16,
+      "text": "performed by L1 or L2 it is going to update it with the value of L2 only. So here instead of the"
+    },
+    {
+      "start": 814.16,
+      "end": 820.96,
+      "text": "last write we are going to focus on the ID. So we can say replica with higher ID wins."
+    },
+    {
+      "start": 821.68,
+      "end": 827.12,
+      "text": "Replica is nothing but a replication like every node which have the replica of content can be"
+    },
+    {
+      "start": 827.12,
+      "end": 832.96,
+      "text": "called replica. So we can write leader also here. Okay no issues. The third approach basically is the"
+    },
+    {
+      "start": 832.96,
+      "end": 839.04,
+      "text": "approach which we also see sometimes on Git when we try to solve merge requests. So the same approach"
+    },
+    {
+      "start": 839.04,
+      "end": 843.6,
+      "text": "is used by the replication processes as well. So whenever there are conflicting situations"
+    },
+    {
+      "start": 843.6,
+      "end": 849.44,
+      "text": "our leaders or any other nodes are not going to solve it. In this case we will prompt our user"
+    },
+    {
+      "start": 850.08,
+      "end": 855.52,
+      "text": "directly that the file name is being changed to C and the last change which you have made"
+    },
+    {
+      "start": 855.52,
+      "end": 861.52,
+      "text": "was B. So do you want to keep the current changes or do you want to update it to C? It is up to"
+    },
+    {
+      "start": 861.52,
+      "end": 868.24,
+      "text": "user. So in this case we need to add the application logic to basically pass our conflict to the users"
+    },
+    {
+      "start": 868.24,
+      "end": 876.32,
+      "text": "and eventually user will update it. After this the third algorithm is leader less replication."
+    },
+    {
+      "start": 876.32,
+      "end": 882.32,
+      "text": "So in this replication we don't assign a specific leader to any data center or to any other node."
+    },
+    {
+      "start": 882.32,
+      "end": 888.56,
+      "text": "We don't have any kind of leader in this leader less replication as the name suggests correctly."
+    },
+    {
+      "start": 888.56,
+      "end": 895.28,
+      "text": "So here what do we do? Here let's say we have any client here. So he is our user and now we have"
+    },
+    {
+      "start": 895.28,
+      "end": 901.68,
+      "text": "some databases. Let's say this is our node 1, this is our node 2, this is our node 3. So these are"
+    },
+    {
+      "start": 901.68,
+      "end": 908.72,
+      "text": "the three databases onto which our data needs to be replicated. So this time whenever our user"
+    },
+    {
+      "start": 908.72,
+      "end": 914.96,
+      "text": "request for any update let's say again this user is updating the profile picture but this time the"
+    },
+    {
+      "start": 914.96,
+      "end": 921.92,
+      "text": "request basically goes to all of the nodes and eventually all will update the data and provides"
+    },
+    {
+      "start": 921.92,
+      "end": 928.32,
+      "text": "a okay response to the user. Here the thing is in other applications where we had a leader"
+    },
+    {
+      "start": 928.32,
+      "end": 933.28,
+      "text": "we can basically rely on that leader replica and based on the response which we get from leader"
+    },
+    {
+      "start": 933.28,
+      "end": 937.28,
+      "text": "we can eventually decide that whether the operation is performed correctly or not."
+    },
+    {
+      "start": 937.36,
+      "end": 944.08,
+      "text": "But here we don't have any leader. So what can we do? Do we wait for all the replicas to answer us and"
+    },
+    {
+      "start": 944.08,
+      "end": 949.28,
+      "text": "at this point we update our user or there is some other method. Let's talk about that in a bit but"
+    },
+    {
+      "start": 949.28,
+      "end": 956.0,
+      "text": "before that let's jot down some points. So the first point here is we don't have any leader"
+    },
+    {
+      "start": 956.0,
+      "end": 962.56,
+      "text": "here. So here we are bound to send our queries to more than one replicas, right? More than one"
+    },
+    {
+      "start": 962.56,
+      "end": 970.4,
+      "text": "nodes. So every query when I say every query I mean both read as well as write queries. We'll go to"
+    },
+    {
+      "start": 970.4,
+      "end": 977.52,
+      "text": "multiple nodes and then collaboratively we will get the response. When I say read also that means"
+    },
+    {
+      "start": 977.52,
+      "end": 982.32,
+      "text": "let's say in this database only if there is some other user who is also trying to access some"
+    },
+    {
+      "start": 982.32,
+      "end": 989.2,
+      "text": "values and while accessing some values the user can use this replica at this point or this replica"
+    },
+    {
+      "start": 989.2,
+      "end": 996.16,
+      "text": "at this point or this replica at this point. In all of these three scenarios the user is going to get"
+    },
+    {
+      "start": 996.16,
+      "end": 1002.08,
+      "text": "different values. So here the user will get updated profile and from here they will get the stale data."
+    },
+    {
+      "start": 1002.08,
+      "end": 1007.36,
+      "text": "So based on multiple entries we have to decide whether to give this user updated data or the"
+    },
+    {
+      "start": 1007.36,
+      "end": 1012.0,
+      "text": "stale data. So this is our struggle with this kind of replication but apart from the struggles"
+    },
+    {
+      "start": 1012.0,
+      "end": 1017.76,
+      "text": "which we see here most of the applications in databases use this setup. It is used by various"
+    },
+    {
+      "start": 1017.76,
+      "end": 1024.24,
+      "text": "applications like Amazon Dynamo, React, Cassandra, VM all of these use leaderless application. So now"
+    },
+    {
+      "start": 1024.24,
+      "end": 1029.68,
+      "text": "the only issue is should we wait for each and every node to give us confirmation so that we can"
+    },
+    {
+      "start": 1029.68,
+      "end": 1035.52,
+      "text": "proceed to tell any user any response or is there any other way? So as you may have guessed"
+    },
+    {
+      "start": 1035.52,
+      "end": 1041.52,
+      "text": "definitely we can't wait for this long. There is a way. That way is basically term as quorum."
+    },
+    {
+      "start": 1041.52,
+      "end": 1047.12,
+      "text": "So in quorum what do we do? Suppose we have total number of nodes as three. We denote them by"
+    },
+    {
+      "start": 1047.12,
+      "end": 1055.84,
+      "text": "n and for reading we have to use more than half of the total nodes. So it should be more than n by 2."
+    },
+    {
+      "start": 1055.84,
+      "end": 1061.76,
+      "text": "Again for writing we should get the confirmation from more than the half nodes. This way we maintain"
+    },
+    {
+      "start": 1061.76,
+      "end": 1068.08,
+      "text": "the quorum and we will get the responses which we want for. So in the same example if I redraw it"
+    },
+    {
+      "start": 1068.08,
+      "end": 1073.92,
+      "text": "suppose the user is again going to update any information so updating profile picture again"
+    },
+    {
+      "start": 1073.92,
+      "end": 1080.24,
+      "text": "maybe and the request went like this for first node for second node maybe the network is faster here"
+    },
+    {
+      "start": 1080.24,
+      "end": 1086.8,
+      "text": "and for the third node. Now this is the time each node took in order to perform the operation."
+    },
+    {
+      "start": 1086.8,
+      "end": 1092.72,
+      "text": "So here we don't have to wait for this response because we already got the responses from more"
+    },
+    {
+      "start": 1092.72,
+      "end": 1098.8,
+      "text": "than the half of the nodes. So we can easily say that profile picture is updated. So here we"
+    },
+    {
+      "start": 1098.8,
+      "end": 1105.04,
+      "text": "can confirm that the operation of updating profile picture is done again if a new user appears here"
+    },
+    {
+      "start": 1105.04,
+      "end": 1111.92,
+      "text": "and the user is trying to access the value. So it can basically sends a read operation from these"
+    },
+    {
+      "start": 1111.92,
+      "end": 1117.84,
+      "text": "all nodes maybe at this point maybe at this point. Suppose this point gives a result here then this"
+    },
+    {
+      "start": 1117.84,
+      "end": 1123.2,
+      "text": "point also gives a result here. So in these two responses the user is getting different values"
+    },
+    {
+      "start": 1123.2,
+      "end": 1127.6,
+      "text": "because this is giving them stale data and this is giving them updated data because the"
+    },
+    {
+      "start": 1127.6,
+      "end": 1133.12,
+      "text": "updation is already done here. So in this case there are various other mechanisms also you can go"
+    },
+    {
+      "start": 1133.12,
+      "end": 1138.24,
+      "text": "for timestamp or they can go for any other mechanisms but let's say they don't go for any"
+    },
+    {
+      "start": 1138.24,
+      "end": 1143.6,
+      "text": "other mechanism there is one more mechanism here where that is if the requests are equal"
+    },
+    {
+      "start": 1143.6,
+      "end": 1148.8,
+      "text": "and we are still getting the different data we will consider the third request and response"
+    },
+    {
+      "start": 1148.8,
+      "end": 1155.12,
+      "text": "and then again calculate the results. So here we are getting updated value from two of the nodes"
+    },
+    {
+      "start": 1155.12,
+      "end": 1160.8,
+      "text": "and we are getting stale value from one of them. So we will move ahead with the updated value and this"
+    },
+    {
+      "start": 1160.8,
+      "end": 1167.68,
+      "text": "user will get the updated profile picture. So there can be various ways of solving these conflicts"
+    },
+    {
+      "start": 1167.68,
+      "end": 1172.96,
+      "text": "but the thing is ultimately the user don't have to wait for each and every response."
+    },
+    {
+      "start": 1172.96,
+      "end": 1177.04,
+      "text": "This is a special case where half of the nodes are saying that things are done and half are"
+    },
+    {
+      "start": 1177.04,
+      "end": 1182.4,
+      "text": "saying things are not done. We don't have three servers also we have more than 10 or 12 servers"
+    },
+    {
+      "start": 1182.4,
+      "end": 1187.92,
+      "text": "in a large system. So this case becomes a rare case. So yeah this is all about the replication which we"
+    },
+    {
+      "start": 1187.92,
+      "end": 1188.4,
+      "text": "need to"
+    }
+  ]
+}

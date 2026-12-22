@@ -1,0 +1,20 @@
+{
+  "id": "DEMO",
+  "slug": "_demo",
+  "title": "Demo (smoke test)",
+  "description": "Minimal module to verify the app shell, video player, quiz, and exam flows.",
+  "order": 0,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "DEMO-L01",
+      "slug": "L01-smoke",
+      "title": "Smoke Test Lesson",
+      "order": 1,
+      "clips": ["03-hello-system-design"],
+      "estimatedMinutes": 5,
+      "lessonPath": "lessons/L01-smoke.md",
+      "quizPath": "quizzes/L01.json"
+    }
+  ]
+}

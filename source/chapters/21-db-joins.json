@@ -1,0 +1,487 @@
+{
+  "slug": "21-db-joins",
+  "title": "DB Joins",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.36,
+      "text": "So these are all the constraints which we have in our databases."
+    },
+    {
+      "start": 3.36,
+      "end": 6.56,
+      "text": "Now comes the next part of our relational databases."
+    },
+    {
+      "start": 6.56,
+      "end": 9.4,
+      "text": "One of the most important part is join."
+    },
+    {
+      "start": 9.4,
+      "end": 12.96,
+      "text": "Join is basically used to associate two tables."
+    },
+    {
+      "start": 12.96,
+      "end": 16.56,
+      "text": "That means to manage relationships between multiple tables."
+    },
+    {
+      "start": 16.56,
+      "end": 17.84,
+      "text": "And why do we do that?"
+    },
+    {
+      "start": 17.84,
+      "end": 21.12,
+      "text": "To basically maintain relationships between different entities."
+    },
+    {
+      "start": 21.12,
+      "end": 24.08,
+      "text": "So let's see how many joins options do we have."
+    },
+    {
+      "start": 24.08,
+      "end": 29.2,
+      "text": "The first and the most common join option is one to many."
+    },
+    {
+      "start": 29.28,
+      "end": 31.36,
+      "text": "So we have a users table."
+    },
+    {
+      "start": 31.36,
+      "end": 35.04,
+      "text": "We have ID here and we have F name only."
+    },
+    {
+      "start": 35.04,
+      "end": 38.0,
+      "text": "Again I'm going to use the same entry 1 and 2."
+    },
+    {
+      "start": 38.0,
+      "end": 40.24,
+      "text": "And here I can write any name."
+    },
+    {
+      "start": 40.24,
+      "end": 42.32,
+      "text": "So here are the two names Akshay and Gaurav."
+    },
+    {
+      "start": 42.32,
+      "end": 45.04,
+      "text": "Two entries basically for this users table."
+    },
+    {
+      "start": 45.04,
+      "end": 47.2,
+      "text": "And again we are creating a blog site."
+    },
+    {
+      "start": 47.2,
+      "end": 51.28,
+      "text": "So that means both Akshay can write multiple blogs."
+    },
+    {
+      "start": 51.28,
+      "end": 54.08,
+      "text": "And Gaurav can also write multiple blogs."
+    },
+    {
+      "start": 54.08,
+      "end": 57.84,
+      "text": "So we will create another table to maintain our blogs."
+    },
+    {
+      "start": 57.92,
+      "end": 62.16,
+      "text": "Which will have ID, the content and the author ID."
+    },
+    {
+      "start": 62.16,
+      "end": 67.76,
+      "text": "So maybe the first blog which is on HTML again is written by Akshay."
+    },
+    {
+      "start": 67.76,
+      "end": 71.68,
+      "text": "The second blog is on AI which is written by Gaurav."
+    },
+    {
+      "start": 71.68,
+      "end": 77.12,
+      "text": "And then there is third blog which is on system design which is created by Akshay."
+    },
+    {
+      "start": 77.12,
+      "end": 80.0,
+      "text": "So here we have one to many relationships."
+    },
+    {
+      "start": 80.72,
+      "end": 85.68,
+      "text": "Because for a single record here we have multiple options or multiple rows"
+    },
+    {
+      "start": 85.68,
+      "end": 87.68,
+      "text": "associated with that particular row."
+    },
+    {
+      "start": 87.68,
+      "end": 89.68,
+      "text": "So this is one to many relationship."
+    },
+    {
+      "start": 89.68,
+      "end": 94.24,
+      "text": "With this if we reverse this we can also have many to one relationship."
+    },
+    {
+      "start": 94.24,
+      "end": 99.12,
+      "text": "So what we will do here we were talking about users to blogs relationship."
+    },
+    {
+      "start": 99.12,
+      "end": 103.76,
+      "text": "And here we are talking about blogs relationship with users."
+    },
+    {
+      "start": 103.76,
+      "end": 108.88,
+      "text": "So here we can safely say that multiple blogs are associated with the same user."
+    },
+    {
+      "start": 108.88,
+      "end": 114.16,
+      "text": "So here we can have multiple blogs associated with the single user."
+    },
+    {
+      "start": 114.16,
+      "end": 116.16,
+      "text": "So this is many to one relationship."
+    },
+    {
+      "start": 116.16,
+      "end": 121.28,
+      "text": "Now let's move forward for our third relationship which is many to many."
+    },
+    {
+      "start": 121.28,
+      "end": 124.88,
+      "text": "So in order to understand many to many let's again go to our LMS."
+    },
+    {
+      "start": 124.88,
+      "end": 129.28,
+      "text": "So in LMS we can have students and we have courses here."
+    },
+    {
+      "start": 129.28,
+      "end": 134.96,
+      "text": "Right students also we have ID maybe and only F name is here right now."
+    },
+    {
+      "start": 135.68,
+      "end": 141.2,
+      "text": "And in course we have ID and then we can have the course name here."
+    },
+    {
+      "start": 141.2,
+      "end": 143.28,
+      "text": "Now let's fill in some entries here."
+    },
+    {
+      "start": 143.28,
+      "end": 149.44,
+      "text": "So here we have students as Akshay and Gaurav and our courses are master Java master AI."
+    },
+    {
+      "start": 149.44,
+      "end": 153.76,
+      "text": "Now Akshay as a student can enroll into multiple courses."
+    },
+    {
+      "start": 153.76,
+      "end": 159.92,
+      "text": "So we can sense that from students we can have multiple relationship for courses."
+    },
+    {
+      "start": 160.56,
+      "end": 167.52,
+      "text": "And also one course can have multiple students and it is also possible that in master Java"
+    },
+    {
+      "start": 167.52,
+      "end": 169.6,
+      "text": "we have both Akshay and Gaurav."
+    },
+    {
+      "start": 169.6,
+      "end": 174.4,
+      "text": "So that means our students can enroll into same course."
+    },
+    {
+      "start": 174.96,
+      "end": 180.0,
+      "text": "So whenever we see a situation like this where we can have many students or many"
+    },
+    {
+      "start": 180.0,
+      "end": 184.8,
+      "text": "records from single table associated with the single record of another table"
+    },
+    {
+      "start": 184.8,
+      "end": 189.44,
+      "text": "and vice versa is also true we are going to get a main to many relationship."
+    },
+    {
+      "start": 189.44,
+      "end": 195.28,
+      "text": "So in order to maintain multiple relationships we have to have a junction table in between."
+    },
+    {
+      "start": 195.28,
+      "end": 203.92,
+      "text": "So this is our students courses table and here we will have a unique ID of this particular record."
+    },
+    {
+      "start": 203.92,
+      "end": 209.36,
+      "text": "Maybe this is required maybe this is not based on your queries and use cases."
+    },
+    {
+      "start": 209.36,
+      "end": 214.08,
+      "text": "Here we will have students ID and here we will have course ID."
+    },
+    {
+      "start": 214.08,
+      "end": 220.0,
+      "text": "And now while entering the data we can simply say the record one we have Akshay enrolled in"
+    },
+    {
+      "start": 220.0,
+      "end": 226.64,
+      "text": "master Java. Now record number two we have Akshay again enrolled in master AI."
+    },
+    {
+      "start": 226.64,
+      "end": 231.92,
+      "text": "Then for the third record we have Gaurav enrolled in master Java and the fourth record"
+    },
+    {
+      "start": 231.92,
+      "end": 237.44,
+      "text": "Gaurav enrolled in master AI as well. So with this junction table we are going to figure out"
+    },
+    {
+      "start": 237.44,
+      "end": 244.08,
+      "text": "how many students are enrolled in how many courses and how many courses have how many"
+    },
+    {
+      "start": 244.08,
+      "end": 248.32,
+      "text": "students. I hope this makes sense this is a little confusing if you are starting"
+    },
+    {
+      "start": 248.32,
+      "end": 253.2,
+      "text": "but this is how we maintain many to many relationships. With this we can have one more"
+    },
+    {
+      "start": 253.2,
+      "end": 260.56,
+      "text": "relationship which is one to one. Suppose we are building a platform like YouTube or"
+    },
+    {
+      "start": 260.56,
+      "end": 266.24,
+      "text": "blog site which also have podcast which also have maybe video section."
+    },
+    {
+      "start": 266.24,
+      "end": 272.8,
+      "text": "So we have three kind of content right the first content is text for blogs the second"
+    },
+    {
+      "start": 272.8,
+      "end": 279.2,
+      "text": "content is audio and the third kind of content can be video. Now the processing of all these"
+    },
+    {
+      "start": 279.2,
+      "end": 286.0,
+      "text": "contents are different. We can handle this multiple options by two ways either create a common table"
+    },
+    {
+      "start": 286.8,
+      "end": 293.92,
+      "text": "named as contents. So in content now we have three types for video we are going to store MP4"
+    },
+    {
+      "start": 293.92,
+      "end": 299.28,
+      "text": "for audio we are going to store MP3 maybe and for text we are going to use the text which"
+    },
+    {
+      "start": 299.28,
+      "end": 304.64,
+      "text": "is there in database we can use where cared long text or text maybe tech. Now there are three kind"
+    },
+    {
+      "start": 304.64,
+      "end": 311.92,
+      "text": "of content we can basically divide them by using a field which is type. So in type we will have"
+    },
+    {
+      "start": 311.92,
+      "end": 319.44,
+      "text": "options like text, audio or video. So here the first record can be on again HTML which is"
+    },
+    {
+      "start": 319.44,
+      "end": 325.36,
+      "text": "a blog type text type. So we will type one here or text directly here for the next content it"
+    },
+    {
+      "start": 325.36,
+      "end": 331.36,
+      "text": "can be anything let's say the content is on improve focus and in order to make that content"
+    },
+    {
+      "start": 331.36,
+      "end": 337.92,
+      "text": "we don't have a video. So we have something like audio here and for the third thing we have any video"
+    },
+    {
+      "start": 337.92,
+      "end": 345.44,
+      "text": "let's say system design and for this video we have the type as video. Now if you have worked"
+    },
+    {
+      "start": 345.44,
+      "end": 350.4,
+      "text": "into systems with these type of content the processing of each type is very different and"
+    },
+    {
+      "start": 350.4,
+      "end": 357.28,
+      "text": "if we curate all these data into a single table it is going to be a really heavy one. Now what are the"
+    },
+    {
+      "start": 357.28,
+      "end": 363.36,
+      "text": "drawbacks of having a heavy table that is whenever we are trying to filter we have to basically filter"
+    },
+    {
+      "start": 363.36,
+      "end": 369.36,
+      "text": "through each and every content type and each and every record as well. So instead of having all"
+    },
+    {
+      "start": 369.36,
+      "end": 374.96,
+      "text": "these kind of data into single table what we can do is we can segregate the data already into"
+    },
+    {
+      "start": 375.04,
+      "end": 382.32,
+      "text": "multiple tables and have those IDs as a foreign care. So the other approach is we will create a"
+    },
+    {
+      "start": 382.32,
+      "end": 391.28,
+      "text": "simple content stable where we will have ID here again and maybe the content name and then we will"
+    },
+    {
+      "start": 391.28,
+      "end": 396.88,
+      "text": "not have the entire video or audio what we will have we will have the ID of that particular"
+    },
+    {
+      "start": 396.88,
+      "end": 403.28,
+      "text": "content. So that means we are going to create multiple tables one for videos and one for"
+    },
+    {
+      "start": 403.28,
+      "end": 411.68,
+      "text": "audios and one for maybe blogs. They all will have a common ID with common ID I mean their primary key"
+    },
+    {
+      "start": 411.68,
+      "end": 418.72,
+      "text": "and we will use the ID from videos from audios and from blogs into this particular table. So we"
+    },
+    {
+      "start": 418.72,
+      "end": 425.2,
+      "text": "will not have all the data here. Here we will only have content ID maybe and with this we can"
+    },
+    {
+      "start": 425.2,
+      "end": 431.28,
+      "text": "also have content type. So this type will determine where we need to follow. So this content table"
+    },
+    {
+      "start": 431.28,
+      "end": 436.56,
+      "text": "will only contain all the fields which user can search. They can search for name, they can search"
+    },
+    {
+      "start": 436.56,
+      "end": 442.8,
+      "text": "for type, they can search for maybe some keywords, some slugs. So all these details will be there"
+    },
+    {
+      "start": 442.8,
+      "end": 448.24,
+      "text": "in our content field and the actual data, the actual content will not be in the contents field but"
+    },
+    {
+      "start": 448.8,
+      "end": 455.12,
+      "text": "in their respective tables. So all the blogs will contain all the blogs, all the audios will"
+    },
+    {
+      "start": 455.12,
+      "end": 460.64,
+      "text": "contain all the audio files, all the videos will contain all the video files. So now if we"
+    },
+    {
+      "start": 460.64,
+      "end": 469.04,
+      "text": "have one and type as video, we know that one is going to fetch some data from this video"
+    },
+    {
+      "start": 469.04,
+      "end": 477.52,
+      "text": "table where the ID is equal to one. So this is one to one relationship where we know that we"
+    },
+    {
+      "start": 477.52,
+      "end": 484.0,
+      "text": "are using a different entity to our entity and the relation between us is one to one."
+    },
+    {
+      "start": 484.0,
+      "end": 490.32,
+      "text": "Whenever we write one here, we are not going to fetch any other data and also we are not"
+    },
+    {
+      "start": 490.32,
+      "end": 496.08,
+      "text": "going to use the one again in this table. So this is one to one relationship. So we have understood that"
+    }
+  ]
+}

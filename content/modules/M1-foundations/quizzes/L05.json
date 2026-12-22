@@ -1,0 +1,611 @@
+{
+  "lessonId": "M1-L05",
+  "title": "Functional & Non-Functional Requirements \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "'User can reset password' is primarily a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Functional requirement"
+        },
+        {
+          "id": "b",
+          "text": "Non-functional requirement"
+        },
+        {
+          "id": "c",
+          "text": "Load balancing algorithm"
+        },
+        {
+          "id": "d",
+          "text": "Cache eviction policy"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 describes behavior.",
+        "b": "NFR is how well, not what.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "p99 latency under 200ms is a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non-functional requirement"
+        },
+        {
+          "id": "b",
+          "text": "Functional requirement"
+        },
+        {
+          "id": "c",
+          "text": "SQL join type"
+        },
+        {
+          "id": "d",
+          "text": "Git branch name"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 quality attribute.",
+        "b": "FR is feature behavior.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Functional requirements should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Testable behaviors the system must support"
+        },
+        {
+          "id": "b",
+          "text": "Only about server color"
+        },
+        {
+          "id": "c",
+          "text": "Secret NFRs"
+        },
+        {
+          "id": "d",
+          "text": "Implementation mandates like 'must use Kafka' unless constraint"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 observable behavior.",
+        "b": "Trivial.",
+        "c": "NFRs should be explicit not secret.",
+        "d": "Tech choice is constraint if stated."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "99.9% monthly availability is an example of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability NFR"
+        },
+        {
+          "id": "b",
+          "text": "Functional feature"
+        },
+        {
+          "id": "c",
+          "text": "UI font"
+        },
+        {
+          "id": "d",
+          "text": "Unit test"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 uptime quality.",
+        "b": "Not a feature bullet.",
+        "c": "Unrelated.",
+        "d": "Tests verify, not define."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's Amazon example, which of these is a functional requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Response time under 200 ms"
+        },
+        {
+          "id": "b",
+          "text": "User can apply coupon codes to get a discount"
+        },
+        {
+          "id": "c",
+          "text": "99.9% availability"
+        },
+        {
+          "id": "d",
+          "text": "Handle 10x traffic on sale days"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Latency target \u2014 non-functional.",
+        "b": "Correct \u2014 a user-facing feature (what the system does).",
+        "c": "Availability target \u2014 non-functional.",
+        "d": "Peak-load capacity \u2014 non-functional."
+      },
+      "tags": [
+        "requirements",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read-heavy 100:1 ratio most directly influences:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caching and read replicas"
+        },
+        {
+          "id": "b",
+          "text": "Only write sharding first"
+        },
+        {
+          "id": "c",
+          "text": "Removing all reads"
+        },
+        {
+          "id": "d",
+          "text": "Disabling monitoring"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 optimize read path.",
+        "b": "Writes matter less first.",
+        "c": "Reads required.",
+        "d": "Monitoring still needed."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Conflicting NFRs (global low latency + strong consistency) typically force:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trade-offs like single leader or careful replication"
+        },
+        {
+          "id": "b",
+          "text": "Free unlimited perfection"
+        },
+        {
+          "id": "c",
+          "text": "No architecture changes"
+        },
+        {
+          "id": "d",
+          "text": "Only UI tweaks"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 CAP/latency trade-offs.",
+        "b": "Impossible.",
+        "c": "Architecture must change.",
+        "d": "Insufficient."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Durability 'no committed write loss' maps to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replication, fsync, backups/restore testing"
+        },
+        {
+          "id": "b",
+          "text": "Faster CSS animations"
+        },
+        {
+          "id": "c",
+          "text": "More emojis"
+        },
+        {
+          "id": "d",
+          "text": "Deleting logs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 data safety mechanisms.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "'The system must handle 10x normal traffic during Diwali or Black Friday sales' is primarily a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Functional requirement about sales"
+        },
+        {
+          "id": "b",
+          "text": "Non-functional scalability / peak-load requirement"
+        },
+        {
+          "id": "c",
+          "text": "Security requirement"
+        },
+        {
+          "id": "d",
+          "text": "Observability requirement"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "It describes how much load the system must handle, not a feature.",
+        "b": "Correct \u2014 it sets a capacity target that shapes scaling design.",
+        "c": "No authentication, authorization, or encryption is involved.",
+        "d": "Monitoring helps you see the spike but isn't the requirement itself."
+      },
+      "tags": [
+        "requirements",
+        "video",
+        "scalability"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Security NFR 'encrypt PII at rest' often implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "KMS-managed keys and access controls"
+        },
+        {
+          "id": "b",
+          "text": "Plaintext passwords in logs"
+        },
+        {
+          "id": "c",
+          "text": "Public S3 ACLs"
+        },
+        {
+          "id": "d",
+          "text": "Shared root passwords"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 encryption + key mgmt.",
+        "b": "Violates security.",
+        "c": "Insecure.",
+        "d": "Bad practice."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Promising five-nines on a single-region MVP without DR is weak because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Math of downtime vs architecture capability"
+        },
+        {
+          "id": "b",
+          "text": "Five nines is too low"
+        },
+        {
+          "id": "c",
+          "text": "NFRs never matter"
+        },
+        {
+          "id": "d",
+          "text": "FRs block HA"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 ~5 min/month downtime budget needs redundancy.",
+        "b": "Five nines is high.",
+        "c": "NFRs matter.",
+        "d": "FRs compatible with HA."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Product omits NFRs; engineering should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Propose measurable NFRs in RFC for agreement"
+        },
+        {
+          "id": "b",
+          "text": "Guess nothing and deploy"
+        },
+        {
+          "id": "c",
+          "text": "Only discuss fonts"
+        },
+        {
+          "id": "d",
+          "text": "Hide trade-offs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 make implicit explicit.",
+        "b": "Guessing without alignment risky.",
+        "c": "Unrelated.",
+        "d": "Transparency needed."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "'Must be GDPR-compliant' primarily affects:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data retention, deletion, residency, audit"
+        },
+        {
+          "id": "b",
+          "text": "Choice of loop unrolling"
+        },
+        {
+          "id": "c",
+          "text": "TCP window size only"
+        },
+        {
+          "id": "d",
+          "text": "IDE theme"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 compliance architecture.",
+        "b": "Micro-optimization.",
+        "c": "Partial at best.",
+        "d": "Irrelevant."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "SRE error budgets connect to NFRs by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Translating availability SLO into allowed unreliability for release pace"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating all incidents"
+        },
+        {
+          "id": "c",
+          "text": "Banning deploys"
+        },
+        {
+          "id": "d",
+          "text": "Removing metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 SLO/error budget framework.",
+        "b": "Incidents still happen.",
+        "c": "Deploys continue with budget.",
+        "d": "Metrics required."
+      },
+      "tags": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "M1-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video says 'reliability means no data loss' and that companies 'can sue' a cloud provider for missing its SLA. Which refinement is most accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both statements are exactly right"
+        },
+        {
+          "id": "b",
+          "text": "'No data loss' is durability (reliability is broader correct operation); SLA breaches usually earn service credits, and an SLO is the internal target behind the SLA"
+        },
+        {
+          "id": "c",
+          "text": "Reliability means low latency; SLAs are internal targets only"
+        },
+        {
+          "id": "d",
+          "text": "SLAs and SLOs are the same thing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Both are loose: durability \u2260 reliability, and cloud SLAs typically pay credits.",
+        "b": "Correct \u2014 keep the terms precise in interviews: SLO = target, SLA = contract, durability = no data loss.",
+        "c": "Latency is performance; SLAs are external contracts.",
+        "d": "An SLO is a target; an SLA is a contract that usually carries consequences."
+      },
+      "tags": [
+        "requirements",
+        "video",
+        "sla"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain functional vs non-functional requirements with one example of each.",
+      "modelAnswer": "Functional: system shortens a URL (behavior). Non-functional: redirects p99 <50ms (quality). Both guide design.",
+      "rubric": [
+        "Defines both categories",
+        "One example each",
+        "Examples differ FR vs NFR"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why state assumptions in an interview (e.g., mobile-first, single region)?",
+      "modelAnswer": "Sets shared scope, avoids debating unstated facts, lets reviewer follow reasoning; assumptions can be challenged.",
+      "rubric": [
+        "Purpose of assumptions",
+        "Interview context",
+        "Allows challenge/alignment"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "For Alien Bank, list three NFRs with numeric or measurable targets.",
+      "modelAnswer": "Examples: transfer durability zero loss; p99 read 200ms; 99.9% availability; audit retention 7 years; fraud path <500ms or async SLA.",
+      "rubric": [
+        "Three NFRs",
+        "Measurable or numeric where possible",
+        "Banking relevance"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Two FRs conflict: unlimited custom aliases vs guaranteed unique short codes. How do you resolve?",
+      "modelAnswer": "Prioritize uniqueness for system codes; custom aliases optional with namespace reservation/conflict checks; scope v1 to auto-generated only; document collision handling.",
+      "rubric": [
+        "Identifies conflict",
+        "Resolution policy",
+        "Scope or UX implication"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "NFRs: 99.99% reads, strong consistency on writes globally. Outline architecture consequences.",
+      "modelAnswer": "Likely multi-region with careful write routing (single leader or consensus), read replicas with consistency model stated; higher latency on writes; conflict handling; DR; avoid naive multi-master for money without rules.",
+      "rubric": [
+        "Mentions multi-region or replication",
+        "Consistency/latency trade-off",
+        "Not hand-wavy buzzwords only"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Write acceptance criteria for an RFC NFR 'support 10x user growth in 12 months without rewrite.'",
+      "modelAnswer": "Define baseline DAU/QPS/storage; load test plan to 10x; scaling plan (stateless tier, DB partition path); cost ceiling; review checkpoint at 3x metrics.",
+      "rubric": [
+        "Baseline metrics",
+        "Load/scale plan",
+        "Checkpoint or cost guardrail"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

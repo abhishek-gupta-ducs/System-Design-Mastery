@@ -1,0 +1,608 @@
+{
+  "lessonId": "M2-L04",
+  "title": "Types of APIs — Quiz",
+  "questions": [
+    {
+      "id": "M2-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "REST APIs most commonly use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP with resource-oriented URLs"
+        },
+        {
+          "id": "b",
+          "text": "Only binary UDP"
+        },
+        {
+          "id": "c",
+          "text": "Email SMTP as transport"
+        },
+        {
+          "id": "d",
+          "text": "Direct shared memory"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — HTTP resources.",
+        "b": "Not typical REST.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "gRPC typically uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protocol Buffers over HTTP/2"
+        },
+        {
+          "id": "b",
+          "text": "HTML forms only"
+        },
+        {
+          "id": "c",
+          "text": "FTP"
+        },
+        {
+          "id": "d",
+          "text": "Fax"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — protobuf + HTTP/2.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "GraphQL clients usually send queries to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Often a single HTTP endpoint"
+        },
+        {
+          "id": "b",
+          "text": "One endpoint per database row always"
+        },
+        {
+          "id": "c",
+          "text": "Only UDP port 53"
+        },
+        {
+          "id": "d",
+          "text": "Only SOAP envelopes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — single endpoint pattern.",
+        "b": "Not required.",
+        "c": "DNS port.",
+        "d": "Different style."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SOAP messages are commonly formatted as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "XML envelopes with WSDL-described contracts"
+        },
+        {
+          "id": "b",
+          "text": "PNG images"
+        },
+        {
+          "id": "c",
+          "text": "Raw binary with no schema"
+        },
+        {
+          "id": "d",
+          "text": "Git patches"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — XML/WSDL world.",
+        "b": "No.",
+        "c": "SOAP is schema-heavy.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which API type does the video recommend for real-time features such as chat and live notifications?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WebSockets"
+        },
+        {
+          "id": "b",
+          "text": "SOAP"
+        },
+        {
+          "id": "c",
+          "text": "Plain REST polling every few seconds"
+        },
+        {
+          "id": "d",
+          "text": "FTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — WebSockets keep a persistent two-way channel, used for chat, notifications and live quizzes.",
+        "b": "SOAP is request/response XML, mostly in legacy enterprise systems.",
+        "c": "Polling works but wastes requests and adds delay; that is the problem WebSockets solve.",
+        "d": "FTP is a file-transfer protocol, not a real-time API."
+      },
+      "tags": [
+        "websockets",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "gRPC shines for internal calls primarily because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Efficient binary payloads and strong interface contracts"
+        },
+        {
+          "id": "b",
+          "text": "It removes need for schemas"
+        },
+        {
+          "id": "c",
+          "text": "It disables streaming"
+        },
+        {
+          "id": "d",
+          "text": "It requires no code generation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — performance + contracts.",
+        "b": "Proto is schema.",
+        "c": "gRPC supports streaming.",
+        "d": "Codegen common."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "GraphQL reduces over-fetching when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients request only the fields needed for a screen"
+        },
+        {
+          "id": "b",
+          "text": "Server returns entire database always"
+        },
+        {
+          "id": "c",
+          "text": "HTTP caching is mandatory"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL is zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — shaped queries.",
+        "b": "Opposite.",
+        "c": "HTTP caching is harder.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A common hybrid architecture is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "gRPC inside the cluster, REST/GraphQL at the edge"
+        },
+        {
+          "id": "b",
+          "text": "SOAP only on mobile"
+        },
+        {
+          "id": "c",
+          "text": "GraphQL only for disk I/O"
+        },
+        {
+          "id": "d",
+          "text": "FTP between microservices"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — edge vs internal.",
+        "b": "Unusual.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "SOAP remains in enterprises often because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Long-lived B2B integrations and rigid contract tooling"
+        },
+        {
+          "id": "b",
+          "text": "It is the fastest protocol on LAN"
+        },
+        {
+          "id": "c",
+          "text": "Browsers prefer XML"
+        },
+        {
+          "id": "d",
+          "text": "It replaces TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — legacy + governance.",
+        "b": "Usually not fastest.",
+        "c": "Browsers prefer JSON.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "What is the key architectural difference between WebSockets and request/response APIs like REST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After the client opens the channel, the backend can also initiate messages, so clients need not poll"
+        },
+        {
+          "id": "b",
+          "text": "WebSockets cannot send data from client to server"
+        },
+        {
+          "id": "c",
+          "text": "WebSockets require XML payloads"
+        },
+        {
+          "id": "d",
+          "text": "REST lets the server push messages without any client request"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — once the channel is established, communication is two-way and either side can send at any time.",
+        "b": "WebSockets are full-duplex; both directions work.",
+        "c": "WebSocket messages can be any format (often JSON).",
+        "d": "In REST the client must always initiate; that is why polling is needed without WebSockets."
+      },
+      "tags": [
+        "websockets",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Choosing GraphQL for a simple CRUD public API with heavy CDN caching likely fails because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP cache semantics are weaker and query cost is unpredictable"
+        },
+        {
+          "id": "b",
+          "text": "GraphQL cannot authorize fields"
+        },
+        {
+          "id": "c",
+          "text": "GraphQL requires SOAP"
+        },
+        {
+          "id": "d",
+          "text": "JSON is disallowed"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — complexity without benefit.",
+        "b": "Auth can be per-field.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Breaking protobuf field changes without discipline cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subtle cross-service incompatibility at deploy time"
+        },
+        {
+          "id": "b",
+          "text": "Automatic DNS failover"
+        },
+        {
+          "id": "c",
+          "text": "Faster pagination always"
+        },
+        {
+          "id": "d",
+          "text": "Removal of need for API gateway"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — proto evolution rules matter.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Anti-corruption layer for legacy SOAP is valuable because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Modern services consume a clean internal contract without XML leakage"
+        },
+        {
+          "id": "b",
+          "text": "It eliminates need for any auth"
+        },
+        {
+          "id": "c",
+          "text": "It removes observability"
+        },
+        {
+          "id": "d",
+          "text": "It merges databases physically"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — strangler/adapter pattern.",
+        "b": "Auth still needed.",
+        "c": "Should add observability.",
+        "d": "No."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Partner needs high-rate streaming; mobile needs aggregated dashboards. Best split?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stream API (gRPC/WebSocket) for feeds; BFF with GraphQL/aggregated REST for mobile"
+        },
+        {
+          "id": "b",
+          "text": "Single SOAP endpoint for both"
+        },
+        {
+          "id": "c",
+          "text": "DNS TTL controls dashboard layout"
+        },
+        {
+          "id": "d",
+          "text": "Expose raw database TCP to mobile"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — match protocol to consumer.",
+        "b": "Poor fit for mobile/streaming.",
+        "c": "Unrelated.",
+        "d": "Anti-pattern."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Why not expose internal gRPC directly to mobile apps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browser/tooling constraints, versioning with app store cycles, and security at edge"
+        },
+        {
+          "id": "b",
+          "text": "gRPC cannot use TLS"
+        },
+        {
+          "id": "c",
+          "text": "Mobile cannot do HTTP/2"
+        },
+        {
+          "id": "d",
+          "text": "Protobuf is text-only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — edge gateway/BFF pattern.",
+        "b": "gRPC supports TLS.",
+        "c": "Mobile stacks support HTTP/2.",
+        "d": "Protobuf is binary."
+      },
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In one sentence each, state what REST and gRPC optimize for.",
+      "modelAnswer": "REST optimizes for resource-oriented HTTP interoperability and broad tooling. gRPC optimizes for efficient typed RPC between services with protobuf contracts.",
+      "rubric": [
+        "REST = HTTP/resources/interop",
+        "gRPC = typed/efficient RPC",
+        "Distinct goals"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "When might GraphQL be a good fit for a product API?",
+      "modelAnswer": "When diverse clients need different field sets for complex UIs and want to avoid many REST round trips, and the team can invest in resolver performance, query limits, and per-field authorization.",
+      "rubric": [
+        "Client-shaped data need",
+        "Mentions server complexity/limits",
+        "Not 'always'"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare REST and GraphQL for a news feed home screen.",
+      "modelAnswer": "GraphQL can fetch user, feed items, and media metadata in one query but risks expensive resolvers without DataLoader/limits. REST with a BFF endpoint can also aggregate in one call with simpler caching at CDN for public reads.",
+      "rubric": [
+        "Mentions round trips/aggregation",
+        "Notes GraphQL server cost or caching",
+        "Trade-off not one winner"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why might a bank keep SOAP for one vendor but REST internally?",
+      "modelAnswer": "Vendor integration is contractually fixed on SOAP/WSDL; rewriting is costly. Internal teams move faster with REST/gRPC behind an adapter that translates SOAP ↔ internal models.",
+      "rubric": [
+        "Legacy/vendor constraint",
+        "Adapter/wrapper idea",
+        "Internal modern API"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design judgment: high-QPS internal telemetry ingestion—REST JSON vs gRPC?",
+      "modelAnswer": "gRPC with streaming and compact protos reduces CPU and bandwidth; strong schemas help evolution. REST JSON is easier to debug but heavier per event at very high QPS unless batching—pick gRPC with backpressure and still expose REST for admin tools if needed.",
+      "rubric": [
+        "Performance/schema argument",
+        "Acknowledges REST debug/batch nuance",
+        "Clear recommendation with caveat"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    },
+    {
+      "id": "M2-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "List two operational differences when adopting gRPC vs public REST.",
+      "modelAnswer": "gRPC needs proto versioning discipline, codegen in CI, and L7 proxies that understand HTTP/2 routing; debugging with curl is harder. REST benefits from ubiquitous HTTP tooling, OpenAPI docs, and standard WAF/CDN patterns.",
+      "rubric": [
+        "Proto/codegen/versioning",
+        "Tooling/debug/WAF angle",
+        "Concrete ops point each"
+      ],
+      "tags": [
+        "api-styles"
+      ]
+    }
+  ]
+}

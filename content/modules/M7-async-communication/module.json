@@ -1,0 +1,40 @@
+{
+  "id": "M7",
+  "slug": "M7-async-communication",
+  "title": "Async Communication",
+  "description": "Message queues for decoupling and buffering, pub-sub fan-out, delivery guarantees, backpressure, and dead-letter queues.",
+  "order": 7,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M7-L01",
+      "slug": "L01-message-queue",
+      "title": "Message Queue",
+      "order": 1,
+      "clips": ["36-message-queue"],
+      "estimatedMinutes": 22,
+      "lessonPath": "lessons/L01-message-queue.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M7-L02",
+      "slug": "L02-pub-sub-model",
+      "title": "Pub-Sub Model",
+      "order": 2,
+      "clips": ["37-pub-sub-model"],
+      "estimatedMinutes": 18,
+      "lessonPath": "lessons/L02-pub-sub-model.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M7-L03",
+      "slug": "L03-delivery-guarantees-backpressure",
+      "title": "Delivery Guarantees & Backpressure",
+      "order": 3,
+      "clips": [],
+      "estimatedMinutes": 28,
+      "lessonPath": "lessons/L03-delivery-guarantees-backpressure.md",
+      "quizPath": "quizzes/L03.json"
+    }
+  ]
+}

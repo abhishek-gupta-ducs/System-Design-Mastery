@@ -1,0 +1,600 @@
+{
+  "lessonId": "M3-L05",
+  "title": "NoSQL Overview — Quiz",
+  "questions": [
+    {
+      "id": "M3-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which is one of the three NoSQL advantages listed in the video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Built-in support for complex multi-table joins"
+        },
+        {
+          "id": "b",
+          "text": "Flexible, schema-less records where each item can have different fields"
+        },
+        {
+          "id": "c",
+          "text": "Mandatory foreign keys"
+        },
+        {
+          "id": "d",
+          "text": "Can only scale vertically"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Joins are a relational strength; NoSQL avoids them.",
+        "b": "Correct — along with easier horizontal scaling and fewer relationships to manage.",
+        "c": "NoSQL stores generally do not enforce foreign keys.",
+        "d": "The video stresses NoSQL scales horizontally as well as vertically."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Polyglot persistence means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiple store types in one system"
+        },
+        {
+          "id": "b",
+          "text": "One DB only always"
+        },
+        {
+          "id": "c",
+          "text": "No caches"
+        },
+        {
+          "id": "d",
+          "text": "No SQL ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Caches common.",
+        "d": "SQL often remains."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Eventual consistency means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replicas may lag; reads can be stale briefly"
+        },
+        {
+          "id": "b",
+          "text": "No writes allowed"
+        },
+        {
+          "id": "c",
+          "text": "Instant global sync always"
+        },
+        {
+          "id": "d",
+          "text": "DNS propagation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Strong consistency claim.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Relational ACID is default strong fit for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ledgers and inventory invariants"
+        },
+        {
+          "id": "b",
+          "text": "Ephemeral-only metrics"
+        },
+        {
+          "id": "c",
+          "text": "CDN assets"
+        },
+        {
+          "id": "d",
+          "text": "Browser tabs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Other stores OK.",
+        "c": "Object storage.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "BASE is associated with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many eventually consistent NoSQL designs"
+        },
+        {
+          "id": "b",
+          "text": "Only DNS"
+        },
+        {
+          "id": "c",
+          "text": "GPU rendering"
+        },
+        {
+          "id": "d",
+          "text": "TLS handshakes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — not excuse for bugs.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "NoSQL vs SQL one paragraph.",
+      "modelAnswer": "SQL: structured relations/transactions. NoSQL: models tuned for scale/shape; often eventual consistency options.",
+      "rubric": [
+        "Both characterized"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is polyglot persistence?",
+      "modelAnswer": "Using multiple DB technologies for different bounded contexts in one system.",
+      "rubric": [
+        "Multiple stores",
+        "Purpose"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Sessions in Redis + users in Postgres is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Targeted store per pattern"
+        },
+        {
+          "id": "b",
+          "text": "Anti-pattern always"
+        },
+        {
+          "id": "c",
+          "text": "Illegal"
+        },
+        {
+          "id": "d",
+          "text": "No durability possible"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Common pattern.",
+        "c": "No.",
+        "d": "Postgres durable."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Using the video's rule of thumb, which workload most clearly points to SQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Payment processing where consistency outranks availability"
+        },
+        {
+          "id": "b",
+          "text": "A user-activity log at Netflix scale"
+        },
+        {
+          "id": "c",
+          "text": "A caching layer for timelines"
+        },
+        {
+          "id": "d",
+          "text": "Mixed-shape social posts with varying fields"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — payments need transactions, stable schema, and strict consistency.",
+        "b": "The video cites Cassandra for this high-volume, availability-first pattern.",
+        "c": "The video cites Redis for caching and timelines.",
+        "d": "Varying structure is the video's argument for NoSQL."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "“NoSQL = no consistency” is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oversimplified; tunable per product"
+        },
+        {
+          "id": "b",
+          "text": "Fully accurate always"
+        },
+        {
+          "id": "c",
+          "text": "About CSS"
+        },
+        {
+          "id": "d",
+          "text": "About DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Feed view counters can lag; balances cannot because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Product tolerance differs"
+        },
+        {
+          "id": "b",
+          "text": "SQL forbidden for counters"
+        },
+        {
+          "id": "c",
+          "text": "No user cares about money"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "False.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Schema flexibility in NoSQL trades:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Migration ease vs enforcement in DB"
+        },
+        {
+          "id": "b",
+          "text": "Free infinite joins"
+        },
+        {
+          "id": "c",
+          "text": "No need for app validation"
+        },
+        {
+          "id": "d",
+          "text": "Removes ops"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Still validate.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Social app: SQL vs NoSQL split example.",
+      "modelAnswer": "SQL profiles/billing; KV sessions; maybe column/doc feeds.",
+      "rubric": [
+        "Two+ stores",
+        "Pattern-based"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Explain eventual consistency to PM.",
+      "modelAnswer": "Updates propagate; users may briefly see old data; define which features allow that.",
+      "rubric": [
+        "Staleness",
+        "Product choice"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Interview: avoid “SQL old.” Say instead:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Access patterns, consistency, query flexibility"
+        },
+        {
+          "id": "b",
+          "text": "Pick random brand"
+        },
+        {
+          "id": "c",
+          "text": "Only emotional preference"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Weak.",
+        "c": "Weak.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Move ledger to eventually consistent KV:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usually rejected for money core"
+        },
+        {
+          "id": "b",
+          "text": "Always best"
+        },
+        {
+          "id": "c",
+          "text": "Required by CAP for all data"
+        },
+        {
+          "id": "d",
+          "text": "CDN rule"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky.",
+        "c": "Overbroad.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sync SQL to search index challenge:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lag, idempotent consumers, dual writes"
+        },
+        {
+          "id": "b",
+          "text": "No challenge"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Removes indexes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Naive.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "High write rate single relational node limit signals:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shard/partition or specialized store"
+        },
+        {
+          "id": "b",
+          "text": "Delete all data"
+        },
+        {
+          "id": "c",
+          "text": "Remove APIs"
+        },
+        {
+          "id": "d",
+          "text": "Only vertical scale forever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Often insufficient."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video claims NoSQL is faster than SQL “by nature” because you read one document instead of joining tables. Best senior critique?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Correct in all cases"
+        },
+        {
+          "id": "b",
+          "text": "Speed depends on access pattern: NoSQL is fast for the pattern it was modeled for, while indexed SQL lookups are also fast and off-pattern NoSQL queries can be slow"
+        },
+        {
+          "id": "c",
+          "text": "SQL is always faster because it is older"
+        },
+        {
+          "id": "d",
+          "text": "Speed is irrelevant to database choice"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Overgeneralized; cross-partition scans in NoSQL can be very slow.",
+        "b": "Correct — model around access patterns; benchmark the real query.",
+        "c": "Age has nothing to do with speed.",
+        "d": "Latency is a core non-functional requirement."
+      },
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design stores for e-commerce core + activity feed.",
+      "modelAnswer": "SQL orders/payments; async feed store; cache hot catalog; document sync paths.",
+      "rubric": [
+        "SQL for money",
+        "Separate feed",
+        "Sync mention"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    },
+    {
+      "id": "M3-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Argue against “one Mongo for everything.”",
+      "modelAnswer": "Reporting, transactions, multi-entity integrity suffer; ops modeling still hard.",
+      "rubric": [
+        "Integrity/reporting",
+        "Downsides"
+      ],
+      "tags": [
+        "nosql-overview"
+      ]
+    }
+  ]
+}

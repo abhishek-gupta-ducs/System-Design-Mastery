@@ -1,0 +1,117 @@
+{
+  "slug": "02-index",
+  "title": "Index",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.64,
+      "text": "they work. So how do we do it? And that's where system design plays a huge role. Now to understand"
+    },
+    {
+      "start": 6.64,
+      "end": 12.8,
+      "text": "this, we will be going through these concepts. So in this particular video, we are going to start"
+    },
+    {
+      "start": 12.8,
+      "end": 16.8,
+      "text": "with the basics of system design, what is system design, what are different components,"
+    },
+    {
+      "start": 17.44,
+      "end": 22.16,
+      "text": "data versus compute intensive and functional and non-functional and all this comes under"
+    },
+    {
+      "start": 22.16,
+      "end": 26.56,
+      "text": "foundation. Now once that is done, we'll talk about how the communication happens between"
+    },
+    {
+      "start": 26.64,
+      "end": 32.64,
+      "text": "different systems. So we'll focus on DNS, API and of course rest which you might be knowing if you"
+    },
+    {
+      "start": 32.64,
+      "end": 39.84,
+      "text": "have worked with a spring boot or fast or Django and any web framework. Then we'll move towards the"
+    },
+    {
+      "start": 39.84,
+      "end": 44.32,
+      "text": "data. Of course when you have a lot of users, how will you store data, not just their personal"
+    },
+    {
+      "start": 44.32,
+      "end": 49.28,
+      "text": "data but their activities. And in that we have different options like SQL databases,"
+    },
+    {
+      "start": 49.28,
+      "end": 55.92,
+      "text": "no SQL databases, when to use cache and when to use SQL and non-SQL. Then let's say your"
+    },
+    {
+      "start": 55.92,
+      "end": 61.2,
+      "text": "users are growing day by day, how you are going to manage your application and that's where scaling"
+    },
+    {
+      "start": 61.2,
+      "end": 67.12,
+      "text": "and distribution comes into picture in which we'll talk about load balancers, replication, partitioning"
+    },
+    {
+      "start": 67.12,
+      "end": 73.2,
+      "text": "and the cap theory. That this will be interesting, the cap theorem and then we'll talk about"
+    },
+    {
+      "start": 73.2,
+      "end": 78.48,
+      "text": "operations and reliability. And the most important part there becomes a fault tolerant. What if"
+    },
+    {
+      "start": 78.48,
+      "end": 83.36,
+      "text": "something goes wrong? Does the application do have something to do that? In which we'll talk"
+    },
+    {
+      "start": 83.36,
+      "end": 87.76,
+      "text": "about message skills and monitoring as well. And of course we'll cover different examples here"
+    },
+    {
+      "start": 87.76,
+      "end": 93.76,
+      "text": "to understand different concepts. And the entire section or this part will be taken by an amazing"
+    },
+    {
+      "start": 93.76,
+      "end": 99.84,
+      "text": "trainer Akshay who is very good in explaining stuff and I hope you will enjoy the entire part."
+    },
+    {
+      "start": 99.84,
+      "end": 103.36,
+      "text": "And do share your thoughts in the comment section. Don't keep it blank."
+    },
+    {
+      "start": 104.4,
+      "end": 107.92,
+      "text": "What you like, what you don't like, if you have any questions do point it there"
+    },
+    {
+      "start": 107.92,
+      "end": 111.76,
+      "text": "and we'll try to answer them. And if you enjoyed this type of videos from us,"
+    },
+    {
+      "start": 111.76,
+      "end": 117.36,
+      "text": "let me know in the comments as well. That is our motivation and I hope you are motivated. Let's get started."
+    }
+  ]
+}

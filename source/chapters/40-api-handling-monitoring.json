@@ -1,0 +1,237 @@
+{
+  "slug": "40-api-handling-monitoring",
+  "title": "API Handling Monitoring",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.52,
+      "text": "as the API's at the same time. Now let's talk about both of them one by one. So if we talk about"
+    },
+    {
+      "start": 5.52,
+      "end": 11.12,
+      "text": "API monitoring, the first thing we need to check is our throughput. Now what is throughput?"
+    },
+    {
+      "start": 11.12,
+      "end": 17.68,
+      "text": "Thruput basically means how many requests can our server handle? Let's say our server can handle"
+    },
+    {
+      "start": 17.68,
+      "end": 26.56,
+      "text": "10k requests per second. So that means if our server is already hitting 9k or maybe 8k responses,"
+    },
+    {
+      "start": 26.64,
+      "end": 32.16,
+      "text": "we have to configure some alerts in order to know whether we are going to hit our throughput or not"
+    },
+    {
+      "start": 32.16,
+      "end": 37.28,
+      "text": "and maybe we will migrate the data or the request to some other servers at the particular time"
+    },
+    {
+      "start": 37.28,
+      "end": 42.88,
+      "text": "because we need this server to perform or to be alive. The other thing which we can monitor while"
+    },
+    {
+      "start": 42.88,
+      "end": 51.52,
+      "text": "using the API's can be our error codes. Like we all know about 500 issues and 400 issues"
+    },
+    {
+      "start": 51.52,
+      "end": 57.52,
+      "text": "and maybe we are using some redirects also. So 300 issues as well. We need to know how many"
+    },
+    {
+      "start": 57.52,
+      "end": 63.2,
+      "text": "500s are we getting? How many 400 requests are we getting? How many 300 requests are we getting?"
+    },
+    {
+      "start": 63.2,
+      "end": 69.36,
+      "text": "So the first thing is when we are getting too many error things, we need to know the RCA of it. So"
+    },
+    {
+      "start": 69.36,
+      "end": 74.16,
+      "text": "that means our logging should be in places so that our developer can work. One thing is that"
+    },
+    {
+      "start": 74.16,
+      "end": 79.68,
+      "text": "also we need to put some alert whenever the count increases after a particular point. So that"
+    },
+    {
+      "start": 79.68,
+      "end": 85.84,
+      "text": "we can get to know about the 500 issues or 400 issues or 300 issues and fix them accordingly."
+    },
+    {
+      "start": 85.84,
+      "end": 91.6,
+      "text": "Third thing is our health check. So in order to check health of any components, we have already"
+    },
+    {
+      "start": 91.6,
+      "end": 97.68,
+      "text": "seen that we can do it by two ways passive and active. So we have to constantly monitor the"
+    },
+    {
+      "start": 97.68,
+      "end": 104.32,
+      "text": "200 responses as well and see if our component is in a working condition or not and is giving"
+    },
+    {
+      "start": 104.32,
+      "end": 110.64,
+      "text": "the positive replies or not. The fourth thing is to check our latency. Latency is a very good"
+    },
+    {
+      "start": 110.64,
+      "end": 115.28,
+      "text": "matrix in order to check the performance of any system. How can we check the latency?"
+    },
+    {
+      "start": 115.28,
+      "end": 122.72,
+      "text": "Suppose we have some 10 requests and suppose these values are the response time of those APIs."
+    },
+    {
+      "start": 122.72,
+      "end": 129.44,
+      "text": "Now we need to know the response time of our particular server, of our particular API system."
+    },
+    {
+      "start": 129.52,
+      "end": 135.04,
+      "text": "So how do we calculate them? If we use let's say average, the average gives the wrong value"
+    },
+    {
+      "start": 135.04,
+      "end": 142.8,
+      "text": "because let's say our average value for this will come to 6.8 seconds right. But if we see most of"
+    },
+    {
+      "start": 142.8,
+      "end": 148.4,
+      "text": "our requests are being handled in a much lower rate. So this average value basically gives"
+    },
+    {
+      "start": 148.4,
+      "end": 155.76,
+      "text": "a wrong impression of our services. So apart from average, we check P values. What is P?"
+    },
+    {
+      "start": 155.76,
+      "end": 161.52,
+      "text": "P basically stands for percentile. So what is a percentile? Percentile basically says if we are"
+    },
+    {
+      "start": 161.52,
+      "end": 170.4,
+      "text": "writing P90, we are saying that our 90% of the request can be handled in a particular seconds"
+    },
+    {
+      "start": 170.4,
+      "end": 176.08,
+      "text": "or maybe millisecond whatever the time is. In our current example, if we arrange them in an ascending"
+    },
+    {
+      "start": 176.08,
+      "end": 182.4,
+      "text": "order, something like this, we can see that we have 10 requests and P90 will be calculated here"
+    },
+    {
+      "start": 182.4,
+      "end": 189.28,
+      "text": "and all of the requests like 90% of the request will take lesser time than this time. So this is our"
+    },
+    {
+      "start": 189.28,
+      "end": 193.92,
+      "text": "12 seconds maybe. So let me also remove this milliseconds for a bit. 12 seconds should not"
+    },
+    {
+      "start": 193.92,
+      "end": 199.84,
+      "text": "be ideal time for any API response. This is just for the example. Okay. Similarly, if we talk about"
+    },
+    {
+      "start": 199.84,
+      "end": 208.08,
+      "text": "let's say P50 here, P50 will be 4 seconds right. So that means 50% of our request are currently"
+    },
+    {
+      "start": 208.08,
+      "end": 215.04,
+      "text": "covered under 4 seconds. So we can see that P50 is 4 seconds and somehow P90 is 12 seconds."
+    },
+    {
+      "start": 215.04,
+      "end": 219.84,
+      "text": "That means something should be off between these two. We have to check all the APIs which are"
+    },
+    {
+      "start": 219.84,
+      "end": 225.76,
+      "text": "giving us the response of near 12 seconds and we have to basically optimize them and improve"
+    },
+    {
+      "start": 225.76,
+      "end": 235.2,
+      "text": "the performance of our entire system. Again, these P90, P50, P70, P maybe 99.9 when we have a"
+    },
+    {
+      "start": 235.28,
+      "end": 241.04,
+      "text": "large system and a lot of calls. So all these matrices and values, percentiles help us"
+    },
+    {
+      "start": 241.04,
+      "end": 247.04,
+      "text": "enjoy down how our system is working in a majority portion. And also we can optimize"
+    },
+    {
+      "start": 247.04,
+      "end": 251.12,
+      "text": "the performance of our system by checking the differences of different P values."
+    },
+    {
+      "start": 251.76,
+      "end": 256.88,
+      "text": "So it is very useful in case of optimizing our code as well. And also we need to know"
+    },
+    {
+      "start": 256.88,
+      "end": 263.04,
+      "text": "how our system is eventually working. So this is what percentile is used for and we use it"
+    },
+    {
+      "start": 263.04,
+      "end": 268.32,
+      "text": "to calculate the latency of our project. Again, here also we can provide some alert system."
+    },
+    {
+      "start": 268.32,
+      "end": 275.36,
+      "text": "Let's say our P90 here is 12 seconds and if our responses are taking 50 seconds or something,"
+    },
+    {
+      "start": 275.36,
+      "end": 281.52,
+      "text": "we should get an additional alert because this is an unusual behavior for us now. So this is how"
+    },
+    {
+      "start": 281.52,
+      "end": 284.96,
+      "text": "we take care of latency of our system as well. So after a"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "slug": "29-load-balancer-health-checks",
+  "title": "Load Balancer Health Checks",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.4,
+      "text": "On a single algorithm we rely on multiple hybrid algorithms."
+    },
+    {
+      "start": 5.4,
+      "end": 10.12,
+      "text": "So after discussing all the algorithms we know now how the load balancer basically chooses"
+    },
+    {
+      "start": 10.12,
+      "end": 12.12,
+      "text": "a server for the next request."
+    },
+    {
+      "start": 12.12,
+      "end": 16.6,
+      "text": "The second thing which load balancer does is doing the health checks."
+    },
+    {
+      "start": 16.6,
+      "end": 20.72,
+      "text": "Let's understand how load balancer basically manages the health checks."
+    },
+    {
+      "start": 20.72,
+      "end": 24.8,
+      "text": "Here the thing is we have two approaches how a load balancer can check the health"
+    },
+    {
+      "start": 24.8,
+      "end": 27.24,
+      "text": "checks of entire servers."
+    },
+    {
+      "start": 27.24,
+      "end": 33.6,
+      "text": "Let's say we have a load balancer here again and we have server 1 and server 2."
+    },
+    {
+      "start": 33.6,
+      "end": 39.28,
+      "text": "The first way how we can check any performance is by simply seeing how server 1 and server"
+    },
+    {
+      "start": 39.28,
+      "end": 40.6,
+      "text": "2 are performing."
+    },
+    {
+      "start": 40.6,
+      "end": 45.8,
+      "text": "We are not adding any new request in server 1 or server 2, we are just observing how"
+    },
+    {
+      "start": 45.8,
+      "end": 48.32,
+      "text": "they are responding to the actual requests."
+    },
+    {
+      "start": 48.32,
+      "end": 50.92,
+      "text": "This is the passive way of checking the health."
+    },
+    {
+      "start": 50.92,
+      "end": 56.24,
+      "text": "By this we don't add any new request to the servers, we don't basically increase"
+    },
+    {
+      "start": 56.24,
+      "end": 59.72,
+      "text": "the load of any server but we simply observe."
+    },
+    {
+      "start": 59.72,
+      "end": 62.0,
+      "text": "By we I mean load balancer."
+    },
+    {
+      "start": 62.0,
+      "end": 67.52,
+      "text": "The load balancer simply observes how the server 1 is responding to request and"
+    },
+    {
+      "start": 67.52,
+      "end": 68.96,
+      "text": "maintain that track."
+    },
+    {
+      "start": 68.96,
+      "end": 74.16,
+      "text": "And let's say at a particular point if server 1 breaks or stops responding at that"
+    },
+    {
+      "start": 74.16,
+      "end": 80.0,
+      "text": "time the load balancer knows about this by again tracking the actual request."
+    },
+    {
+      "start": 80.0,
+      "end": 82.68,
+      "text": "It doesn't add any new request to server 1."
+    },
+    {
+      "start": 82.68,
+      "end": 85.6,
+      "text": "So this is what the passive way is."
+    },
+    {
+      "start": 85.6,
+      "end": 88.2,
+      "text": "Now there is another way which is active way."
+    },
+    {
+      "start": 88.2,
+      "end": 94.04,
+      "text": "In active way what a load balancer does is it adds additional request to our servers."
+    },
+    {
+      "start": 94.04,
+      "end": 99.88,
+      "text": "And based on the responses on those requests it checks the actual health of the server."
+    },
+    {
+      "start": 99.88,
+      "end": 104.44,
+      "text": "So these are the two ways of checking the health of servers."
+    },
+    {
+      "start": 104.44,
+      "end": 109.64,
+      "text": "One by simply observing the request and second by actively adding the request to the"
+    },
+    {
+      "start": 109.64,
+      "end": 110.64,
+      "text": "servers."
+    },
+    {
+      "start": 110.64,
+      "end": 113.84,
+      "text": "It is very important to check the health of every server."
+    },
+    {
+      "start": 113.84,
+      "end": 114.84,
+      "text": "Why?"
+    },
+    {
+      "start": 114.84,
+      "end": 121.16,
+      "text": "Because it gives us the pattern to take decisions like when to scale or when to scale down."
+    },
+    {
+      "start": 121.16,
+      "end": 125.84,
+      "text": "Both of these cases are very usual by working on any application on a day to day basis."
+    },
+    {
+      "start": 125.84,
+      "end": 130.68,
+      "text": "Let's suppose if we are maintaining our application only for India region in that"
+    },
+    {
+      "start": 130.68,
+      "end": 135.6,
+      "text": "case also we know that in day time the requests are going to be heavy."
+    },
+    {
+      "start": 135.6,
+      "end": 140.28,
+      "text": "Maybe in evening time it will be heavier and in night time it is going to be little"
+    },
+    {
+      "start": 140.28,
+      "end": 141.96,
+      "text": "or lesser in count."
+    },
+    {
+      "start": 141.96,
+      "end": 147.92,
+      "text": "So at that time we can maybe scale down our server in the night time in order to save some cost."
+    },
+    {
+      "start": 147.92,
+      "end": 151.64,
+      "text": "So let's see what are the other parameters of health checks."
+    },
+    {
+      "start": 151.64,
+      "end": 155.04,
+      "text": "The first parameter of health check is interval."
+    },
+    {
+      "start": 155.04,
+      "end": 158.12,
+      "text": "This means how often do we check our server."
+    },
+    {
+      "start": 158.12,
+      "end": 161.12,
+      "text": "For example it can be maybe 5 seconds."
+    },
+    {
+      "start": 161.12,
+      "end": 166.56,
+      "text": "So if the case is active every 5 seconds I'll monitor all the request I have sent"
+    },
+    {
+      "start": 166.56,
+      "end": 172.12,
+      "text": "to the server and see how the performance is going and also in the passive case we'll"
+    },
+    {
+      "start": 172.12,
+      "end": 176.24,
+      "text": "see the responses and calculate the matrices every 5 seconds."
+    },
+    {
+      "start": 176.24,
+      "end": 178.48,
+      "text": "The second parameter can be timeout."
+    },
+    {
+      "start": 178.48,
+      "end": 184.0,
+      "text": "So timeout basically means for how long do we wait to get the response."
+    },
+    {
+      "start": 184.0,
+      "end": 190.36,
+      "text": "Suppose there is any server who normally takes from maybe 50 milliseconds to the maximum"
+    },
+    {
+      "start": 190.36,
+      "end": 197.56,
+      "text": "of maybe 5 seconds in order to process any request from a long time and now suddenly it"
+    },
+    {
+      "start": 197.56,
+      "end": 199.72,
+      "text": "is taking 10 seconds."
+    },
+    {
+      "start": 199.72,
+      "end": 204.08,
+      "text": "So this should be an alarming case and we should immediately check what went wrong."
+    },
+    {
+      "start": 204.08,
+      "end": 206.2,
+      "text": "Okay with that particular web server."
+    },
+    {
+      "start": 206.2,
+      "end": 209.44,
+      "text": "What is that particular request which is taking 10 seconds."
+    },
+    {
+      "start": 209.44,
+      "end": 211.28,
+      "text": "Is there an issue with the code?"
+    },
+    {
+      "start": 211.28,
+      "end": 213.2,
+      "text": "Is there an issue with the request?"
+    },
+    {
+      "start": 213.2,
+      "end": 218.64,
+      "text": "Does do we change any configuration or does our server is managing some other task because"
+    },
+    {
+      "start": 218.64,
+      "end": 221.52,
+      "text": "of which this request is being affected."
+    },
+    {
+      "start": 221.52,
+      "end": 226.16,
+      "text": "We need to know the answers of all of these questions in order to make a better decision."
+    },
+    {
+      "start": 226.16,
+      "end": 228.28,
+      "text": "We also need to know about the threshold."
+    },
+    {
+      "start": 228.28,
+      "end": 231.76,
+      "text": "Threshold can be like healthy and unhealthy both."
+    },
+    {
+      "start": 231.76,
+      "end": 235.62,
+      "text": "In unhealthy we basically take care of the failed calls."
+    },
+    {
+      "start": 235.62,
+      "end": 241.64,
+      "text": "So we will basically maybe set an alarm after 20 failed calls."
+    },
+    {
+      "start": 241.64,
+      "end": 247.12,
+      "text": "Okay we can configure them based on a particular region, based on a particular area of our"
+    },
+    {
+      "start": 247.12,
+      "end": 252.56,
+      "text": "code, maybe particular route, particular sub domain of our route or maybe randomly at"
+    },
+    {
+      "start": 252.56,
+      "end": 257.92,
+      "text": "a particular time if 20 call fails that is an alarming situation for us."
+    },
+    {
+      "start": 257.92,
+      "end": 263.84,
+      "text": "In normal scenario many application may give a faulty response based on various factors."
+    },
+    {
+      "start": 263.84,
+      "end": 269.72,
+      "text": "It happens on a day to day basis but after that end threshold, after that count of threshold"
+    },
+    {
+      "start": 269.72,
+      "end": 275.4,
+      "text": "we should start investigating the cause and similarly we have our healthy threshold"
+    },
+    {
+      "start": 275.68,
+      "end": 280.84,
+      "text": "where we should put our markup maybe after every some calls."
+    },
+    {
+      "start": 280.84,
+      "end": 286.08,
+      "text": "So maybe after every 100 calls 100 positive calls we need to check is everything fine with"
+    },
+    {
+      "start": 286.08,
+      "end": 287.24,
+      "text": "those calls."
+    },
+    {
+      "start": 287.24,
+      "end": 291.6,
+      "text": "The response was expected and the system is working the way it should work."
+    },
+    {
+      "start": 291.6,
+      "end": 296.76,
+      "text": "So these are the three health parameters of our web servers with our load balancer"
+    },
+    {
+      "start": 296.76,
+      "end": 301.2,
+      "text": "needs to check time to time in order to make sure that our web servers are working"
+    },
+    {
+      "start": 301.2,
+      "end": 302.2,
+      "text": "fine."
+    },
+    {
+      "start": 302.2,
+      "end": 306.64,
+      "text": "With this we now understand the two major factors of load balancer how it gives"
+    },
+    {
+      "start": 306.64,
+      "end": 312.0,
+      "text": "request to the other server and plus how do it check the health of every server."
+    }
+  ]
+}

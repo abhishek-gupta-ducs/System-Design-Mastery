@@ -1,0 +1,612 @@
+{
+  "lessonId": "M7-L01",
+  "title": "Message Queue — Quiz",
+  "questions": [
+    {
+      "id": "M7-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A message queue primarily:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Executes SQL joins faster"
+        },
+        {
+          "id": "b",
+          "text": "Decouples producers and consumers in time and scale"
+        },
+        {
+          "id": "c",
+          "text": "Replaces DNS"
+        },
+        {
+          "id": "d",
+          "text": "Guarantees synchronous RPC latency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Queues buffer async work, not SQL.",
+        "b": "Correct — async decoupling.",
+        "c": "Unrelated.",
+        "d": "Queues add async latency tolerance, not sync speed."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In a classic point-to-point queue with competing consumers, each message is usually:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Processed by every consumer"
+        },
+        {
+          "id": "b",
+          "text": "Processed by exactly one consumer in the pool"
+        },
+        {
+          "id": "c",
+          "text": "Never persisted"
+        },
+        {
+          "id": "d",
+          "text": "Only read by publishers"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is pub-sub fan-out.",
+        "b": "Correct — competing consumers.",
+        "c": "Brokers often persist for durability.",
+        "d": "Publishers send, not consume."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Producer in queue terminology means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The worker that processes jobs"
+        },
+        {
+          "id": "b",
+          "text": "The component that sends messages"
+        },
+        {
+          "id": "c",
+          "text": "The database replica"
+        },
+        {
+          "id": "d",
+          "text": "The load balancer"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is the consumer.",
+        "b": "Correct — publishes messages.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In a pull-based queue, who decides when the next message is taken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The producer"
+        },
+        {
+          "id": "b",
+          "text": "The consumer, when it is free"
+        },
+        {
+          "id": "c",
+          "text": "The DNS resolver"
+        },
+        {
+          "id": "d",
+          "text": "The load balancer health check"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The producer only enqueues; it does not control consumption timing.",
+        "b": "Correct — in pull mode the consumer fetches work at its own pace (push mode is the reverse: the broker sends).",
+        "c": "DNS is unrelated to message consumption.",
+        "d": "Health checks do not schedule queue consumption."
+      },
+      "tags": [
+        "message-queue",
+        "pull-push",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "ACK in message processing means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reject forever"
+        },
+        {
+          "id": "b",
+          "text": "Confirm successful handling so broker can remove or commit offset"
+        },
+        {
+          "id": "c",
+          "text": "Encrypt the payload"
+        },
+        {
+          "id": "d",
+          "text": "Duplicate the message"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is NACK/reject path.",
+        "b": "Correct — completion signal.",
+        "c": "Unrelated.",
+        "d": "Duplicates come from retries."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why enqueue email send instead of SMTP in the request path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SMTP is always faster than queues"
+        },
+        {
+          "id": "b",
+          "text": "API latency should not depend on third-party email SLA and spikes are absorbed"
+        },
+        {
+          "id": "c",
+          "text": "Queues guarantee exactly-once email delivery globally"
+        },
+        {
+          "id": "d",
+          "text": "Email cannot fail"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "SMTP adds variable latency.",
+        "b": "Correct — async side effect.",
+        "c": "Email still needs idempotency.",
+        "d": "Email fails often."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Traffic spike: API 5k RPS, workers handle 1k jobs/s sustainably. Without a queue:",
+      "options": [
+        {
+          "id": "a",
+          "text": "API must slow producers or drop/sync-block on overload"
+        },
+        {
+          "id": "b",
+          "text": "DB automatically scales to infinite"
+        },
+        {
+          "id": "c",
+          "text": "Workers speed up automatically without limits"
+        },
+        {
+          "id": "d",
+          "text": "Spikes never happen"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — sync path couples spike to callers.",
+        "b": "DB does not auto-infinite scale.",
+        "c": "Workers have limits.",
+        "d": "Spikes are common."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Four queued messages have priorities 10, 3, 8, 1 (1 = most important), arriving in order 1→4. In what order does a priority queue deliver them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 → 2 → 3 → 4 (arrival order)"
+        },
+        {
+          "id": "b",
+          "text": "1 → 3 → 2 → 4"
+        },
+        {
+          "id": "c",
+          "text": "4 → 2 → 3 → 1"
+        },
+        {
+          "id": "d",
+          "text": "Random order"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "That is plain FIFO; priority overrides arrival order.",
+        "b": "That sorts by descending number, but here a lower number means higher priority.",
+        "c": "Correct — priorities 1, 3, 8, 10 map to messages 4, 2, 3, 1 (the instructor's example).",
+        "d": "Priority queues are deterministic given the priorities."
+      },
+      "tags": [
+        "message-queue",
+        "priority-queue",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Competing consumers on one queue improve:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fan-out to ten independent microservices per message"
+        },
+        {
+          "id": "b",
+          "text": "Parallel throughput of the same job type"
+        },
+        {
+          "id": "c",
+          "text": "Global ordering across all keys without keys"
+        },
+        {
+          "id": "d",
+          "text": "Synchronous user latency for read path"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Fan-out is pub-sub.",
+        "b": "Correct — horizontal scale of workers.",
+        "c": "Ordering needs partition/key design.",
+        "d": "Queues defer work; reads differ."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "After worker crash mid-processing with ACK-after-success policy:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Message may be redelivered (at-least-once)"
+        },
+        {
+          "id": "b",
+          "text": "Message can never return"
+        },
+        {
+          "id": "c",
+          "text": "Broker deletes all queues"
+        },
+        {
+          "id": "d",
+          "text": "Producer auto-ACKs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — no ACK means retry.",
+        "b": "Redelivery is expected.",
+        "c": "Brokers do not wipe all.",
+        "d": "Producer does not consumer-ACK."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Transfer API commits ledger then publishes event. Consumer double-charges if:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consumer is idempotent on transfer id"
+        },
+        {
+          "id": "b",
+          "text": "Consumer is not idempotent and message redelivers"
+        },
+        {
+          "id": "c",
+          "text": "Queue has retention"
+        },
+        {
+          "id": "d",
+          "text": "Correlation id exists"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Idempotency prevents double effect.",
+        "b": "Correct — duplicate processing risk.",
+        "c": "Retention unrelated.",
+        "d": "Correlation helps trace, not alone."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You need strict single-handler exclusivity for financial reconciliation jobs. Prefer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pub-sub topic with ten subscribers"
+        },
+        {
+          "id": "b",
+          "text": "Point-to-point queue with competing consumers and idempotency"
+        },
+        {
+          "id": "c",
+          "text": "Broadcast to all pods via UDP"
+        },
+        {
+          "id": "d",
+          "text": "HTTP fan-out to random services"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Every subscriber gets copy — wrong.",
+        "b": "Correct — one job one worker (with idempotency for retries).",
+        "c": "No durability guarantees.",
+        "d": "Tight coupling."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A strict-order FIFO queue hits a message that always fails. Messages behind it stall even after the consumer recovers. What is the best production fix if per-customer order still matters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep strict global FIFO and retry the bad message forever"
+        },
+        {
+          "id": "b",
+          "text": "Drop ordering entirely and accept random processing for all customers"
+        },
+        {
+          "id": "c",
+          "text": "Disable acknowledgements so the broker forgets failures"
+        },
+        {
+          "id": "d",
+          "text": "Order per key (FIFO groups/partitions) and move the poison message to a DLQ after capped retries so only its key is affected"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Infinite retry is exactly the head-of-line blocking the video warns about.",
+        "b": "Unordered queues fix blocking, but break correctness when per-entity order is required.",
+        "c": "Disabling ACKs leads to loss or redelivery chaos, not a fix.",
+        "d": "Correct — this keeps the video's point (don't let one failure stop the queue) while preserving the order that matters."
+      },
+      "tags": [
+        "message-queue",
+        "ordering",
+        "dlq",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Metrics triage: depth rising, consumer CPU low, error rate flat. Likely cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consumers throttled / not scaling / insufficient workers"
+        },
+        {
+          "id": "b",
+          "text": "Poison messages only"
+        },
+        {
+          "id": "c",
+          "text": "Producer stopped"
+        },
+        {
+          "id": "d",
+          "text": "Perfect health"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — insufficient drain capacity.",
+        "b": "Errors usually show in error rate.",
+        "c": "Depth would fall.",
+        "d": "Rising depth is unhealthy."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Synchronous chain A→B→C vs A enqueues for B and C. Main architectural win of queue:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminates need for databases"
+        },
+        {
+          "id": "b",
+          "text": "Isolates A availability/latency from B/C slowness and outages"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Forces strong consistency everywhere"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DB still needed.",
+        "b": "Correct — failure isolation.",
+        "c": "More monitoring needed.",
+        "d": "Async implies eventual downstream."
+      },
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–4 sentences, why use a message queue instead of synchronous HTTP between two services?",
+      "modelAnswer": "Queues let the producer return without waiting for slow or unavailable consumers, absorb traffic spikes in the buffer, and scale workers independently. The trade-off is eventual consistency downstream and more operational complexity (depth, retries, DLQ).",
+      "rubric": [
+        "Names decoupling in time/availability",
+        "Mentions spike buffering or independent scaling",
+        "Notes a real trade-off"
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define producer, consumer, and message in a queue-based system.",
+      "modelAnswer": "The producer sends messages to the broker/queue. The consumer receives and processes messages. A message is the unit of work (payload plus metadata such as ids and timestamps).",
+      "rubric": [
+        "Defines all three roles",
+        "Message includes payload/metadata"
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Alien Bank post-transfer: list three async side effects suitable for a queue and one that should stay synchronous in the critical path.",
+      "modelAnswer": "Async: fraud scoring update, push notification, statement cache refresh, analytics. Synchronous in critical path: ledger balance commit / transfer authorization response to user.",
+      "rubric": [
+        "At least three valid async side effects",
+        "One synchronous critical-path item",
+        "Reasonable for banking"
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare enqueue-before-commit vs enqueue-after-commit for order.created events.",
+      "modelAnswer": "Before-commit risks emitting events for rolled-back orders (ghost orders downstream). After-commit ensures only committed orders generate events; slight latency after commit acceptable.",
+      "rubric": [
+        "Explains ghost event risk before commit",
+        "Recommends after-commit",
+        "Connects to transaction boundary"
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design queue integration for image thumbnail generation after photo upload (S3 + API). Include when you enqueue, payload shape, and failure handling outline.",
+      "modelAnswer": "After metadata row committed in DB, enqueue photoId, s3Key, and target sizes. Workers pull, fetch from S3, write derivatives, update DB. ACK after success; retries with backoff; DLQ after max attempts; idempotent on photoId+size.",
+      "rubric": [
+        "Enqueue after durable metadata",
+        "Small reference payload not raw image",
+        "ACK/retry/DLQ or idempotency mentioned"
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M7-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When would you avoid a message queue and keep synchronous RPC? Give two scenarios and why.",
+      "modelAnswer": "User needs immediate answer in same request (e.g., is username available?). Strong cross-service invariant required in one transaction without compensations. Low volume admin tools where async ops cost outweighs benefit.",
+      "rubric": [
+        "Two distinct scenarios",
+        "Ties to latency or consistency need",
+        "Not generic \"queues bad\""
+      ],
+      "tags": [
+        "message-queue"
+      ]
+    }
+  ]
+}

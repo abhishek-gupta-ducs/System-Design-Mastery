@@ -1,0 +1,605 @@
+{
+  "lessonId": "M8-L04",
+  "title": "Machine Monitoring — Quiz",
+  "questions": [
+    {
+      "id": "M8-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "USE stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Utilization, Saturation, Errors"
+        },
+        {
+          "id": "b",
+          "text": "User, Service, Edge"
+        },
+        {
+          "id": "c",
+          "text": "Upload, Save, Exit"
+        },
+        {
+          "id": "d",
+          "text": "Uniform, Secure, Encrypt"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Disk full on a database host typically causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write failures and incidents"
+        },
+        {
+          "id": "b",
+          "text": "Higher hit ratio"
+        },
+        {
+          "id": "c",
+          "text": "Free unlimited storage"
+        },
+        {
+          "id": "d",
+          "text": "Lower DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Cache term.",
+        "c": "False.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CPU utilization measures:",
+      "options": [
+        {
+          "id": "a",
+          "text": "How busy processors are"
+        },
+        {
+          "id": "b",
+          "text": "Number of REST endpoints"
+        },
+        {
+          "id": "c",
+          "text": "Git stars"
+        },
+        {
+          "id": "d",
+          "text": "Trace depth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "App metric.",
+        "c": "Unrelated.",
+        "d": "Observability."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "OOM kill means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Process killed for exceeding memory limit"
+        },
+        {
+          "id": "b",
+          "text": "Optimal operational mode"
+        },
+        {
+          "id": "c",
+          "text": "Outbound-only metric"
+        },
+        {
+          "id": "d",
+          "text": "Object-oriented model"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Fake acronym.",
+        "c": "Wrong.",
+        "d": "Wrong."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The video's basic machine-monitoring pattern for CPU is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Never alert on CPU"
+        },
+        {
+          "id": "b",
+          "text": "Set a usage threshold (e.g. ~75%, tuned to 70–90%) and alert when it's crossed"
+        },
+        {
+          "id": "c",
+          "text": "Alert only at 100%"
+        },
+        {
+          "id": "d",
+          "text": "Reboot the host every hour"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "CPU is a core capacity signal.",
+        "b": "Correct — threshold alerts on CPU, memory, disk I/O and network give early warning (ideally sustained-duration and paired with app symptoms).",
+        "c": "100% leaves no headroom to react.",
+        "d": "Not a monitoring strategy."
+      },
+      "tags": [
+        "machine-monitoring",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Saturation differs from utilization because saturation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measures queued work waiting for resource"
+        },
+        {
+          "id": "b",
+          "text": "Is always zero"
+        },
+        {
+          "id": "c",
+          "text": "Only applies to CSS"
+        },
+        {
+          "id": "d",
+          "text": "Replaces API metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — e.g. run queue, iowait.",
+        "b": "False.",
+        "c": "No.",
+        "d": "Complements."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Container CPU throttling appears when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "CPU limit lower than needed CPU burst"
+        },
+        {
+          "id": "b",
+          "text": "Pods unlimited"
+        },
+        {
+          "id": "c",
+          "text": "No cgroup"
+        },
+        {
+          "id": "d",
+          "text": "Only on CDN"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Containers use cgroups.",
+        "d": "Wrong layer."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Alert disk at 85% on DB nodes because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Growth and WAL/batch can fill disk before next business day"
+        },
+        {
+          "id": "b",
+          "text": "85% is always idle"
+        },
+        {
+          "id": "c",
+          "text": "Disks cannot fill"
+        },
+        {
+          "id": "d",
+          "text": "Metrics forbid 80%"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct lead time.",
+        "b": "False.",
+        "c": "They can.",
+        "d": "Nonsense."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A database host's memory (RAM) reaches 90%. Which interpretation is most accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The database cannot store any more rows on disk"
+        },
+        {
+          "id": "b",
+          "text": "Memory pressure risks swapping, cache eviction or OOM kills; investigate (leak vs normal cache use) and scale or tune"
+        },
+        {
+          "id": "c",
+          "text": "It's always fine — databases use 100% RAM"
+        },
+        {
+          "id": "d",
+          "text": "Network bandwidth is exhausted"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That conflates RAM with disk capacity (the video blurs this); disk space is a separate metric.",
+        "b": "Correct — act on the alert by checking for a leak or scaling, as the video suggests, but understand what memory pressure actually does.",
+        "c": "Many DBs use RAM for cache by design, so 'always fine' is wrong; context matters.",
+        "d": "Different resource."
+      },
+      "tags": [
+        "machine-monitoring",
+        "video-correction"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Managed RDS still needs watching of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Free storage and replica lag provider metrics"
+        },
+        {
+          "id": "b",
+          "text": "Only git blame"
+        },
+        {
+          "id": "c",
+          "text": "IDE font size"
+        },
+        {
+          "id": "d",
+          "text": "Markdown lint"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct machine-level concepts via provider.",
+        "b": "Unrelated.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "iowait rising while API p99 rises suggests:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk/storage bottleneck affecting requests"
+        },
+        {
+          "id": "b",
+          "text": "Pure CDN miss"
+        },
+        {
+          "id": "c",
+          "text": "Client 404 only"
+        },
+        {
+          "id": "d",
+          "text": "DNS only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct correlate.",
+        "b": "Different layer.",
+        "c": "4xx class.",
+        "d": "Weaker signal alone."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Memory leak on K8s: best signals:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Working set trend + OOM restarts + limit proximity"
+        },
+        {
+          "id": "b",
+          "text": "Only external SLA"
+        },
+        {
+          "id": "c",
+          "text": "Number of pods = 1 always"
+        },
+        {
+          "id": "d",
+          "text": "Disable health checks"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Lagging indicator.",
+        "c": "Not always.",
+        "d": "Worse."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Page machine CPU alone without app symptoms:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Often noisy — prefer combined signals"
+        },
+        {
+          "id": "b",
+          "text": "Always best practice"
+        },
+        {
+          "id": "c",
+          "text": "Required by HTTP"
+        },
+        {
+          "id": "d",
+          "text": "Replaces SLOs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct alert hygiene.",
+        "b": "Noisy.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Noisy neighbor on shared hosts causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saturation on one tenant affecting others"
+        },
+        {
+          "id": "b",
+          "text": "Stronger isolation always"
+        },
+        {
+          "id": "c",
+          "text": "Lower cardinality"
+        },
+        {
+          "id": "d",
+          "text": "Infinite CPU"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct multi-tenant risk.",
+        "b": "Opposite on shared.",
+        "c": "Unrelated.",
+        "d": "False."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Capacity planning uses machine metrics to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forecast scale-out before user-facing SLO breach"
+        },
+        {
+          "id": "b",
+          "text": "Remove autoscaling"
+        },
+        {
+          "id": "c",
+          "text": "Delete backups"
+        },
+        {
+          "id": "d",
+          "text": "Disable replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct proactive planning.",
+        "b": "Opposite.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "For disk, name one utilization metric and one saturation metric.",
+      "modelAnswer": "Utilization: percent capacity used. Saturation: I/O wait, queue depth, or latency to disk.",
+      "rubric": [
+        "Both categories",
+        "Disk-specific"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why monitor machine metrics if you already have API RED?",
+      "modelAnswer": "Platform exhaustion (disk full, iowait, OOM) causes latency and 5xx before or without obvious app bugs.",
+      "rubric": [
+        "Platform vs app layer",
+        "Example failure"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Kubernetes payment pod OOM loops but node memory fine — explain.",
+      "modelAnswer": "Pod memory limit too low for heap/working set; node average hides per-pod limit kills — fix requests/limits and app memory, not only add nodes.",
+      "rubric": [
+        "Pod limits vs node",
+        "Actionable fix"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "What machine alerts would you ticket vs page for a stateful DB?",
+      "modelAnswer": "Page: disk >85%, write errors, replica disconnected. Ticket: gradual CPU climb, memory trend, iowait elevation without user impact yet.",
+      "rubric": [
+        "Page critical",
+        "Ticket trends",
+        "DB context"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "API healthy, disk 93% on primary DB — risk timeline and mitigation.",
+      "modelAnswer": "Risk imminent write failures/WAL issues; mitigate expand volume, prune archives, throttle heavy jobs, failover if replica has headroom, alert earlier at 80%.",
+      "rubric": [
+        "Imminent failure",
+        "Short-term mitigation",
+        "Prevention"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Correlate USE metrics with API tail latency during incident.",
+      "modelAnswer": "Rising iowait/run queue/throttling aligns with p99 growth — show graphs time-aligned; identify saturated resource; scale or fix dependency; verify recovery on both layers.",
+      "rubric": [
+        "Time alignment",
+        "Saturation resource",
+        "Recovery validation"
+      ],
+      "tags": [
+        "machine-monitoring"
+      ]
+    }
+  ]
+}

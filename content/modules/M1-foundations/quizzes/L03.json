@@ -1,0 +1,611 @@
+{
+  "lessonId": "M1-L03",
+  "title": "Components of System Design \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Why does the video say we need application code (APIs) between users and the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Databases cannot store text"
+        },
+        {
+          "id": "b",
+          "text": "It hides database complexity (tables, queries) and exposes simple endpoints"
+        },
+        {
+          "id": "c",
+          "text": "It makes the database faster"
+        },
+        {
+          "id": "d",
+          "text": "It replaces the need for a database"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Databases store text fine.",
+        "b": "Correct \u2014 end users can't write queries across many tables, so app code exposes endpoints.",
+        "c": "App code adds a layer; speed comes from caches and good queries.",
+        "d": "App code still reads and writes the database."
+      },
+      "tags": [
+        "components",
+        "video",
+        "api"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Stateless API servers behind a load balancer allow:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storing user sessions only in one pod's RAM forever"
+        },
+        {
+          "id": "b",
+          "text": "Horizontal scaling by adding instances"
+        },
+        {
+          "id": "c",
+          "text": "Eliminating databases"
+        },
+        {
+          "id": "d",
+          "text": "Removing TLS"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Sticky sessions or shared session store needed.",
+        "b": "Correct \u2014 scale out compute.",
+        "c": "Data still needed.",
+        "d": "TLS still needed."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A message queue is mainly used to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decouple producers and consumers in time"
+        },
+        {
+          "id": "b",
+          "text": "Replace SQL transactions"
+        },
+        {
+          "id": "c",
+          "text": "Serve HTTP redirects"
+        },
+        {
+          "id": "d",
+          "text": "Resolve DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 async buffering/decoupling.",
+        "b": "Queues don't replace ACID ledger.",
+        "c": "HTTP is API/LB.",
+        "d": "DNS separate."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The video says the data shown by apps like Instagram or YouTube broadly takes which four forms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rows, columns, keys, indexes"
+        },
+        {
+          "id": "b",
+          "text": "Image, video, audio, text"
+        },
+        {
+          "id": "c",
+          "text": "JSON, XML, CSV, YAML"
+        },
+        {
+          "id": "d",
+          "text": "Requests, responses, headers, cookies"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "These are database structures, not the forms of data users see.",
+        "b": "Correct \u2014 data at the core of every system is image, video, audio, or text.",
+        "c": "These are serialization formats.",
+        "d": "These are HTTP concepts."
+      },
+      "tags": [
+        "components",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Metrics and tracing belong to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operability / observability"
+        },
+        {
+          "id": "b",
+          "text": "DNS only"
+        },
+        {
+          "id": "c",
+          "text": "UI color scheme"
+        },
+        {
+          "id": "d",
+          "text": "Git hooks only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 run and debug production.",
+        "b": "DNS routing.",
+        "c": "Unrelated.",
+        "d": "Partial overlap only."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Putting all business logic in the API gateway tends to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Improve long-term modularity"
+        },
+        {
+          "id": "b",
+          "text": "Create a bottleneck and deployment coupling"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate need for services"
+        },
+        {
+          "id": "d",
+          "text": "Guarantee infinite scale"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Gateway should stay thin.",
+        "b": "Correct \u2014 fat gateway anti-pattern.",
+        "c": "Services still needed.",
+        "d": "No guarantee."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cache-aside pattern on reads means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "App checks cache then DB on miss"
+        },
+        {
+          "id": "b",
+          "text": "DB pushes all writes to clients directly"
+        },
+        {
+          "id": "c",
+          "text": "Cache replaces ledger for money"
+        },
+        {
+          "id": "d",
+          "text": "No TTL ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 classic read path.",
+        "b": "Not cache-aside.",
+        "c": "Dangerous for money.",
+        "d": "TTL/invalidation matter."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Search index (Elasticsearch-like) should usually be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "System of record"
+        },
+        {
+          "id": "b",
+          "text": "Derived from source of truth via async indexing"
+        },
+        {
+          "id": "c",
+          "text": "Only storage layer"
+        },
+        {
+          "id": "d",
+          "text": "Used for double-entry ledger"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Index can rebuild from source.",
+        "b": "Correct \u2014 derived secondary index.",
+        "c": "Primary store differs.",
+        "d": "Ledger needs transactional DB."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Health checks on load balancers exist to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Route traffic only to healthy backends"
+        },
+        {
+          "id": "b",
+          "text": "Encrypt passwords"
+        },
+        {
+          "id": "c",
+          "text": "Compile code"
+        },
+        {
+          "id": "d",
+          "text": "Replace metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 avoid sick instances.",
+        "b": "Auth separate.",
+        "c": "Unrelated.",
+        "d": "Metrics complement."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "An order service tells the SMS service 'send this message to this number' and moves on without waiting for confirmation. This is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A synchronous call, best done without any middle component"
+        },
+        {
+          "id": "b",
+          "text": "An asynchronous call, typically routed through a message queue"
+        },
+        {
+          "id": "c",
+          "text": "A cache write"
+        },
+        {
+          "id": "d",
+          "text": "A load balancer health check"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Synchronous means waiting for the response; here the caller does not wait.",
+        "b": "Correct \u2014 fire-and-continue is asynchronous; the queue stores the request and handles delivery and retries.",
+        "c": "No cached data is involved.",
+        "d": "Health checks probe servers; they don't carry business requests."
+      },
+      "tags": [
+        "components",
+        "video",
+        "message-queue"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Redis dies in a cache-aside read path. Immediate user impact is likely:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing if DB healthy\u2014higher latency and DB load"
+        },
+        {
+          "id": "b",
+          "text": "Permanent money loss"
+        },
+        {
+          "id": "c",
+          "text": "DNS stops working"
+        },
+        {
+          "id": "d",
+          "text": "All data erased"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 degrade to DB, watch load.",
+        "b": "Ledger intact if separate.",
+        "c": "DNS separate.",
+        "d": "Cache not source of truth."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You add Kafka before defining consumers or retention. Risk is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower operational burden"
+        },
+        {
+          "id": "b",
+          "text": "Operational cost and orphaned topics without clear processing guarantees"
+        },
+        {
+          "id": "c",
+          "text": "Automatic schema design"
+        },
+        {
+          "id": "d",
+          "text": "Free cross-region ACID"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Kafka adds ops.",
+        "b": "Correct \u2014 premature messaging layer.",
+        "c": "Schemas still designed.",
+        "d": "Kafka not ACID ledger."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "API gateway rate limiting primarily supports NFR:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Throughput protection and fairness"
+        },
+        {
+          "id": "b",
+          "text": "SQL join performance"
+        },
+        {
+          "id": "c",
+          "text": "GPU scheduling"
+        },
+        {
+          "id": "d",
+          "text": "Cold storage tiering"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 abuse/control plane.",
+        "b": "DB internal.",
+        "c": "Compute cluster.",
+        "d": "Storage tier."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Splitting microservices too early for 3 engineers often increases:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deploy coordination and distributed debugging cost"
+        },
+        {
+          "id": "b",
+          "text": "Database durability"
+        },
+        {
+          "id": "c",
+          "text": "User trust automatically"
+        },
+        {
+          "id": "d",
+          "text": "CDN hit ratio"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 ops overhead.",
+        "b": "Unrelated.",
+        "c": "Trust from reliability not count.",
+        "d": "CDN separate."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Poison messages in a queue without DLQ can cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infinite retry loops blocking processing"
+        },
+        {
+          "id": "b",
+          "text": "Faster consumers"
+        },
+        {
+          "id": "c",
+          "text": "Stronger ACID"
+        },
+        {
+          "id": "d",
+          "text": "DNS failover"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 need DLQ/alerts.",
+        "b": "Opposite.",
+        "c": "Queue \u2260 ACID.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "components"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List four common components between a mobile client and a database in a typical web API.",
+      "modelAnswer": "DNS, CDN (static), load balancer, API gateway or service, cache, database; messaging optional async.",
+      "rubric": [
+        "At least four real components",
+        "Ordered roughly in request path",
+        "Not only databases"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "When would you NOT add a CDN?",
+      "modelAnswer": "When responses are personalized, authenticated, non-cacheable, or highly dynamic (e.g., account-specific JSON, transfer POST). Also tiny static footprint may not justify complexity.",
+      "rubric": [
+        "Mentions personalization or auth",
+        "Gives example",
+        "Acknowledges cost/complexity trade-off"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe sync vs async paths for posting a bank transfer and which components touch each.",
+      "modelAnswer": "Sync: LB \u2192 API \u2192 auth \u2192 primary DB transaction \u2192 response. Async: API publishes to queue \u2192 notification/fraud/analytics workers \u2192 secondary stores/email.",
+      "rubric": [
+        "Separates sync and async",
+        "Primary DB on sync path",
+        "Queue/workers on async"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "What failure mode does observability (logs, metrics, traces) help you detect for a new service?",
+      "modelAnswer": "Elevated 5xx/latency, dependency timeouts, error budget burn, saturation (CPU/connections), tracing shows slow DB queries or downstream fan-out.",
+      "rubric": [
+        "Names at least one signal type",
+        "Concrete failure (latency/errors)",
+        "Links to actionability"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A read-heavy product adds Elasticsearch for search. How do you keep it consistent enough with the DB?",
+      "modelAnswer": "Async indexer/CDC from DB changes, idempotent updates, version fields, periodic backfill/rebuild job, monitor lag; searches may be eventually consistent\u2014state that in product.",
+      "rubric": [
+        "Async indexing or CDC",
+        "Mentions lag/eventual consistency",
+        "Recovery/rebuild plan"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Choose load balancer layer (L4 vs L7) for TLS termination and path-based routing to microservices. Justify briefly.",
+      "modelAnswer": "L7 (application) when path/host routing, TLS termination, HTTP headers for auth/rate limits; L4 when raw TCP scale/simple pass-through. Many stacks terminate TLS at L7 gateway or LB with L4 behind for throughput.",
+      "rubric": [
+        "Mentions L7 for path/TLS",
+        "Trade-off or when L4 fits",
+        "Microservices routing context"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

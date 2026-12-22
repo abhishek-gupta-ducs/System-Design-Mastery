@@ -1,0 +1,757 @@
+{
+  "slug": "37-pub-sub-model",
+  "title": "Pub-Sub Model",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.1,
+      "text": "Now let's talk about PubSub models."
+    },
+    {
+      "start": 3.1,
+      "end": 7.92,
+      "text": "So in PubSub kind of architecture, what normally happens is we have publishers here"
+    },
+    {
+      "start": 7.92,
+      "end": 13.64,
+      "text": "who are like sending the message to our message queue, we have message queue in between and"
+    },
+    {
+      "start": 13.64,
+      "end": 16.84,
+      "text": "here we can have multiple subscribers as well."
+    },
+    {
+      "start": 16.84,
+      "end": 20.68,
+      "text": "So what we are going to do, these public shares are going to send some or the other"
+    },
+    {
+      "start": 20.68,
+      "end": 25.4,
+      "text": "message to our message queue, which will be taken care by our message queue by providing"
+    },
+    {
+      "start": 25.4,
+      "end": 27.2,
+      "text": "them to the subscribers."
+    },
+    {
+      "start": 27.2,
+      "end": 30.76,
+      "text": "This is using push and this is using pull."
+    },
+    {
+      "start": 30.76,
+      "end": 33.84,
+      "text": "So this is how the system works in PubSub model."
+    },
+    {
+      "start": 33.84,
+      "end": 37.32,
+      "text": "PubSub is nothing but the understanding of our message queues only."
+    },
+    {
+      "start": 37.32,
+      "end": 41.8,
+      "text": "So in this model, we include subscribers and publishers as well."
+    },
+    {
+      "start": 41.8,
+      "end": 46.44,
+      "text": "Now as discussed in the previous example, our message queue needs to perform"
+    },
+    {
+      "start": 46.44,
+      "end": 49.32,
+      "text": "some operations in PubSub model as well."
+    },
+    {
+      "start": 49.32,
+      "end": 51.72,
+      "text": "First thing is it will hold the request."
+    },
+    {
+      "start": 51.72,
+      "end": 56.6,
+      "text": "It will send these requests one by one to the subscribers and also"
+    },
+    {
+      "start": 56.6,
+      "end": 61.88,
+      "text": "in case of any failed response, message queue needs to take care of that."
+    },
+    {
+      "start": 61.88,
+      "end": 66.56,
+      "text": "With this, our message queue is also responsible in a way to take care of"
+    },
+    {
+      "start": 66.56,
+      "end": 67.96,
+      "text": "subscribers as well."
+    },
+    {
+      "start": 67.96,
+      "end": 73.48,
+      "text": "By taking care, I mean our message queue needs to check, subscriber is working or not."
+    },
+    {
+      "start": 73.48,
+      "end": 77.4,
+      "text": "If it is not working, our message queue will not send the request to that"
+    },
+    {
+      "start": 77.4,
+      "end": 81.48,
+      "text": "particular subscriber and it will redirect the request to maybe some other"
+    },
+    {
+      "start": 81.48,
+      "end": 82.48,
+      "text": "subscriber."
+    },
+    {
+      "start": 82.48,
+      "end": 84.12,
+      "text": "This is how the things work."
+    },
+    {
+      "start": 84.16,
+      "end": 90.04,
+      "text": "So our message queue basically maintains or the hold state of the request as well."
+    },
+    {
+      "start": 90.04,
+      "end": 92.28,
+      "text": "Send the request to subscribers."
+    },
+    {
+      "start": 92.28,
+      "end": 97.96,
+      "text": "Take care of the failed request by using DLQ, we will see that in a minute."
+    },
+    {
+      "start": 97.96,
+      "end": 100.6,
+      "text": "And also take care of the subscribers health."
+    },
+    {
+      "start": 100.6,
+      "end": 105.2,
+      "text": "Also keep checking whether subscriber is still alive to work or not."
+    },
+    {
+      "start": 105.2,
+      "end": 109.36,
+      "text": "We can also say that with still alive or not, we can also say that our message"
+    },
+    {
+      "start": 109.36,
+      "end": 113.88,
+      "text": "queue takes care of request and takes the response from subscribers as well."
+    },
+    {
+      "start": 113.88,
+      "end": 118.84,
+      "text": "So that means our message queue know which subscriber is working fine or fast"
+    },
+    {
+      "start": 118.84,
+      "end": 121.36,
+      "text": "and which is not working that delicately."
+    },
+    {
+      "start": 121.36,
+      "end": 125.6,
+      "text": "So every time we get a priority queue or a priority task, it will be sent to the"
+    },
+    {
+      "start": 125.6,
+      "end": 127.88,
+      "text": "subscriber who is working efficiently."
+    },
+    {
+      "start": 127.88,
+      "end": 130.16,
+      "text": "So this is what PubSub basically is."
+    },
+    {
+      "start": 130.16,
+      "end": 133.48,
+      "text": "Let's talk about some of the factors which can affect PubSub."
+    },
+    {
+      "start": 133.48,
+      "end": 137.56,
+      "text": "The first thing which you can talk about is message order."
+    },
+    {
+      "start": 137.56,
+      "end": 139.0,
+      "text": "Let's talk about message order."
+    },
+    {
+      "start": 139.0,
+      "end": 144.24,
+      "text": "So we are saying that all the calls which are going to message queue are async calls."
+    },
+    {
+      "start": 144.24,
+      "end": 146.12,
+      "text": "Then why do we need to maintain order?"
+    },
+    {
+      "start": 146.12,
+      "end": 150.48,
+      "text": "Okay, first thing is that even if we want to maintain some order,"
+    },
+    {
+      "start": 150.48,
+      "end": 153.12,
+      "text": "we know that we can use priority queue."
+    },
+    {
+      "start": 153.12,
+      "end": 156.92,
+      "text": "And this is the only way of maintaining any kind of order and message queue."
+    },
+    {
+      "start": 156.92,
+      "end": 158.16,
+      "text": "There is no other way."
+    },
+    {
+      "start": 158.16,
+      "end": 160.48,
+      "text": "Maybe it is handled by our application or"
+    },
+    {
+      "start": 160.48,
+      "end": 165.04,
+      "text": "maybe we can add some additional information of order in the request itself."
+    },
+    {
+      "start": 165.08,
+      "end": 169.92,
+      "text": "This is how we can handle message orders other than that it is for async calls"
+    },
+    {
+      "start": 169.92,
+      "end": 171.76,
+      "text": "where the order doesn't matter."
+    },
+    {
+      "start": 171.76,
+      "end": 177.88,
+      "text": "The second thing we can talk about is how our messages are going to be consumed."
+    },
+    {
+      "start": 177.88,
+      "end": 180.44,
+      "text": "So we know that publishers publish the message and"
+    },
+    {
+      "start": 180.44,
+      "end": 184.12,
+      "text": "they will store in message queue and consumers are going to consume this."
+    },
+    {
+      "start": 184.12,
+      "end": 185.88,
+      "text": "But how they are going to consume this?"
+    },
+    {
+      "start": 185.88,
+      "end": 187.4,
+      "text": "We are not maintaining any order."
+    },
+    {
+      "start": 187.4,
+      "end": 191.56,
+      "text": "That means these consumptions are random."
+    },
+    {
+      "start": 191.56,
+      "end": 197.76,
+      "text": "Maybe out of 100 requests, the consumer can pick up the 100 requests first."
+    },
+    {
+      "start": 197.76,
+      "end": 202.16,
+      "text": "Even if we are using priority queue, we can make the priority of 100 requests first."
+    },
+    {
+      "start": 202.16,
+      "end": 207.36,
+      "text": "So there is no particular order in which the requests are going to be fulfilled."
+    },
+    {
+      "start": 207.36,
+      "end": 210.52,
+      "text": "Consumers can pick any of the request anytime."
+    },
+    {
+      "start": 210.52,
+      "end": 214.8,
+      "text": "Also, message queue can send any of the request anytime based on the priority"
+    },
+    {
+      "start": 214.8,
+      "end": 217.0,
+      "text": "either or it is completely random."
+    },
+    {
+      "start": 217.0,
+      "end": 221.64,
+      "text": "Let's talk about the third factor which is poison message."
+    },
+    {
+      "start": 221.64,
+      "end": 229.24,
+      "text": "So all the poison messages means all the messages that subscribers are not able to process."
+    },
+    {
+      "start": 229.24,
+      "end": 233.96,
+      "text": "Maybe because they are bad request or maybe invalid."
+    },
+    {
+      "start": 233.96,
+      "end": 238.56,
+      "text": "It is also possible that they are failing like after multiple attempts as well."
+    },
+    {
+      "start": 238.56,
+      "end": 243.44,
+      "text": "Also if we think about it, let's say a request failed at the consumer side."
+    },
+    {
+      "start": 243.48,
+      "end": 246.84,
+      "text": "And then if we send those requests again and again,"
+    },
+    {
+      "start": 246.84,
+      "end": 251.48,
+      "text": "those are going to use or consume the consumers energy and will do nothing."
+    },
+    {
+      "start": 251.48,
+      "end": 255.72,
+      "text": "Those requests are basically our poison request who are taking time and"
+    },
+    {
+      "start": 255.72,
+      "end": 260.0,
+      "text": "resource from our consumer as well as message queue but are not able to fulfill."
+    },
+    {
+      "start": 260.0,
+      "end": 262.72,
+      "text": "Now at this point, let's talk about DLQ."
+    },
+    {
+      "start": 262.72,
+      "end": 264.24,
+      "text": "So this is our message queue."
+    },
+    {
+      "start": 264.24,
+      "end": 267.48,
+      "text": "This is our publisher or producer we can say."
+    },
+    {
+      "start": 267.48,
+      "end": 270.16,
+      "text": "And here we have our consumer or subscriber."
+    },
+    {
+      "start": 270.16,
+      "end": 274.96,
+      "text": "Now let's say we have a request which is not being processed by our subscriber"
+    },
+    {
+      "start": 274.96,
+      "end": 276.92,
+      "text": "due to any of the reasons."
+    },
+    {
+      "start": 276.92,
+      "end": 279.92,
+      "text": "So in this case our message queue can't stop."
+    },
+    {
+      "start": 279.92,
+      "end": 281.68,
+      "text": "It will send the next request."
+    },
+    {
+      "start": 281.68,
+      "end": 288.0,
+      "text": "But this first request will go to a different queue for retry or"
+    },
+    {
+      "start": 288.0,
+      "end": 291.16,
+      "text": "to maintain that this request was failed."
+    },
+    {
+      "start": 291.16,
+      "end": 296.44,
+      "text": "This queue basically which is maintained by our message queue only is called DLQ."
+    },
+    {
+      "start": 296.44,
+      "end": 301.24,
+      "text": "DLQ stands for dead queue or dead later queue."
+    },
+    {
+      "start": 301.24,
+      "end": 307.24,
+      "text": "So our message queue maintains this DLQ in order to keep track of the failed request as well."
+    },
+    {
+      "start": 307.24,
+      "end": 311.48,
+      "text": "So that even if the publisher have put the async operations,"
+    },
+    {
+      "start": 311.48,
+      "end": 315.76,
+      "text": "eventually they will have to know that these cases are failed."
+    },
+    {
+      "start": 315.76,
+      "end": 320.48,
+      "text": "So we will see the failed logs or failed request through any logs from"
+    },
+    {
+      "start": 320.48,
+      "end": 323.32,
+      "text": "which we will see okay this request was failed."
+    },
+    {
+      "start": 323.32,
+      "end": 327.76,
+      "text": "Or other than that we can also send some or the other information to our publisher"
+    },
+    {
+      "start": 327.76,
+      "end": 332.28,
+      "text": "in a async manner or in a report kind of manner where we will give the stats of"
+    },
+    {
+      "start": 332.28,
+      "end": 335.72,
+      "text": "these many requests are passed, these many requests are failed."
+    },
+    {
+      "start": 335.72,
+      "end": 338.16,
+      "text": "And here are the reasons of the failed request."
+    },
+    {
+      "start": 338.16,
+      "end": 342.64,
+      "text": "So this DLQ is the mechanisms through which our message queue"
+    },
+    {
+      "start": 342.64,
+      "end": 345.52,
+      "text": "will take care of the failed requests as well."
+    },
+    {
+      "start": 345.52,
+      "end": 347.32,
+      "text": "I hope you get it now."
+    },
+    {
+      "start": 347.32,
+      "end": 351.44,
+      "text": "Also poison, poison means any request which can't be processed,"
+    },
+    {
+      "start": 351.48,
+      "end": 355.48,
+      "text": "which is using or consuming the resources but can't be processed."
+    },
+    {
+      "start": 355.48,
+      "end": 358.72,
+      "text": "So with this let's move to our fourth factor."
+    },
+    {
+      "start": 358.72,
+      "end": 362.08,
+      "text": "Fourth factor basically is doubly KC."
+    },
+    {
+      "start": 362.08,
+      "end": 368.6,
+      "text": "So if let's say our message queue have processed this request when it is already processed"
+    },
+    {
+      "start": 368.6,
+      "end": 375.6,
+      "text": "by subscriber 1 then it should not travel to subscriber 2 by any other way."
+    },
+    {
+      "start": 375.6,
+      "end": 380.04,
+      "text": "Because the request is already processed it should not be processed again."
+    },
+    {
+      "start": 380.04,
+      "end": 385.48,
+      "text": "But if this request contains some important information which can't be done twice."
+    },
+    {
+      "start": 385.48,
+      "end": 391.44,
+      "text": "So in order to maintain doubly KC our message queue only takes care of this thing."
+    },
+    {
+      "start": 391.44,
+      "end": 398.08,
+      "text": "So with taking care of each request and dead request it is also due to of message queue that"
+    },
+    {
+      "start": 398.08,
+      "end": 403.28,
+      "text": "whenever a process is done it should be deleted from our message queue."
+    },
+    {
+      "start": 403.28,
+      "end": 408.36,
+      "text": "So that we don't perform any operation on that particular request it should be deleted"
+    },
+    {
+      "start": 408.36,
+      "end": 412.24,
+      "text": "and if configured our message queue keeps and track of this."
+    },
+    {
+      "start": 412.24,
+      "end": 419.8,
+      "text": "That there was some request which was obtained from P1 producer and was handled by our S1 subscriber."
+    },
+    {
+      "start": 419.8,
+      "end": 425.24,
+      "text": "So this is how our message queue will take care of the doubly KC of the request as well."
+    },
+    {
+      "start": 425.24,
+      "end": 429.68,
+      "text": "After discussing all these things let's talk about some of the use cases."
+    },
+    {
+      "start": 429.68,
+      "end": 434.96,
+      "text": "Like where we can use message queue easily and where we should avoid using message queue."
+    },
+    {
+      "start": 435.0,
+      "end": 442.04,
+      "text": "Let's say if we are working on any async kind of environment any async operations any async request"
+    },
+    {
+      "start": 442.04,
+      "end": 444.52,
+      "text": "we can easily go for message queue."
+    },
+    {
+      "start": 444.52,
+      "end": 446.12,
+      "text": "There is no doubt about that."
+    },
+    {
+      "start": 446.12,
+      "end": 452.0,
+      "text": "Similarly if we talk about any decoupling activity which can be like taking care of user analytics"
+    },
+    {
+      "start": 452.0,
+      "end": 457.48,
+      "text": "we want to see and capture maybe we want to capture where our user lands if our order is failing"
+    },
+    {
+      "start": 457.48,
+      "end": 460.36,
+      "text": "why they are failing and all the log systems."
+    },
+    {
+      "start": 460.36,
+      "end": 464.0,
+      "text": "We can easily do this with our message queue as well."
+    },
+    {
+      "start": 464.04,
+      "end": 466.12,
+      "text": "There is no doubt about this."
+    },
+    {
+      "start": 466.12,
+      "end": 469.72,
+      "text": "The third area can be our load balancing acts."
+    },
+    {
+      "start": 469.72,
+      "end": 475.52,
+      "text": "So if we think about it our message queue does everything what a load balancer does right."
+    },
+    {
+      "start": 475.52,
+      "end": 481.92,
+      "text": "So our message queues can be used as load balancers as well where it will take care"
+    },
+    {
+      "start": 481.92,
+      "end": 486.36,
+      "text": "of all the request it will keep them in a queue and it will provide those requests"
+    },
+    {
+      "start": 486.36,
+      "end": 488.8,
+      "text": "to servers respectively."
+    },
+    {
+      "start": 488.8,
+      "end": 493.64,
+      "text": "Also we can use the message queue with this with the deferred system where we have"
+    },
+    {
+      "start": 493.68,
+      "end": 499.24,
+      "text": "some operations but we can basically do them later like generating reports and everything."
+    },
+    {
+      "start": 499.24,
+      "end": 504.56,
+      "text": "After every day we can generate some reports or maybe there can be any schedule processes"
+    },
+    {
+      "start": 504.56,
+      "end": 505.56,
+      "text": "for doing anything."
+    },
+    {
+      "start": 505.56,
+      "end": 510.12,
+      "text": "Let's say we are adding products into our catalogs like whole day and in the evening"
+    },
+    {
+      "start": 510.12,
+      "end": 511.52,
+      "text": "we want them to be live."
+    },
+    {
+      "start": 511.52,
+      "end": 514.48,
+      "text": "So we will schedule a process in order to work with them."
+    },
+    {
+      "start": 514.48,
+      "end": 518.68,
+      "text": "So the message queues can be used with load balancer as well as they can be used by"
+    },
+    {
+      "start": 518.68,
+      "end": 520.48,
+      "text": "our deferred system."
+    },
+    {
+      "start": 520.48,
+      "end": 522.76,
+      "text": "Now message queues are a costly service."
+    },
+    {
+      "start": 522.76,
+      "end": 529.08,
+      "text": "So if we don't have a lot of requests we should not use message queues right because it is a"
+    },
+    {
+      "start": 529.08,
+      "end": 535.0,
+      "text": "costly service and why waste our cost when we can use them in a synchronous manner or"
+    },
+    {
+      "start": 535.0,
+      "end": 540.04,
+      "text": "maybe if the request count is low we will directly call the subscriber from producers"
+    },
+    {
+      "start": 540.04,
+      "end": 544.88,
+      "text": "like for emailing we will directly send the request for our email service."
+    },
+    {
+      "start": 544.88,
+      "end": 548.96,
+      "text": "With this if we are using any real time application we can't use message queues"
+    },
+    {
+      "start": 548.96,
+      "end": 549.8,
+      "text": "basically."
+    },
+    {
+      "start": 549.8,
+      "end": 550.28,
+      "text": "Why?"
+    },
+    {
+      "start": 550.28,
+      "end": 553.88,
+      "text": "Because we need the response to be in a synchronous manner."
+    },
+    {
+      "start": 553.88,
+      "end": 560.96,
+      "text": "We need the response to be immediate and if we are using message queues our request can take some time"
+    },
+    {
+      "start": 560.96,
+      "end": 565.36,
+      "text": "to basically respond from any email service or any other services which we are using."
+    },
+    {
+      "start": 565.36,
+      "end": 570.56,
+      "text": "So in these cases we should avoid using message queues and also we should avoid using message"
+    },
+    {
+      "start": 570.56,
+      "end": 575.32,
+      "text": "queues whenever we need some acknowledgement."
+    },
+    {
+      "start": 575.32,
+      "end": 582.28,
+      "text": "Because if we need some acknowledgement that means our server or our system is waiting for some response to get"
+    },
+    {
+      "start": 582.28,
+      "end": 584.48,
+      "text": "but message queue normally doesn't do it."
+    },
+    {
+      "start": 584.48,
+      "end": 591.92,
+      "text": "In this example where we are sending some reports this will be also done by some or the other intervention of our code only"
+    },
+    {
+      "start": 591.92,
+      "end": 598.0,
+      "text": "so that we can see the processes but if we want response from every request it can't be done by message queue."
+    },
+    {
+      "start": 598.0,
+      "end": 603.24,
+      "text": "So whenever we need acknowledgement we don't use message queues here and with this we have covered"
+    }
+  ]
+}

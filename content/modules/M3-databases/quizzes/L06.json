@@ -1,0 +1,597 @@
+{
+  "lessonId": "M3-L06",
+  "title": "Types of NoSQL — Quiz",
+  "questions": [
+    {
+      "id": "M3-L06-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "MongoDB is mainly a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Document database"
+        },
+        {
+          "id": "b",
+          "text": "Graph-only DB"
+        },
+        {
+          "id": "c",
+          "text": "CDN"
+        },
+        {
+          "id": "d",
+          "text": "DNS server"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Redis is commonly used as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key-value / in-memory store"
+        },
+        {
+          "id": "b",
+          "text": "Wide-column only"
+        },
+        {
+          "id": "c",
+          "text": "Email SMTP"
+        },
+        {
+          "id": "d",
+          "text": "TLS terminator"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different class.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cassandra fits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-heavy partitioned workloads"
+        },
+        {
+          "id": "b",
+          "text": "Only 10 rows total"
+        },
+        {
+          "id": "c",
+          "text": "Only DNS"
+        },
+        {
+          "id": "d",
+          "text": "Only graph hops"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Overkill.",
+        "c": "No.",
+        "d": "Graph."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Graph DB excels at:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relationship traversals"
+        },
+        {
+          "id": "b",
+          "text": "Bulk CSV warehouse only"
+        },
+        {
+          "id": "c",
+          "text": "CDN caching"
+        },
+        {
+          "id": "d",
+          "text": "SHA-256 hashing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Warehouse other tools.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In a graph database, which elements can carry properties (e.g. an 'enrolled' link with year and marks)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only nodes"
+        },
+        {
+          "id": "b",
+          "text": "Only edges"
+        },
+        {
+          "id": "c",
+          "text": "Both nodes and edges"
+        },
+        {
+          "id": "d",
+          "text": "Neither; graphs store only ids"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Edges can also have properties.",
+        "b": "Nodes hold entity properties too.",
+        "c": "Correct — the video's Student -enrolled-> Course edge stores year and marks.",
+        "d": "Property graphs store rich data on both."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List four NoSQL families.",
+      "modelAnswer": "Document, key-value, column-family, graph.",
+      "rubric": [
+        "Four families"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "KV vs document difference?",
+      "modelAnswer": "KV opaque by key; document structured fields/queries on attributes.",
+      "rubric": [
+        "Key access",
+        "Structure"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Driver last-known location best fit:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redis KV with TTL"
+        },
+        {
+          "id": "b",
+          "text": "Graph traversal DB"
+        },
+        {
+          "id": "c",
+          "text": "Email queue"
+        },
+        {
+          "id": "d",
+          "text": "DNS TXT"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — point ops.",
+        "b": "Overkill.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "User trip history by time per user:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wide-column/Dynamo partition user_id + sort time"
+        },
+        {
+          "id": "b",
+          "text": "Cross join SQL only"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "No persistence"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct pattern.",
+        "b": "Could SQL but pattern fits column/KV.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "To compute the average of `marks` over millions of student rows with 17 columns, why is a columnar store (BigQuery, Redshift, Snowflake) faster?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It reads only the marks column instead of every full row"
+        },
+        {
+          "id": "b",
+          "text": "It keeps all data in browser memory"
+        },
+        {
+          "id": "c",
+          "text": "It skips the aggregation step"
+        },
+        {
+          "id": "d",
+          "text": "It uses a graph traversal"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — column-wise storage (plus compression) minimizes bytes read for aggregations.",
+        "b": "These are server-side warehouses.",
+        "c": "It still aggregates; it just reads less data.",
+        "d": "Unrelated model."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Document DB weak for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heavy cross-document reporting without design"
+        },
+        {
+          "id": "b",
+          "text": "Storing JSON"
+        },
+        {
+          "id": "c",
+          "text": "Horizontal scale"
+        },
+        {
+          "id": "d",
+          "text": "Flexible attributes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Strength.",
+        "c": "Strength.",
+        "d": "Strength."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Partition key choice in Cassandra is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Upfront access-pattern design"
+        },
+        {
+          "id": "b",
+          "text": "Optional always"
+        },
+        {
+          "id": "c",
+          "text": "Same as DNS"
+        },
+        {
+          "id": "d",
+          "text": "Random only always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Critical.",
+        "c": "No.",
+        "d": "Must avoid hot partitions."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Pick store for feature flags by region.",
+      "modelAnswer": "KV/replicated config store or SQL with cache; need fast reads, rare writes.",
+      "rubric": [
+        "Fast reads",
+        "Write pattern"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why column DB is partition-first?",
+      "modelAnswer": "Queries must include partition key for efficient access; design around reads.",
+      "rubric": [
+        "Partition key",
+        "Query model"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Graph DB for simple user CRUD:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usually misfit — use SQL/document"
+        },
+        {
+          "id": "b",
+          "text": "Always best"
+        },
+        {
+          "id": "c",
+          "text": "Required by law"
+        },
+        {
+          "id": "d",
+          "text": "CDN mandate"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Overkill.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot partition key symptom:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One node overloaded; throttling"
+        },
+        {
+          "id": "b",
+          "text": "Instant global balance"
+        },
+        {
+          "id": "c",
+          "text": "Free joins"
+        },
+        {
+          "id": "d",
+          "text": "DNS fix"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Neo4j vs Postgres for permissions tree:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Depends on depth/traversal vs simple parent_id"
+        },
+        {
+          "id": "b",
+          "text": "Always Neo4j"
+        },
+        {
+          "id": "c",
+          "text": "Always neither"
+        },
+        {
+          "id": "d",
+          "text": "Only DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — shallow tree SQL OK.",
+        "b": "Not always.",
+        "c": "Nonsense.",
+        "d": "No."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video says column databases are slow to write. How do you reconcile this with Cassandra being chosen for write-heavy workloads?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cassandra is actually slow to write too"
+        },
+        {
+          "id": "b",
+          "text": "The claim fits columnar analytics warehouses (batch loads preferred); wide-column NoSQL like Cassandra is a different design optimized for high write throughput"
+        },
+        {
+          "id": "c",
+          "text": "Cassandra is a graph database"
+        },
+        {
+          "id": "d",
+          "text": "Write speed does not matter for Cassandra users"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Cassandra's log-structured storage is built for fast writes.",
+        "b": "Correct — 'columnar' (OLAP storage layout) and 'wide-column' (partitioned NoSQL) are different things.",
+        "c": "Cassandra is wide-column.",
+        "d": "Write throughput is the main reason teams pick it."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Ride-hailing storage sketch credibility:",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQL trips/pay + KV location + partitioned history"
+        },
+        {
+          "id": "b",
+          "text": "One KV for ledger"
+        },
+        {
+          "id": "c",
+          "text": "DNS for trips"
+        },
+        {
+          "id": "d",
+          "text": "No SQL ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky ledger.",
+        "c": "No.",
+        "d": "Unlikely."
+      },
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Match workload to family (3 examples).",
+      "modelAnswer": "Sessions→KV; metrics→column; social hops→graph; catalogs→document.",
+      "rubric": [
+        "Three correct matches"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "M3-L06-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Explain hot partition mitigation.",
+      "modelAnswer": "Salting keys, composite keys, shuffle write load, async aggregation.",
+      "rubric": [
+        "At least two tactics"
+      ],
+      "tags": [
+        "nosql-types"
+      ]
+    }
+  ]
+}

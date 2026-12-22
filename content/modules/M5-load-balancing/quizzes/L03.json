@@ -1,0 +1,607 @@
+{
+  "lessonId": "M5-L03",
+  "title": "Health Checks — Quiz",
+  "questions": [
+    {
+      "id": "M5-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Health checks let a load balancer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skip TLS"
+        },
+        {
+          "id": "b",
+          "text": "Stop sending traffic to failed backends"
+        },
+        {
+          "id": "c",
+          "text": "Replace DNS"
+        },
+        {
+          "id": "d",
+          "text": "Shard databases automatically"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Unrelated.",
+        "b": "Correct.",
+        "c": "DNS separate.",
+        "d": "No."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Active health check means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LB probes backends on a schedule"
+        },
+        {
+          "id": "b",
+          "text": "Only users trigger checks"
+        },
+        {
+          "id": "c",
+          "text": "No timeouts"
+        },
+        {
+          "id": "d",
+          "text": "Passive only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "That's passive aspect.",
+        "c": "Timeouts exist.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Readiness differs from liveness because readiness:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Means process should receive new traffic"
+        },
+        {
+          "id": "b",
+          "text": "Means delete data"
+        },
+        {
+          "id": "c",
+          "text": "Is only for databases"
+        },
+        {
+          "id": "d",
+          "text": "Disables metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "K8s uses both on apps.",
+        "d": "No."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A passive health check:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sends extra probe requests to each server"
+        },
+        {
+          "id": "b",
+          "text": "Observes responses to real user traffic without adding load"
+        },
+        {
+          "id": "c",
+          "text": "Restarts servers on a fixed schedule"
+        },
+        {
+          "id": "d",
+          "text": "Only runs during deployments"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — that is an active check.",
+        "b": "Correct — the video stresses that passive checks add no new requests.",
+        "c": "No — health checks detect problems; they don't schedule restarts.",
+        "d": "No — passive monitoring runs continuously."
+      },
+      "tags": [
+        "health-checks",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Connection draining:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stops new requests; finishes in-flight"
+        },
+        {
+          "id": "b",
+          "text": "Kills all TCP instantly"
+        },
+        {
+          "id": "c",
+          "text": "Disables health checks"
+        },
+        {
+          "id": "d",
+          "text": "Forces sticky sessions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Graceful drain opposite.",
+        "c": "Drain uses health/admin.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "/health always 200 while DB down causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "False healthy in pool"
+        },
+        {
+          "id": "b",
+          "text": "Better availability"
+        },
+        {
+          "id": "c",
+          "text": "Automatic DB repair"
+        },
+        {
+          "id": "d",
+          "text": "Lower latency always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — shallow probe.",
+        "b": "Users get errors.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Too aggressive unhealthy threshold may cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flapping — node in/out repeatedly"
+        },
+        {
+          "id": "b",
+          "text": "Infinite capacity"
+        },
+        {
+          "id": "c",
+          "text": "No deploys ever"
+        },
+        {
+          "id": "d",
+          "text": "TLS errors only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Passive health signals include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "5xx rate and timeouts on real traffic"
+        },
+        {
+          "id": "b",
+          "text": "Only ICMP ping"
+        },
+        {
+          "id": "c",
+          "text": "Git commit hash"
+        },
+        {
+          "id": "d",
+          "text": "CSS file size"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Active probe.",
+        "c": "Deploy metadata.",
+        "d": "No."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "/ready endpoint should fail when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Critical dependency unavailable"
+        },
+        {
+          "id": "b",
+          "text": "Logging is verbose"
+        },
+        {
+          "id": "c",
+          "text": "CPU below 10%"
+        },
+        {
+          "id": "d",
+          "text": "Cache hit ratio high"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Noise.",
+        "c": "Idle OK.",
+        "d": "Good sign."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Rolling deploy aligns with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drain → health pass → traffic"
+        },
+        {
+          "id": "b",
+          "text": "Kill -9 all instances"
+        },
+        {
+          "id": "c",
+          "text": "Skip probes"
+        },
+        {
+          "id": "d",
+          "text": "Single server only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Outage.",
+        "c": "Unsafe.",
+        "d": "No scale."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Deep DB ping on every probe every second risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load on DB and health endpoint stampede"
+        },
+        {
+          "id": "b",
+          "text": "Free infinite scale"
+        },
+        {
+          "id": "c",
+          "text": "Automatic sharding"
+        },
+        {
+          "id": "d",
+          "text": "Removing need for caching"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — balance depth.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Many backends rejoin healthy at once may cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic surge / cold cache thundering herd"
+        },
+        {
+          "id": "b",
+          "text": "Zero requests"
+        },
+        {
+          "id": "c",
+          "text": "DNS deletion"
+        },
+        {
+          "id": "d",
+          "text": "Guaranteed circuit open"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — warmup.",
+        "b": "Opposite.",
+        "c": "No.",
+        "d": "Maybe but not guaranteed."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video describes the unhealthy threshold as 'raise an alarm after ~20 failed calls.' On a load balancer, what does the unhealthy threshold actually do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only sends a notification; routing is unchanged"
+        },
+        {
+          "id": "b",
+          "text": "After N consecutive failed probes, the LB removes the server from rotation automatically"
+        },
+        {
+          "id": "c",
+          "text": "Shuts down the server permanently"
+        },
+        {
+          "id": "d",
+          "text": "Counts total failures since the server first started"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — alerting is a separate monitoring concern.",
+        "b": "Correct — thresholds are routing rules (often N = 2–5); the healthy threshold re-admits the server after M consecutive successes.",
+        "c": "No — the server can rejoin once it passes the healthy threshold.",
+        "d": "No — thresholds count consecutive probe results."
+      },
+      "tags": [
+        "health-checks",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Instance passes TCP but app deadlocked. Mitigation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP/gRPC readiness with app-level checks"
+        },
+        {
+          "id": "b",
+          "text": "Disable LB"
+        },
+        {
+          "id": "c",
+          "text": "Use only DNS round robin"
+        },
+        {
+          "id": "d",
+          "text": "Remove all thresholds"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Worse.",
+        "d": "Bad."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Blip causes one failed probe. Good config often:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Requires multiple consecutive failures before ejection"
+        },
+        {
+          "id": "b",
+          "text": "Ejects on single packet"
+        },
+        {
+          "id": "c",
+          "text": "Never ejects"
+        },
+        {
+          "id": "d",
+          "text": "Ejects entire region"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — hysteresis.",
+        "b": "Flapping.",
+        "c": "Keeps bad nodes.",
+        "d": "Too broad."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define active and passive health checking.",
+      "modelAnswer": "Active: LB sends scheduled probes. Passive: infer health from real request outcomes like 5xx and timeouts.",
+      "rubric": [
+        "Both defined",
+        "Example each"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is connection draining during deploy?",
+      "modelAnswer": "Stop assigning new connections to an instance, let existing finish, then remove from pool.",
+      "rubric": [
+        "No new traffic",
+        "In-flight completes",
+        "Then remove"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Design /health vs /ready for a service that needs DB and cache warm-up.",
+      "modelAnswer": "/live: process up. /ready: DB reachable and warm-up done; LB uses /ready for membership.",
+      "rubric": [
+        "Separate live vs ready",
+        "LB uses readiness",
+        "Dependency check"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Tune intervals and thresholds when dependency is occasionally slow.",
+      "modelAnswer": "Longer timeout, higher unhealthy threshold, shorter interval cautiously; alert on passive 5xx; avoid DB on every probe.",
+      "rubric": [
+        "Mentions thresholds/timeout",
+        "Flapping concern",
+        "Depth trade-off"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Region loses power; half of pool unhealthy. What should LB and ops do?",
+      "modelAnswer": "Shift traffic to healthy AZ/region if multi-region; scale survivors cautiously; alarms; avoid instant full weight to cold nodes; verify readiness.",
+      "rubric": [
+        "Failover/geo",
+        "Capacity caution",
+        "Readiness/warmup"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "False negative: healthy app ejected. List two causes and fixes.",
+      "modelAnswer": "Causes: probe too strict, network ACL blip, overloaded health handler. Fixes: relax thresholds, dedicated lightweight health port, fix network, rate-limit probe cost.",
+      "rubric": [
+        "Two causes",
+        "Matching fixes",
+        "Production realistic"
+      ],
+      "tags": [
+        "health-checks"
+      ]
+    }
+  ]
+}

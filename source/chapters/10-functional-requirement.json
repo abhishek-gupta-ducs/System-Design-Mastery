@@ -1,0 +1,72 @@
+{
+  "slug": "10-functional-requirement",
+  "title": "Functional Requirement",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 8.02,
+      "text": "functional requirements says please define all the points which you are building all the features which you are building all the working which you are building"
+    },
+    {
+      "start": 8.02,
+      "end": 19.02,
+      "text": "that means if we define every feature that comes under the functional requirement so let's understand functional requirement by taking an example of any e-commerce application"
+    },
+    {
+      "start": 19.02,
+      "end": 28.02,
+      "text": "let's say Amazon so what can be the functional requirements of Amazon application that means we are defining each and every feature which we see on Amazon"
+    },
+    {
+      "start": 28.02,
+      "end": 39.02,
+      "text": "so let's say on Amazon application a user can register themself user should also be able to log in so let's write that after login user should be able to see the products"
+    },
+    {
+      "start": 39.02,
+      "end": 50.02,
+      "text": "also user can search the products or filter them let's write the searching and filtering into two parts so search the products and user can also filter the products"
+    },
+    {
+      "start": 50.02,
+      "end": 60.02,
+      "text": "after filtering searching user should be able to add any product to the cart so after adding any product to the cart user should be able to get some promotions or get some discounts"
+    },
+    {
+      "start": 60.02,
+      "end": 68.02,
+      "text": "so they should be able to apply the coupon codes to get the discount and once all this done user should be able to place the order"
+    },
+    {
+      "start": 68.02,
+      "end": 77.02,
+      "text": "after placing the order user should be able to do the payments maybe and once the item is placed once the order is placed user should be able to track that order"
+    },
+    {
+      "start": 77.02,
+      "end": 82.94,
+      "text": "order. So all of these points are the functional requirements of Amazon or any e-commerce application"
+    },
+    {
+      "start": 82.94,
+      "end": 88.3,
+      "text": "for that matter in which we define all the functionalities all the actions which user"
+    },
+    {
+      "start": 88.3,
+      "end": 94.14,
+      "text": "can take all the working of the application is defined under functional requirement. So"
+    },
+    {
+      "start": 94.14,
+      "end": 98.78,
+      "text": "if we have to write this what is functional requirement again functional requirements means"
+    },
+    {
+      "start": 98.78,
+      "end": 103.02,
+      "text": "all the features which you are going to have in your application are the functional requirements."
+    }
+  ]
+}

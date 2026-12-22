@@ -1,0 +1,608 @@
+{
+  "lessonId": "M5-L02",
+  "title": "Load Balancing Algorithms — Quiz",
+  "questions": [
+    {
+      "id": "M5-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Round robin sends traffic by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Random forever"
+        },
+        {
+          "id": "b",
+          "text": "Cycling through backends in order"
+        },
+        {
+          "id": "c",
+          "text": "Always to lowest CPU"
+        },
+        {
+          "id": "d",
+          "text": "Hashing username"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not RR.",
+        "b": "Correct.",
+        "c": "Different algo.",
+        "d": "Custom hash."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Weighted round robin differs by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignoring weights"
+        },
+        {
+          "id": "b",
+          "text": "Giving more requests to higher-weight servers"
+        },
+        {
+          "id": "c",
+          "text": "Only UDP"
+        },
+        {
+          "id": "d",
+          "text": "No health checks"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Weights matter.",
+        "b": "Correct.",
+        "c": "Protocol agnostic.",
+        "d": "Health separate."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Least connections picks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Highest connection count"
+        },
+        {
+          "id": "b",
+          "text": "Backend with fewest active connections"
+        },
+        {
+          "id": "c",
+          "text": "Alphabetically first host"
+        },
+        {
+          "id": "d",
+          "text": "Random with seed 0"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "Not LC."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The least response time (least time) algorithm sends the next request to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The server with the lowest average response time"
+        },
+        {
+          "id": "b",
+          "text": "The server that responded most recently"
+        },
+        {
+          "id": "c",
+          "text": "The server with the most RAM"
+        },
+        {
+          "id": "d",
+          "text": "The next server in a fixed cycle"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — video example: S2 at 10 ms beats S1 at 50 ms.",
+        "b": "No — it uses measured response time, not recency.",
+        "c": "No — capacity weights are weighted round robin.",
+        "d": "No — that is round robin."
+      },
+      "tags": [
+        "algorithms",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Default for homogeneous stateless HTTP APIs is often:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weighted least files"
+        },
+        {
+          "id": "b",
+          "text": "Round robin"
+        },
+        {
+          "id": "c",
+          "text": "IP hash always"
+        },
+        {
+          "id": "d",
+          "text": "No algorithm"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Uncommon.",
+        "b": "Correct.",
+        "c": "Only if stickiness needed.",
+        "d": "Must choose one."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Long-lived WebSocket connections skew load under pure round robin because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connections are short"
+        },
+        {
+          "id": "b",
+          "text": "One server may hold many persistent connections while others look idle"
+        },
+        {
+          "id": "c",
+          "text": "WebSocket bans LB"
+        },
+        {
+          "id": "d",
+          "text": "RR counts bytes only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "False for WS.",
+        "b": "Correct.",
+        "c": "False.",
+        "d": "RR is per assignment not bytes."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Weighted round robin with S3 weight 3, S2 weight 2, S1 weight 1. Over 6 requests, how are they distributed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All 6 go to S3 because it has the highest weight"
+        },
+        {
+          "id": "b",
+          "text": "S3 gets 3, S2 gets 2, S1 gets 1"
+        },
+        {
+          "id": "c",
+          "text": "2 each, weights only matter during failover"
+        },
+        {
+          "id": "d",
+          "text": "S1 gets 3 because low weight means more traffic"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — weights set proportions; the heaviest server does not get every request.",
+        "b": "Correct — traffic is proportional to weight (3:2:1).",
+        "c": "No — weights apply during normal routing.",
+        "d": "No — higher weight means more traffic."
+      },
+      "tags": [
+        "algorithms",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "IP hash behind carrier-grade NAT can cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfect balance"
+        },
+        {
+          "id": "b",
+          "text": "Many users share one IP → hot backend"
+        },
+        {
+          "id": "c",
+          "text": "No stickiness"
+        },
+        {
+          "id": "d",
+          "text": "Automatic sharding"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "NAT hurts balance.",
+        "b": "Correct.",
+        "c": "Stickiness increases.",
+        "d": "No."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Variable request duration favors:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Least connections over naive round robin"
+        },
+        {
+          "id": "b",
+          "text": "Fixed TTL cache only"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Single server"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "DNS complements.",
+        "d": "No scale."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Consistent hashing helps when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adding/removing nodes should minimize key remapping"
+        },
+        {
+          "id": "b",
+          "text": "All requests are stateless 5ms"
+        },
+        {
+          "id": "c",
+          "text": "You need JSON parsing"
+        },
+        {
+          "id": "d",
+          "text": "TLS passthrough only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — ring hashing.",
+        "b": "RR fine there.",
+        "c": "L7.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "HTTP/2 multiplexing on one connection to LB complicates least connections because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many streams share one TCP connection"
+        },
+        {
+          "id": "b",
+          "text": "HTTP/2 bans LB"
+        },
+        {
+          "id": "c",
+          "text": "Connections equal requests always"
+        },
+        {
+          "id": "d",
+          "text": "Weights illegal"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — count semantics blur.",
+        "b": "False.",
+        "c": "Multiplex breaks 1:1.",
+        "d": "No."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot key on consistent hash ring:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Virtual nodes and key splitting may help; fundamental hotspot remains"
+        },
+        {
+          "id": "b",
+          "text": "Always solved by RR"
+        },
+        {
+          "id": "c",
+          "text": "Requires L4 only"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates need for cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "RR unrelated.",
+        "c": "Layer unrelated.",
+        "d": "Cache still helps."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mixed instance sizes in one pool without weights:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Smaller nodes overloaded under round robin"
+        },
+        {
+          "id": "b",
+          "text": "Automatic rightsizing"
+        },
+        {
+          "id": "c",
+          "text": "LB upgrades hardware"
+        },
+        {
+          "id": "d",
+          "text": "DNS fixes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — use weighted RR.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Partial."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Geo-based routing sends Indian users to India-A. India-A crashes. What must already be in place for a smooth failover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing — users can simply be sent to India-B, which already has everything"
+        },
+        {
+          "id": "b",
+          "text": "India-B (or another region) must have the user's data/session via replication, and the router must detect the failure"
+        },
+        {
+          "id": "c",
+          "text": "Users must switch on a VPN to reach the US server"
+        },
+        {
+          "id": "d",
+          "text": "IP hash must replace geo routing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — India-B only works smoothly if the user's data and session were replicated there.",
+        "b": "Correct — the video notes that rerouting requires the backup server to have the data India-A held.",
+        "c": "No — VPNs actually confuse geo routing.",
+        "d": "No — IP hash has its own remapping problem on server loss."
+      },
+      "tags": [
+        "algorithms",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "hash % N vs consistent hash on node add:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Modulo remaps most keys; consistent hash moves bounded fraction"
+        },
+        {
+          "id": "b",
+          "text": "Identical behavior"
+        },
+        {
+          "id": "c",
+          "text": "Consistent hash remaps all keys always"
+        },
+        {
+          "id": "d",
+          "text": "% N is for L7 only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "Opposite.",
+        "d": "Both used in sharding."
+      },
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List round robin, weighted round robin, and least connections in one sentence each.",
+      "modelAnswer": "RR cycles backends evenly. Weighted RR cycles with proportional shares by weight. Least connections sends to the server with the smallest active connection count.",
+      "rubric": [
+        "Three algorithms named",
+        "Correct one-liner each"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What does IP hash provide without application cookies?",
+      "modelAnswer": "It maps client IP to a backend so the same IP tends to hit the same server—coarse stickiness.",
+      "rubric": [
+        "Mentions client IP",
+        "Stickiness effect",
+        "Coarse/NAT caveat optional"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Choose an algorithm for a read-heavy REST API vs a WebSocket chat service.",
+      "modelAnswer": "REST: round robin (stateless). WebSocket/long-lived: least connections or connection-aware balancing; optional stickiness with shared presence store.",
+      "rubric": [
+        "REST choice",
+        "WebSocket choice",
+        "Reason tied to duration/state"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Explain consistent hashing in plain language for a distributed cache ring.",
+      "modelAnswer": "Keys and nodes sit on a ring; key maps to next node clockwise. Adding a node only affects neighboring key ranges, not entire `% N` space.",
+      "rubric": [
+        "Ring metaphor",
+        "Minimal remapping on add/remove",
+        "Contrast modulo optional"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "5% canary on new app version: describe weighted routing and one metric you watch.",
+      "modelAnswer": "Lower weight pool for canary; watch error rate, latency p99, saturation vs stable pool before raising weight.",
+      "rubric": [
+        "Weighted/canary pool",
+        "Metric(s)",
+        "Rollback trigger"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    },
+    {
+      "id": "M5-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Why might round robin look fair while CPU is uneven?",
+      "modelAnswer": "Requests differ in cost; keep-alive bundles work; one host may run expensive queries; need least connections, better autoscaling signals, or isolate heavy endpoints.",
+      "rubric": [
+        "Unequal work per request",
+        "At least one concrete cause",
+        "Mitigation hint"
+      ],
+      "tags": [
+        "algorithms"
+      ]
+    }
+  ]
+}

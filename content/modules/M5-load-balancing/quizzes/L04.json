@@ -1,0 +1,605 @@
+{
+  "lessonId": "M5-L04",
+  "title": "L4 vs L7 Load Balancing — Quiz",
+  "questions": [
+    {
+      "id": "M5-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Layer 4 load balancing routes on:",
+      "options": [
+        {
+          "id": "a",
+          "text": "HTTP path only"
+        },
+        {
+          "id": "b",
+          "text": "TCP/UDP IP and port"
+        },
+        {
+          "id": "c",
+          "text": "JSON fields"
+        },
+        {
+          "id": "d",
+          "text": "CSS selectors"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "L7.",
+        "b": "Correct.",
+        "c": "L7.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Layer 7 load balancing can use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Host header and URL path"
+        },
+        {
+          "id": "b",
+          "text": "Only MAC addresses"
+        },
+        {
+          "id": "c",
+          "text": "Disk serial numbers"
+        },
+        {
+          "id": "d",
+          "text": "Git branch name only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L2.",
+        "c": "No.",
+        "d": "Deploy meta."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Typical cloud NLB is associated with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 4 style forwarding"
+        },
+        {
+          "id": "b",
+          "text": "Only HTTP parsing"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "SMTP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct shorthand.",
+        "b": "ALB territory.",
+        "c": "Partial.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "TLS termination at L7 LB means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LB decrypts HTTPS from clients"
+        },
+        {
+          "id": "b",
+          "text": "Clients send plain HTTP only always"
+        },
+        {
+          "id": "c",
+          "text": "Backends must speak TLS to clients directly"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates certificates"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Client side often HTTPS.",
+        "c": "Optional private HTTP inside.",
+        "d": "Certs on LB."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Path-based routing (`/api/*` vs `/static/*`) requires:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L7 awareness of HTTP"
+        },
+        {
+          "id": "b",
+          "text": "Pure L4 TCP only"
+        },
+        {
+          "id": "c",
+          "text": "FTP"
+        },
+        {
+          "id": "d",
+          "text": "No load balancer"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Cannot see path.",
+        "c": "No.",
+        "d": "Need LB."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "L4 TLS passthrough:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypted bytes forwarded without termination at LB"
+        },
+        {
+          "id": "b",
+          "text": "LB parses JSON body"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for certs on backends"
+        },
+        {
+          "id": "d",
+          "text": "Only works on UDP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L7.",
+        "c": "Backends still terminate.",
+        "d": "TCP common."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "High connection count gaming UDP often uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L4 NLB"
+        },
+        {
+          "id": "b",
+          "text": "L7 path routing"
+        },
+        {
+          "id": "c",
+          "text": "HTTP cookie stickiness"
+        },
+        {
+          "id": "d",
+          "text": "SMTP proxy"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong protocol.",
+        "c": "HTTP.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "L7 LB advantage for microservices:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Route by host/path to different services"
+        },
+        {
+          "id": "b",
+          "text": "Cannot observe status codes"
+        },
+        {
+          "id": "c",
+          "text": "Forbids WebSockets"
+        },
+        {
+          "id": "d",
+          "text": "Removes tracing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L7 can observe HTTP.",
+        "c": "Supported with upgrade.",
+        "d": "Can inject trace headers."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stack NLB → Envoy L7 helps because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L4 spreads TCP load; L7 applies HTTP rules"
+        },
+        {
+          "id": "b",
+          "text": "Removes all security"
+        },
+        {
+          "id": "c",
+          "text": "Deletes need for apps"
+        },
+        {
+          "id": "d",
+          "text": "Only for DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct pattern.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Canary by HTTP header is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L7 capability"
+        },
+        {
+          "id": "b",
+          "text": "Pure L4 default"
+        },
+        {
+          "id": "c",
+          "text": "DNS TTL trick only"
+        },
+        {
+          "id": "d",
+          "text": "DB index feature"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L4 blind to headers.",
+        "c": "Partial elsewhere.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "L7 request buffering misconfigured may:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Break streaming/large uploads or add latency"
+        },
+        {
+          "id": "b",
+          "text": "Guarantee faster TTFB always"
+        },
+        {
+          "id": "c",
+          "text": "Disable TCP"
+        },
+        {
+          "id": "d",
+          "text": "Remove TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Can worsen.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "End-to-end TLS to backend with client cert at app requires:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L4 passthrough or re-encrypt carefully; termination at L7 may break client cert to app unless forwarded"
+        },
+        {
+          "id": "b",
+          "text": "Always terminate at L7 only"
+        },
+        {
+          "id": "c",
+          "text": "No certificates"
+        },
+        {
+          "id": "d",
+          "text": "UDP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct nuance.",
+        "b": "May lose cert.",
+        "c": "Certs needed.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Observability: L7 provides richer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Per-route latency and status codes"
+        },
+        {
+          "id": "b",
+          "text": "Only packet counts impossible at L4"
+        },
+        {
+          "id": "c",
+          "text": "Nothing"
+        },
+        {
+          "id": "d",
+          "text": "Only disk metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L4 has bytes/conn too.",
+        "c": "False.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "gRPC routing to multiple backends typically needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L7-aware proxy (HTTP/2/gRPC)"
+        },
+        {
+          "id": "b",
+          "text": "DNS only"
+        },
+        {
+          "id": "c",
+          "text": "FTP load balancer"
+        },
+        {
+          "id": "d",
+          "text": "SMTP relay"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Insufficient alone.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Single public IP serving api and www on different clusters:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L7 host/path rules"
+        },
+        {
+          "id": "b",
+          "text": "L4 port 80 only without listeners"
+        },
+        {
+          "id": "c",
+          "text": "One backend IP only"
+        },
+        {
+          "id": "d",
+          "text": "Disable SNI"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct ALB pattern.",
+        "b": "Need multiple listeners or L7.",
+        "c": "Limiting.",
+        "d": "SNI helps HTTPS routing."
+      },
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Contrast L4 and L7 in two sentences.",
+      "modelAnswer": "L4 forwards TCP/UDP by IP/port. L7 understands HTTP (host, path, headers) for routing and policy.",
+      "rubric": [
+        "L4 transport",
+        "L7 application",
+        "Routing keys"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Give one example when L4 is preferable to L7.",
+      "modelAnswer": "High-throughput TCP, TLS passthrough, or non-HTTP protocols like raw UDP gaming.",
+      "rubric": [
+        "Valid L4 scenario",
+        "Mentions protocol or throughput"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Map AWS NLB vs ALB to layers and one use case each.",
+      "modelAnswer": "NLB: L4, millions of connections, TCP/UDP. ALB: L7, HTTP host/path routing, TLS termination.",
+      "rubric": [
+        "NLB L4 use",
+        "ALB L7 use",
+        "Reasonable example"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Explain TLS termination at LB vs passthrough trade-off.",
+      "modelAnswer": "Terminate: simpler certs on LB, inspect HTTP, private HTTP inside. Passthrough: end-to-end encryption to app, LB cannot read HTTP without decrypt.",
+      "rubric": [
+        "Terminate pros",
+        "Passthrough pros",
+        "Security trade-off"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design edge for global API: L4 NLB + L7 gateway. What routes where?",
+      "modelAnswer": "NLB handles connection scale/TLS optionally; L7 gateway routes /v1, auth, rate limits, tracing; internal services behind mesh.",
+      "rubric": [
+        "Two-tier roles",
+        "Routing/policy at L7",
+        "Scale at L4"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "WebSocket chat behind LB: L4 vs L7 considerations.",
+      "modelAnswer": "L7 proxies must support upgrade and long-lived connections; L4 TCP proxy works but no path routing; stickiness or shared presence; connection timeouts tuned.",
+      "rubric": [
+        "Upgrade/long-lived",
+        "Stickiness/state",
+        "Timeout/Layer choice"
+      ],
+      "tags": [
+        "l4-l7"
+      ]
+    }
+  ]
+}

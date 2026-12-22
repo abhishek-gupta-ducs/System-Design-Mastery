@@ -1,0 +1,792 @@
+{
+  "slug": "23-types-of-nosql-databases",
+  "title": "Types of NoSQL Databases",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.48,
+      "text": "And in what areas will we pick SQL over NoSQL and vice versa?"
+    },
+    {
+      "start": 4.48,
+      "end": 9.02,
+      "text": "Now that we have understood what NoSQL database is and why do we use that?"
+    },
+    {
+      "start": 9.02,
+      "end": 13.12,
+      "text": "Let's see some examples and application areas of NoSQL database."
+    },
+    {
+      "start": 13.12,
+      "end": 18.92,
+      "text": "Now the thing is, in SQL, we have only considered all the databases which will"
+    },
+    {
+      "start": 18.92,
+      "end": 22.64,
+      "text": "have tables, similar relationships, and in NoSQL,"
+    },
+    {
+      "start": 22.64,
+      "end": 25.32,
+      "text": "there can be various ways in which we can store data."
+    },
+    {
+      "start": 25.32,
+      "end": 28.56,
+      "text": "Because it is like saying Java and NoJava."
+    },
+    {
+      "start": 28.56,
+      "end": 33.76,
+      "text": "In Java, we have Java and in NoJava, we can have many applications, right?"
+    },
+    {
+      "start": 33.76,
+      "end": 39.48,
+      "text": "So like that, let's start by our first example, which is key value pair."
+    },
+    {
+      "start": 39.48,
+      "end": 43.68,
+      "text": "Now, if you are a developer or developing front end, back end or anything,"
+    },
+    {
+      "start": 43.68,
+      "end": 45.72,
+      "text": "you must have used cache."
+    },
+    {
+      "start": 45.72,
+      "end": 49.8,
+      "text": "We use the format of key and value whenever we are trying to insert some value in"
+    },
+    {
+      "start": 49.8,
+      "end": 53.12,
+      "text": "cache or maybe cookies or in data storage."
+    },
+    {
+      "start": 53.12,
+      "end": 54.64,
+      "text": "We use this kind of data."
+    },
+    {
+      "start": 54.64,
+      "end": 60.48,
+      "text": "So if we talk about key, the only feature which a key should have is that a key"
+    },
+    {
+      "start": 60.48,
+      "end": 61.64,
+      "text": "should be unique."
+    },
+    {
+      "start": 61.64,
+      "end": 64.84,
+      "text": "And for value, we can use any kind of value."
+    },
+    {
+      "start": 64.84,
+      "end": 71.12,
+      "text": "We can use basically JSON or a string or maybe a number."
+    },
+    {
+      "start": 71.12,
+      "end": 74.64,
+      "text": "Maybe if you want to add blob, we can use that."
+    },
+    {
+      "start": 74.64,
+      "end": 80.16,
+      "text": "We can also store it as byte array or any array for that matter."
+    },
+    {
+      "start": 80.16,
+      "end": 83.04,
+      "text": "We can also obviously have objects as well."
+    },
+    {
+      "start": 83.04,
+      "end": 85.76,
+      "text": "And we can also have the combinations of them."
+    },
+    {
+      "start": 85.76,
+      "end": 91.56,
+      "text": "Like a list of object can be stored in an array or an object can also have nested objects."
+    },
+    {
+      "start": 91.56,
+      "end": 96.72,
+      "text": "And with that, obviously it will be having some strings, numbers, blob, byte array or"
+    },
+    {
+      "start": 96.72,
+      "end": 98.04,
+      "text": "any of that values."
+    },
+    {
+      "start": 98.04,
+      "end": 103.16,
+      "text": "Now, the two important points here are we don't have to follow any structure"
+    },
+    {
+      "start": 103.16,
+      "end": 107.68,
+      "text": "because the NoSQL database follows schema-less structure."
+    },
+    {
+      "start": 107.68,
+      "end": 111.84,
+      "text": "So we don't have to follow any structure."
+    },
+    {
+      "start": 111.84,
+      "end": 115.2,
+      "text": "And with that, we also don't have to maintain any relationships."
+    },
+    {
+      "start": 115.2,
+      "end": 120.04,
+      "text": "Suppose if you want to add post and comments, we can simply use any key."
+    },
+    {
+      "start": 120.04,
+      "end": 123.48,
+      "text": "Let's say post is the key here, post1 maybe."
+    },
+    {
+      "start": 123.48,
+      "end": 129.88,
+      "text": "And in order to have that object, we can have any id, post id or any content."
+    },
+    {
+      "start": 129.88,
+      "end": 133.4,
+      "text": "So these all things are key basically of this object."
+    },
+    {
+      "start": 133.4,
+      "end": 135.16,
+      "text": "Post id can be a number."
+    },
+    {
+      "start": 135.16,
+      "end": 136.96,
+      "text": "Post content can be anything."
+    },
+    {
+      "start": 136.96,
+      "end": 143.44,
+      "text": "And with that, we can have comments and we can have array of objects in comments."
+    },
+    {
+      "start": 143.44,
+      "end": 146.48,
+      "text": "We can have multiple comments field also."
+    },
+    {
+      "start": 146.48,
+      "end": 151.8,
+      "text": "Let's say it can have a comment id and the actual content of the comment."
+    },
+    {
+      "start": 151.8,
+      "end": 157.48,
+      "text": "Like this, it can have multiple objects and this all can be done without any relationships."
+    },
+    {
+      "start": 157.48,
+      "end": 161.76,
+      "text": "So this is a good example of key value pair which we normally use in our cache, a cookies"
+    },
+    {
+      "start": 161.76,
+      "end": 165.28,
+      "text": "or any other places where we don't need to maintain any structure."
+    },
+    {
+      "start": 165.28,
+      "end": 168.36,
+      "text": "Now let's move to the second one, column Db."
+    },
+    {
+      "start": 168.36,
+      "end": 172.36,
+      "text": "So the thing is whenever we are having any table, let's say we have student table which"
+    },
+    {
+      "start": 172.36,
+      "end": 178.2,
+      "text": "have typical id, a unique identifier, the name and then the marks."
+    },
+    {
+      "start": 178.2,
+      "end": 180.48,
+      "text": "Maybe total marks of all the students."
+    },
+    {
+      "start": 180.48,
+      "end": 186.04,
+      "text": "So id is one, name is Aksha and marks is maybe 90."
+    },
+    {
+      "start": 186.04,
+      "end": 188.52,
+      "text": "With that, let's have one more record."
+    },
+    {
+      "start": 188.52,
+      "end": 193.8,
+      "text": "The id is two, name is Gaurav and the marks maybe is 95."
+    },
+    {
+      "start": 193.8,
+      "end": 199.24,
+      "text": "Now what we have to do is we have to get the average marks of class."
+    },
+    {
+      "start": 199.24,
+      "end": 204.2,
+      "text": "So the students is basically maintaining a class, we are assuming that and all the marks,"
+    },
+    {
+      "start": 204.2,
+      "end": 207.6,
+      "text": "if we sum them, we will get the total marks and if we divide them with the total number"
+    },
+    {
+      "start": 207.6,
+      "end": 210.12,
+      "text": "of students, we will get the aggregated marks."
+    },
+    {
+      "start": 210.12,
+      "end": 215.0,
+      "text": "Now in order to do that, if we do it in a SQL manner, the SQL manner basically"
+    },
+    {
+      "start": 215.0,
+      "end": 217.68,
+      "text": "reads the data from left to right."
+    },
+    {
+      "start": 217.68,
+      "end": 223.76,
+      "text": "So even if we don't require any name in our data, we have to still read our"
+    },
+    {
+      "start": 223.8,
+      "end": 226.84,
+      "text": "table from left to right for each and every row."
+    },
+    {
+      "start": 226.84,
+      "end": 228.12,
+      "text": "This is a heavy task, right?"
+    },
+    {
+      "start": 228.12,
+      "end": 229.92,
+      "text": "Because we don't need those values."
+    },
+    {
+      "start": 229.92,
+      "end": 231.88,
+      "text": "Here we have only three columns."
+    },
+    {
+      "start": 231.88,
+      "end": 233.84,
+      "text": "What if we have 17 columns?"
+    },
+    {
+      "start": 233.84,
+      "end": 238.56,
+      "text": "Then also we have to read all the rows from left to right and which is not mandatory."
+    },
+    {
+      "start": 238.56,
+      "end": 241.96,
+      "text": "So in order to fix this issue, we have columnar dv."
+    },
+    {
+      "start": 241.96,
+      "end": 247.92,
+      "text": "What columnar dv does is it gives us the flexibility to read the data column-wise."
+    },
+    {
+      "start": 247.92,
+      "end": 253.08,
+      "text": "So instead of reading it row-wise, now we can read the data column-wise."
+    },
+    {
+      "start": 253.08,
+      "end": 259.16,
+      "text": "That means if we want to deal with only marks, we can read only marks data column-wise."
+    },
+    {
+      "start": 259.16,
+      "end": 261.56,
+      "text": "And then we can aggregate all the marks."
+    },
+    {
+      "start": 261.56,
+      "end": 266.76,
+      "text": "And if we want some other column, those can be also read by column-wise."
+    },
+    {
+      "start": 266.76,
+      "end": 270.48,
+      "text": "And how we can link them, we can link them with the common IDs."
+    },
+    {
+      "start": 270.48,
+      "end": 274.4,
+      "text": "So the common IDs will be there whenever we are reading column-wise."
+    },
+    {
+      "start": 274.4,
+      "end": 280.12,
+      "text": "And then it will be easier and faster through our unique identifier that is ID here,"
+    },
+    {
+      "start": 280.16,
+      "end": 284.08,
+      "text": "where we are reading the data but column-wise instead of row-wise."
+    },
+    {
+      "start": 284.08,
+      "end": 290.84,
+      "text": "The common examples of columnar dv are Google BigQuery, Amazon Redshift and Slow Flicks."
+    },
+    {
+      "start": 290.84,
+      "end": 295.32,
+      "text": "So all in all, if we have to read a lot of data, we can go for columnar dv."
+    },
+    {
+      "start": 295.32,
+      "end": 297.84,
+      "text": "So it is good for analysis."
+    },
+    {
+      "start": 297.84,
+      "end": 301.12,
+      "text": "And imagine writing the data into columnar dv."
+    },
+    {
+      "start": 301.12,
+      "end": 305.68,
+      "text": "That is going to take again a lot of time because we have to write also column-wise."
+    },
+    {
+      "start": 305.68,
+      "end": 310.0,
+      "text": "So that means we have to first maintain an ID and then the name will be written"
+    },
+    {
+      "start": 310.04,
+      "end": 314.32,
+      "text": "and then the marks will be written and then the other values if we have them."
+    },
+    {
+      "start": 314.32,
+      "end": 315.6,
+      "text": "Those will be also written."
+    },
+    {
+      "start": 315.6,
+      "end": 319.64,
+      "text": "So in order to read the value, it is useful."
+    },
+    {
+      "start": 319.64,
+      "end": 324.72,
+      "text": "And when it comes to write, it is going to take more time than a SQL database."
+    },
+    {
+      "start": 324.72,
+      "end": 328.4,
+      "text": "The third kind of no-SQL database is GraphDPE."
+    },
+    {
+      "start": 328.4,
+      "end": 334.32,
+      "text": "Imagine we have all seen those movies where detectives basically pinpoint many photos"
+    },
+    {
+      "start": 334.32,
+      "end": 337.2,
+      "text": "and join them with some thread or something, right?"
+    },
+    {
+      "start": 337.24,
+      "end": 343.24,
+      "text": "So like this only, we have GraphDPE where we have different nodes"
+    },
+    {
+      "start": 343.24,
+      "end": 346.6,
+      "text": "and they are joined by the threads which are called edge."
+    },
+    {
+      "start": 346.6,
+      "end": 351.52,
+      "text": "So every edge basically represents a common relationship between two nodes."
+    },
+    {
+      "start": 351.52,
+      "end": 357.8,
+      "text": "Two nodes are basically the entities and edge signifies the relationship between them."
+    },
+    {
+      "start": 357.8,
+      "end": 365.16,
+      "text": "Now what is different in GraphDPE is both nodes and edges can have properties."
+    },
+    {
+      "start": 365.2,
+      "end": 369.56,
+      "text": "Suppose we are creating any node which is student maybe"
+    },
+    {
+      "start": 369.56,
+      "end": 372.2,
+      "text": "and which contain all the student information."
+    },
+    {
+      "start": 372.2,
+      "end": 375.08,
+      "text": "Now we have another node for course maybe"
+    },
+    {
+      "start": 375.08,
+      "end": 377.44,
+      "text": "and we can name the relationship anything."
+    },
+    {
+      "start": 377.44,
+      "end": 379.04,
+      "text": "Maybe it is enrolled."
+    },
+    {
+      "start": 379.04,
+      "end": 381.84,
+      "text": "Now the enrolled can also have properties in it."
+    },
+    {
+      "start": 381.84,
+      "end": 385.8,
+      "text": "It can contain ear, it can contain marks,"
+    },
+    {
+      "start": 385.8,
+      "end": 389.36,
+      "text": "it can contain ear of passing maybe and all of these things."
+    },
+    {
+      "start": 389.36,
+      "end": 392.28,
+      "text": "The edge or the relationship can also have."
+    },
+    {
+      "start": 392.28,
+      "end": 394.64,
+      "text": "So this is what makes our system unique."
+    },
+    {
+      "start": 394.64,
+      "end": 400.12,
+      "text": "GraphDPEs are often used by data scientists to find patterns between different scenarios."
+    },
+    {
+      "start": 400.12,
+      "end": 404.84,
+      "text": "It works basically in the same level which we see in any detective movie as well."
+    },
+    {
+      "start": 404.84,
+      "end": 412.68,
+      "text": "So if we want to work with GraphDPE, we can learn Gremlin or we can go for SparkQL."
+    },
+    {
+      "start": 412.68,
+      "end": 416.36,
+      "text": "Also we can use Cypher in order to work with GraphDPE."
+    },
+    {
+      "start": 416.36,
+      "end": 421.2,
+      "text": "As I said it is used in huge companies whenever we are dealing with a huge amount of data"
+    },
+    {
+      "start": 421.24,
+      "end": 426.92,
+      "text": "in order to face some patterns or basically analyze the customer behavior on our site."
+    },
+    {
+      "start": 426.92,
+      "end": 431.52,
+      "text": "So as we can see the two entities are going to have some properties"
+    },
+    {
+      "start": 431.52,
+      "end": 435.92,
+      "text": "and also the relationship between them will also have some properties."
+    },
+    {
+      "start": 435.92,
+      "end": 439.12,
+      "text": "Also two entities can have different relationships"
+    },
+    {
+      "start": 439.12,
+      "end": 442.6,
+      "text": "and also it can be linked via different entities as well."
+    },
+    {
+      "start": 442.6,
+      "end": 446.12,
+      "text": "So student basically studies in this college."
+    },
+    {
+      "start": 446.12,
+      "end": 450.12,
+      "text": "We can write all the parameters of the studies as also"
+    },
+    {
+      "start": 450.24,
+      "end": 453.4,
+      "text": "and college provides the course."
+    },
+    {
+      "start": 453.4,
+      "end": 457.44,
+      "text": "So in this provide relationship also we can have multiple properties."
+    },
+    {
+      "start": 457.44,
+      "end": 460.92,
+      "text": "So which makes our GraphDB complex."
+    },
+    {
+      "start": 460.92,
+      "end": 464.8,
+      "text": "And also since we are dealing with multiple entities with properties"
+    },
+    {
+      "start": 464.8,
+      "end": 467.84,
+      "text": "and also multiple relationship with different properties,"
+    },
+    {
+      "start": 467.84,
+      "end": 470.2,
+      "text": "it is going to be a bit slow."
+    },
+    {
+      "start": 470.2,
+      "end": 474.64,
+      "text": "With this let's move to our final and the most famous NoSQL database"
+    },
+    {
+      "start": 474.64,
+      "end": 477.64,
+      "text": "which is DocumentDB."
+    },
+    {
+      "start": 477.68,
+      "end": 481.32,
+      "text": "So in DocumentDB we will have some document"
+    },
+    {
+      "start": 481.32,
+      "end": 484.4,
+      "text": "and in that document we can write JSON"
+    },
+    {
+      "start": 484.4,
+      "end": 486.52,
+      "text": "and can store data with any length."
+    },
+    {
+      "start": 486.52,
+      "end": 488.16,
+      "text": "We don't have to follow any structure."
+    },
+    {
+      "start": 488.16,
+      "end": 490.32,
+      "text": "We don't have to follow any schema."
+    },
+    {
+      "start": 490.32,
+      "end": 492.16,
+      "text": "So that is flexible in nature."
+    },
+    {
+      "start": 492.16,
+      "end": 494.08,
+      "text": "Also it is schemaless."
+    },
+    {
+      "start": 494.08,
+      "end": 498.12,
+      "text": "So similarly DocumentDB also don't have to follow any relationship."
+    },
+    {
+      "start": 498.12,
+      "end": 499.84,
+      "text": "At this point if we think about this,"
+    },
+    {
+      "start": 499.84,
+      "end": 503.52,
+      "text": "the GraphQL is kind of an exception or the borderline there"
+    },
+    {
+      "start": 503.52,
+      "end": 506.6,
+      "text": "because we do have relationships between them"
+    },
+    {
+      "start": 506.64,
+      "end": 510.48,
+      "text": "and with relationships we also have properties of those relationships"
+    },
+    {
+      "start": 510.48,
+      "end": 514.52,
+      "text": "which makes it entirely unique and different from NoSQL and SQL both."
+    },
+    {
+      "start": 514.52,
+      "end": 518.08,
+      "text": "But on a large level it comes under the category of NoSQL only."
+    },
+    {
+      "start": 518.08,
+      "end": 521.8,
+      "text": "The common examples of DocumentDB is CouchDB"
+    },
+    {
+      "start": 521.8,
+      "end": 523.8,
+      "text": "and also MongoDB is widely used."
+    },
+    {
+      "start": 523.8,
+      "end": 527.92,
+      "text": "So that is also an example of our DocumentDB only."
+    },
+    {
+      "start": 527.92,
+      "end": 531.48,
+      "text": "Our DocumentDB is highly used in logging the systems"
+    },
+    {
+      "start": 531.48,
+      "end": 534.04,
+      "text": "because we need flexible log structures."
+    },
+    {
+      "start": 534.04,
+      "end": 536.04,
+      "text": "So it is highly used in logging."
+    },
+    {
+      "start": 536.08,
+      "end": 539.96,
+      "text": "Logging the error may be logging the want messages, logging any kind of stuff."
+    },
+    {
+      "start": 539.96,
+      "end": 543.28,
+      "text": "Also it can be used to handle profile section"
+    },
+    {
+      "start": 543.28,
+      "end": 548.08,
+      "text": "because the profile section can also contain different values for different users."
+    },
+    {
+      "start": 548.08,
+      "end": 551.0,
+      "text": "Suppose some have given all the values, some have given less value"
+    },
+    {
+      "start": 551.0,
+      "end": 553.64,
+      "text": "so that can be easily maintained through profile."
+    },
+    {
+      "start": 553.64,
+      "end": 559.0,
+      "text": "And with that if we talk about content like content on any application"
+    },
+    {
+      "start": 559.0,
+      "end": 562.24,
+      "text": "let's say Instagram, we have different kind of content."
+    },
+    {
+      "start": 562.24,
+      "end": 566.88,
+      "text": "We can have image, we can have video or we can have some text."
+    },
+    {
+      "start": 566.88,
+      "end": 568.88,
+      "text": "If we talk about Facebook here."
+    },
+    {
+      "start": 568.88,
+      "end": 572.68,
+      "text": "Now these different kind of posts or content"
+    },
+    {
+      "start": 572.68,
+      "end": 575.16,
+      "text": "don't have to go to different tables."
+    },
+    {
+      "start": 575.16,
+      "end": 578.8,
+      "text": "In DocumentDB we can basically create a single document"
+    },
+    {
+      "start": 578.8,
+      "end": 582.64,
+      "text": "and curate all of these content into the same document."
+    },
+    {
+      "start": 582.64,
+      "end": 585.32,
+      "text": "Obviously with different attributes and values."
+    },
+    {
+      "start": 585.32,
+      "end": 589.2,
+      "text": "So again as it is a NoSQLDB it is going to be complex"
+    },
+    {
+      "start": 589.2,
+      "end": 591.92,
+      "text": "and the retrieval of any information will be faster."
+    },
+    {
+      "start": 591.96,
+      "end": 596.72,
+      "text": "Easily any NoSQL databases can be used for any kind of analysis."
+    },
+    {
+      "start": 596.72,
+      "end": 599.72,
+      "text": "So this is all about the types of NoSQL databases."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "06-types-of-applications",
+  "title": "Types of Applications",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.48,
+      "text": "So these are most of the common components which are used in system design."
+    },
+    {
+      "start": 4.48,
+      "end": 8.68,
+      "text": "Whenever we think about any application or designing any application, we suddenly jump"
+    },
+    {
+      "start": 8.68,
+      "end": 11.36,
+      "text": "to the tools which are used in that application."
+    },
+    {
+      "start": 11.36,
+      "end": 15.56,
+      "text": "We start creating diagrams that this is our client, this is our database, this is how"
+    },
+    {
+      "start": 15.56,
+      "end": 19.56,
+      "text": "our data is going to flow, this is how we add cache maybe."
+    },
+    {
+      "start": 19.56,
+      "end": 22.6,
+      "text": "So these are all things we start doing without noticing."
+    },
+    {
+      "start": 22.6,
+      "end": 27.88,
+      "text": "A single thing that is how is our application going to work?"
+    },
+    {
+      "start": 27.88,
+      "end": 29.6,
+      "text": "What is this application?"
+    },
+    {
+      "start": 29.6,
+      "end": 31.72,
+      "text": "What are the limitations of this application?"
+    },
+    {
+      "start": 31.72,
+      "end": 34.88,
+      "text": "In system design, there is a smart way of doing that."
+    },
+    {
+      "start": 34.88,
+      "end": 40.84,
+      "text": "First question you need to ask yourself before diving into the solutions is, what is this"
+    },
+    {
+      "start": 40.84,
+      "end": 41.92,
+      "text": "application?"
+    },
+    {
+      "start": 41.92,
+      "end": 44.2,
+      "text": "What is the type of this application?"
+    },
+    {
+      "start": 44.2,
+      "end": 48.92,
+      "text": "Is it a data intensive application or a compute intensive application?"
+    },
+    {
+      "start": 48.92,
+      "end": 53.84,
+      "text": "With this common differentiation, you will be able to save a lot of cost to your system"
+    },
+    {
+      "start": 53.84,
+      "end": 59.8,
+      "text": "design as well as you will be able to handle the task properly into your system."
+    },
+    {
+      "start": 59.8,
+      "end": 62.6,
+      "text": "Let's say we have two applications."
+    },
+    {
+      "start": 62.6,
+      "end": 68.76,
+      "text": "In both of these applications, there are the same number of users with that the network"
+    },
+    {
+      "start": 68.76,
+      "end": 73.0,
+      "text": "on which both of the applications are working are also pretty much same."
+    },
+    {
+      "start": 73.0,
+      "end": 76.92,
+      "text": "Now let's put a scenario that our system or the application which we are working"
+    },
+    {
+      "start": 76.92,
+      "end": 79.6,
+      "text": "on is facing latency."
+    },
+    {
+      "start": 79.6,
+      "end": 81.6,
+      "text": "Now what is latency?"
+    },
+    {
+      "start": 81.6,
+      "end": 84.92,
+      "text": "This means our system is taking time to respond."
+    },
+    {
+      "start": 84.92,
+      "end": 89.36,
+      "text": "There are various ways of handling this issue of fixing the latency issue."
+    },
+    {
+      "start": 89.36,
+      "end": 93.6,
+      "text": "We can add multiple databases, we can add different caching layers, we can update the"
+    },
+    {
+      "start": 93.6,
+      "end": 98.28,
+      "text": "caching mechanism or we can update the GPU or the CPU powers."
+    },
+    {
+      "start": 98.28,
+      "end": 102.56,
+      "text": "Now on which factor we are going to do these changes defines how well we are"
+    },
+    {
+      "start": 102.56,
+      "end": 103.88,
+      "text": "going to solve this issue."
+    }
+  ]
+}

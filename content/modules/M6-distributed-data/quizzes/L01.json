@@ -1,0 +1,609 @@
+{
+  "lessonId": "M6-L01",
+  "title": "Distributed Databases — Quiz",
+  "questions": [
+    {
+      "id": "M6-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A distributed database primarily spreads data and work across:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiple networked nodes"
+        },
+        {
+          "id": "b",
+          "text": "Multiple tabs in a browser"
+        },
+        {
+          "id": "c",
+          "text": "Multiple columns in one table"
+        },
+        {
+          "id": "d",
+          "text": "Multiple programming languages"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — nodes over a network.",
+        "b": "UI concern.",
+        "c": "Schema layout, not distribution.",
+        "d": "Implementation detail."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which two techniques are the main axes for scaling databases horizontally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replication and partitioning"
+        },
+        {
+          "id": "b",
+          "text": "Indexing and caching only"
+        },
+        {
+          "id": "c",
+          "text": "DNS and TLS"
+        },
+        {
+          "id": "d",
+          "text": "GC and thread pools"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — copy data vs split key space.",
+        "b": "Helpful but not the core axes.",
+        "c": "Networking stack.",
+        "d": "Runtime concerns."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Partial failure in distributed systems means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some components can fail while others keep running"
+        },
+        {
+          "id": "b",
+          "text": "The entire system always fails together"
+        },
+        {
+          "id": "c",
+          "text": "Only clients fail"
+        },
+        {
+          "id": "d",
+          "text": "Failures never happen with replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — independent failure domains.",
+        "b": "Opposite of partial failure.",
+        "c": "Too narrow.",
+        "d": "Replication reduces impact but does not eliminate failure."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Shared-nothing architecture implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each node owns its memory/disk; coordination is over the network"
+        },
+        {
+          "id": "b",
+          "text": "All nodes share one giant RAM bus"
+        },
+        {
+          "id": "c",
+          "text": "No network between nodes"
+        },
+        {
+          "id": "d",
+          "text": "Single-threaded access only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — scale-out default.",
+        "b": "Shared-memory SMP, not shared-nothing.",
+        "c": "Still networked.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video, what eventually forces a team to add more databases rather than just a bigger one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Databases cannot store more than 100 GB"
+        },
+        {
+          "id": "b",
+          "text": "Load balancers require one database per server"
+        },
+        {
+          "id": "c",
+          "text": "Data keeps growing until the database can no longer be expanded vertically"
+        },
+        {
+          "id": "d",
+          "text": "SQL forbids tables larger than one disk"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "No such limit — the video says 100 GB, 1 TB or 100 TB doesn't matter; growth is the issue.",
+        "b": "Load balancers don't impose a one-to-one database mapping.",
+        "c": "Correct — storage eventually fills and vertical scaling hits a ceiling, so you must scale out.",
+        "d": "There is no such SQL rule."
+      },
+      "tags": [
+        "distributed-databases",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read-heavy global product with 50ms p99 SLA. First scaling step before sharding?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read replicas plus caching hot keys"
+        },
+        {
+          "id": "b",
+          "text": "Immediate 100-way hash shard"
+        },
+        {
+          "id": "c",
+          "text": "Turn off all indexes"
+        },
+        {
+          "id": "d",
+          "text": "Single larger disk only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — replication/caching before split complexity.",
+        "b": "Heavy ops before necessary.",
+        "c": "Hurts performance.",
+        "d": "May help briefly but not traffic scale."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cross-shard ACID transactions are often avoided because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are costly, slow, and operationally fragile"
+        },
+        {
+          "id": "b",
+          "text": "SQL cannot express joins"
+        },
+        {
+          "id": "c",
+          "text": "Networks are always faster than disk"
+        },
+        {
+          "id": "d",
+          "text": "Shards cannot replicate"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — 2PC/sagas trade-offs.",
+        "b": "SQL works per shard.",
+        "c": "Network is slower.",
+        "d": "Shards typically replicate."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A team stays on one primary Postgres. Valid senior reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data fits one node and cross-row transactions dominate workload"
+        },
+        {
+          "id": "b",
+          "text": "Distributed databases are impossible"
+        },
+        {
+          "id": "c",
+          "text": "Postgres cannot replicate"
+        },
+        {
+          "id": "d",
+          "text": "Sharding is free operationally"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — defer complexity until needed.",
+        "b": "False.",
+        "c": "Postgres has replication.",
+        "d": "Sharding is expensive."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In the video's example, a US server and an India server each get their own database, and the two databases hold different data. This is an example of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replication"
+        },
+        {
+          "id": "b",
+          "text": "Partitioning (segregating data by region)"
+        },
+        {
+          "id": "c",
+          "text": "Caching"
+        },
+        {
+          "id": "d",
+          "text": "Load balancing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Replication would keep the same data on both databases.",
+        "b": "Correct — splitting data so each database owns a different part (here, by region) is partitioning.",
+        "c": "A cache is a disposable copy, not a separate authoritative store per region.",
+        "d": "Load balancing distributes requests across servers; it doesn't split stored data."
+      },
+      "tags": [
+        "distributed-databases",
+        "partitioning",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Monitoring a newly sharded service should include per shard:",
+      "options": [
+        {
+          "id": "a",
+          "text": "QPS, disk, error rate, and replication lag"
+        },
+        {
+          "id": "b",
+          "text": "Only aggregate CPU cluster-wide"
+        },
+        {
+          "id": "c",
+          "text": "Git commit frequency"
+        },
+        {
+          "id": "d",
+          "text": "CSS bundle size"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — detect hot/unhealthy shards.",
+        "b": "Misses skew.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "During AZ failure, shard leader lost with async replicas. Riskiest assumption?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All committed writes are definitely on a surviving replica"
+        },
+        {
+          "id": "b",
+          "text": "Clients must retry idempotently"
+        },
+        {
+          "id": "c",
+          "text": "Failover needs fencing of old leader"
+        },
+        {
+          "id": "d",
+          "text": "RPO may be > zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — async window may lose last commits.",
+        "b": "Good practice.",
+        "c": "Needed for split-brain.",
+        "d": "Realistic for async."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest justification for immediate sharding at 10GB data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Interviewers always expect 1000 shards"
+        },
+        {
+          "id": "b",
+          "text": "Projected 10x growth in 18 months with write QPS near single-node ceiling"
+        },
+        {
+          "id": "c",
+          "text": "Regulatory residency requires regional partitions"
+        },
+        {
+          "id": "d",
+          "text": "Hot key on one tenant risks noisy neighbor on shared primary"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — not a production driver.",
+        "b": "Valid planning signal.",
+        "c": "Valid legal driver.",
+        "d": "Valid skew concern."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Design principle for distributed correctness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assume independent node and network failures; define authoritative writer per record"
+        },
+        {
+          "id": "b",
+          "text": "Assume failures are correlated and rare"
+        },
+        {
+          "id": "c",
+          "text": "Hide all errors from clients"
+        },
+        {
+          "id": "d",
+          "text": "Use one global lock in application memory"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — failure-first with clear ownership.",
+        "b": "Understates risk.",
+        "c": "Errors must surface when safety requires.",
+        "d": "Does not survive restarts/scale."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Blast-radius control when sharding by tenant_id?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bad tenant load isolates to their shard subset if evenly hashed within tenant bucket"
+        },
+        {
+          "id": "b",
+          "text": "One tenant can never cause issues"
+        },
+        {
+          "id": "c",
+          "text": "All tenants share one CPU always"
+        },
+        {
+          "id": "d",
+          "text": "Sharding removes need for rate limits"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — depends on key design; large tenant may need dedicated shard.",
+        "b": "Mega-tenants exist.",
+        "c": "Opposite of sharding goal.",
+        "d": "Rate limits still help."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Moving complexity to distributed DB without app changes often fails because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Routing, consistency, and cross-shard queries still surface in the app/API"
+        },
+        {
+          "id": "b",
+          "text": "Networks become unnecessary"
+        },
+        {
+          "id": "c",
+          "text": "Lag disappears"
+        },
+        {
+          "id": "d",
+          "text": "Ops headcount goes to zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — boundaries move, not vanish.",
+        "b": "False.",
+        "c": "Lag often increases.",
+        "d": "Ops increases."
+      },
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–4 sentences, define a distributed database and one reason teams adopt it.",
+      "modelAnswer": "A distributed database stores data on multiple networked machines acting as one logical system. Teams adopt it when a single node cannot meet storage, read/write throughput, availability, or geographic latency requirements.",
+      "rubric": [
+        "Mentions multiple nodes/network",
+        "Logical unified data store",
+        "Gives a concrete scaling or HA driver"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "How do replication and partitioning differ?",
+      "modelAnswer": "Replication copies the same data to multiple nodes for availability and read scale. Partitioning splits the key space so each shard holds different records to scale data size and write throughput.",
+      "rubric": [
+        "Replication = copies",
+        "Partitioning = split key space",
+        "Different primary goals"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "A fintech ledger is 200GB, 8k write TPS approaching single-node ceiling. Outline a phased scale plan.",
+      "modelAnswer": "Phase 1: vertical scale + durable sync replica for HA. Phase 2: shard by account_id hash with single leader per shard; avoid cross-shard transactions via account affinity. Phase 3: DR replica in second region with explicit RPO/RTO and failover drills.",
+      "rubric": [
+        "Does not shard immediately without justification",
+        "Names shard key aligned to access",
+        "Mentions HA/DR"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "List two failure modes a distributed DB must handle that a single-node DB hides.",
+      "modelAnswer": "Network partition between replicas; slow or zombie leader after failover; partial quorum loss blocking writes; replica lag causing stale reads; split-brain if fencing missing.",
+      "rubric": [
+        "At least two distinct failure modes",
+        "Network or partial failure included",
+        "Tied to distributed topology"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design shard boundaries for a multi-tenant SaaS with heavy cross-tenant analytics. What shard key and what pain do you expect?",
+      "modelAnswer": "Shard OLTP by tenant_id (or tenant bucket) for isolation; replicate to warehouse for analytics instead of cross-shard joins. Pain: mega-tenant hot shard, migrations when tenant moves tiers, global reports need async pipeline not OLTP fan-out.",
+      "rubric": [
+        "Shard key matches tenant isolation",
+        "Analytics path separated",
+        "Names hot-tenant or migration pain"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    },
+    {
+      "id": "M6-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When would you deliberately NOT distribute yet despite investor pressure to 'scale out'?",
+      "modelAnswer": "When data and QPS fit one node with headroom, domain needs frequent cross-row transactions, team lacks failover/runbooks, or measured pain is absent—premature sharding increases outages and slows feature work.",
+      "rubric": [
+        "Technical fit on one node or transaction need",
+        "Operational readiness",
+        "Avoids vague 'never scale'"
+      ],
+      "tags": [
+        "distributed-databases"
+      ]
+    }
+  ]
+}

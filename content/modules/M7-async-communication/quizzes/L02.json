@@ -1,0 +1,610 @@
+{
+  "lessonId": "M7-L02",
+  "title": "Pub-Sub Model — Quiz",
+  "questions": [
+    {
+      "id": "M7-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Pub-sub fan-out means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One subscriber deletes others messages"
+        },
+        {
+          "id": "b",
+          "text": "Multiple subscribers each receive a copy of the same event"
+        },
+        {
+          "id": "c",
+          "text": "Only one topic per system"
+        },
+        {
+          "id": "d",
+          "text": "Producers consume topics"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite.",
+        "b": "Correct — broadcast semantics.",
+        "c": "Many topics common.",
+        "d": "Consumers subscribe, producers publish."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A topic is best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A single worker process"
+        },
+        {
+          "id": "b",
+          "text": "A named channel where publishers send events"
+        },
+        {
+          "id": "c",
+          "text": "A SQL table"
+        },
+        {
+          "id": "d",
+          "text": "A TLS certificate"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Workers are consumers.",
+        "b": "Correct — logical event stream.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Compared to a job queue, pub-sub fits when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly one service must react"
+        },
+        {
+          "id": "b",
+          "text": "Many independent services react to the same event"
+        },
+        {
+          "id": "c",
+          "text": "You never need events"
+        },
+        {
+          "id": "d",
+          "text": "You need no schema"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Use queue.",
+        "b": "Correct — multiple listeners.",
+        "c": "Events are core.",
+        "d": "Schemas still help."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A 'poison message' is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A message encrypted with the wrong key only"
+        },
+        {
+          "id": "b",
+          "text": "A message consumers can never successfully process, which burns resources on every retry"
+        },
+        {
+          "id": "c",
+          "text": "Any message with high priority"
+        },
+        {
+          "id": "d",
+          "text": "A message the publisher deleted"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Bad encryption could cause it, but the term is about un-processable messages in general.",
+        "b": "Correct — invalid or bad requests that keep failing; they belong in a dead-letter queue after capped retries.",
+        "c": "Priority is unrelated.",
+        "d": "Deleted messages are not delivered at all."
+      },
+      "tags": [
+        "pub-sub",
+        "poison-message",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Consumer group in Kafka-like systems allows:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one consumer in the entire cluster ever"
+        },
+        {
+          "id": "b",
+          "text": "Competing consumers within a group while other groups read full stream separately"
+        },
+        {
+          "id": "c",
+          "text": "Pub-sub without partitions"
+        },
+        {
+          "id": "d",
+          "text": "Deleting topics automatically"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Many consumers in group.",
+        "b": "Correct — hybrid queue within group, pub-sub across groups.",
+        "c": "Partitions common.",
+        "d": "Retention policies differ."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "order.created should fan out to inventory, analytics, and email. Architecture:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One shared competing queue"
+        },
+        {
+          "id": "b",
+          "text": "Pub-sub topic (or event bus) with separate subscriptions"
+        },
+        {
+          "id": "c",
+          "text": "Single cron polling DB only forever"
+        },
+        {
+          "id": "d",
+          "text": "Email drives inventory"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Only one consumer gets message.",
+        "b": "Correct.",
+        "c": "Misses real-time decoupling.",
+        "d": "Wrong direction."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Partition key orderId on a topic ensures:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Global order across all orders in cluster"
+        },
+        {
+          "id": "b",
+          "text": "Ordering of events with same key on one partition"
+        },
+        {
+          "id": "c",
+          "text": "No duplicates"
+        },
+        {
+          "id": "d",
+          "text": "Exactly-once globally without code"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Different keys can interleave.",
+        "b": "Correct — per-key order.",
+        "c": "Duplicates still possible.",
+        "d": "Need idempotency."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Subscriber does heavy PDF generation. Good pattern:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block pub-sub callback for 10 minutes"
+        },
+        {
+          "id": "b",
+          "text": "Quickly hand off to dedicated worker queue for PDF jobs"
+        },
+        {
+          "id": "c",
+          "text": "Disable all other subscribers"
+        },
+        {
+          "id": "d",
+          "text": "Put PDF bytes in every event"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Blocks fan-out.",
+        "b": "Correct — fast subscriber, async heavy work.",
+        "c": "Bad coupling.",
+        "d": "Huge events."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Schema versioning for events helps because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subscribers never change"
+        },
+        {
+          "id": "b",
+          "text": "Evolve producers without breaking all consumers at once"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates DLQ"
+        },
+        {
+          "id": "d",
+          "text": "Removes need for idempotency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Subscribers evolve too.",
+        "b": "Correct — compatibility contracts.",
+        "c": "DLQ still needed.",
+        "d": "Retries still duplicate."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which scenario is the weakest fit for putting a message broker in the path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sending order-confirmation emails"
+        },
+        {
+          "id": "b",
+          "text": "Nightly report generation"
+        },
+        {
+          "id": "c",
+          "text": "A real-time call where the user must see the downstream result immediately"
+        },
+        {
+          "id": "d",
+          "text": "Capturing user analytics events"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Classic fire-and-forget async work.",
+        "b": "Deferred/scheduled work is a stated use case.",
+        "c": "Correct — the video says to avoid queues for real-time paths and when the caller needs the response; use a sync call or request-reply.",
+        "d": "Decoupled analytics/logging is a stated use case."
+      },
+      "tags": [
+        "pub-sub",
+        "when-to-use",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Ten new services need order events without editing checkout code each time. Prefer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Checkout calls ten HTTP endpoints synchronously"
+        },
+        {
+          "id": "b",
+          "text": "Checkout publishes to order topic; new services add subscriptions"
+        },
+        {
+          "id": "c",
+          "text": "Shared mutable global array in monolith"
+        },
+        {
+          "id": "d",
+          "text": "One queue with one consumer"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Coupling nightmare.",
+        "b": "Correct — open-closed via pub-sub.",
+        "c": "Not scalable org pattern.",
+        "d": "No fan-out."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Analytics needs full replay; fraud needs near-real-time only latest. Kafka-style approach:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separate consumer groups with independent offsets on same log"
+        },
+        {
+          "id": "b",
+          "text": "Same group sharing offsets"
+        },
+        {
+          "id": "c",
+          "text": "Delete log after read"
+        },
+        {
+          "id": "d",
+          "text": "HTTP polling only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — groups read independently.",
+        "b": "Would share progress.",
+        "c": "Loses replay.",
+        "d": "Misses log benefits."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Risk of unchecked event proliferation (event spaghetti):",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too few topics"
+        },
+        {
+          "id": "b",
+          "text": "Unclear ownership, cyclic dependencies, hard debugging without governance"
+        },
+        {
+          "id": "c",
+          "text": "Guaranteed lower latency"
+        },
+        {
+          "id": "d",
+          "text": "Automatic idempotency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite problem.",
+        "b": "Correct — governance needed.",
+        "c": "Often adds complexity.",
+        "d": "Still design idempotency."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A teammate (echoing the video) says: 'A priority queue is the only way to maintain message order.' Best response?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree — nothing else can order messages"
+        },
+        {
+          "id": "b",
+          "text": "Agree, but only for Kafka"
+        },
+        {
+          "id": "c",
+          "text": "Order is impossible in any distributed system"
+        },
+        {
+          "id": "d",
+          "text": "Disagree — priority queues reorder by importance; preserve order with FIFO queues/partition keys per entity, or sequence numbers consumers check"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Priority reorders, so it is the opposite of preserving arrival order.",
+        "b": "Kafka preserves order within a partition without priorities.",
+        "c": "Per-key ordering is routinely achieved in practice.",
+        "d": "Correct — this is the industry approach; the video's claim is an oversimplification."
+      },
+      "tags": [
+        "pub-sub",
+        "ordering",
+        "video-correction"
+      ]
+    },
+    {
+      "id": "M7-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Choosing queue vs pub-sub for payment.settled:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queue if many services must each act on same settlement"
+        },
+        {
+          "id": "b",
+          "text": "Pub-sub if many services must each act; queue if one settlement job competes among workers"
+        },
+        {
+          "id": "c",
+          "text": "Always UDP"
+        },
+        {
+          "id": "d",
+          "text": "Always batch file SFTP"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Queue delivers to one competitor.",
+        "b": "Correct — match fan-out vs job.",
+        "c": "No durability story.",
+        "d": "Too slow for events."
+      },
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 3–5 sentences, contrast pub-sub with a point-to-point message queue.",
+      "modelAnswer": "Pub-sub delivers a copy of each event to every subscriber on a topic (fan-out). A point-to-point queue delivers each message to one competing consumer. Use pub-sub for domain events with many listeners; use queues for job processing.",
+      "rubric": [
+        "Fan-out vs single consumer",
+        "When to use each",
+        "Clear contrast"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Give two examples of subscribers that might listen to user.signup.",
+      "modelAnswer": "Email welcome worker, analytics pipeline, CRM sync, fraud device fingerprinting, internal Slack bot. Any two distinct downstream reactions.",
+      "rubric": [
+        "Two distinct subscribers",
+        "Tied to signup event"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Checkout emits order.created. Name three subscribers and what each should do quickly vs defer to a queue.",
+      "modelAnswer": "Inventory: reserve stock quickly or enqueue reservation job if slow. Analytics: enqueue or fire-and-forget lightweight event. Email: enqueue notification job; do not block checkout.",
+      "rubric": [
+        "Three subscribers",
+        "Mentions fast path or handoff to queue",
+        "Reasonable responsibilities"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why use a partition key on high-volume topics?",
+      "modelAnswer": "Events sharing a key go to the same partition so order is preserved for that entity (e.g., all updates for order 42). Different keys process in parallel across partitions.",
+      "rubric": [
+        "Per-key ordering",
+        "Parallelism across keys"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design event flow for order.created: topic choice, subscriber list, and how you prevent one slow subscriber from breaking checkout.",
+      "modelAnswer": "Single order.created topic after DB commit; subscribers: inventory, payments, analytics, notifications. Checkout publisher only writes to broker; subscribers ACK quickly or write to their own queues for heavy work; monitor lag per subscription.",
+      "rubric": [
+        "Topic after commit",
+        "Multiple subscribers",
+        "Slow work isolated"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    },
+    {
+      "id": "M7-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Explain how two consumer groups read the same Kafka topic differently.",
+      "modelAnswer": "Each group maintains its own offset per partition. Both groups consume all messages independently—one for real-time fraud, one for batch analytics replay. Within a group, partitions assign to competing members like a queue.",
+      "rubric": [
+        "Independent offsets per group",
+        "Both read full stream",
+        "Within-group competition"
+      ],
+      "tags": [
+        "pub-sub"
+      ]
+    }
+  ]
+}

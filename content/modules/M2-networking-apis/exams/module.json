@@ -1,0 +1,922 @@
+{
+  "id": "M2-exam",
+  "title": "Module 2 Exam — Networking and APIs",
+  "description": "Covers DNS, API styles, REST request/response, and production patterns: versioning, idempotency, pagination.",
+  "scope": "M2",
+  "questions": [
+    {
+      "id": "M2-exam-mcq-1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "DNS maps names to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Routable targets like IPs"
+        },
+        {
+          "id": "b",
+          "text": "Only CSS files"
+        },
+        {
+          "id": "c",
+          "text": "Git branches"
+        },
+        {
+          "id": "d",
+          "text": "CPU registers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Recursive resolver role:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries on behalf of clients"
+        },
+        {
+          "id": "b",
+          "text": "Stores user sessions in Redis only"
+        },
+        {
+          "id": "c",
+          "text": "Runs unit tests"
+        },
+        {
+          "id": "d",
+          "text": "Formats SSD"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Short TTL before cutover helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faster cache expiry"
+        },
+        {
+          "id": "b",
+          "text": "Guarantee zero packet loss"
+        },
+        {
+          "id": "c",
+          "text": "Remove TLS"
+        },
+        {
+          "id": "d",
+          "text": "Disable APIs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Public API contract includes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Schemas, errors, and limits"
+        },
+        {
+          "id": "b",
+          "text": "Only internal SQL"
+        },
+        {
+          "id": "c",
+          "text": "Kernel source"
+        },
+        {
+          "id": "d",
+          "text": "Office floor plan"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "gRPC commonly uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protobuf"
+        },
+        {
+          "id": "b",
+          "text": "Fax"
+        },
+        {
+          "id": "c",
+          "text": "RDP"
+        },
+        {
+          "id": "d",
+          "text": "SMTP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "GraphQL risk without limits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expensive queries"
+        },
+        {
+          "id": "b",
+          "text": "Free infinite scaling"
+        },
+        {
+          "id": "c",
+          "text": "Automatic DNSSEC"
+        },
+        {
+          "id": "d",
+          "text": "No auth possible"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "GET should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Safe"
+        },
+        {
+          "id": "b",
+          "text": "Always non-idempotent"
+        },
+        {
+          "id": "c",
+          "text": "Used for file upload"
+        },
+        {
+          "id": "d",
+          "text": "Always 201"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Idempotency-Key on POST prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate side effects on retry"
+        },
+        {
+          "id": "b",
+          "text": "DNS lookups"
+        },
+        {
+          "id": "c",
+          "text": "JSON parsing"
+        },
+        {
+          "id": "d",
+          "text": "TLS handshakes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "401 means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authentication problem"
+        },
+        {
+          "id": "b",
+          "text": "Success"
+        },
+        {
+          "id": "c",
+          "text": "Pagination end"
+        },
+        {
+          "id": "d",
+          "text": "Created resource"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "403 vs 401:",
+      "options": [
+        {
+          "id": "a",
+          "text": "403 is authz after authn"
+        },
+        {
+          "id": "b",
+          "text": "Identical"
+        },
+        {
+          "id": "c",
+          "text": "403 always unauthenticated"
+        },
+        {
+          "id": "d",
+          "text": "401 means forbidden action"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Stale DNS after failover often from:",
+      "options": [
+        {
+          "id": "a",
+          "text": "TTL and connection reuse"
+        },
+        {
+          "id": "b",
+          "text": "HTTP GET safety"
+        },
+        {
+          "id": "c",
+          "text": "JSON field count"
+        },
+        {
+          "id": "d",
+          "text": "Git merge"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cursor pagination needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stable indexed sort"
+        },
+        {
+          "id": "b",
+          "text": "Random ORDER BY"
+        },
+        {
+          "id": "c",
+          "text": "No limits"
+        },
+        {
+          "id": "d",
+          "text": "SOAP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-13",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CNAME record:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alias to another name"
+        },
+        {
+          "id": "b",
+          "text": "IPv6 only"
+        },
+        {
+          "id": "c",
+          "text": "HTTP status"
+        },
+        {
+          "id": "d",
+          "text": "API key"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-14",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "REST at edge + gRPC internal because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients vs service efficiency"
+        },
+        {
+          "id": "b",
+          "text": "gRPC banned internally"
+        },
+        {
+          "id": "c",
+          "text": "REST cannot use TLS"
+        },
+        {
+          "id": "d",
+          "text": "DNS requires SOAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-15",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "409 useful for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conflicts/version/idempotency mismatch"
+        },
+        {
+          "id": "b",
+          "text": "Successful cache"
+        },
+        {
+          "id": "c",
+          "text": "DNS root query"
+        },
+        {
+          "id": "d",
+          "text": "TLS 1.3 only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-16",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "During a cold DNS lookup for telescope.com, which server tells the resolver where the .com TLD servers are?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A root server"
+        },
+        {
+          "id": "b",
+          "text": "The authoritative name server for telescope.com"
+        },
+        {
+          "id": "c",
+          "text": "The telescope.com web server"
+        },
+        {
+          "id": "d",
+          "text": "The browser cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — root servers know the TLDs and refer the resolver to the .com TLD servers.",
+        "b": "The authoritative server is the last step and holds telescope.com's records.",
+        "c": "The web server is contacted only after DNS returns its IP.",
+        "d": "A cache may hold answers, but it does not perform referrals."
+      },
+      "tags": [
+        "dns",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-17",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ETag enables:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conditional GET"
+        },
+        {
+          "id": "b",
+          "text": "POST dedupe alone"
+        },
+        {
+          "id": "c",
+          "text": "DNS delegation"
+        },
+        {
+          "id": "d",
+          "text": "Partitioning"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-18",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hard-coded LB IP in apps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slows failover/migrations"
+        },
+        {
+          "id": "b",
+          "text": "Improves TTL"
+        },
+        {
+          "id": "c",
+          "text": "Enables gRPC in browser natively"
+        },
+        {
+          "id": "d",
+          "text": "Fixes pagination"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-19",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "You only need to change a user's username. Which request matches REST semantics?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PATCH /users/1 with {\"username\": \"ak\"}"
+        },
+        {
+          "id": "b",
+          "text": "PUT /users/1 with {\"username\": \"ak\"}"
+        },
+        {
+          "id": "c",
+          "text": "POST /users with {\"username\": \"ak\"}"
+        },
+        {
+          "id": "d",
+          "text": "GET /users/1?username=ak"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — PATCH performs a partial update.",
+        "b": "PUT replaces the whole resource; the missing fields would reset to default/null.",
+        "c": "POST /users creates a new user.",
+        "d": "GET must not change state."
+      },
+      "tags": [
+        "rest",
+        "video",
+        "put-patch"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-20",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which API type keeps a persistent two-way channel so the server can push chat messages and notifications?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WebSockets"
+        },
+        {
+          "id": "b",
+          "text": "SOAP"
+        },
+        {
+          "id": "c",
+          "text": "REST"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — WebSockets let either side send messages once the channel is open.",
+        "b": "SOAP is XML request/response.",
+        "c": "REST is client-initiated request/response; the server cannot push.",
+        "d": "DNS resolves names; it is not an application API style."
+      },
+      "tags": [
+        "websockets",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-21",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Split-horizon pitfall:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Different answers per resolver view"
+        },
+        {
+          "id": "b",
+          "text": "Same answer everywhere always"
+        },
+        {
+          "id": "c",
+          "text": "No delegation"
+        },
+        {
+          "id": "d",
+          "text": "HTTP/2 removal"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-22",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "503 with Retry-After:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client backoff"
+        },
+        {
+          "id": "b",
+          "text": "Instant double-send"
+        },
+        {
+          "id": "c",
+          "text": "Disable logs"
+        },
+        {
+          "id": "d",
+          "text": "Force DELETE"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-23",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Expose verbose 500 to public:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Security leak risk"
+        },
+        {
+          "id": "b",
+          "text": "Best practice always"
+        },
+        {
+          "id": "c",
+          "text": "Fixes DNS"
+        },
+        {
+          "id": "d",
+          "text": "Guarantees idempotency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-24",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "URL versioning pro:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Obvious routing"
+        },
+        {
+          "id": "b",
+          "text": "Invisible to logs"
+        },
+        {
+          "id": "c",
+          "text": "No gateway rules"
+        },
+        {
+          "id": "d",
+          "text": "Removes docs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-25",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Offset page 5000 problem:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Large skip cost"
+        },
+        {
+          "id": "b",
+          "text": "TLS failure"
+        },
+        {
+          "id": "c",
+          "text": "Invalid JWT always"
+        },
+        {
+          "id": "d",
+          "text": "CNAME loop required"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incorrect for this context.",
+        "c": "Incorrect for this context.",
+        "d": "Incorrect for this context."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Trace a REST call from mobile app to your API through DNS, TLS, gateway, and service. Where do failures surface as 502/504 vs connection errors?",
+      "modelAnswer": "DNS failure/TLS/cert issues surface before HTTP status. Gateway returns 502 bad upstream, 504 on timeout. Mobile sees connection errors on network/DNS; 4xx/5xx once HTTP responds. Trace IDs tie hops.",
+      "rubric": [
+        "DNS/TLS before HTTP",
+        "502/504 gateway/upstream",
+        "Client-visible symptoms"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Choose REST vs gRPC vs GraphQL for: (1) public partner CRUD, (2) internal high-QPS RPC, (3) complex mobile home screen. Justify each.",
+      "modelAnswer": "Partner CRUD: REST+OpenAPI for interoperability. Internal QPS: gRPC+protobuf. Mobile home: BFF with GraphQL or aggregated REST; gate GraphQL complexity.",
+      "rubric": [
+        "Three surfaces addressed",
+        "Style matched to consumer",
+        "Trade-offs named"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design versioning + idempotency + cursor pagination for a transfers API used by mobile and partners.",
+      "modelAnswer": "Path /v1 /v2; additive fields; POST requires Idempotency-Key with store; list transfers cursor on (posted_at,id) with limit cap; sunset policy with metrics; gateway enforces max limit.",
+      "rubric": [
+        "Versioning approach",
+        "Idempotency design",
+        "Cursor pagination with caps"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-4",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List three DNS operational steps before migrating api.example.com to a new provider.",
+      "modelAnswer": "Lower TTL ahead; replicate records; switch NS/delegation; verify from multiple resolvers; monitor errors; restore TTL after stable.",
+      "rubric": [
+        "TTL lowering",
+        "Record replication/delegation switch",
+        "Verification or monitoring"
+      ],
+      "tags": [
+        "exam"
+      ]
+    }
+  ]
+}

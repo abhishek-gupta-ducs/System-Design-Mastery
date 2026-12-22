@@ -1,0 +1,537 @@
+{
+  "slug": "22-non-relational-database-nosql",
+  "title": "Non-Relational Database - NoSQL",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.24,
+      "text": "that in relational DB we have entities, right? And we join multiple entities through relations."
+    },
+    {
+      "start": 8.24,
+      "end": 13.8,
+      "text": "That means every entity will have a particular set of properties and then they will be joined"
+    },
+    {
+      "start": 13.8,
+      "end": 17.76,
+      "text": "and we will get the data accordingly. Let's understand the same thing with the example"
+    },
+    {
+      "start": 17.76,
+      "end": 23.2,
+      "text": "of posts and comments. So suppose we are building a block site and in block site we"
+    },
+    {
+      "start": 23.2,
+      "end": 29.68,
+      "text": "have some post and then we have some comments. The post table will have some ID, unique"
+    },
+    {
+      "start": 29.72,
+      "end": 35.04,
+      "text": "identifier, then some content associated with the post. Now content can be anything,"
+    },
+    {
+      "start": 35.04,
+      "end": 42.4,
+      "text": "right? It can be images, it can again be text or sometimes it can be video also. So"
+    },
+    {
+      "start": 42.4,
+      "end": 48.08,
+      "text": "these all are the category of post. Now we have different type of posts but we"
+    },
+    {
+      "start": 48.08,
+      "end": 55.08,
+      "text": "have to somehow pass those IDs and manage three tables for image, text and"
+    },
+    {
+      "start": 55.08,
+      "end": 59.76,
+      "text": "videos. We can manage them in the same table as well but that will increase our"
+    },
+    {
+      "start": 59.76,
+      "end": 65.0,
+      "text": "latency because different kind of formats are curated into a single table. That will"
+    },
+    {
+      "start": 65.0,
+      "end": 69.76,
+      "text": "increase the size, right? With content we can also have content type through which"
+    },
+    {
+      "start": 69.76,
+      "end": 73.88,
+      "text": "we will basically apply some filters if we want to. Now we talk about it, we"
+    },
+    {
+      "start": 73.88,
+      "end": 80.72,
+      "text": "already have four tables. One for images, one for videos, one for text and one for"
+    },
+    {
+      "start": 80.76,
+      "end": 85.52,
+      "text": "content. Now we will have comments as well. So in order to have comments we will"
+    },
+    {
+      "start": 85.52,
+      "end": 90.28,
+      "text": "have some comment ID and then we will have comment. Now comment can also be a"
+    },
+    {
+      "start": 90.28,
+      "end": 95.28,
+      "text": "sub comment of a parent comment. So that means we can have a parent kind of"
+    },
+    {
+      "start": 95.28,
+      "end": 99.8,
+      "text": "comment ID as well. Now in order to handle comments we have to handle users"
+    },
+    {
+      "start": 99.8,
+      "end": 104.4,
+      "text": "also. Now in order to handle user we need one more table. We will have ID"
+    },
+    {
+      "start": 104.4,
+      "end": 110.0,
+      "text": "maybe name here. So our number again got increased to six. Now with this"
+    },
+    {
+      "start": 110.08,
+      "end": 116.08,
+      "text": "PID we will also have user ID who is commenting on our post. So in order to"
+    },
+    {
+      "start": 116.08,
+      "end": 121.84,
+      "text": "maintain a simple post and comment section we will have to have four to"
+    },
+    {
+      "start": 121.84,
+      "end": 126.52,
+      "text": "five to six tables, right? And then we have to maintain the relationships as"
+    },
+    {
+      "start": 126.52,
+      "end": 131.16,
+      "text": "well. So that means even for a small block site we will have to maintain so"
+    },
+    {
+      "start": 131.16,
+      "end": 136.28,
+      "text": "much data and when the size of the blocks increase with that I mean this"
+    },
+    {
+      "start": 136.32,
+      "end": 140.96,
+      "text": "will get hard to scale. Now why I am saying it is hard to scale? First"
+    },
+    {
+      "start": 140.96,
+      "end": 145.04,
+      "text": "understand how can we scale any database? We have two options only, right?"
+    },
+    {
+      "start": 145.04,
+      "end": 150.2,
+      "text": "First is by scaling them vertically and the second option is by scaling"
+    },
+    {
+      "start": 150.2,
+      "end": 155.08,
+      "text": "them horizontally. In vertical scaling what do we do? We add the capacity to"
+    },
+    {
+      "start": 155.08,
+      "end": 160.0,
+      "text": "a single server. So that means if we are using 4GB data we will add more"
+    },
+    {
+      "start": 160.0,
+      "end": 166.12,
+      "text": "space into our server to have more data. We can only expand this kind"
+    },
+    {
+      "start": 166.12,
+      "end": 171.32,
+      "text": "of vertical scaling to a extent. After that we will have to use"
+    },
+    {
+      "start": 171.56,
+      "end": 175.48,
+      "text": "horizontal scaling. That means having different servers across different"
+    },
+    {
+      "start": 175.48,
+      "end": 180.4,
+      "text": "places. So in this case we will have to maintain relationships between the"
+    },
+    {
+      "start": 180.4,
+      "end": 186.4,
+      "text": "different entities in all of these databases and this will be a tedious"
+    },
+    {
+      "start": 186.4,
+      "end": 191.28,
+      "text": "task. So in order to avoid this we can use NoSQL. So we can say the"
+    },
+    {
+      "start": 191.28,
+      "end": 198.08,
+      "text": "first advantage of using NoSQL databases is it is easy to scale both vertically"
+    },
+    {
+      "start": 198.24,
+      "end": 203.24,
+      "text": "and horizontally because we will have to maintain a single document and we can"
+    },
+    {
+      "start": 203.24,
+      "end": 207.28,
+      "text": "replicate it on different servers or even split them into different"
+    },
+    {
+      "start": 207.28,
+      "end": 211.64,
+      "text": "partitions and pass it to different servers. We will understand about that"
+    },
+    {
+      "start": 211.64,
+      "end": 217.56,
+      "text": "also in a bit. Now what is the next issue? The next issue is if we are"
+    },
+    {
+      "start": 217.6,
+      "end": 222.64,
+      "text": "maintaining a table. We can't change the table again and again. We have"
+    },
+    {
+      "start": 222.92,
+      "end": 229.44,
+      "text": "some fixed columns. We have some fixed attributes or columns. We can't add or"
+    },
+    {
+      "start": 229.44,
+      "end": 234.4,
+      "text": "remove different column types in order to maintain different kind of data. Now"
+    },
+    {
+      "start": 234.4,
+      "end": 238.4,
+      "text": "let's say we are going to handle the block site but this time we are going"
+    },
+    {
+      "start": 238.4,
+      "end": 243.92,
+      "text": "for NoSQL database. In this what we can do now we can create again an"
+    },
+    {
+      "start": 243.96,
+      "end": 249.2,
+      "text": "Content entity and we can basically use any kind of content which we want. So"
+    },
+    {
+      "start": 249.2,
+      "end": 254.32,
+      "text": "we will create the first object and maybe we will write something. Let's say user"
+    },
+    {
+      "start": 254.32,
+      "end": 259.6,
+      "text": "ID is 1 then we will write the content. Here the content is an image. So let"
+    },
+    {
+      "start": 259.6,
+      "end": 266.0,
+      "text": "me pass some URL. STTPS may be something something.jpg. Now when we are"
+    },
+    {
+      "start": 266.0,
+      "end": 270.52,
+      "text": "adding next content let's we can add it directly into the same content"
+    },
+    {
+      "start": 270.56,
+      "end": 275.44,
+      "text": "document. So what we will do? We will again use some user ID. Maybe this"
+    },
+    {
+      "start": 275.44,
+      "end": 280.76,
+      "text": "time it is 2 and in form of content now we have some textual data and we"
+    },
+    {
+      "start": 280.76,
+      "end": 285.48,
+      "text": "can have some text. Also if we want to use it in a more refined way if we"
+    },
+    {
+      "start": 285.48,
+      "end": 292.08,
+      "text": "want to add some rows we can use that. We can use user ID as 3 then"
+    },
+    {
+      "start": 292.08,
+      "end": 297.68,
+      "text": "maybe heading as anything let's say Java and then maybe we can have some"
+    },
+    {
+      "start": 297.72,
+      "end": 303.68,
+      "text": "description. This is description and like this we can have as many fields as"
+    },
+    {
+      "start": 303.68,
+      "end": 308.72,
+      "text": "we want. So that means in a single entity content we can have different"
+    },
+    {
+      "start": 308.72,
+      "end": 313.2,
+      "text": "fields and also we can have different number of fields in the same"
+    },
+    {
+      "start": 313.2,
+      "end": 317.72,
+      "text": "document and if we go about relational database we can't do that there."
+    },
+    {
+      "start": 317.72,
+      "end": 321.4,
+      "text": "Right? So in these kind of scenarios where the document structure is not"
+    },
+    {
+      "start": 321.4,
+      "end": 326.08,
+      "text": "fixed this is basically called schema less. We need to go for NoSQL"
+    },
+    {
+      "start": 326.08,
+      "end": 330.32,
+      "text": "options because in SQL we don't have this option. So that comes to our"
+    },
+    {
+      "start": 330.32,
+      "end": 335.92,
+      "text": "second advantage of using NoSQL that is we can handle schema less"
+    },
+    {
+      "start": 335.92,
+      "end": 340.76,
+      "text": "objects as well. So now let's discuss about third point. So in NoSQL up"
+    },
+    {
+      "start": 340.76,
+      "end": 345.88,
+      "text": "to now we have seen it is easy to skir then it is schema less and"
+    },
+    {
+      "start": 345.88,
+      "end": 352.28,
+      "text": "what makes NoSQL more feasible is when we don't have to handle a lot of"
+    },
+    {
+      "start": 352.32,
+      "end": 356.72,
+      "text": "linking between different entities that is we don't have to maintain a lot"
+    },
+    {
+      "start": 356.72,
+      "end": 361.04,
+      "text": "of relationships between different entities and also every entity in a"
+    },
+    {
+      "start": 361.04,
+      "end": 365.72,
+      "text": "NoSQL database stands on its own. Think of this as a key value pair."
+    },
+    {
+      "start": 365.72,
+      "end": 372.36,
+      "text": "Let's say a course ID ID is the key here and in the course content"
+    },
+    {
+      "start": 372.36,
+      "end": 378.04,
+      "text": "we can have anything we can have only name or we can have entire object"
+    },
+    {
+      "start": 378.04,
+      "end": 384.04,
+      "text": "or in third place we can have entire course with lesson. Of course they are"
+    },
+    {
+      "start": 384.04,
+      "end": 388.8,
+      "text": "going to be nested lessons in a course structure. Again with lessons in fourth"
+    },
+    {
+      "start": 388.8,
+      "end": 393.16,
+      "text": "place we can have course which will contain some lessons as a nested object"
+    },
+    {
+      "start": 393.16,
+      "end": 397.48,
+      "text": "and those lessons can also contain some comments. Now all these things are"
+    },
+    {
+      "start": 397.48,
+      "end": 402.2,
+      "text": "possible in NoSQL which were not there in SQL. If we want to have similar"
+    },
+    {
+      "start": 402.2,
+      "end": 405.76,
+      "text": "structure in SQL we have to maintain different entities and we have to"
+    },
+    {
+      "start": 405.8,
+      "end": 408.96,
+      "text": "maintain different relationships between them. Here we don't have that"
+    },
+    {
+      "start": 408.96,
+      "end": 414.64,
+      "text": "struggle so that makes our NoSQL work easy. So this is why we use NoSQL over"
+    },
+    {
+      "start": 414.64,
+      "end": 419.56,
+      "text": "SQL and with time it is gaining popularity. For example in Netflix we use"
+    },
+    {
+      "start": 419.56,
+      "end": 424.28,
+      "text": "Apache Cassandra in order to maintain user activities. In Amazon they use"
+    },
+    {
+      "start": 424.28,
+      "end": 429.44,
+      "text": "DynamoDB in order to scale their application. In Facebook or Meta they use"
+    },
+    {
+      "start": 429.44,
+      "end": 433.64,
+      "text": "Edge Base in order to maintain user messaging and large scale storage."
+    },
+    {
+      "start": 433.68,
+      "end": 438.72,
+      "text": "In Uber they use MongoDB in order to handle flexible and real time data and"
+    },
+    {
+      "start": 438.72,
+      "end": 444.72,
+      "text": "with that Twitter or X use Reddish for caching and timeline purposes. So the"
+    },
+    {
+      "start": 444.72,
+      "end": 450.0,
+      "text": "conclusion is that NoSQL is also being used in variety of systems nowadays."
+    },
+    {
+      "start": 450.0,
+      "end": 455.6,
+      "text": "Let's distinguish it for a bit now. So when we should go for SQL and when we"
+    },
+    {
+      "start": 455.6,
+      "end": 460.92,
+      "text": "should go for NoSQL. Whenever we are handling payments we don't have so"
+    },
+    {
+      "start": 460.92,
+      "end": 465.56,
+      "text": "much variety is there so payments can be easily managed through SQL. So with"
+    },
+    {
+      "start": 465.56,
+      "end": 470.52,
+      "text": "payments we can also think about transactions or any other feature"
+    },
+    {
+      "start": 470.52,
+      "end": 474.52,
+      "text": "which needs consistency where the data is not changing the schema is not"
+    },
+    {
+      "start": 474.52,
+      "end": 479.28,
+      "text": "changing and also we need to handle those relationships perfectly in all"
+    },
+    {
+      "start": 479.28,
+      "end": 485.28,
+      "text": "those areas where we need consistency we can easily pick SQL. Now when do we"
+    },
+    {
+      "start": 485.28,
+      "end": 490.44,
+      "text": "pick NoSQL when we are talking about scaling and also we can talk about"
+    },
+    {
+      "start": 490.44,
+      "end": 495.72,
+      "text": "speed because as in NoSQL we have a single document to search from whether in"
+    },
+    {
+      "start": 495.72,
+      "end": 499.24,
+      "text": "SQL we have different entities or tables who are joined through one or more"
+    },
+    {
+      "start": 499.24,
+      "end": 504.08,
+      "text": "relationships. So we have to traverse multiple tables in a SQL database and in"
+    },
+    {
+      "start": 504.08,
+      "end": 508.92,
+      "text": "NoSQL we don't have to do that. So by that nature the speed of NoSQL"
+    },
+    {
+      "start": 508.92,
+      "end": 513.24,
+      "text": "database is faster than the speed of SQL one and also one of the core"
+    },
+    {
+      "start": 513.24,
+      "end": 518.92,
+      "text": "reasons to use NoSQL is unstructured data. So in other words whenever the"
+    },
+    {
+      "start": 519.0,
+      "end": 525.52,
+      "text": "consistency is on more priority than availability we can easily pick SQL and"
+    },
+    {
+      "start": 525.52,
+      "end": 529.92,
+      "text": "when availability and scalability is on more priority than strict"
+    },
+    {
+      "start": 529.92,
+      "end": 535.48,
+      "text": "consistency we can choose NoSQL. With this I hope you all get why we use"
+    },
+    {
+      "start": 535.48,
+      "end": 541.6,
+      "text": "NoSQL databases also with SQL and in what areas will we pick SQL over NoSQL"
+    },
+    {
+      "start": 541.6,
+      "end": 542.0,
+      "text": "and why"
+    }
+  ]
+}

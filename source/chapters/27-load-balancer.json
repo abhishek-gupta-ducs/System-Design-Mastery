@@ -1,0 +1,202 @@
+{
+  "slug": "27-load-balancer",
+  "title": "Load Balancer",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.02,
+      "text": "we add the data into our cache. I hope you all get it. Up to now we have understood how"
+    },
+    {
+      "start": 2.02,
+      "end": 7.22,
+      "text": "our request basically flows through different components of our system and ultimately provides"
+    },
+    {
+      "start": 7.22,
+      "end": 13.62,
+      "text": "some information to our user. Right. We have seen who our customer is they are going to interact"
+    },
+    {
+      "start": 13.62,
+      "end": 19.54,
+      "text": "with either some web application or maybe some mobile application from where the request will"
+    },
+    {
+      "start": 19.54,
+      "end": 25.38,
+      "text": "flow to a server where our backend code is and through the server we will hit some"
+    },
+    {
+      "start": 25.46,
+      "end": 30.82,
+      "text": "or the other database in order to retrieve that information and provided back to the user."
+    },
+    {
+      "start": 30.82,
+      "end": 36.98,
+      "text": "With this we have also discussed about DNS through which our clients are going to get the address of"
+    },
+    {
+      "start": 36.98,
+      "end": 43.62,
+      "text": "our server and then this cycle repeats. So this is all we know up to now. This all looks very good"
+    },
+    {
+      "start": 43.62,
+      "end": 50.02,
+      "text": "works very efficiently up to a single point. Why? Because here we are using only single server"
+    },
+    {
+      "start": 50.02,
+      "end": 58.66,
+      "text": "and a single server can scale only up to certain limits. Suppose we are already using 128 GB of our"
+    },
+    {
+      "start": 58.66,
+      "end": 65.22,
+      "text": "server and somehow our processes are consuming this much resources. That means we are getting more"
+    },
+    {
+      "start": 65.22,
+      "end": 71.22,
+      "text": "requests than we were expecting maybe our app is tracking attraction now from across the globe"
+    },
+    {
+      "start": 71.22,
+      "end": 76.82,
+      "text": "and at that time we have no choice but to scale our system. In order to scale the system"
+    },
+    {
+      "start": 76.82,
+      "end": 82.98,
+      "text": "this is the first step which you can think of. So instead of having a single server we need to have"
+    },
+    {
+      "start": 83.62,
+      "end": 90.9,
+      "text": "multiple servers. Let's name them server 1 and server 2. So we have two servers that means"
+    },
+    {
+      "start": 90.9,
+      "end": 97.38,
+      "text": "our client need to give the call to either server 1 or server 2 but how our client is going to"
+    },
+    {
+      "start": 97.38,
+      "end": 101.94,
+      "text": "decide we have to give information to. This is where we need to discuss one more component"
+    },
+    {
+      "start": 101.94,
+      "end": 107.46,
+      "text": "which is load balancer. Now let's make the diagram again with load balancer. Now what happens"
+    },
+    {
+      "start": 107.46,
+      "end": 114.5,
+      "text": "our client or the user is going to access the same information from any mobile application or"
+    },
+    {
+      "start": 114.5,
+      "end": 122.42,
+      "text": "website and they are going to hit DNS in order to get the IP address of server. Up to now"
+    },
+    {
+      "start": 122.42,
+      "end": 127.54,
+      "text": "things are not changing everything is pretty straightforward but now our DNS is not going"
+    },
+    {
+      "start": 127.54,
+      "end": 134.02,
+      "text": "to give the IP address of the actual server but it is going to give the IP address of load balancer"
+    },
+    {
+      "start": 134.02,
+      "end": 138.9,
+      "text": "and then the load balancer is connected to multiple servers. Suppose this is server 1,"
+    },
+    {
+      "start": 139.46,
+      "end": 145.78,
+      "text": "this is server 2, this is server 3 and then the load balancer basically decides to which"
+    },
+    {
+      "start": 145.78,
+      "end": 153.06,
+      "text": "server our request should go to. Whether it should go to S1, S2 or S3 and if it goes to S1, S2 and"
+    },
+    {
+      "start": 153.06,
+      "end": 159.86,
+      "text": "S3 they are basically going to connect to a database maybe they are connected to same database or there"
+    },
+    {
+      "start": 159.86,
+      "end": 165.22,
+      "text": "can be a possibility that S3 is managing the data in some other database and through migration,"
+    },
+    {
+      "start": 165.22,
+      "end": 170.5,
+      "text": "replication or partitioning we are handling the data between those databases as well."
+    },
+    {
+      "start": 170.5,
+      "end": 176.82,
+      "text": "So this is what the actual picture of a microservice application looks like where the load"
+    },
+    {
+      "start": 176.82,
+      "end": 182.9,
+      "text": "balancer is going to play a huge role in order to pass those requests from client to server."
+    },
+    {
+      "start": 183.3,
+      "end": 189.78,
+      "text": "Now if we talk about load balancer in brief, our load balancer mainly is going to perform two tasks."
+    },
+    {
+      "start": 190.34,
+      "end": 196.18,
+      "text": "The first task is how do it give responses to the perfect server from which it can get the"
+    },
+    {
+      "start": 196.18,
+      "end": 202.9,
+      "text": "response faster, right? So the first thing is choosing the server. Also if we are giving"
+    },
+    {
+      "start": 202.9,
+      "end": 207.7,
+      "text": "the responsibility of choosing the server to load balancer that means load balancer should know"
+    },
+    {
+      "start": 207.7,
+      "end": 213.78,
+      "text": "how our servers are performing in the current situation so that no server will be overheated"
+    },
+    {
+      "start": 213.78,
+      "end": 219.86,
+      "text": "and no server will be underutilized. So the second thing which load balancers are going to do"
+    },
+    {
+      "start": 219.86,
+      "end": 226.9,
+      "text": "is maintaining the health checks of our server so that whenever any new request comes to load"
+    },
+    {
+      "start": 226.9,
+      "end": 232.34,
+      "text": "balancer they are the one who is going to decide whichever server is working in a fine"
+    },
+    {
+      "start": 232.34,
+      "end": 239.38,
+      "text": "condition plus can handle that request pretty well. So now let's discuss these both points one by one."
+    }
+  ]
+}

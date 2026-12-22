@@ -1,0 +1,177 @@
+{
+  "videoId": "Vnm-ycSfJx4",
+  "clips": {
+    "01-introduction": {
+      "start": 0.0,
+      "end": 92.03
+    },
+    "02-index": {
+      "start": 86.9,
+      "end": 204.07
+    },
+    "03-hello-system-design": {
+      "start": 199.7,
+      "end": 333.09
+    },
+    "04-designing-alien-bank": {
+      "start": 332.0,
+      "end": 1174.08
+    },
+    "05-components-of-system-design": {
+      "start": 1173.73,
+      "end": 2122.07
+    },
+    "06-types-of-applications": {
+      "start": 2118.97,
+      "end": 2223.09
+    },
+    "07-data-intensive-application": {
+      "start": 2223.0,
+      "end": 2583.07
+    },
+    "08-compute-intensive-application": {
+      "start": 2578.73,
+      "end": 2898.07
+    },
+    "09-types-of-requirement": {
+      "start": 2893.13,
+      "end": 2911.08
+    },
+    "10-functional-requirement": {
+      "start": 2909.97,
+      "end": 3013.07
+    },
+    "11-non-functional-requirement": {
+      "start": 3008.73,
+      "end": 3377.09
+    },
+    "12-domain-name-service": {
+      "start": 3370.9,
+      "end": 3645.07
+    },
+    "13-dns-system-architecture": {
+      "start": 3643.07,
+      "end": 4105.07
+    },
+    "14-application-programming-interface": {
+      "start": 4103.87,
+      "end": 4405.07
+    },
+    "15-types-of-apis": {
+      "start": 4403.77,
+      "end": 4864.09
+    },
+    "16-restful-request": {
+      "start": 4857.97,
+      "end": 5848.08
+    },
+    "17-restful-response": {
+      "start": 5842.6,
+      "end": 6445.07
+    },
+    "18-database": {
+      "start": 6444.83,
+      "end": 6587.08
+    },
+    "19-relational-database-sql": {
+      "start": 6586.4,
+      "end": 6743.07
+    },
+    "20-db-constraints": {
+      "start": 6737.0,
+      "end": 7220.09
+    },
+    "21-db-joins": {
+      "start": 7217.5,
+      "end": 7714.07
+    },
+    "22-non-relational-database-nosql": {
+      "start": 7713.03,
+      "end": 8255.07
+    },
+    "23-types-of-nosql-databases": {
+      "start": 8251.3,
+      "end": 8851.08
+    },
+    "24-cache": {
+      "start": 8848.23,
+      "end": 9487.07
+    },
+    "25-cache-strategies": {
+      "start": 9484.43,
+      "end": 10030.07
+    },
+    "26-cache-eviction-policies": {
+      "start": 10023.97,
+      "end": 10394.08
+    },
+    "27-load-balancer": {
+      "start": 10393.67,
+      "end": 10633.08
+    },
+    "28-load-balancing-algorithms": {
+      "start": 10626.77,
+      "end": 11718.07
+    },
+    "29-load-balancer-health-checks": {
+      "start": 11712.9,
+      "end": 12025.07
+    },
+    "30-distributed-databases": {
+      "start": 12021.13,
+      "end": 12205.08
+    },
+    "31-replication": {
+      "start": 12200.6,
+      "end": 12279.08
+    },
+    "32-replication-algorithms": {
+      "start": 12277.6,
+      "end": 13466.08
+    },
+    "33-partition": {
+      "start": 13463.6,
+      "end": 13608.08
+    },
+    "34-partition-strategies": {
+      "start": 13606.23,
+      "end": 14240.07
+    },
+    "35-cap-theorem": {
+      "start": 14236.7,
+      "end": 14620.07
+    },
+    "36-message-queue": {
+      "start": 14614.8,
+      "end": 15449.08
+    },
+    "37-pub-sub-model": {
+      "start": 15448.77,
+      "end": 16052.08
+    },
+    "38-fault-error": {
+      "start": 16050.63,
+      "end": 16479.08
+    },
+    "39-monitoring-and-observability": {
+      "start": 16473.93,
+      "end": 16619.08
+    },
+    "40-api-handling-monitoring": {
+      "start": 16613.03,
+      "end": 16898.07
+    },
+    "41-machine-monitoring": {
+      "start": 16893.03,
+      "end": 16970.08
+    },
+    "42-system-design-streaming-application": {
+      "start": 16967.23,
+      "end": 18325.07
+    },
+    "43-thank-you": {
+      "start": 18324.47,
+      "end": 18348.08
+    }
+  }
+}

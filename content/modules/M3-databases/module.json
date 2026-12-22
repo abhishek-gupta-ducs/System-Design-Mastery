@@ -1,0 +1,80 @@
+{
+  "id": "M3",
+  "slug": "M3-databases",
+  "title": "Databases",
+  "description": "Relational SQL, constraints, joins, NoSQL families, indexing, and choosing the right datastore for production workloads.",
+  "order": 3,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M3-L01",
+      "slug": "L01-database-intro",
+      "title": "Database Intro",
+      "order": 1,
+      "clips": ["18-database"],
+      "estimatedMinutes": 12,
+      "lessonPath": "lessons/L01-database-intro.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M3-L02",
+      "slug": "L02-relational-sql",
+      "title": "Relational SQL",
+      "order": 2,
+      "clips": ["19-relational-database-sql"],
+      "estimatedMinutes": 14,
+      "lessonPath": "lessons/L02-relational-sql.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M3-L03",
+      "slug": "L03-db-constraints",
+      "title": "DB Constraints",
+      "order": 3,
+      "clips": ["20-db-constraints"],
+      "estimatedMinutes": 22,
+      "lessonPath": "lessons/L03-db-constraints.md",
+      "quizPath": "quizzes/L03.json"
+    },
+    {
+      "id": "M3-L04",
+      "slug": "L04-db-joins",
+      "title": "DB Joins",
+      "order": 4,
+      "clips": ["21-db-joins"],
+      "estimatedMinutes": 22,
+      "lessonPath": "lessons/L04-db-joins.md",
+      "quizPath": "quizzes/L04.json"
+    },
+    {
+      "id": "M3-L05",
+      "slug": "L05-nosql-overview",
+      "title": "NoSQL Overview",
+      "order": 5,
+      "clips": ["22-non-relational-database-nosql"],
+      "estimatedMinutes": 24,
+      "lessonPath": "lessons/L05-nosql-overview.md",
+      "quizPath": "quizzes/L05.json"
+    },
+    {
+      "id": "M3-L06",
+      "slug": "L06-types-of-nosql",
+      "title": "Types of NoSQL",
+      "order": 6,
+      "clips": ["23-types-of-nosql-databases"],
+      "estimatedMinutes": 26,
+      "lessonPath": "lessons/L06-types-of-nosql.md",
+      "quizPath": "quizzes/L06.json"
+    },
+    {
+      "id": "M3-L07",
+      "slug": "L07-indexing-sql-vs-nosql",
+      "title": "Indexing & Choosing SQL vs NoSQL",
+      "order": 7,
+      "clips": [],
+      "estimatedMinutes": 28,
+      "lessonPath": "lessons/L07-indexing-sql-vs-nosql.md",
+      "quizPath": "quizzes/L07.json"
+    }
+  ]
+}

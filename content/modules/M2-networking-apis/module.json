@@ -1,0 +1,80 @@
+{
+  "id": "M2",
+  "slug": "M2-networking-apis",
+  "title": "Networking and APIs",
+  "description": "DNS, how names map to services, API styles (REST, GraphQL, gRPC, SOAP), REST requests and responses, and production patterns: versioning, idempotency, pagination.",
+  "order": 2,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M2-L01",
+      "slug": "L01-dns",
+      "title": "DNS",
+      "order": 1,
+      "clips": ["12-domain-name-service"],
+      "estimatedMinutes": 10,
+      "lessonPath": "lessons/L01-dns.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M2-L02",
+      "slug": "L02-dns-system-architecture",
+      "title": "DNS System Architecture",
+      "order": 2,
+      "clips": ["13-dns-system-architecture"],
+      "estimatedMinutes": 12,
+      "lessonPath": "lessons/L02-dns-system-architecture.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M2-L03",
+      "slug": "L03-apis-overview",
+      "title": "APIs Overview",
+      "order": 3,
+      "clips": ["14-application-programming-interface"],
+      "estimatedMinutes": 8,
+      "lessonPath": "lessons/L03-apis-overview.md",
+      "quizPath": "quizzes/L03.json"
+    },
+    {
+      "id": "M2-L04",
+      "slug": "L04-types-of-apis",
+      "title": "Types of APIs",
+      "order": 4,
+      "clips": ["15-types-of-apis"],
+      "estimatedMinutes": 12,
+      "lessonPath": "lessons/L04-types-of-apis.md",
+      "quizPath": "quizzes/L04.json"
+    },
+    {
+      "id": "M2-L05",
+      "slug": "L05-restful-request",
+      "title": "RESTful Request",
+      "order": 5,
+      "clips": ["16-restful-request"],
+      "estimatedMinutes": 18,
+      "lessonPath": "lessons/L05-restful-request.md",
+      "quizPath": "quizzes/L05.json"
+    },
+    {
+      "id": "M2-L06",
+      "slug": "L06-restful-response",
+      "title": "RESTful Response",
+      "order": 6,
+      "clips": ["17-restful-response"],
+      "estimatedMinutes": 12,
+      "lessonPath": "lessons/L06-restful-response.md",
+      "quizPath": "quizzes/L06.json"
+    },
+    {
+      "id": "M2-L07",
+      "slug": "L07-api-versioning-idempotency-pagination",
+      "title": "API Versioning, Idempotency, Pagination",
+      "order": 7,
+      "clips": [],
+      "estimatedMinutes": 15,
+      "lessonPath": "lessons/L07-api-versioning-idempotency-pagination.md",
+      "quizPath": "quizzes/L07.json"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "slug": "38-fault-error",
+  "title": "Fault/Error",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.68,
+      "text": "And with this we have covered about message queues. Now let's talk about faults. Whenever we think"
+    },
+    {
+      "start": 5.68,
+      "end": 10.96,
+      "text": "about faults or errors, we basically while building any system or while building any"
+    },
+    {
+      "start": 10.96,
+      "end": 15.76,
+      "text": "software as well, we have to take care of each and every fault and error. Now while studying"
+    },
+    {
+      "start": 15.76,
+      "end": 20.48,
+      "text": "system design, we have encountered very components and we know what the complexity"
+    },
+    {
+      "start": 20.48,
+      "end": 26.24,
+      "text": "our software also holds. So let's talk about faults and errors. So our faults or errors"
+    },
+    {
+      "start": 26.24,
+      "end": 33.36,
+      "text": "can be called as in any condition, if our system is not responding in a way it should respond,"
+    },
+    {
+      "start": 33.36,
+      "end": 39.68,
+      "text": "that means we have some issue or some fault or some error with our system. We can easily categorize"
+    },
+    {
+      "start": 39.68,
+      "end": 45.44,
+      "text": "them into three categories. The first category is hardware. So hardware faults are basically"
+    },
+    {
+      "start": 45.44,
+      "end": 51.52,
+      "text": "belongs to our server. Maybe we are using databases so DB can also crash. We are using"
+    },
+    {
+      "start": 51.52,
+      "end": 56.64,
+      "text": "message queues, we are using each and every components and every component can fail our system"
+    },
+    {
+      "start": 56.64,
+      "end": 63.12,
+      "text": "if this stops working. So this hardware issue or hardware fault is our first type and the nature"
+    },
+    {
+      "start": 63.12,
+      "end": 70.0,
+      "text": "of our hardware failures is it can be random, right? Like our system can fail entirely anytime."
+    },
+    {
+      "start": 70.0,
+      "end": 75.44,
+      "text": "There can be various reasons of its failure. We can have like a disk is for or something out of"
+    },
+    {
+      "start": 75.52,
+      "end": 82.24,
+      "text": "memory issue or let's say our server is down. We also use network cables so maybe they are damaged,"
+    },
+    {
+      "start": 82.24,
+      "end": 86.96,
+      "text": "maybe there is an issue with the power supply, maybe one or the other node is not configured"
+    },
+    {
+      "start": 86.96,
+      "end": 93.2,
+      "text": "correctly or maybe it is experiencing some spike in request so it is down because of overheating."
+    },
+    {
+      "start": 93.2,
+      "end": 98.0,
+      "text": "Also we are using databases so database can also be compromised, right? These all things"
+    },
+    {
+      "start": 98.0,
+      "end": 103.36,
+      "text": "are basically the fault of our hardware. We do have some control over it like we can pass some"
+    },
+    {
+      "start": 103.36,
+      "end": 110.16,
+      "text": "alerts whenever we are sensing any risk out of them but they are like inevitable. Whenever a"
+    },
+    {
+      "start": 110.16,
+      "end": 117.28,
+      "text": "hardware fails it mostly fails abruptly. That's why we use multiple systems in databases as well"
+    },
+    {
+      "start": 117.28,
+      "end": 122.64,
+      "text": "and in terms of servers as well so that if any server crashes or any databases goes down"
+    },
+    {
+      "start": 123.36,
+      "end": 128.8,
+      "text": "we can use our system by using the other database or other server maybe. So this is what"
+    },
+    {
+      "start": 128.8,
+      "end": 135.04,
+      "text": "the hardware issue is. Now let's talk about the second category of our issues which is"
+    },
+    {
+      "start": 135.04,
+      "end": 141.2,
+      "text": "software issue. Now software issue can be caused through anything. Maybe the code which we are"
+    },
+    {
+      "start": 141.2,
+      "end": 146.88,
+      "text": "working on is written badly, maybe we have forgot to handle any exception or anything,"
+    },
+    {
+      "start": 146.88,
+      "end": 151.84,
+      "text": "maybe while testing our application we tested all of the cases but there are some edge cases"
+    },
+    {
+      "start": 151.84,
+      "end": 156.96,
+      "text": "which comes to our picture when the user actually uses the application. So there can be some"
+    },
+    {
+      "start": 156.96,
+      "end": 162.88,
+      "text": "edge cases. Also while coding in microservices or using APIs we also configure them into our"
+    },
+    {
+      "start": 162.88,
+      "end": 168.64,
+      "text": "configurations. Maybe there can be some issue with the configuration itself that our system"
+    },
+    {
+      "start": 168.64,
+      "end": 173.28,
+      "text": "stops responding or maybe not responding in a way which it should be responding."
+    },
+    {
+      "start": 173.28,
+      "end": 177.52,
+      "text": "Other than that we can have some deployment issues as well. There can be some issues"
+    },
+    {
+      "start": 177.52,
+      "end": 181.68,
+      "text": "with the development environment and the production environment mismatch so something is"
+    },
+    {
+      "start": 181.68,
+      "end": 186.16,
+      "text": "working on production but not working on our development or vice versa. These things"
+    },
+    {
+      "start": 186.16,
+      "end": 190.64,
+      "text": "come on a day to day basis in the life of software developers. So don't worry about this but we have"
+    },
+    {
+      "start": 190.64,
+      "end": 196.32,
+      "text": "to take care of this and this is our software issue or software fault we can say. With this if I"
+    },
+    {
+      "start": 196.32,
+      "end": 202.32,
+      "text": "have to write any other thing one of the major pain points can be merge requests. So let's say"
+    },
+    {
+      "start": 202.32,
+      "end": 208.56,
+      "text": "two developers working on similar feature or same file parallely and when the code compiles of"
+    },
+    {
+      "start": 208.56,
+      "end": 213.92,
+      "text": "both of them we need to thoroughly test both of the functionalities so that it doesn't break down"
+    },
+    {
+      "start": 214.0,
+      "end": 219.44,
+      "text": "each other on the production or on staging or on any environment. So this is one of the most"
+    },
+    {
+      "start": 219.44,
+      "end": 224.72,
+      "text": "pain point thing of any developer. Other than that our software fault or software issue can be"
+    },
+    {
+      "start": 224.72,
+      "end": 230.64,
+      "text": "let's say our requests are taking too much time so the performance is also something which"
+    },
+    {
+      "start": 230.64,
+      "end": 236.0,
+      "text": "software should take care of but the good and the bad thing about software issues is that it"
+    },
+    {
+      "start": 236.0,
+      "end": 241.36,
+      "text": "is not random. There has to be something in the configuration or code file which we can"
+    },
+    {
+      "start": 241.36,
+      "end": 247.28,
+      "text": "find out and solve that issue. Also this is not random this is a good thing so that we can find"
+    },
+    {
+      "start": 247.28,
+      "end": 253.36,
+      "text": "out the issue but with not random it is also deterministic which means by following the"
+    },
+    {
+      "start": 253.36,
+      "end": 260.0,
+      "text": "same steps we can get that proper error again and again and if that error is not fixed sooner"
+    },
+    {
+      "start": 260.0,
+      "end": 266.4,
+      "text": "that can basically break our system or give a bad experience to our users. So we need to fix"
+    },
+    {
+      "start": 266.4,
+      "end": 272.8,
+      "text": "software issues very carefully and ASAP. Now the third fault is not really a fault"
+    },
+    {
+      "start": 272.8,
+      "end": 277.6,
+      "text": "but it comes into the category of fault and is considered the most important"
+    },
+    {
+      "start": 277.6,
+      "end": 284.16,
+      "text": "faults in our system which is human fault. We know that every human is unpredictable and we"
+    },
+    {
+      "start": 284.16,
+      "end": 289.36,
+      "text": "don't have any control over ourselves we can do basically anything so this kind of"
+    },
+    {
+      "start": 289.36,
+      "end": 296.96,
+      "text": "issue or error can cause untreatably. Why? Because humans are considered to be most unreliable"
+    },
+    {
+      "start": 296.96,
+      "end": 301.84,
+      "text": "components of software development among all. Every component whenever they are"
+    },
+    {
+      "start": 301.84,
+      "end": 308.4,
+      "text": "failing or not working give us an alert beforehand but with humans it is sometimes possible"
+    },
+    {
+      "start": 308.4,
+      "end": 313.36,
+      "text": "sometimes not possible based on the value of that particular developer or anyone attached to"
+    },
+    {
+      "start": 313.36,
+      "end": 318.32,
+      "text": "the software development cycle. But with saying these all things about developers or humans"
+    },
+    {
+      "start": 318.32,
+      "end": 324.56,
+      "text": "we also need to know that it is one of the most powerful component or person in the software"
+    },
+    {
+      "start": 324.56,
+      "end": 330.64,
+      "text": "development life cycle. If human stops working nothing is going to work even if the code is"
+    },
+    {
+      "start": 330.64,
+      "end": 336.72,
+      "text": "written by AI agents or AI anything cloud open AI or any other open source it is still"
+    },
+    {
+      "start": 337.28,
+      "end": 343.68,
+      "text": "needs to be rectified by human only because we need some accountability over that code because"
+    },
+    {
+      "start": 343.68,
+      "end": 349.44,
+      "text": "that code is going to build a product which is going to be used by humans only. So we need human in"
+    },
+    {
+      "start": 349.44,
+      "end": 355.68,
+      "text": "between all these processes so this is one of the most powerful thing that means that makes us"
+    },
+    {
+      "start": 355.68,
+      "end": 360.8,
+      "text": "responsible for handling the code even more. So these are the three categories in which we divide"
+    },
+    {
+      "start": 360.8,
+      "end": 367.28,
+      "text": "our faults normally into the software issue the hardware issue and the human fault or human"
+    },
+    {
+      "start": 367.28,
+      "end": 373.04,
+      "text": "error. Human issues can be solved by having good behavior or not doing the bandage fixes or"
+    },
+    {
+      "start": 373.12,
+      "end": 379.52,
+      "text": "quick fixes in the wrong manner but going deep into the system and fixing the thing entirely for each"
+    },
+    {
+      "start": 379.52,
+      "end": 386.0,
+      "text": "and every area. Also by software issues we should not write bad code, handle exceptions properly,"
+    },
+    {
+      "start": 386.0,
+      "end": 391.04,
+      "text": "see the edge cases, maybe do testing thoroughly of each and every component every time you make"
+    },
+    {
+      "start": 391.04,
+      "end": 396.0,
+      "text": "a build. It can be solved right also deployment issues can be solved if you configure each"
+    },
+    {
+      "start": 396.0,
+      "end": 400.96,
+      "text": "and every environment variable carefully. There can be other configurations for databases or for"
+    },
+    {
+      "start": 400.96,
+      "end": 406.48,
+      "text": "other APIs which can be configured on development environment as well in order to replicate that"
+    },
+    {
+      "start": 406.48,
+      "end": 411.44,
+      "text": "issue and eventually solve it. Now if we talk about hardware, hardware are something which we"
+    },
+    {
+      "start": 411.44,
+      "end": 418.4,
+      "text": "don't have any control on. So if any hardware is going down it is mostly unpredictable. So this"
+    },
+    {
+      "start": 418.4,
+      "end": 423.84,
+      "text": "is also a danger point that's why we have to scale our system in order to handle the system"
+    },
+    {
+      "start": 423.84,
+      "end": 428.24,
+      "text": "perfectly or in a better manner. So this is all about faults and"
+    }
+  ]
+}

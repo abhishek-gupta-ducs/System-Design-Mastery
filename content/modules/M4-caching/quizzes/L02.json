@@ -1,0 +1,609 @@
+{
+  "lessonId": "M4-L02",
+  "title": "Cache Strategies — Quiz",
+  "questions": [
+    {
+      "id": "M4-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In cache-aside, who typically populates the cache on a read miss?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The database automatically"
+        },
+        {
+          "id": "b",
+          "text": "The application after reading from the DB"
+        },
+        {
+          "id": "c",
+          "text": "The CDN only"
+        },
+        {
+          "id": "d",
+          "text": "The load balancer"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DB does not usually write app cache.",
+        "b": "Correct — app-owned lazy population.",
+        "c": "CDN is a different layer.",
+        "d": "LB does not populate app cache."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Read-through means on a miss:",
+      "options": [
+        {
+          "id": "a",
+          "text": "App queries DB directly and skips cache"
+        },
+        {
+          "id": "b",
+          "text": "The cache layer loads from DB and stores the value"
+        },
+        {
+          "id": "c",
+          "text": "Only writes are allowed"
+        },
+        {
+          "id": "d",
+          "text": "Cache is deleted on every read"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "App talks to cache interface.",
+        "b": "Correct — cache owns loader.",
+        "c": "Reads still happen.",
+        "d": "Opposite of population."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Write-through writes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only to cache asynchronously"
+        },
+        {
+          "id": "b",
+          "text": "Synchronously to cache and DB before acknowledging"
+        },
+        {
+          "id": "c",
+          "text": "Only to DB, never cache"
+        },
+        {
+          "id": "d",
+          "text": "To clients only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is write-back behavior.",
+        "b": "Correct — dual synchronous write.",
+        "c": "Cache is updated too.",
+        "d": "Nonsense."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Write-back (write-behind) is characterized by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediate durable DB write on every request"
+        },
+        {
+          "id": "b",
+          "text": "Cache write first with async/batched persistence to DB"
+        },
+        {
+          "id": "c",
+          "text": "No cache at all"
+        },
+        {
+          "id": "d",
+          "text": "Read-only cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Write-through pattern.",
+        "b": "Correct — latency win, durability risk.",
+        "c": "Uses cache.",
+        "d": "Writes go to cache first."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In write-around caching, a write goes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "To the cache only, flushed to DB later"
+        },
+        {
+          "id": "b",
+          "text": "Directly to the database, bypassing the cache"
+        },
+        {
+          "id": "c",
+          "text": "Synchronously to both cache and database"
+        },
+        {
+          "id": "d",
+          "text": "Nowhere until a read requests it"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — that is write-back.",
+        "b": "Correct — the cache is filled only later when the data is read (on a miss).",
+        "c": "No — that is write-through.",
+        "d": "No — the database write happens immediately."
+      },
+      "tags": [
+        "cache-strategies",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Profile service 100:1 read:write. Recommended pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-back with no flush"
+        },
+        {
+          "id": "b",
+          "text": "Cache-aside; DEL cache key after DB commit on update"
+        },
+        {
+          "id": "c",
+          "text": "Delete DB on cache hit"
+        },
+        {
+          "id": "d",
+          "text": "Read-through with no write policy"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "High complexity and loss risk.",
+        "b": "Correct — classic profile caching.",
+        "c": "Destroys data.",
+        "d": "Write policy still matters."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why is DELETE often preferred over UPDATE for cache-aside on write?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DELETE is slower than UPDATE"
+        },
+        {
+          "id": "b",
+          "text": "Avoids torn/partial cache state if multiple fields change"
+        },
+        {
+          "id": "c",
+          "text": "Redis cannot SET keys"
+        },
+        {
+          "id": "d",
+          "text": "DB cannot receive writes"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DELETE is usually cheap.",
+        "b": "Correct — next read loads consistent snapshot.",
+        "c": "Redis supports SET.",
+        "d": "DB must be updated."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Write-through mainly improves:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write latency"
+        },
+        {
+          "id": "b",
+          "text": "Read-your-writes consistency from cache for that key"
+        },
+        {
+          "id": "c",
+          "text": "DNS propagation"
+        },
+        {
+          "id": "d",
+          "text": "Garbage collection pauses"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Write-through increases write latency.",
+        "b": "Correct — cache matches DB after ack.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Write-back risk on cache node crash before flush:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data may be lost before reaching DB"
+        },
+        {
+          "id": "b",
+          "text": "DB automatically replays CDN logs"
+        },
+        {
+          "id": "c",
+          "text": "Hit ratio becomes 100%"
+        },
+        {
+          "id": "d",
+          "text": "TLS certificates expire"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — durability window risk.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video uses Twitter/X as its write-around example. Why does write-around fit tweets?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tweets must be visible in the cache the instant they are posted"
+        },
+        {
+          "id": "b",
+          "text": "Huge numbers of tweets are written, and a tweet's importance is only known when people read it, so only read tweets get cached"
+        },
+        {
+          "id": "c",
+          "text": "Tweets are never stored in a database"
+        },
+        {
+          "id": "d",
+          "text": "Write-around gives the lowest possible read latency for brand-new tweets"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — that would argue for write-through.",
+        "b": "Correct — cache space is spent on tweets people actually view, not on every tweet ever written.",
+        "c": "No — the database is the source of truth in write-around.",
+        "d": "No — the first read after a write is always a miss."
+      },
+      "tags": [
+        "cache-strategies",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Update DB succeeds but cache invalidation fails in cache-aside. Symptom?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediate strong consistency"
+        },
+        {
+          "id": "b",
+          "text": "Stale reads until TTL expires or retry invalidation"
+        },
+        {
+          "id": "c",
+          "text": "DB data is deleted"
+        },
+        {
+          "id": "d",
+          "text": "Cache permanently empty"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite problem.",
+        "b": "Correct — classic stale bug.",
+        "c": "DB already committed.",
+        "d": "Old value may remain."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mixed strategy: profile text cache-aside, photo URL write-through. Rationale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Random choice"
+        },
+        {
+          "id": "b",
+          "text": "Different freshness/latency needs per field type"
+        },
+        {
+          "id": "c",
+          "text": "Write-through always cheaper"
+        },
+        {
+          "id": "d",
+          "text": "Cache-aside forbidden for URLs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Should be intentional.",
+        "b": "Correct — per-data-type tuning.",
+        "c": "Write-through costs write latency.",
+        "d": "URLs can use cache-aside too."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Ordering for cache-aside write: best practice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete cache then update DB"
+        },
+        {
+          "id": "b",
+          "text": "Update DB then invalidate/delete cache"
+        },
+        {
+          "id": "c",
+          "text": "Update cache only"
+        },
+        {
+          "id": "d",
+          "text": "Never touch DB"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Can serve stale after premature delete + failed DB.",
+        "b": "Correct — durable write first, then inval.",
+        "c": "Cache not authoritative.",
+        "d": "DB must update."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Write-heavy analytics buffer tolerates seconds of loss. Candidate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-back with batch flush"
+        },
+        {
+          "id": "b",
+          "text": "Write-through on every event for all payment data"
+        },
+        {
+          "id": "c",
+          "text": "No persistence"
+        },
+        {
+          "id": "d",
+          "text": "CDN purge only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — throughput-optimized pattern.",
+        "b": "Payments need durability.",
+        "c": "Unrealistic.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video calls write-around 'a combination of read-through and write-through.' What is the more precise statement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is exactly right: write-around writes to the cache synchronously like write-through"
+        },
+        {
+          "id": "b",
+          "text": "Write-around is a write policy (writes bypass the cache) that is usually paired with a read-through or cache-aside read path"
+        },
+        {
+          "id": "c",
+          "text": "Write-around is a read policy that replaces read-through"
+        },
+        {
+          "id": "d",
+          "text": "Write-around is the same as write-back with a zero-second flush delay"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — write-around skips the cache on writes, the opposite of write-through.",
+        "b": "Correct — read and write policies are independent choices; write-around + read-through is a common pairing.",
+        "c": "No — it governs writes, not reads.",
+        "d": "No — write-back writes to the cache first; write-around never writes to the cache on write."
+      },
+      "tags": [
+        "cache-strategies",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Briefly contrast cache-aside and read-through on a read miss.",
+      "modelAnswer": "Cache-aside: app checks cache, on miss reads DB and sets cache. Read-through: app asks cache only; cache loads from DB on miss and stores value.",
+      "rubric": [
+        "Who talks to DB on miss",
+        "Mentions app vs cache loader",
+        "Both patterns named correctly"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is write-through vs write-back in one sentence each?",
+      "modelAnswer": "Write-through: writes go to cache and DB synchronously before ack. Write-back: writes go to cache first and DB is updated asynchronously later.",
+      "rubric": [
+        "Write-through synchronous dual write",
+        "Write-back async DB",
+        "Clear distinction"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "User profile 100:1 read:write. Describe read and write paths with Redis.",
+      "modelAnswer": "Read: GET user:{id}, miss → DB SELECT → SET with TTL. Write: UPDATE DB → DEL user:{id} (or update) so next read is fresh.",
+      "rubric": [
+        "Read path with miss handling",
+        "Write path invalidates after DB",
+        "Key naming"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When would you choose write-through over cache-aside?",
+      "modelAnswer": "When reads must immediately see writes from the cache layer without relying on invalidation, accepting higher write latency.",
+      "rubric": [
+        "Names consistency/latency trade-off",
+        "Not vague 'always better'",
+        "Mentions write latency cost"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A bug causes stale inventory counts after purchase. Which strategy mistakes to check?",
+      "modelAnswer": "Missing invalidation on purchase path in cache-aside; updating cache before DB; wrong key; async write-back without read checks; no TTL safety net.",
+      "rubric": [
+        "Invalidation on write path",
+        "Ordering DB before cache",
+        "Concrete failure modes"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "M4-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Propose read/write pattern for a rate limiter vs a blog post reader.",
+      "modelAnswer": "Rate limiter: write-heavy counters, often Redis INCR with TTL or sliding window — not classic cache-aside for posts. Blog post: cache-aside read, invalidate on edit, long TTL for static content.",
+      "rubric": [
+        "Different patterns per use case",
+        "Rate limiter write/read semantics",
+        "Blog uses cache-aside or CDN"
+      ],
+      "tags": [
+        "cache-strategies"
+      ]
+    }
+  ]
+}

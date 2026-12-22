@@ -1,0 +1,609 @@
+{
+  "lessonId": "M6-L03",
+  "title": "Replication Algorithms — Quiz",
+  "questions": [
+    {
+      "id": "M6-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Synchronous replication waits for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Follower acknowledgment before (or as) client commit completes"
+        },
+        {
+          "id": "b",
+          "text": "DNS propagation"
+        },
+        {
+          "id": "c",
+          "text": "CDN purge"
+        },
+        {
+          "id": "d",
+          "text": "Weekly backup job"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Single-leader replication avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most write-write conflicts"
+        },
+        {
+          "id": "b",
+          "text": "All network failures"
+        },
+        {
+          "id": "c",
+          "text": "Disk usage"
+        },
+        {
+          "id": "d",
+          "text": "Need for any replication log"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — one serialization point.",
+        "b": "Failures still happen.",
+        "c": "Still stores data.",
+        "d": "Log still used."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Multi-leader replication is common when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiple sites need local writes"
+        },
+        {
+          "id": "b",
+          "text": "Zero conflicts are mandatory without design"
+        },
+        {
+          "id": "c",
+          "text": "No network exists"
+        },
+        {
+          "id": "d",
+          "text": "Only one region ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Conflicts arise.",
+        "c": "Still networked.",
+        "d": "Defeats multi-leader purpose."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In quorum notation, N means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Number of replicas in the set"
+        },
+        {
+          "id": "b",
+          "text": "Network latency ms"
+        },
+        {
+          "id": "c",
+          "text": "Number of clients"
+        },
+        {
+          "id": "d",
+          "text": "Nodes in Kubernetes only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong N.",
+        "c": "Clients separate.",
+        "d": "Not K8s-specific."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's multi-leader conflict example, Leader 1 has ID 10 and Leader 2 has ID 11. Under the 'higher replica ID wins' rule, whose rename survives?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whichever write happened last"
+        },
+        {
+          "id": "b",
+          "text": "Leader 1's, because it has the lower ID"
+        },
+        {
+          "id": "c",
+          "text": "Leader 2's, regardless of which write happened later"
+        },
+        {
+          "id": "d",
+          "text": "Neither — both writes are rejected"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "That is last-write-wins, a different strategy.",
+        "b": "The rule favors the higher ID.",
+        "c": "Correct — ID priority ignores timing; the higher-ID replica always wins.",
+        "d": "The rule picks a winner; it doesn't reject both."
+      },
+      "tags": [
+        "replication-algorithms",
+        "conflicts",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "N=3, W=2, R=2 ensures:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read and write quorums overlap (W+R>N)"
+        },
+        {
+          "id": "b",
+          "text": "No failures tolerated"
+        },
+        {
+          "id": "c",
+          "text": "Writes need all three nodes"
+        },
+        {
+          "id": "d",
+          "text": "Reads always linearizable globally without caveats"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — classic quorum rule.",
+        "b": "Tolerates one failure typically.",
+        "c": "W=2 not 3.",
+        "d": "Context-dependent anomalies still possible with timing."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Two regions concurrently update same row in multi-leader. You need:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conflict detection/resolution (LWW, merge, CRDT)"
+        },
+        {
+          "id": "b",
+          "text": "Nothing; SQL prevents it"
+        },
+        {
+          "id": "c",
+          "text": "Delete one region"
+        },
+        {
+          "id": "d",
+          "text": "Disable reads"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Both can write.",
+        "c": "Not operational.",
+        "d": "Hides problem."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Leaderless read repair helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reconcile stale values during reads after failures"
+        },
+        {
+          "id": "b",
+          "text": "Remove need for N"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate writes"
+        },
+        {
+          "id": "d",
+          "text": "Replace backups"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still need replica set.",
+        "c": "Writes still occur.",
+        "d": "Backups separate."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Lowering W and R in leaderless design usually:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Improves availability/latency but increases stale read risk"
+        },
+        {
+          "id": "b",
+          "text": "Guarantees stronger consistency"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for versioning"
+        },
+        {
+          "id": "d",
+          "text": "Forces sync replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Versions help conflicts.",
+        "d": "Different model."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "You need to add follower F3 to a busy leader-follower cluster without stopping writes. Which process matches the video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop all writes, copy the leader's disk, restart"
+        },
+        {
+          "id": "b",
+          "text": "Load a snapshot taken at time T, then apply the changes made since T, then connect F3 to the leader's replication stream"
+        },
+        {
+          "id": "c",
+          "text": "Start F3 empty and let it fill only from new writes"
+        },
+        {
+          "id": "d",
+          "text": "Make F3 a second leader immediately"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Works but causes downtime; the point is to avoid stopping writes.",
+        "b": "Correct — snapshot, catch up the delta (in practice, replay the log from the snapshot position), then join as a normal follower.",
+        "c": "F3 would be missing all historical data.",
+        "d": "That turns the system multi-leader and doesn't give F3 the existing data."
+      },
+      "tags": [
+        "replication-algorithms",
+        "followers",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "W+R>N but sloppy quorum during outage may:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write to temporary substitute nodes needing later repair"
+        },
+        {
+          "id": "b",
+          "text": "Guarantee linearizability in all cases"
+        },
+        {
+          "id": "c",
+          "text": "Remove partition tolerance"
+        },
+        {
+          "id": "d",
+          "text": "Eliminate hinted handoff"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — availability trade.",
+        "b": "Not all cases.",
+        "c": "Still partition tolerant.",
+        "d": "Hinted handoff may apply."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest choice for global inventory count invariant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multi-leader async with LWW per region"
+        },
+        {
+          "id": "b",
+          "text": "Single-leader with sync minority"
+        },
+        {
+          "id": "c",
+          "text": "Per-SKU shard leader"
+        },
+        {
+          "id": "d",
+          "text": "Pessimistic locking on leader"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — conflicts corrupt counts.",
+        "b": "Reasonable.",
+        "c": "Reasonable sharding.",
+        "d": "Can work on leader."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Semi-sync: one follower sync, others async. Leader AZ loss with only async survivors:",
+      "options": [
+        {
+          "id": "a",
+          "text": "May need promotion with possible loss if sync peer lost"
+        },
+        {
+          "id": "b",
+          "text": "Guaranteed zero loss always"
+        },
+        {
+          "id": "c",
+          "text": "No failover possible"
+        },
+        {
+          "id": "d",
+          "text": "Clients auto-merge conflicts"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — depends which nodes held sync commit.",
+        "b": "Not if sync replica lost.",
+        "c": "Failover still possible.",
+        "d": "App-level concern."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hinted handoff primarily addresses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Temporary unavailability of intended replica"
+        },
+        {
+          "id": "b",
+          "text": "Schema migrations"
+        },
+        {
+          "id": "c",
+          "text": "SQL join optimization"
+        },
+        {
+          "id": "d",
+          "text": "TLS certificate rotation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different.",
+        "c": "Different.",
+        "d": "Different."
+      },
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video says that in leaderless quorums, a tie between 'updated' and 'stale' responses becomes rare once a system has 10–12 servers. What is the flaw in that reasoning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quorums only work with exactly 3 servers"
+        },
+        {
+          "id": "b",
+          "text": "Leaderless systems never return stale data"
+        },
+        {
+          "id": "c",
+          "text": "More servers make every read go to all of them"
+        },
+        {
+          "id": "d",
+          "text": "N is the per-key replication factor (often 3), not cluster size; disagreements are resolved by versions/timestamps, not vote counts"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Quorums work for any N.",
+        "b": "Stale replicas are exactly why quorums and read repair exist.",
+        "c": "Reads go to R replicas of the key, not to every server.",
+        "d": "Correct — a 12-node Cassandra cluster still stores each key on ~3 replicas, so the client picks the newest version rather than counting votes."
+      },
+      "tags": [
+        "replication-algorithms",
+        "quorum",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Contrast sync vs async replication in one sentence each.",
+      "modelAnswer": "Sync: leader waits for replica ack before treating commit durable to client. Async: leader acks after local commit; replicas catch up later.",
+      "rubric": [
+        "Both defined",
+        "Durability/latency difference"
+      ],
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What does W + R > N aim to guarantee?",
+      "modelAnswer": "Read and write replica sets overlap so reads likely see latest written version in fault-free quorum model.",
+      "rubric": [
+        "States overlap goal",
+        "Mentions N,W,R"
+      ],
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Pick replication style for offline note app vs wire transfer API.",
+      "modelAnswer": "Notes: multi-leader or CRDT with merge. Transfers: single-leader per account shard, strong consistency, no LWW on balance.",
+      "rubric": [
+        "Different topology per data",
+        "Conflict handling mentioned"
+      ],
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "N=5 and writes must still succeed with 2 replicas down. What is the largest W you can use, and what R keeps W + R > N?",
+      "modelAnswer": "With 2 of 5 down only 3 replicas respond, so W can be at most 3 (a majority). To keep read and write sets overlapping, R must satisfy 3 + R > 5, so R ≥ 3 — e.g. W=3, R=3, which also tolerates 2 failures for reads.",
+      "rubric": [
+        "W ≤ 3 because only 3 replicas remain",
+        "R ≥ 3 from W + R > N",
+        "Notes majority quorums tolerate 2 of 5 failures"
+      ],
+      "tags": [
+        "replication-algorithms",
+        "quorum"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Explain read repair and when it fixes inconsistency.",
+      "modelAnswer": "During read, coordinator detects mismatched versions across replicas and writes back latest to stale nodes; fixes divergence after temporary failures once read occurs.",
+      "rubric": [
+        "Coordinator compares versions",
+        "Writes back to stale",
+        "After failure context"
+      ],
+      "tags": [
+        "replication-algorithms"
+      ]
+    },
+    {
+      "id": "M6-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design replication for shopping cart (merge OK) vs payment idempotency record (not merge OK).",
+      "modelAnswer": "Cart: leaderless/AP with versioned merge or CRDT. Payment idempotency: single-leader row or conditional write with strong consistency; never LWW two successful charge ids.",
+      "rubric": [
+        "Contrasting models",
+        "Explicit non-merge for payments"
+      ],
+      "tags": [
+        "replication-algorithms"
+      ]
+    }
+  ]
+}

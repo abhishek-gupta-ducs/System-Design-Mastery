@@ -1,0 +1,606 @@
+{
+  "lessonId": "M8-L02",
+  "title": "Monitoring and Observability — Quiz",
+  "questions": [
+    {
+      "id": "M8-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The three pillars of observability are:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metrics, logs, traces"
+        },
+        {
+          "id": "b",
+          "text": "CPU, GPU, RAM"
+        },
+        {
+          "id": "c",
+          "text": "Git, CI, CD"
+        },
+        {
+          "id": "d",
+          "text": "SOAP, REST, gRPC"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Resources not pillars.",
+        "c": "Delivery pipeline.",
+        "d": "API styles."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Metrics are best for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aggregates over time and alerting"
+        },
+        {
+          "id": "b",
+          "text": "Full request payload storage"
+        },
+        {
+          "id": "c",
+          "text": "Replacing databases"
+        },
+        {
+          "id": "d",
+          "text": "Code review"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Logs/traces.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Structured logs should prefer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unparseable prose only"
+        },
+        {
+          "id": "b",
+          "text": "JSON fields with correlation IDs"
+        },
+        {
+          "id": "c",
+          "text": "No timestamps"
+        },
+        {
+          "id": "d",
+          "text": "Binary without schema"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Hard to query.",
+        "b": "Correct.",
+        "c": "Needed for ordering.",
+        "d": "Harder to use."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Distributed traces help:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track latency across service hops"
+        },
+        {
+          "id": "b",
+          "text": "Compile TypeScript"
+        },
+        {
+          "id": "c",
+          "text": "Choose SQL indexes"
+        },
+        {
+          "id": "d",
+          "text": "Partition hashes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "DB tuning.",
+        "d": "Sharding."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Monitoring differs from observability because monitoring:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only works on laptops"
+        },
+        {
+          "id": "b",
+          "text": "Often relies on predefined dashboards/alerts for known signals"
+        },
+        {
+          "id": "c",
+          "text": "Forbids logs"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates incidents"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "False.",
+        "b": "Correct — known-unknowns vs novel exploration.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "RED stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rate, Errors, Duration"
+        },
+        {
+          "id": "b",
+          "text": "Read, Encrypt, Delete"
+        },
+        {
+          "id": "c",
+          "text": "Replicate, Evict, Deploy"
+        },
+        {
+          "id": "d",
+          "text": "Route, Edit, Debug"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct for request services.",
+        "b": "Unrelated.",
+        "c": "Mixed terms.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "High-cardinality labels on metrics (e.g. every user_id):",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are recommended at scale"
+        },
+        {
+          "id": "b",
+          "text": "Explode cost and should live in logs/traces instead"
+        },
+        {
+          "id": "c",
+          "text": "Improve SLO math"
+        },
+        {
+          "id": "d",
+          "text": "Replace traces"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Anti-pattern.",
+        "b": "Correct.",
+        "c": "Hurts TSDB.",
+        "d": "Different tool."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Alerting on symptoms (SLO burn) vs causes (CPU):",
+      "options": [
+        {
+          "id": "a",
+          "text": "Symptoms align with user pain"
+        },
+        {
+          "id": "b",
+          "text": "Causes always equal outages"
+        },
+        {
+          "id": "c",
+          "text": "Never alert on latency"
+        },
+        {
+          "id": "d",
+          "text": "CPU alerts are sufficient alone"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — still use cause metrics in triage.",
+        "b": "CPU can be high harmlessly.",
+        "c": "Latency matters.",
+        "d": "Incomplete."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A microservice either handles a request or forwards it to another service. Per the video, which two things must you monitor together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Git commit rate and code coverage"
+        },
+        {
+          "id": "b",
+          "text": "API behaviour (throughput, errors, latency, health) and machine impact (CPU, memory, disk/network I/O)"
+        },
+        {
+          "id": "c",
+          "text": "Only the database schema"
+        },
+        {
+          "id": "d",
+          "text": "Only user signups"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Engineering metrics, not production health.",
+        "b": "Correct — the video splits monitoring into API monitoring and machine monitoring, watched together.",
+        "c": "Schema is not a runtime signal.",
+        "d": "A business metric alone misses system health."
+      },
+      "tags": [
+        "observability",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Correlating logs and traces uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shared trace_id / request_id"
+        },
+        {
+          "id": "b",
+          "text": "Random colors"
+        },
+        {
+          "id": "c",
+          "text": "Git SHA only"
+        },
+        {
+          "id": "d",
+          "text": "Deleting metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Cosmetic.",
+        "c": "Useful but not enough alone.",
+        "d": "Bad."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Novel microservice regression — fastest path:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redeploy with printf only"
+        },
+        {
+          "id": "b",
+          "text": "Metrics pinpoint route + trace waterfall + filtered logs"
+        },
+        {
+          "id": "c",
+          "text": "Disable all alerts"
+        },
+        {
+          "id": "d",
+          "text": "Add more INFO logs without IDs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Slow loop.",
+        "b": "Correct observability workflow.",
+        "c": "Dangerous.",
+        "d": "Hard to correlate."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "USE method applies primarily to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resources like CPU, disk, network"
+        },
+        {
+          "id": "b",
+          "text": "CSS themes"
+        },
+        {
+          "id": "c",
+          "text": "Product roadmaps"
+        },
+        {
+          "id": "d",
+          "text": "Legal SLAs only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — Utilization, Saturation, Errors.",
+        "b": "No.",
+        "c": "No.",
+        "d": "SLA is business."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Tail-based trace sampling prioritizes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only fastest requests"
+        },
+        {
+          "id": "b",
+          "text": "High-latency or error traces"
+        },
+        {
+          "id": "c",
+          "text": "Health checks only"
+        },
+        {
+          "id": "d",
+          "text": "Static assets"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Misses problems.",
+        "b": "Correct for debugging tails.",
+        "c": "Narrow.",
+        "d": "Low value."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An alert fires for elevated errors, but on-call cannot find which customer requests failed or why. Which maintenance-phase gap from the video's checklist is most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too many dashboards"
+        },
+        {
+          "id": "b",
+          "text": "Missing per-request logging/tracking with correlation IDs, so no root-cause analysis (RCA) is possible"
+        },
+        {
+          "id": "c",
+          "text": "CPU alert thresholds set at 75%"
+        },
+        {
+          "id": "d",
+          "text": "Using percentiles instead of averages"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Dashboards don't explain individual failures.",
+        "b": "Correct — the video asks 'do we have logs so each customer request can be tracked, and can we get to the RCA?'",
+        "c": "CPU thresholds don't explain request failures.",
+        "d": "Percentiles are the right latency tool; unrelated to RCA."
+      },
+      "tags": [
+        "observability",
+        "logs",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Why keep metrics low-cardinality but logs detailed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metrics backends aggregate; high cardinality breaks cost and query"
+        },
+        {
+          "id": "b",
+          "text": "Logs cannot store IDs"
+        },
+        {
+          "id": "c",
+          "text": "Traces are illegal"
+        },
+        {
+          "id": "d",
+          "text": "SLOs forbid logs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct split.",
+        "b": "Logs can hold IDs with care.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is one strength of metrics vs logs vs traces?",
+      "modelAnswer": "Metrics: cheap alerting on rates and histograms. Logs: rich contextual events and audit. Traces: end-to-end latency breakdown across services.",
+      "rubric": [
+        "One clear strength each",
+        "Matches tool purpose"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why propagate a request ID from gateway to workers?",
+      "modelAnswer": "So dashboards, log queries, and traces can tie one user request to all downstream work for faster incident triage.",
+      "rubric": [
+        "Mentions correlation",
+        "Spans multiple hops"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Sketch minimal observability for a new HTTP microservice.",
+      "modelAnswer": "RED metrics per route template, structured JSON logs with trace_id, OpenTelemetry traces to collector, dashboards for p99 and 5xx, alerts on SLO burn not raw CPU.",
+      "rubric": [
+        "RED or equivalent",
+        "Logs + traces",
+        "Alert philosophy"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When would you choose logs over traces for debugging?",
+      "modelAnswer": "Business logic audit, security investigations, or rare events where full trace sampling missed — logs with stable error_code and request context suffice.",
+      "rubric": [
+        "Valid log-heavy scenario",
+        "Explains trace limitation"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "p99 latency doubled but error rate flat — triage plan using pillars.",
+      "modelAnswer": "Check metrics by route/region/deploy; trace slow requests for dominant span; read logs for downstream timeouts or lock contention; compare canary vs stable; check saturation (pool, GC) not just averages.",
+      "rubric": [
+        "Uses metrics breakdown",
+        "Traces for tail",
+        "Saturation or deploy angle"
+      ],
+      "tags": [
+        "observability"
+      ]
+    },
+    {
+      "id": "M8-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design alert routing: symptom vs cause alerts.",
+      "modelAnswer": "Page on SLO/error budget burn and user-facing 5xx/latency; ticket CPU/disk trends. Require runbooks linking symptom dashboards to infra views; tune noise quarterly.",
+      "rubric": [
+        "Symptom pages",
+        "Cause tickets or secondary",
+        "Noise management"
+      ],
+      "tags": [
+        "observability"
+      ]
+    }
+  ]
+}

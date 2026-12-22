@@ -1,0 +1,610 @@
+{
+  "lessonId": "M2-L03",
+  "title": "APIs Overview — Quiz",
+  "questions": [
+    {
+      "id": "M2-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "An API is best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A contract for how software components interact"
+        },
+        {
+          "id": "b",
+          "text": "A type of CPU cache"
+        },
+        {
+          "id": "c",
+          "text": "A CSS framework"
+        },
+        {
+          "id": "d",
+          "text": "A backup tape format"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — boundary contract.",
+        "b": "Hardware/cache.",
+        "c": "UI.",
+        "d": "Storage."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Public APIs are primarily consumed by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "External clients such as mobile apps and third-party developers"
+        },
+        {
+          "id": "b",
+          "text": "Only kernel interrupt handlers"
+        },
+        {
+          "id": "c",
+          "text": "Only database disks"
+        },
+        {
+          "id": "d",
+          "text": "Only CI lint rules"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — external surface.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "How do apps like Uber, Zomato and Swiggy show maps without building their own mapping engine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They call APIs that Google Maps exposes to other applications"
+        },
+        {
+          "id": "b",
+          "text": "They copy Google's map database into their own servers"
+        },
+        {
+          "id": "c",
+          "text": "They screenshot the Google Maps website"
+        },
+        {
+          "id": "d",
+          "text": "They connect directly to Google's internal database"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video's opening example: Google Maps exposes APIs that other apps consume.",
+        "b": "Copying the data is neither practical nor permitted; APIs exist to avoid this.",
+        "c": "Not a real integration approach.",
+        "d": "Direct database access is exactly what APIs are meant to prevent."
+      },
+      "tags": [
+        "apis",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "API documentation helps consumers by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Describing endpoints, schemas, errors, and usage limits"
+        },
+        {
+          "id": "b",
+          "text": "Replacing all testing"
+        },
+        {
+          "id": "c",
+          "text": "Eliminating need for versioning"
+        },
+        {
+          "id": "d",
+          "text": "Making DNS unnecessary"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — contract clarity.",
+        "b": "Testing still needed.",
+        "c": "Versioning still needed.",
+        "d": "DNS still needed."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Rate limiting on an API gateway mainly protects:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Upstream services from abuse and overload"
+        },
+        {
+          "id": "b",
+          "text": "Only CSS rendering"
+        },
+        {
+          "id": "c",
+          "text": "Git history"
+        },
+        {
+          "id": "d",
+          "text": "CPU microcode"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — abuse and capacity control.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Treating the API as the team boundary means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Schema and SLAs are negotiated; internals can evolve behind stable edges"
+        },
+        {
+          "id": "b",
+          "text": "Teams share one database with no contracts"
+        },
+        {
+          "id": "c",
+          "text": "Every service exposes raw SQL"
+        },
+        {
+          "id": "d",
+          "text": "Mobile apps link libraries directly into monolith code"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — encapsulation at boundary.",
+        "b": "No clear boundary.",
+        "c": "Anti-pattern.",
+        "d": "Couples clients to implementation."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Partner (B2B) APIs often need stronger:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Audit trails, SLAs, and long-lived compatibility commitments"
+        },
+        {
+          "id": "b",
+          "text": "Only anonymous access"
+        },
+        {
+          "id": "c",
+          "text": "Zero authentication"
+        },
+        {
+          "id": "d",
+          "text": "Undocumented breaking changes weekly"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — enterprise expectations.",
+        "b": "Partners need identity.",
+        "c": "False.",
+        "d": "Would break integrations."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A product has a React web app and a native mobile app sharing one backend. Why can both use the same backend APIs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "APIs are language-agnostic: any client that can make HTTP calls can consume them regardless of the backend's language"
+        },
+        {
+          "id": "b",
+          "text": "Both clients must be written in the same language as the backend"
+        },
+        {
+          "id": "c",
+          "text": "They read the backend's database tables directly"
+        },
+        {
+          "id": "d",
+          "text": "Mobile apps cannot call APIs, so they share the web app's session"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video's second use case: frontends don't care which language the backend uses.",
+        "b": "The whole point is that client and server languages are independent.",
+        "c": "The video says direct DB access from frontends is restricted for security.",
+        "d": "Mobile apps call APIs just like web apps do."
+      },
+      "tags": [
+        "apis",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A BFF (backend-for-frontend) API layer exists to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shape responses for specific client needs without bloating core domain services"
+        },
+        {
+          "id": "b",
+          "text": "Remove all business logic"
+        },
+        {
+          "id": "c",
+          "text": "Disable auth"
+        },
+        {
+          "id": "d",
+          "text": "Replace databases"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — client-shaped aggregation.",
+        "b": "Logic moves but remains.",
+        "c": "Auth still applied.",
+        "d": "No."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Backward-compatible API changes most often mean:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adding optional fields without breaking existing clients"
+        },
+        {
+          "id": "b",
+          "text": "Removing required fields without notice"
+        },
+        {
+          "id": "c",
+          "text": "Changing field types silently"
+        },
+        {
+          "id": "d",
+          "text": "Renaming auth headers weekly"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — additive evolution.",
+        "b": "Breaking.",
+        "c": "Breaking.",
+        "d": "Breaking."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Why expose a narrow public API over a rich internal model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduces attack surface and stabilizes contracts while domain evolves internally"
+        },
+        {
+          "id": "b",
+          "text": "Increases data over-fetching for everyone always"
+        },
+        {
+          "id": "c",
+          "text": "Forces all partners into your database"
+        },
+        {
+          "id": "d",
+          "text": "Eliminates need for error handling"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — security and evolution.",
+        "b": "Narrow API reduces exposure.",
+        "c": "No.",
+        "d": "Errors still required."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Synchronous HTTP APIs vs async messaging at boundaries:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sync couples availability tails; async decouples in time at cost of complexity"
+        },
+        {
+          "id": "b",
+          "text": "Async always gives instant user feedback"
+        },
+        {
+          "id": "c",
+          "text": "Sync removes need for idempotency"
+        },
+        {
+          "id": "d",
+          "text": "Messaging cannot cross teams"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — availability coupling trade-off.",
+        "b": "Async delays feedback.",
+        "c": "Retries still matter.",
+        "d": "False."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "When two teams disagree on JSON field semantics, best resolution process:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Version or namespace fields, document in schema/OpenAPI, align owners before merge"
+        },
+        {
+          "id": "b",
+          "text": "Ship both meanings in one field silently"
+        },
+        {
+          "id": "c",
+          "text": "Remove documentation"
+        },
+        {
+          "id": "d",
+          "text": "Disable integration tests"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — contract governance.",
+        "b": "Ambiguity breaks clients.",
+        "c": "Worsens problem.",
+        "d": "Hides regressions."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A partner asks for read-write credentials to your production database instead of using your APIs, to 'save time'. What is the strongest reason to refuse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They could modify or delete shared data, bypass your validation, and couple to your internal schema"
+        },
+        {
+          "id": "b",
+          "text": "Databases cannot be accessed over a network"
+        },
+        {
+          "id": "c",
+          "text": "APIs are always faster than database queries"
+        },
+        {
+          "id": "d",
+          "text": "Partners are not allowed to read any data"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video's argument: direct DB access is dangerous (data loss affects other apps) and pushes query handling onto consumers; APIs are the controlled gate.",
+        "b": "Databases are routinely accessed over networks; the issue is control and safety.",
+        "c": "Performance is not the main argument; safety and contract stability are.",
+        "d": "Partners can read data—through APIs with proper authorization."
+      },
+      "tags": [
+        "apis",
+        "video",
+        "security"
+      ]
+    },
+    {
+      "id": "M2-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "For interview system design, after requirements you outline APIs because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "They define component boundaries, data flows, and failure isolation"
+        },
+        {
+          "id": "b",
+          "text": "They replace capacity estimation"
+        },
+        {
+          "id": "c",
+          "text": "They pick the programming language"
+        },
+        {
+          "id": "d",
+          "text": "They eliminate databases"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — structure the architecture.",
+        "b": "Estimation is separate.",
+        "c": "Implementation detail.",
+        "d": "Data still stored somewhere."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List two differences between public and internal APIs.",
+      "modelAnswer": "Public APIs face untrusted consumers, need stronger abuse controls, versioning, and legal/compliance review. Internal APIs optimize for low latency and team velocity but still need auth, observability, and clear ownership.",
+      "rubric": [
+        "Contrasts trust/abuse or compliance",
+        "Mentions internal ops concerns",
+        "Both are APIs with contracts"
+      ],
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why do APIs matter for organizational scaling?",
+      "modelAnswer": "Teams ship independently when contracts are stable. APIs encode ownership of schemas and SLAs, reducing merge conflicts in one codebase and allowing polyglot implementations behind the boundary.",
+      "rubric": [
+        "Independent team delivery",
+        "Contract/ownership angle",
+        "Not just 'communication' fluff"
+      ],
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Give an example API boundary in a mobile banking flow (names only, no deep implementation).",
+      "modelAnswer": "Mobile → public REST API gateway → accounts service → ledger service. External contract is initiate transfer / list transactions; internal contracts may be richer RPC between services.",
+      "rubric": [
+        "Names at least two components",
+        "External vs internal distinction",
+        "Coherent money-movement flow"
+      ],
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "What cross-cutting concerns should almost every production API include?",
+      "modelAnswer": "Authentication/authorization, rate limiting, request IDs/tracing, structured errors, documentation/schema, and backward compatibility policy. Optional: idempotency for writes.",
+      "rubric": [
+        "At least three concrete concerns",
+        "Includes auth or limits",
+        "Includes observability or errors"
+      ],
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Argue for synchronous REST vs async events for notifying a partner of a completed payment.",
+      "modelAnswer": "REST webhook (sync HTTP POST) is simple for partners but retries/idempotency and signing are required; failures couple to your delivery worker. Async outbox + message bus decouples peak load but partners still need a consumption endpoint—often hybrid: event internally, signed webhook externally.",
+      "rubric": [
+        "Acknowledges webhook/http coupling",
+        "Mentions idempotency or signing",
+        "Trade-off not one-sided"
+      ],
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "How would you prevent an internal microservice API from becoming a 'shadow public API' used by mobile clients?",
+      "modelAnswer": "Network policies and gateway routing so only BFF/gateway is internet-facing; authentication scopes; architectural review; no mobile certs against internal DNS; catalog ownership and deprecation policy.",
+      "rubric": [
+        "Network/gateway isolation",
+        "Auth or review process",
+        "BFF/public boundary explicit"
+      ],
+      "tags": [
+        "apis"
+      ]
+    }
+  ]
+}

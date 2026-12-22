@@ -1,0 +1,262 @@
+{
+  "slug": "14-application-programming-interface",
+  "title": "Application Programming Interface (API)",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.32,
+      "text": "know in the comments. Have you ever wondered if you see Zomato, if you see Uber, if you"
+    },
+    {
+      "start": 5.32,
+      "end": 12.48,
+      "text": "see Ola, if you see Rapido and all these applications also Swiggy, they all have an inbuilt map."
+    },
+    {
+      "start": 12.48,
+      "end": 18.72,
+      "text": "But did they create their own map in their applications or do they use the existing Google maps in"
+    },
+    {
+      "start": 18.72,
+      "end": 25.76,
+      "text": "order to do that? Now that is possible only through APIs. So Google maps present some"
+    },
+    {
+      "start": 25.76,
+      "end": 31.6,
+      "text": "APIs to other applications which they can use. Now in order to understand APIs in detail,"
+    },
+    {
+      "start": 31.6,
+      "end": 38.44,
+      "text": "let's dig into this video and go to our screen. If we think about API, the API basically stands"
+    },
+    {
+      "start": 38.44,
+      "end": 46.32,
+      "text": "for application programming interface. Now what does this mean? Suppose this is our application,"
+    },
+    {
+      "start": 46.32,
+      "end": 51.68,
+      "text": "any application will work. Let's say this is a movie application in which we have all"
+    },
+    {
+      "start": 51.68,
+      "end": 58.2,
+      "text": "the movies plus we have all the ratings, all the reviews of the movie like IMDB or something,"
+    },
+    {
+      "start": 58.2,
+      "end": 62.72,
+      "text": "okay, like Rotten Tomatoes or something. So we are already capturing all the details which"
+    },
+    {
+      "start": 62.72,
+      "end": 70.56,
+      "text": "includes a movie like latest movie, latest hits of 2000, 2010, 2020, everything. Now we already"
+    },
+    {
+      "start": 70.56,
+      "end": 75.76,
+      "text": "have this amount of data which is stored in our database and our application is already"
+    },
+    {
+      "start": 75.84,
+      "end": 82.32,
+      "text": "working on that. Let's say now in any other corner of the world someone is trying to create"
+    },
+    {
+      "start": 82.32,
+      "end": 88.64,
+      "text": "one application based on the data which is already captured in this app. Now they have"
+    },
+    {
+      "start": 88.64,
+      "end": 93.04,
+      "text": "two options. Either they can create their own engine like this, their own application"
+    },
+    {
+      "start": 93.04,
+      "end": 97.76,
+      "text": "where they will again curate all the ratings, curate all the reviews and curate all the"
+    },
+    {
+      "start": 97.76,
+      "end": 103.72,
+      "text": "data. But now where are they going to curate this form? For this every application"
+    },
+    {
+      "start": 103.72,
+      "end": 110.44,
+      "text": "leaves some end points which can be used by another application. Now if for our application"
+    },
+    {
+      "start": 110.44,
+      "end": 115.56,
+      "text": "or for this developer application, if they want to use rating of some movie application,"
+    },
+    {
+      "start": 115.56,
+      "end": 121.24,
+      "text": "they can directly call the APIs of this application and through which they will get the proper"
+    },
+    {
+      "start": 121.24,
+      "end": 126.8,
+      "text": "information which is required for them. Now like this, this developer or this application"
+    },
+    {
+      "start": 126.8,
+      "end": 132.4,
+      "text": "don't have to create their own application for the task which is already been done."
+    },
+    {
+      "start": 132.4,
+      "end": 138.6,
+      "text": "So they can use the application data directly. But again, can't we directly give access to"
+    },
+    {
+      "start": 138.6,
+      "end": 144.0,
+      "text": "our database? This can be dangerous right? Because then this application again have to"
+    },
+    {
+      "start": 144.0,
+      "end": 149.76,
+      "text": "handle a lot of scenarios based on the database queries plus they can also delete some important"
+    },
+    {
+      "start": 149.76,
+      "end": 154.72,
+      "text": "data in this database which will affect the other applications which are using the"
+    },
+    {
+      "start": 154.72,
+      "end": 159.08,
+      "text": "same content. Also there are some added functionalities. Let's say we are giving"
+    },
+    {
+      "start": 159.12,
+      "end": 164.92,
+      "text": "an option to write a review again. So in this we have already handled that case through some"
+    },
+    {
+      "start": 164.92,
+      "end": 171.84,
+      "text": "or the other API. So instead of creating a new endpoint in this application, we can directly"
+    },
+    {
+      "start": 171.84,
+      "end": 178.28,
+      "text": "access the endpoint of the other application which is going to take our review also. So in this"
+    },
+    {
+      "start": 178.28,
+      "end": 183.6,
+      "text": "case this application saves a lot of time because they are using another application,"
+    },
+    {
+      "start": 183.6,
+      "end": 188.48,
+      "text": "the APIs of another application through which they are going to do the same work. Now in"
+    },
+    {
+      "start": 188.52,
+      "end": 194.52,
+      "text": "this case if this application wants to add some data into their database also they can easily do this."
+    },
+    {
+      "start": 194.52,
+      "end": 201.44,
+      "text": "So this is one use case of creating an API or using APIs of other application. Also there can"
+    },
+    {
+      "start": 201.44,
+      "end": 207.68,
+      "text": "be a case where you are creating an application and in the backend you are exposing the APIs"
+    },
+    {
+      "start": 207.68,
+      "end": 213.52,
+      "text": "which can be used by your frontend. So frontend can be a web application or even a mobile"
+    },
+    {
+      "start": 213.56,
+      "end": 219.56,
+      "text": "application. Can be both also. Let's say we are creating some backend and from for the application"
+    },
+    {
+      "start": 219.56,
+      "end": 225.4,
+      "text": "we are also creating frontend maybe using React or something and backend using Swift or something."
+    },
+    {
+      "start": 225.4,
+      "end": 232.24,
+      "text": "In both of these cases these languages the React and Swift both are capable of handling APIs."
+    },
+    {
+      "start": 232.24,
+      "end": 238.52,
+      "text": "So they don't care about which language did the backend use in order to provide them the"
+    },
+    {
+      "start": 238.52,
+      "end": 243.48,
+      "text": "API. They will directly call the APIs and use the information which they are trying to use."
+    },
+    {
+      "start": 243.48,
+      "end": 248.88,
+      "text": "So this is another scenario where there are no two applications there is only single application"
+    },
+    {
+      "start": 248.88,
+      "end": 254.44,
+      "text": "which is divided into frontend and backend part and using the data which backend is providing."
+    },
+    {
+      "start": 254.44,
+      "end": 261.0,
+      "text": "Again in this case also you can think that they will use the database directly but it is"
+    },
+    {
+      "start": 261.0,
+      "end": 265.64,
+      "text": "restricted and prohibited for the security of data which we have already discussed in the"
+    },
+    {
+      "start": 265.64,
+      "end": 270.44,
+      "text": "first case. So with this we understand the core functionality or usage of the APIs."
+    },
+    {
+      "start": 270.44,
+      "end": 277.0,
+      "text": "Number one is if we want to give access to some other application and number two is if we want"
+    },
+    {
+      "start": 277.0,
+      "end": 283.48,
+      "text": "to give access of the endpoints or the APIs to our frontend. Now this both can also happen"
+    },
+    {
+      "start": 283.48,
+      "end": 289.32,
+      "text": "at the same time because it is up to us how do we want to expose our APIs. Some applications"
+    },
+    {
+      "start": 289.32,
+      "end": 295.16,
+      "text": "or some backend basically restricts the APIs to be used through their frontend applications only"
+    },
+    {
+      "start": 295.16,
+      "end": 301.08,
+      "text": "and if you want to make them open you can make them open so that other application can also use the same API."
+    }
+  ]
+}

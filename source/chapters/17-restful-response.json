@@ -1,0 +1,487 @@
+{
+  "slug": "17-restful-response",
+  "title": "RESTful Response",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.84,
+      "text": "This is the path, this again is metadata and this is our body."
+    },
+    {
+      "start": 5.84,
+      "end": 11.28,
+      "text": "Now, once we have understood the request correctly, it is time to understand the responses."
+    },
+    {
+      "start": 11.28,
+      "end": 15.76,
+      "text": "So, in order to understand the response, first we need to understand the response code."
+    },
+    {
+      "start": 15.76,
+      "end": 20.48,
+      "text": "So, there are specific codes assigned to a specific type of response,"
+    },
+    {
+      "start": 20.48,
+      "end": 24.24,
+      "text": "which if the user gives, we will clearly understand what they want to tell us."
+    },
+    {
+      "start": 24.24,
+      "end": 28.64,
+      "text": "So, let me start with those status codes and then we will move forward."
+    },
+    {
+      "start": 28.64,
+      "end": 31.6,
+      "text": "So, these are all the response codes which we have to know."
+    },
+    {
+      "start": 31.6,
+      "end": 36.72,
+      "text": "200 stands for OK. So, this means everything is working as expected."
+    },
+    {
+      "start": 36.72,
+      "end": 37.92,
+      "text": "Don't worry about it."
+    },
+    {
+      "start": 37.92,
+      "end": 44.56,
+      "text": "Then we have 201. 201 is basically used when there is a new entity created in the database."
+    },
+    {
+      "start": 44.56,
+      "end": 51.36,
+      "text": "So, this is created. Then we have 204. 204 is again saying that everything is working fine,"
+    },
+    {
+      "start": 51.36,
+      "end": 56.16,
+      "text": "but I don't have anything to provide to you. Let's say we are deleting any entity,"
+    },
+    {
+      "start": 56.16,
+      "end": 60.8,
+      "text": "so it is successfully deleted, but they don't have any response body to give to us."
+    },
+    {
+      "start": 60.8,
+      "end": 66.08,
+      "text": "So, that means there is no content to give to us, but the request is working fine."
+    },
+    {
+      "start": 66.08,
+      "end": 74.4,
+      "text": "Then we have 301. 301 is basically used for redirects and 301 indicates that it is a permanent"
+    },
+    {
+      "start": 74.4,
+      "end": 82.24,
+      "text": "redirect and if the redirect is not permanent, then we use 302, that is temporary redirect."
+    },
+    {
+      "start": 82.24,
+      "end": 88.72,
+      "text": "Then we will come to the 400 series. So, all the 400 series basically says that there is some issue"
+    },
+    {
+      "start": 88.72,
+      "end": 96.24,
+      "text": "with the request we are having. So, the 400 stands for bed request. That means some or the other"
+    },
+    {
+      "start": 96.24,
+      "end": 102.56,
+      "text": "data is not correctly mentioned in the body. Either they have some validation issue, either"
+    },
+    {
+      "start": 102.56,
+      "end": 107.76,
+      "text": "they are missing when they are required, either they have some other issues. But request which"
+    },
+    {
+      "start": 107.76,
+      "end": 113.52,
+      "text": "we are getting, the body doesn't have the correct information. So, in that case, we normally give"
+    },
+    {
+      "start": 113.52,
+      "end": 121.76,
+      "text": "400 bed request as a response. Then we have 401. 401 is given when someone is trying to access"
+    },
+    {
+      "start": 121.76,
+      "end": 129.36,
+      "text": "some information for which they are not basically authorized. So, 401 is unauthorized. With that,"
+    },
+    {
+      "start": 129.36,
+      "end": 135.76,
+      "text": "we have 403 which is used for forbidden. Suppose on LMS, you have not enrolled for a course"
+    },
+    {
+      "start": 135.76,
+      "end": 141.52,
+      "text": "and you want to access a particular video or lesson part of that course which is not publicly accessible."
+    },
+    {
+      "start": 141.52,
+      "end": 146.96,
+      "text": "So, in that case, you will receive 403 forbidden because you are not allowed to see that particular"
+    },
+    {
+      "start": 146.96,
+      "end": 153.76,
+      "text": "resource. With this, we have 404, page not found. This is basically used whenever the URL is"
+    },
+    {
+      "start": 153.76,
+      "end": 159.44,
+      "text": "incorrect or trying to access some or the other resource which is not there in our system. And"
+    },
+    {
+      "start": 159.52,
+      "end": 166.96,
+      "text": "at last, we have 500. So, 500 is the response which is given to a front end when there is"
+    },
+    {
+      "start": 166.96,
+      "end": 173.04,
+      "text": "something wrong with the back end. So, this is related to back end. Some or the other error is"
+    },
+    {
+      "start": 173.04,
+      "end": 178.4,
+      "text": "there in the back end. Maybe some syntax error, maybe some other error, some logic is missing,"
+    },
+    {
+      "start": 178.4,
+      "end": 184.72,
+      "text": "some data is missing. Something is wrong with back end. So, this is internal server error."
+    },
+    {
+      "start": 184.72,
+      "end": 191.92,
+      "text": "There are many errors which we don't want users to see. So, those all are handled by 500 because we"
+    },
+    {
+      "start": 191.92,
+      "end": 196.8,
+      "text": "don't want the user to understand what is the issue we are facing with our database connection or"
+    },
+    {
+      "start": 196.8,
+      "end": 202.72,
+      "text": "anything. So, we will create logs into our system and through which we will resolve the 500 error"
+    },
+    {
+      "start": 202.72,
+      "end": 208.24,
+      "text": "issues. So, these are all the most commonly used response codes which we have to understand."
+    },
+    {
+      "start": 208.24,
+      "end": 212.96,
+      "text": "So, now whenever we are creating any APIs, if the response is completely fine,"
+    },
+    {
+      "start": 212.96,
+      "end": 219.84,
+      "text": "we will provide 200. If we are creating any entity, we will provide 201. If we are deleting or"
+    },
+    {
+      "start": 219.84,
+      "end": 225.76,
+      "text": "performing some operations where we don't have to give any content or any data or any body in"
+    },
+    {
+      "start": 225.76,
+      "end": 233.04,
+      "text": "the response, we will use 204. Then if the permanent redirection is there, we will use 301."
+    },
+    {
+      "start": 233.04,
+      "end": 240.48,
+      "text": "If the redirection is for temporary basis, we will use 302. For any bad request in the body,"
+    },
+    {
+      "start": 240.48,
+      "end": 248.56,
+      "text": "we will use 400. For unauthorization, we will use 401. For forbidden or the content which requires"
+    },
+    {
+      "start": 248.56,
+      "end": 256.8,
+      "text": "some spatial access, we will give 403. 404 we will give when they are trying to access any resource"
+    },
+    {
+      "start": 256.8,
+      "end": 262.56,
+      "text": "which is not there and 500 we will give when there is any issue in the internal server."
+    },
+    {
+      "start": 262.56,
+      "end": 268.0,
+      "text": "So, with this, let's move to the next part which is response body. So, normally in response"
+    },
+    {
+      "start": 268.0,
+      "end": 274.72,
+      "text": "body, what is allowed first we start with that. So, we can return an array, right? Also,"
+    },
+    {
+      "start": 274.72,
+      "end": 281.76,
+      "text": "we can return an object. With this, also we can return data as nested objects. Now,"
+    },
+    {
+      "start": 281.76,
+      "end": 286.64,
+      "text": "in most of the applications, whenever you are going through any YouTube tutorial or any course"
+    },
+    {
+      "start": 286.64,
+      "end": 292.96,
+      "text": "also sometimes, when you are dealing with multiple responses, let's say the responses"
+    },
+    {
+      "start": 292.96,
+      "end": 299.84,
+      "text": "for this is normally an array, right? But it is not recommended to handle the response"
+    },
+    {
+      "start": 299.84,
+      "end": 306.64,
+      "text": "as array. It should always be wrapped in the form of an object. And if you want, you can use any other"
+    },
+    {
+      "start": 306.64,
+      "end": 314.96,
+      "text": "key for this users and in the value, you will give these responses. Now, these can also be string"
+    },
+    {
+      "start": 315.6,
+      "end": 320.96,
+      "text": "or an object. Normally an object only of all the users, but it should be handled like this."
+    },
+    {
+      "start": 320.96,
+      "end": 327.92,
+      "text": "So, this is the correct or I would say recommended way. So, every response body should be an object."
+    },
+    {
+      "start": 327.92,
+      "end": 334.32,
+      "text": "And even if we are trying to give an array, we have to wrap it up into an object and give us in"
+    },
+    {
+      "start": 334.32,
+      "end": 339.76,
+      "text": "the key value form. So, this is a good practice and through this, we will achieve a more long-lasting"
+    },
+    {
+      "start": 339.76,
+      "end": 345.44,
+      "text": "code. Why? Let's say today we are passing the user details only and tomorrow we understand that"
+    },
+    {
+      "start": 345.44,
+      "end": 351.76,
+      "text": "okay, we have to add more fields. So, we don't have to change much on the front-end side or the"
+    },
+    {
+      "start": 351.76,
+      "end": 360.08,
+      "text": "receiving side, but we will simply update our response, change the object here and maybe"
+    },
+    {
+      "start": 360.08,
+      "end": 366.56,
+      "text": "add some other field, user count and pass that information, maybe 29. And with this, we can"
+    },
+    {
+      "start": 366.56,
+      "end": 373.28,
+      "text": "add our object here. So, we can pass as many informations as we want, but if we have used"
+    },
+    {
+      "start": 373.28,
+      "end": 379.04,
+      "text": "a single array as a response, then we have to struggle with it and we have to change the entire"
+    },
+    {
+      "start": 379.04,
+      "end": 385.28,
+      "text": "architecture of our response. So, it is always recommended to pass the response always in the"
+    },
+    {
+      "start": 385.28,
+      "end": 392.16,
+      "text": "form of an object. So, let me write returning as array not recommended. Let me know in the comments"
+    },
+    {
+      "start": 392.16,
+      "end": 396.72,
+      "text": "if you already knew about this or you are hearing this for the first time. So, with this,"
+    },
+    {
+      "start": 396.72,
+      "end": 403.52,
+      "text": "let me create a map of request type and responses. So, let's say here we have request,"
+    },
+    {
+      "start": 403.52,
+      "end": 409.44,
+      "text": "here are the responses which we are going to receive. So, if the request type is get and we"
+    },
+    {
+      "start": 409.44,
+      "end": 416.24,
+      "text": "are trying to access many records, so maybe we are trying to access users, it is going to give"
+    },
+    {
+      "start": 416.24,
+      "end": 423.04,
+      "text": "an array of records, right? So, it is normally going to give 200 as a response code and going"
+    },
+    {
+      "start": 423.04,
+      "end": 428.96,
+      "text": "to give an array. Now, we understand that we have to not give array directly. So, it will be"
+    },
+    {
+      "start": 428.96,
+      "end": 436.08,
+      "text": "wrapped in the form of an object. Now, the next request is also a get request where we want to"
+    },
+    {
+      "start": 436.08,
+      "end": 443.28,
+      "text": "access a particular object. Let's say one. Now, you can think that we will give the user"
+    },
+    {
+      "start": 443.28,
+      "end": 448.64,
+      "text": "information directly, but again it is not recommended to give that directly. We will use the nested"
+    },
+    {
+      "start": 448.64,
+      "end": 456.08,
+      "text": "object for the same reason. So, in this object, we will use the user as key and pass on the user"
+    },
+    {
+      "start": 456.08,
+      "end": 462.48,
+      "text": "information into this object. So, this is the actual user object, but we are wrapping it into"
+    },
+    {
+      "start": 462.48,
+      "end": 468.96,
+      "text": "another object because it will give us flexibility to pass some more information if we want to."
+    },
+    {
+      "start": 468.96,
+      "end": 474.8,
+      "text": "So, let me clear this up for now. So, normally we are going to get 200 response"
+    },
+    {
+      "start": 475.52,
+      "end": 482.72,
+      "text": "with this kind of nested objects. Also, it is possible that this ID is not there in our DB."
+    },
+    {
+      "start": 482.72,
+      "end": 489.12,
+      "text": "In that case, we can also give 404 response. Now, if we are adding anything, we will use post with"
+    },
+    {
+      "start": 489.12,
+      "end": 497.36,
+      "text": "the same URL and normally it is going to give 201 response, which means the entity is created"
+    },
+    {
+      "start": 497.36,
+      "end": 504.56,
+      "text": "and also we can use 200 response if we want. But if we are using 201, normally we give the"
+    },
+    {
+      "start": 504.64,
+      "end": 513.44,
+      "text": "ID or the new object as response. Now, here with post request, we are also giving the body. So,"
+    },
+    {
+      "start": 513.44,
+      "end": 521.04,
+      "text": "it can also have 400 issues, right? 400 bed request issue. And also, if the format doesn't sink,"
+    },
+    {
+      "start": 521.04,
+      "end": 526.64,
+      "text": "it can also give 500 issue. If the data is coming properly and there is some issue in the back"
+    },
+    {
+      "start": 526.64,
+      "end": 533.28,
+      "text": "end, it can also give 500 easily. So, these are most common response codes which you can have"
+    },
+    {
+      "start": 533.28,
+      "end": 539.04,
+      "text": "while working with post. Now, let's talk about delete. In delete, also, we will pass this"
+    },
+    {
+      "start": 539.84,
+      "end": 548.0,
+      "text": "URL with some ID and this can also give 200 as a response. And also, if it is deleted correctly"
+    },
+    {
+      "start": 548.0,
+      "end": 554.72,
+      "text": "and we don't want to give any body in the response, we can go for 204. If this entity is"
+    },
+    {
+      "start": 554.72,
+      "end": 560.08,
+      "text": "not present, maybe the ID they are using is 1 and we don't have any record with the ID1,"
+    },
+    {
+      "start": 560.08,
+      "end": 567.36,
+      "text": "we can have 404 or we can have 500 if there are any dependencies and which is not handled correctly"
+    },
+    {
+      "start": 567.36,
+      "end": 573.6,
+      "text": "by our back end. With this, you can also see 401 here if you are unauthorized person to delete"
+    },
+    {
+      "start": 573.6,
+      "end": 578.88,
+      "text": "that particular record or you are not allowed to delete that particular entity, you can also get"
+    },
+    {
+      "start": 578.88,
+      "end": 585.36,
+      "text": "401. So, these are the most common request responses and with that, we have also discussed"
+    },
+    {
+      "start": 585.36,
+      "end": 590.08,
+      "text": "what can be there in the response body. So, with this, we have covered the entire request section"
+    },
+    {
+      "start": 590.64,
+      "end": 596.56,
+      "text": "and the response part of the REST APIs and I hope the information which you get from this video"
+    },
+    {
+      "start": 596.56,
+      "end": 602.08,
+      "text": "is going to help you in your entire development career whenever you are dealing with REST APIs."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "41-machine-monitoring",
+  "title": "Machine Monitoring",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.64,
+      "text": "for us now. So this is how we take care of latency of our system as well. So after APIs, let's"
+    },
+    {
+      "start": 5.64,
+      "end": 11.24,
+      "text": "talk about machine monitoring. By machine, I mean hardware, right? The factors of measuring"
+    },
+    {
+      "start": 11.24,
+      "end": 16.72,
+      "text": "how our hardware is are working. The first factor if we talk about it can be our CPU"
+    },
+    {
+      "start": 16.72,
+      "end": 21.92,
+      "text": "usage, like how much power has been consumed by that particular operation or that particular"
+    },
+    {
+      "start": 21.92,
+      "end": 28.08,
+      "text": "hardware while doing some particular operation. And if that usage basically exceeds any limit,"
+    },
+    {
+      "start": 28.08,
+      "end": 33.72,
+      "text": "let's say I'm taking an example of 75, maybe you can take 70, 90 accordingly, we should get"
+    },
+    {
+      "start": 33.72,
+      "end": 40.88,
+      "text": "an alert that your CPU usage is already attained a 75%. So you need to take care of the systems."
+    },
+    {
+      "start": 40.88,
+      "end": 46.32,
+      "text": "Again the other thing can be memory usage. Let's say already we have consumed 90% of"
+    },
+    {
+      "start": 46.32,
+      "end": 52.44,
+      "text": "the memory. So we know now that our database will not be able to hold more values. So"
+    },
+    {
+      "start": 52.44,
+      "end": 57.52,
+      "text": "we need to immediately either scale our system or we need to see whether we are getting"
+    },
+    {
+      "start": 57.52,
+      "end": 62.92,
+      "text": "some error or not. Similarly, we have a lot of input-output operations as well. So we have to"
+    },
+    {
+      "start": 62.92,
+      "end": 68.4,
+      "text": "take care of disk IO operations as well as network also. In both of these cases,"
+    },
+    {
+      "start": 68.4,
+      "end": 73.96,
+      "text": "we can set the limit and once the limit is exceed, we can send alerts accordingly."
+    },
+    {
+      "start": 73.96,
+      "end": 76.96,
+      "text": "So this is all about monitoring our APIs and"
+    }
+  ]
+}

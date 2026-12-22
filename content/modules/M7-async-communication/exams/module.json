@@ -1,0 +1,920 @@
+{
+  "id": "M7-exam",
+  "title": "Module 7 Exam — Async Communication",
+  "description": "Covers message queues, pub-sub fan-out, delivery guarantees, backpressure, idempotency, and dead-letter queues.",
+  "scope": "M7",
+  "questions": [
+    {
+      "id": "M7-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Message queues mainly decouple:",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS and TLS"
+        },
+        {
+          "id": "b",
+          "text": "Producers and consumers"
+        },
+        {
+          "id": "c",
+          "text": "Git branches"
+        },
+        {
+          "id": "d",
+          "text": "UI themes"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Pub-sub delivers:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each message to one random consumer only"
+        },
+        {
+          "id": "b",
+          "text": "Copies to multiple subscribers"
+        },
+        {
+          "id": "c",
+          "text": "Only to DLQ"
+        },
+        {
+          "id": "d",
+          "text": "Without topics"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Queue.",
+        "b": "Correct.",
+        "c": "DLQ on failure.",
+        "d": "Topics exist."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "At-least-once may produce:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicates"
+        },
+        {
+          "id": "b",
+          "text": "Guaranteed loss"
+        },
+        {
+          "id": "c",
+          "text": "No retries"
+        },
+        {
+          "id": "d",
+          "text": "Only UDP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Loss is at-most-once.",
+        "c": "Retries enabled.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "DLQ is for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Successful messages"
+        },
+        {
+          "id": "b",
+          "text": "Failed messages after retries"
+        },
+        {
+          "id": "c",
+          "text": "Caching"
+        },
+        {
+          "id": "d",
+          "text": "Load balancing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Enqueue after commit avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ghost events for rolled-back writes"
+        },
+        {
+          "id": "b",
+          "text": "All latency"
+        },
+        {
+          "id": "c",
+          "text": "Consumers"
+        },
+        {
+          "id": "d",
+          "text": "Brokers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Consumer ACK typically signals:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Message processed successfully"
+        },
+        {
+          "id": "b",
+          "text": "Broker shutdown"
+        },
+        {
+          "id": "c",
+          "text": "Schema delete"
+        },
+        {
+          "id": "d",
+          "text": "Producer crash"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Competing consumers suit:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fan-out to ten services"
+        },
+        {
+          "id": "b",
+          "text": "Parallel job processing"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "CDN cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Pub-sub.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Backpressure means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore queue depth"
+        },
+        {
+          "id": "b",
+          "text": "Flow control when consumers lag"
+        },
+        {
+          "id": "c",
+          "text": "Delete all messages"
+        },
+        {
+          "id": "d",
+          "text": "Disable idempotency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Bad.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "order.created → inventory + email: use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single competing queue"
+        },
+        {
+          "id": "b",
+          "text": "Pub-sub or event bus"
+        },
+        {
+          "id": "c",
+          "text": "Only cron"
+        },
+        {
+          "id": "d",
+          "text": "Synchronous chain only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "One consumer.",
+        "b": "Correct.",
+        "c": "Weak.",
+        "d": "Coupling."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Large file in job message should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inline 5GB"
+        },
+        {
+          "id": "b",
+          "text": "Object storage reference"
+        },
+        {
+          "id": "c",
+          "text": "Email attachment in JSON"
+        },
+        {
+          "id": "d",
+          "text": "In DLQ only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Bad.",
+        "b": "Correct.",
+        "c": "Bad.",
+        "d": "DLQ for failures."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Idempotency keys prevent:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate side effects"
+        },
+        {
+          "id": "b",
+          "text": "All lag"
+        },
+        {
+          "id": "c",
+          "text": "Brokers"
+        },
+        {
+          "id": "d",
+          "text": "Partitioning"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Lag separate.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Partition key preserves order for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "All messages globally"
+        },
+        {
+          "id": "b",
+          "text": "Same key on a partition"
+        },
+        {
+          "id": "c",
+          "text": "DLQ only"
+        },
+        {
+          "id": "d",
+          "text": "Producers only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Rising depth, low consumer CPU:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Under-scaled consumers"
+        },
+        {
+          "id": "b",
+          "text": "Producer stopped"
+        },
+        {
+          "id": "c",
+          "text": "Perfect health"
+        },
+        {
+          "id": "d",
+          "text": "Only poison"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Depth falls.",
+        "c": "No.",
+        "d": "Errors often rise."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Two Kafka consumer groups on same topic:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Share one offset"
+        },
+        {
+          "id": "b",
+          "text": "Independent read progress"
+        },
+        {
+          "id": "c",
+          "text": "Cannot both read"
+        },
+        {
+          "id": "d",
+          "text": "Delete topic"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No.",
+        "b": "Correct.",
+        "c": "They can.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ACK before finish causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "At-most-once loss risk"
+        },
+        {
+          "id": "b",
+          "text": "More duplicates only"
+        },
+        {
+          "id": "c",
+          "text": "DLQ delete"
+        },
+        {
+          "id": "d",
+          "text": "Exactly-once free"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite profile.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Heavy subscriber work should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block publisher"
+        },
+        {
+          "id": "b",
+          "text": "Hand off to dedicated queue"
+        },
+        {
+          "id": "c",
+          "text": "Run 30 min in callback"
+        },
+        {
+          "id": "d",
+          "text": "Skip ACK"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Bad.",
+        "b": "Correct.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Producer rate limit on depth is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backpressure"
+        },
+        {
+          "id": "b",
+          "text": "CAP theorem"
+        },
+        {
+          "id": "c",
+          "text": "Consistent hashing"
+        },
+        {
+          "id": "d",
+          "text": "Cache stampede"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Payment posting with at-least-once transport needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Idempotent ledger writes"
+        },
+        {
+          "id": "b",
+          "text": "At-most-once only"
+        },
+        {
+          "id": "c",
+          "text": "No message ids"
+        },
+        {
+          "id": "d",
+          "text": "ACK before DB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Loss bad.",
+        "c": "Ids help dedup.",
+        "d": "Loss risk."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Poison pill best handled by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infinite retry"
+        },
+        {
+          "id": "b",
+          "text": "Max retries + DLQ"
+        },
+        {
+          "id": "c",
+          "text": "Delete broker"
+        },
+        {
+          "id": "d",
+          "text": "Disable monitoring"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Stalls.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "Bad."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Cannot scale lag away when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parallel partitions available"
+        },
+        {
+          "id": "b",
+          "text": "Serial global bottleneck"
+        },
+        {
+          "id": "c",
+          "text": "CPU low"
+        },
+        {
+          "id": "d",
+          "text": "Idempotent"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Scale helps.",
+        "b": "Correct.",
+        "c": "Hint underprovision.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Honest exactly-once across microservices:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Default in all clouds"
+        },
+        {
+          "id": "b",
+          "text": "Effective-once via idempotency + dedup"
+        },
+        {
+          "id": "c",
+          "text": "UDP"
+        },
+        {
+          "id": "d",
+          "text": "No retries ever"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Overclaim.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "At-most-once."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Alien Bank transfer: async fraud scan after:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Before ledger commit"
+        },
+        {
+          "id": "b",
+          "text": "After ledger commit via queue/event"
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "Only synchronous HTTP to user"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Ghost risk.",
+        "b": "Correct.",
+        "c": "Misses risk.",
+        "d": "User path separate."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Prefetch too high on slow handlers causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fairness/memory issues; stalled unacked slots"
+        },
+        {
+          "id": "b",
+          "text": "Zero lag always"
+        },
+        {
+          "id": "c",
+          "text": "DLQ auto empty"
+        },
+        {
+          "id": "d",
+          "text": "Loss of partitions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Checkout must decrement inventory before confirming the order (last unit in stock). A teammate proposes moving the inventory update onto the queue with the emails. Best call?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree — everything after checkout should be async"
+        },
+        {
+          "id": "b",
+          "text": "Keep the inventory update synchronous in the checkout path; queue the email and delivery notifications"
+        },
+        {
+          "id": "c",
+          "text": "Queue it but use push delivery so it is instant"
+        },
+        {
+          "id": "d",
+          "text": "Use a priority queue so inventory is processed first"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Async inventory risks overselling the last unit.",
+        "b": "Correct — the video marks inventory as sync (dependent, correctness-critical) and email/delivery as fire-and-forget.",
+        "c": "Push still does not give checkout a synchronous result.",
+        "d": "Priority changes order, not the fact that checkout cannot wait for the result."
+      },
+      "tags": [
+        "exam",
+        "sync-vs-async",
+        "video"
+      ]
+    },
+    {
+      "id": "M7-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Monitor triad for async pipelines:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Depth, age of oldest, consumer error rate"
+        },
+        {
+          "id": "b",
+          "text": "Only CPU"
+        },
+        {
+          "id": "c",
+          "text": "Git stars"
+        },
+        {
+          "id": "d",
+          "text": "Font size"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Incomplete.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain producer, consumer, and how a queue decouples them (3–5 sentences).",
+      "modelAnswer": "Producers send work messages; consumers process them. The broker buffers in between so producers need not wait for consumer speed or uptime. Teams scale and deploy sides independently at the cost of eventual downstream consistency.",
+      "rubric": [
+        "Producer/consumer defined",
+        "Decoupling in time/availability",
+        "Trade-off mentioned"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare when to use a job queue vs pub-sub for domain events.",
+      "modelAnswer": "Job queue: one competing worker per message (thumbnails, emails). Pub-sub: many subscribers each react to the same event (order.created). Often combine: pub-sub for fan-out, each subscriber enqueues its own heavy jobs.",
+      "rubric": [
+        "Queue = one worker pool",
+        "Pub-sub = fan-out",
+        "May combine patterns"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-desc-h3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design at-least-once webhook processing with idempotency, retries, DLQ, and backpressure signals.",
+      "modelAnswer": "Persist webhook_event_id; ACK after DB apply; retry transient errors with backoff; DLQ after N tries; scale consumers on depth; rate-limit ingress; alert on lag and DLQ depth; replay DLQ after fix.",
+      "rubric": [
+        "At-least-once + idempotency",
+        "Retry vs DLQ",
+        "Backpressure/monitoring"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M7-exam-desc-h4",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Checkout publishes order.created. One subscriber is slow (analytics). How do you protect checkout and other subscribers?",
+      "modelAnswer": "Keep publisher fire-and-forget to broker only; analytics subscriber ACKs quickly after writing to its own queue or spool; scale analytics workers separately; monitor per-subscription lag; consider sampling or async batch for analytics without blocking topic.",
+      "rubric": [
+        "Publisher not blocked",
+        "Slow path isolated",
+        "Lag monitoring"
+      ],
+      "tags": [
+        "exam"
+      ]
+    }
+  ]
+}

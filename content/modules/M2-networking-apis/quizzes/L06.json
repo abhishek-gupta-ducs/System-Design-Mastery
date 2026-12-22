@@ -1,0 +1,610 @@
+{
+  "lessonId": "M2-L06",
+  "title": "RESTful Response — Quiz",
+  "questions": [
+    {
+      "id": "M2-L06-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "HTTP 201 Created usually implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A resource was created, often with Location header"
+        },
+        {
+          "id": "b",
+          "text": "Client sent invalid JSON always"
+        },
+        {
+          "id": "c",
+          "text": "Server is shutting down"
+        },
+        {
+          "id": "d",
+          "text": "DNS failure"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — creation success.",
+        "b": "That is often 400.",
+        "c": "Not standard.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "401 Unauthorized typically means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authentication failed or missing"
+        },
+        {
+          "id": "b",
+          "text": "Server bug always"
+        },
+        {
+          "id": "c",
+          "text": "Resource permanently deleted"
+        },
+        {
+          "id": "d",
+          "text": "Pagination complete"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — authn issue.",
+        "b": "5xx for server bugs.",
+        "c": "410/404 contexts.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "403 Forbidden usually means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authenticated but not allowed to perform action"
+        },
+        {
+          "id": "b",
+          "text": "Network cable unplugged"
+        },
+        {
+          "id": "c",
+          "text": "Invalid TLS cipher only"
+        },
+        {
+          "id": "d",
+          "text": "Successful cache hit"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — authz failure.",
+        "b": "Transport issue.",
+        "c": "TLS handshake.",
+        "d": "Not 403."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Structured error JSON should include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stable machine code and request id for support"
+        },
+        {
+          "id": "b",
+          "text": "Stack traces to all mobile clients"
+        },
+        {
+          "id": "c",
+          "text": "Database root password"
+        },
+        {
+          "id": "d",
+          "text": "Random HTML"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — actionable errors.",
+        "b": "Leak risk.",
+        "c": "Never.",
+        "d": "Not JSON API."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A DELETE /users/1 succeeds and the API returns no response body. Which status code fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "204 No Content"
+        },
+        {
+          "id": "b",
+          "text": "201 Created"
+        },
+        {
+          "id": "c",
+          "text": "302 Found"
+        },
+        {
+          "id": "d",
+          "text": "500 Internal Server Error"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — 204 means success with nothing to return, the video's delete example.",
+        "b": "201 signals that a new resource was created.",
+        "c": "302 is a temporary redirect.",
+        "d": "500 signals a backend failure, not success."
+      },
+      "tags": [
+        "http-status",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Returning 404 vs 403 for hidden resources:",
+      "options": [
+        {
+          "id": "a",
+          "text": "404 hides existence; 403 admits resource may exist"
+        },
+        {
+          "id": "b",
+          "text": "They are identical in security"
+        },
+        {
+          "id": "c",
+          "text": "403 always means unauthenticated"
+        },
+        {
+          "id": "d",
+          "text": "404 means rate limited"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — information disclosure trade-off.",
+        "b": "Different semantics.",
+        "c": "403 is authz.",
+        "d": "429 is rate limit."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ETag with If-None-Match enables:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conditional GET returning 304 when unchanged"
+        },
+        {
+          "id": "b",
+          "text": "POST idempotency without keys"
+        },
+        {
+          "id": "c",
+          "text": "DNSSEC"
+        },
+        {
+          "id": "d",
+          "text": "SOAP translation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — HTTP caching.",
+        "b": "Uses Idempotency-Key.",
+        "c": "DNS security.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "503 Service Unavailable with Retry-After suggests clients:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backoff and retry later"
+        },
+        {
+          "id": "b",
+          "text": "Immediately double send rate"
+        },
+        {
+          "id": "c",
+          "text": "Never retry"
+        },
+        {
+          "id": "d",
+          "text": "Disable TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — transient outage.",
+        "b": "Harmful.",
+        "c": "503 often retryable.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Monitoring should separate 4xx from 5xx because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "4xx often client/config issues; 5xx signal server/dependency health"
+        },
+        {
+          "id": "b",
+          "text": "They are the same SLO"
+        },
+        {
+          "id": "c",
+          "text": "4xx always pages on-call"
+        },
+        {
+          "id": "d",
+          "text": "5xx mean auth failure only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — different remediation.",
+        "b": "Different meaning.",
+        "c": "4xx usually not paged.",
+        "d": "5xx are server-side."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why does the video recommend returning {\"users\": [...]} instead of a bare JSON array from GET /users?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can later add fields like userCount or pagination info without breaking existing clients"
+        },
+        {
+          "id": "b",
+          "text": "JSON does not allow top-level arrays"
+        },
+        {
+          "id": "c",
+          "text": "Arrays cannot be compressed over HTTP"
+        },
+        {
+          "id": "d",
+          "text": "Wrapping makes the response smaller"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — a wrapping object is extensible; changing a bare array into an object later is a breaking change.",
+        "b": "Top-level arrays are valid JSON; the recommendation is about evolvability.",
+        "c": "Compression works on any payload.",
+        "d": "Wrapping adds a few bytes; the benefit is flexibility, not size."
+      },
+      "tags": [
+        "response-design",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Always HTTP 200 with {success:false} in body hurts because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Proxies/caches and client libraries expect semantic status codes"
+        },
+        {
+          "id": "b",
+          "text": "It improves CDN caching always"
+        },
+        {
+          "id": "c",
+          "text": "It makes retries safer automatically"
+        },
+        {
+          "id": "d",
+          "text": "It replaces need for logs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — breaks HTTP contract.",
+        "b": "Caches may cache errors wrongly.",
+        "c": "Retries need status semantics.",
+        "d": "Logs still needed."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Duplicate idempotency key: returning 200 with original body vs 409 depends on:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Documented policy—both work if consistent and clients handle conflicts"
+        },
+        {
+          "id": "b",
+          "text": "Random choice per request"
+        },
+        {
+          "id": "c",
+          "text": "DNS TTL"
+        },
+        {
+          "id": "d",
+          "text": "GraphQL only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — contract choice.",
+        "b": "Must be consistent.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Verbose 500 messages to public API consumers risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leaking implementation details aiding attackers"
+        },
+        {
+          "id": "b",
+          "text": "Improving security"
+        },
+        {
+          "id": "c",
+          "text": "Eliminating need for request IDs"
+        },
+        {
+          "id": "d",
+          "text": "Making TLS faster"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — error hygiene.",
+        "b": "Worse security.",
+        "c": "Request IDs still needed.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "DELETE /users/1 fails because other records still reference the user. Which response is most appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "409 Conflict with a stable error code explaining the dependency"
+        },
+        {
+          "id": "b",
+          "text": "500 Internal Server Error, since the database rejected it"
+        },
+        {
+          "id": "c",
+          "text": "200 OK with {\"success\": false}"
+        },
+        {
+          "id": "d",
+          "text": "301 Moved Permanently"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the request conflicts with the current resource state. (The video mentions 500 for unhandled dependencies; that signals a backend bug. Handle the case and return 409.)",
+        "b": "500 means an unexpected server fault; a known business rule should not surface as 500.",
+        "c": "Hiding failures behind 200 breaks HTTP semantics, monitoring and retries.",
+        "d": "301 is a permanent redirect and unrelated."
+      },
+      "tags": [
+        "http-status",
+        "video",
+        "errors"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "SLO burn from latency vs error rate: spike in 502/504 implicates:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gateway/upstream timeouts or overload more than JSON schema"
+        },
+        {
+          "id": "b",
+          "text": "Wrong CSS"
+        },
+        {
+          "id": "c",
+          "text": "Invalid favicon"
+        },
+        {
+          "id": "d",
+          "text": "DNS MX records"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — dependency/gateway path.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Mail records."
+      },
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Give one example each of 2xx, 4xx, and 5xx you expect on a REST API.",
+      "modelAnswer": "200 OK read, 201 create; 400 validation or 401 auth; 500 unexpected server error or 503 dependency down.",
+      "rubric": [
+        "Three distinct families",
+        "Concrete examples",
+        "API context"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why include requestId in error responses?",
+      "modelAnswer": "Support and engineers correlate client reports to server logs/traces across hops without guessing timestamps or user accounts alone.",
+      "rubric": [
+        "Log/trace correlation",
+        "Support workflow",
+        "Not just 'for debugging' vague"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Design error envelope fields for public mobile API.",
+      "modelAnswer": "error.code stable enum, message user-safe, requestId, optional details[] with field-level issues; never internal stack traces; optional retryable flag for 503/429.",
+      "rubric": [
+        "Stable code + requestId",
+        "User-safe messaging",
+        "No stack leaks"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When should GET /resource support ETag caching?",
+      "modelAnswer": "When reads are frequent, data changes slowly, payload is non-trivial, and personalization allows private caching; use If-None-Match to save bandwidth on mobile.",
+      "rubric": [
+        "Read-heavy/slow-changing",
+        "304/If-None-Match",
+        "Private vs public cache awareness"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Client retry strategy: classify 400, 401, 429, 503, 504.",
+      "modelAnswer": "400 fix request no retry; 401 refresh credentials; 429 backoff honoring Retry-After; 503/504 limited exponential retry with jitter if operation idempotent or read-only.",
+      "rubric": [
+        "400 no blind retry",
+        "429/503 backoff",
+        "Idempotency caveat for writes"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    },
+    {
+      "id": "M2-L06-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Product asks to hide account existence on transfer API errors. Recommend status/body policy.",
+      "modelAnswer": "Use 404 for unknown account on sender path or generic error code without revealing which account failed if policy requires; document internally; ensure fraud metrics still log specifics server-side.",
+      "rubric": [
+        "Information hiding trade-off",
+        "404/403/generic strategy",
+        "Server-side observability preserved"
+      ],
+      "tags": [
+        "rest-response"
+      ]
+    }
+  ]
+}

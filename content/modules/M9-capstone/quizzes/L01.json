@@ -1,0 +1,604 @@
+{
+  "lessonId": "M9-L01",
+  "title": "System Design of Streaming Application — Quiz",
+  "questions": [
+    {
+      "id": "M9-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Live video for millions of viewers is usually delivered via:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Application servers streaming MP4"
+        },
+        {
+          "id": "b",
+          "text": "CDN-cached HLS/DASH segments"
+        },
+        {
+          "id": "c",
+          "text": "Email attachments"
+        },
+        {
+          "id": "d",
+          "text": "DNS TXT records"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Apps should not proxy all bytes.",
+        "b": "Correct — segmented media at the edge.",
+        "c": "Not for live scale.",
+        "d": "DNS is not the media plane."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's pipeline, what does the transformation service do with an uploaded source video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Splits it into segments and hands them to a queue for the resolution workers"
+        },
+        {
+          "id": "b",
+          "text": "Authenticates the viewer before playback"
+        },
+        {
+          "id": "c",
+          "text": "Stores reviews and ratings for the video"
+        },
+        {
+          "id": "d",
+          "text": "Streams the full original file directly to every client"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the transformation service segments the video, then a priority queue feeds workers that produce each resolution.",
+        "b": "Login was explicitly out of scope in the video, and auth is a control-plane concern, not transformation.",
+        "c": "Reviews and ratings were explicitly excluded from the design.",
+        "d": "Sending the full original is exactly what the design avoids; clients pull small segments via the CDN."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Why did the instructor reject downloading the whole 2 GB video before starting playback?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TCP cannot transfer files larger than 1 GB"
+        },
+        {
+          "id": "b",
+          "text": "It adds start-up latency and wastes bandwidth and storage if the viewer stops early"
+        },
+        {
+          "id": "c",
+          "text": "CDNs cannot store files larger than 2 GB"
+        },
+        {
+          "id": "d",
+          "text": "Browsers cannot play locally downloaded video"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "TCP has no such file-size limit; it is a byte stream.",
+        "b": "Correct — the viewer waits for 2 GB to arrive and may quit after 10 seconds, wasting network and storage. Segments fix this.",
+        "c": "CDNs routinely cache large objects; size limits are not the reason.",
+        "d": "Local playback works fine; the problem is waiting time and waste, not playability."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Adaptive bitrate switching uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Player buffer and throughput metrics"
+        },
+        {
+          "id": "b",
+          "text": "Random quality each second"
+        },
+        {
+          "id": "c",
+          "text": "User blood type"
+        },
+        {
+          "id": "d",
+          "text": "Only audio"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "ABR is measured.",
+        "c": "Nonsense.",
+        "d": "Video too."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "VOD catalogs store mostly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every video pixel in SQL rows"
+        },
+        {
+          "id": "b",
+          "text": "Metadata and pointers to manifests in object storage"
+        },
+        {
+          "id": "c",
+          "text": "Only chat logs"
+        },
+        {
+          "id": "d",
+          "text": "CDN TLS certs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Blobs live in object storage.",
+        "b": "Correct.",
+        "c": "Separate store.",
+        "d": "Ops concern."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "2M concurrent viewers at ~2.5 Mbps average implies egress on the order of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 Mbps"
+        },
+        {
+          "id": "b",
+          "text": "Terabits per second aggregate"
+        },
+        {
+          "id": "c",
+          "text": "5 KB/s"
+        },
+        {
+          "id": "d",
+          "text": "Zero — CDN is free"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Far too low.",
+        "b": "Correct — CDN/egress dominates.",
+        "c": "Too low.",
+        "d": "CDN has cost and design."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "For live chat at scale, a common pattern is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One SQL UPDATE per viewer per message"
+        },
+        {
+          "id": "b",
+          "text": "Pub/sub room topics with gateway fan-out"
+        },
+        {
+          "id": "c",
+          "text": "Fax each message"
+        },
+        {
+          "id": "d",
+          "text": "Poll DB every 100 ms from all clients"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Does not scale.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "Too heavy."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "HLS live typically has glass-to-glass latency of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sub-50 ms"
+        },
+        {
+          "id": "b",
+          "text": "Multiple seconds to tens of seconds"
+        },
+        {
+          "id": "c",
+          "text": "One week"
+        },
+        {
+          "id": "d",
+          "text": "Exactly zero"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "WebRTC territory.",
+        "b": "Correct — segment buffer trade-off.",
+        "c": "No.",
+        "d": "Impossible."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When encoders fall behind during a live event, you might first:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop highest renditions or reduce ladder"
+        },
+        {
+          "id": "b",
+          "text": "Delete the database"
+        },
+        {
+          "id": "c",
+          "text": "Disable TLS"
+        },
+        {
+          "id": "d",
+          "text": "Route video through chat servers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — degrade quality before dropping stream.",
+        "b": "No.",
+        "c": "Security risk.",
+        "d": "Wrong plane."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Signed URLs on segments help with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hotlink and unauthorized playback prevention"
+        },
+        {
+          "id": "b",
+          "text": "Faster SQL"
+        },
+        {
+          "id": "c",
+          "text": "Emoji rendering"
+        },
+        {
+          "id": "d",
+          "text": "DNS propagation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Under mega-event load, a sensible degradation order is often:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Video first, then everything else"
+        },
+        {
+          "id": "b",
+          "text": "Chat and non-critical APIs before core playback"
+        },
+        {
+          "id": "c",
+          "text": "Delete all VOD"
+        },
+        {
+          "id": "d",
+          "text": "Turn off TLS"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Playback is core product.",
+        "b": "Correct.",
+        "c": "Extreme.",
+        "d": "No."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "WebRTC vs HLS for 2M viewer live stream:",
+      "options": [
+        {
+          "id": "a",
+          "text": "WebRTC is the default fan-out to millions"
+        },
+        {
+          "id": "b",
+          "text": "HLS+CDN scales mass audience; WebRTC suits interactive low latency"
+        },
+        {
+          "id": "c",
+          "text": "Neither works"
+        },
+        {
+          "id": "d",
+          "text": "Only RTMP to browsers without players"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "SFU costs explode.",
+        "b": "Correct trade-off.",
+        "c": "Both work in niches.",
+        "d": "Players need packaged media."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Ingest stickiness matters because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encoders maintain session state for a live publish"
+        },
+        {
+          "id": "b",
+          "text": "CSS caches"
+        },
+        {
+          "id": "c",
+          "text": "Shorter URLs"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Minor."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video sizes a 50 GB, 20-minute 4K source into 1,200 one-second segments and adds up all five renditions (4K, 1080p, 720p, 480p, 240p) to get ~72.9 MB per segment. What is the most accurate reading of that number when scaling from 100 to 100,000 viewers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each viewer downloads ~73 MB every second, so per-viewer bandwidth is ~580 Mbps"
+        },
+        {
+          "id": "b",
+          "text": "It is storage per segment across the whole ladder; each viewer fetches one rendition per segment, and it is egress bandwidth (not the 87.5 GB stored) that grows with viewers"
+        },
+        {
+          "id": "c",
+          "text": "Total storage must be multiplied by the number of viewers, so 100,000 viewers need 8.75 PB"
+        },
+        {
+          "id": "d",
+          "text": "Segments must stay at least 72 MB, otherwise ABR cannot switch quality"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Wrong — summing renditions gives storage, not what one player downloads. A 240p viewer pulls ~2 MB per segment, a 1080p viewer ~17 MB.",
+        "b": "Correct — the ladder is stored once (87.5 GB). Scaling viewers multiplies egress (e.g. 100,000 × ~5 Mbps ≈ 500 Gbps), which is why a CDN is needed.",
+        "c": "Wrong — the same stored segments are served to every viewer; storage does not scale with audience size.",
+        "d": "Wrong — smaller segments actually make switching faster; the video even suggests splitting into more segments."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Origin overload during a viral stream is mitigated by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "More CDN cache affinity and multi-region origin"
+        },
+        {
+          "id": "b",
+          "text": "Serving from one laptop"
+        },
+        {
+          "id": "c",
+          "text": "Disabling segments"
+        },
+        {
+          "id": "d",
+          "text": "Polling SQL for each byte"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Breaks playback.",
+        "d": "No."
+      },
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name the three planes in a streaming architecture (control, media, engagement) and one responsibility of each.",
+      "modelAnswer": "Control: auth, metadata, channel APIs. Media: ingest, transcode, package, CDN playback. Engagement: chat, presence, live counts.",
+      "rubric": [
+        "Names three planes",
+        "One duty per plane"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why should players fetch video from a CDN instead of the main API tier?",
+      "modelAnswer": "Video is bandwidth-heavy; CDNs cache segments near users. APIs handle metadata and auth, not multi-Tbps egress.",
+      "rubric": [
+        "CDN for bytes",
+        "API for control/metadata"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Sketch the live path from broadcaster camera to viewer screen in 5–7 bullets.",
+      "modelAnswer": "Capture → ingest (RTMP/WebRTC) → transcode ladder → package HLS segments to origin → CDN → player manifest + ABR segments → decode/display. Chat/metadata via separate real-time path.",
+      "rubric": [
+        "Ingest through CDN",
+        "ABR mentioned",
+        "Chat separate"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Estimate chat write QPS if 2M viewers send 0.05 messages/minute on average.",
+      "modelAnswer": "2e6 * 0.05 / 60 ≈ 1,667 writes/s average; note fan-out cost dominates delivery.",
+      "rubric": [
+        "Shows multiplication",
+        "Reasonable QPS",
+        "Mentions fan-out"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A channel hits 50k concurrent chatters. How do you avoid O(N) work per message in one pod?",
+      "modelAnswer": "Shard room across gateway pods; publish each message once to a bus topic per channel; gateways push only to local sockets; rate limits and slow mode; persist append-only then fan-out asynchronously.",
+      "rubric": [
+        "Bus/topic fan-out",
+        "Stateful gateways scoped",
+        "Rate limits or persistence"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    },
+    {
+      "id": "M9-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Compare HLS live vs WebRTC for a 2M-viewer concert vs a 4-person video call.",
+      "modelAnswer": "Concert: HLS+CDN — seconds latency, cheap egress. Call: WebRTC/SFU — sub-second, small N. State latency and cost trade-offs explicitly.",
+      "rubric": [
+        "Mass audience protocol",
+        "Interactive protocol",
+        "Latency/cost trade-off"
+      ],
+      "tags": [
+        "System Design of Streaming Application"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,925 @@
+{
+  "id": "M4-exam",
+  "title": "Module 4 Exam — Caching",
+  "description": "Covers cache fundamentals, read/write strategies, eviction policies, invalidation, and cache stampede mitigation.",
+  "scope": "M4",
+  "questions": [
+    {
+      "id": "M4-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Caches are best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authoritative system of record"
+        },
+        {
+          "id": "b",
+          "text": "Optional replicas optimizing read path"
+        },
+        {
+          "id": "c",
+          "text": "Replacement for replication"
+        },
+        {
+          "id": "d",
+          "text": "Only for writes"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DB is authoritative.",
+        "b": "Correct.",
+        "c": "Replication is separate.",
+        "d": "Caches optimize reads."
+      },
+      "tags": [
+        "exam",
+        "fundamentals"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Hit ratio measures:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fraction of reads served from cache"
+        },
+        {
+          "id": "b",
+          "text": "DB write QPS"
+        },
+        {
+          "id": "c",
+          "text": "CDN cost"
+        },
+        {
+          "id": "d",
+          "text": "Eviction policy name"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different metric.",
+        "c": "Cost metric.",
+        "d": "Definition not metric."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Skewed read patterns help caching because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hot set fits memory"
+        },
+        {
+          "id": "b",
+          "text": "Every key equally cold"
+        },
+        {
+          "id": "c",
+          "text": "Writes dominate"
+        },
+        {
+          "id": "d",
+          "text": "TTL is illegal"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Hurts caching.",
+        "c": "Different optimization.",
+        "d": "False."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Placing cache at CDN vs Redis:",
+      "options": [
+        {
+          "id": "a",
+          "text": "CDN for geo-static; Redis for shared dynamic hot keys"
+        },
+        {
+          "id": "b",
+          "text": "Redis always replaces CDN"
+        },
+        {
+          "id": "c",
+          "text": "CDN stores SQL rows authoritatively"
+        },
+        {
+          "id": "d",
+          "text": "No difference"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct layering.",
+        "b": "They complement.",
+        "c": "DB authoritative.",
+        "d": "Different roles."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Strict balance freshness. Weakest approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No cache"
+        },
+        {
+          "id": "b",
+          "text": "Long TTL no invalidation"
+        },
+        {
+          "id": "c",
+          "text": "Invalidate on transfer"
+        },
+        {
+          "id": "d",
+          "text": "Read from primary"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "OK.",
+        "b": "Correct — stale balances.",
+        "c": "Good.",
+        "d": "Good."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Miss path engineering matters because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% hits guaranteed"
+        },
+        {
+          "id": "b",
+          "text": "Cold start and expiry still hit DB"
+        },
+        {
+          "id": "c",
+          "text": "DB unused"
+        },
+        {
+          "id": "d",
+          "text": "CDN handles all misses"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "False.",
+        "b": "Correct.",
+        "c": "False.",
+        "d": "Partial at best."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Temporal locality implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recent data likely reread"
+        },
+        {
+          "id": "b",
+          "text": "Never reread"
+        },
+        {
+          "id": "c",
+          "text": "Only writes"
+        },
+        {
+          "id": "d",
+          "text": "No TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Food delivery order status changes very rapidly. Which strategy does the video use for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-through"
+        },
+        {
+          "id": "b",
+          "text": "Write-around"
+        },
+        {
+          "id": "c",
+          "text": "Write-back"
+        },
+        {
+          "id": "d",
+          "text": "No cache"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "No — paying a synchronous DB write on every status change is what they want to avoid.",
+        "b": "No — writes would go to the DB and readers would see misses.",
+        "c": "Correct — updates land in the cache fast and are persisted to the DB asynchronously, trading consistency for speed.",
+        "d": "No — the write volume is exactly why a cache helps."
+      },
+      "tags": [
+        "exam",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Write-through trade-off:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower write latency"
+        },
+        {
+          "id": "b",
+          "text": "Higher write latency; cache aligned on ack"
+        },
+        {
+          "id": "c",
+          "text": "No cache writes"
+        },
+        {
+          "id": "d",
+          "text": "Async DB only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite.",
+        "b": "Correct.",
+        "c": "Writes cache too.",
+        "d": "Write-back."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cache-aside write order:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache first"
+        },
+        {
+          "id": "b",
+          "text": "DB commit then invalidate cache"
+        },
+        {
+          "id": "c",
+          "text": "Skip DB"
+        },
+        {
+          "id": "d",
+          "text": "CDN first"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Risky.",
+        "b": "Correct.",
+        "c": "Wrong.",
+        "d": "Wrong order."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h11",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Write-back primary risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loss before DB flush on crash"
+        },
+        {
+          "id": "b",
+          "text": "Instant durability"
+        },
+        {
+          "id": "c",
+          "text": "Too much consistency"
+        },
+        {
+          "id": "d",
+          "text": "Cannot batch"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "Weaker consistency.",
+        "d": "Batching is feature."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e12",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Read-through on miss:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache loads from DB"
+        },
+        {
+          "id": "b",
+          "text": "App bypasses cache"
+        },
+        {
+          "id": "c",
+          "text": "Only DELETE"
+        },
+        {
+          "id": "d",
+          "text": "No loader"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "App uses cache API.",
+        "c": "Unrelated.",
+        "d": "Loader required."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m13",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "DEL vs UPDATE on write in cache-aside:",
+      "options": [
+        {
+          "id": "a",
+          "text": "UPDATE always safer for partial fields"
+        },
+        {
+          "id": "b",
+          "text": "DEL avoids torn partial state; reload consistent row"
+        },
+        {
+          "id": "c",
+          "text": "DEL deletes DB"
+        },
+        {
+          "id": "d",
+          "text": "Same always"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Can be torn.",
+        "b": "Correct.",
+        "c": "Cache only.",
+        "d": "DEL often preferred."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h14",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "DB OK, invalidation fails. Result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stale reads until TTL/retry"
+        },
+        {
+          "id": "b",
+          "text": "DB rolled back"
+        },
+        {
+          "id": "c",
+          "text": "Cache always empty"
+        },
+        {
+          "id": "d",
+          "text": "Instant consistency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct bug.",
+        "b": "DB committed.",
+        "c": "Old value may remain.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e15",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LRU evicts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Least recently used"
+        },
+        {
+          "id": "b",
+          "text": "Highest frequency only"
+        },
+        {
+          "id": "c",
+          "text": "Newest always"
+        },
+        {
+          "id": "d",
+          "text": "Random only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "LFU.",
+        "c": "Not always.",
+        "d": "LRU rule."
+      },
+      "tags": [
+        "exam",
+        "eviction"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m16",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "TTL alone without cap policy when keys grow unbounded:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory still fills if keys added faster than expire"
+        },
+        {
+          "id": "b",
+          "text": "Guarantees fixed memory"
+        },
+        {
+          "id": "c",
+          "text": "Disables LRU"
+        },
+        {
+          "id": "d",
+          "text": "Forbids SET"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Need eviction.",
+        "c": "Unrelated.",
+        "d": "False."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m17",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which policy evicts the most recently used entry, and when does it make sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LRU — for skewed hot keys"
+        },
+        {
+          "id": "b",
+          "text": "MRU — when just-used items are unlikely to be needed again (watched video segments, sequential scans)"
+        },
+        {
+          "id": "c",
+          "text": "LFU — for viral content"
+        },
+        {
+          "id": "d",
+          "text": "LIFO — for long-term popularity"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — LRU evicts the least recently used.",
+        "b": "Correct — MRU is niche but wins for 'used once, move on' access.",
+        "c": "No — LFU evicts by frequency.",
+        "d": "No — LIFO evicts by newest insertion, not access."
+      },
+      "tags": [
+        "exam",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h18",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Redis noeviction when full:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write errors"
+        },
+        {
+          "id": "b",
+          "text": "Silent data corruption"
+        },
+        {
+          "id": "c",
+          "text": "Auto LRU all keys"
+        },
+        {
+          "id": "d",
+          "text": "Becomes SQL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Errors not corruption.",
+        "c": "That is eviction policy.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e19",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LFU optimizes for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Long-term popularity / frequency"
+        },
+        {
+          "id": "b",
+          "text": "Recency only"
+        },
+        {
+          "id": "c",
+          "text": "Insert order only"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "LRU.",
+        "c": "FIFO.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h20",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Elephant cache entry problem:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Huge value evicts many small hot keys"
+        },
+        {
+          "id": "b",
+          "text": "Only affects FIFO"
+        },
+        {
+          "id": "c",
+          "text": "Impossible in Redis"
+        },
+        {
+          "id": "d",
+          "text": "Fix by ignoring memory"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Any policy.",
+        "c": "Possible.",
+        "d": "Bad."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e21",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cache stampede is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Correlated misses on hot key"
+        },
+        {
+          "id": "b",
+          "text": "Single slow client"
+        },
+        {
+          "id": "c",
+          "text": "Eviction policy"
+        },
+        {
+          "id": "d",
+          "text": "API versioning"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Different.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam",
+        "stampede"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m22",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Singleflight:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coalesces in-flight loads"
+        },
+        {
+          "id": "b",
+          "text": "Deletes all keys"
+        },
+        {
+          "id": "c",
+          "text": "Disables cache"
+        },
+        {
+          "id": "d",
+          "text": "CDN routing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m23",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stale-while-revalidate:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Serve stale while async refresh"
+        },
+        {
+          "id": "b",
+          "text": "Never stale"
+        },
+        {
+          "id": "c",
+          "text": "DB only"
+        },
+        {
+          "id": "d",
+          "text": "TTL=0 required"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Allows stale.",
+        "c": "Cache used.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h24",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Versioned keys after publish:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old entries harmless; readers use new version"
+        },
+        {
+          "id": "b",
+          "text": "DB deleted"
+        },
+        {
+          "id": "c",
+          "text": "No CDN use"
+        },
+        {
+          "id": "d",
+          "text": "Stampede guaranteed"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "CDN benefits.",
+        "d": "Mitigation possible."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h25",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Negative caching purpose:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache brief not-found to reduce repeat DB load"
+        },
+        {
+          "id": "b",
+          "text": "Store passwords"
+        },
+        {
+          "id": "c",
+          "text": "Replace invalidation"
+        },
+        {
+          "id": "d",
+          "text": "Disable TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Never.",
+        "c": "Complements.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain hit, miss, and hit ratio in 3–4 sentences.",
+      "modelAnswer": "Hit: data from cache. Miss: load backing store. Hit ratio = hits/(hits+misses), drives cache effectiveness.",
+      "rubric": [
+        "Defines hit and miss",
+        "Formula for hit ratio",
+        "Connects to effectiveness"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare cache-aside and write-through for a profile service (100:1 read:write).",
+      "modelAnswer": "Cache-aside: flexible, invalidate on update, good default. Write-through: stronger cache consistency on writes but higher write latency; use if must read latest from cache immediately.",
+      "rubric": [
+        "Names both patterns",
+        "Trade-off on writes/latency",
+        "Matches read-heavy profile"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M4-exam-desc-h3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A 30s TTL homepage aggregate expires; DB spikes. List four mitigations.",
+      "modelAnswer": "Singleflight, per-key lock, TTL jitter, stale-while-revalidate, probabilistic early refresh, pre-warm/cron, soften expiry.",
+      "rubric": [
+        "At least four distinct mitigations",
+        "Includes coalescing or jitter",
+        "Production realistic"
+      ],
+      "tags": [
+        "exam",
+        "stampede"
+      ]
+    },
+    {
+      "id": "M4-exam-desc-h4",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design caching + invalidation for product price change across Redis and CDN.",
+      "modelAnswer": "DB commit first; DEL Redis keys or version bump; CDN purge/tag or versioned URL; TTL safety net; document key registry; test write APIs invalidate.",
+      "rubric": [
+        "Order DB before cache/CDN",
+        "Redis + CDN tactic",
+        "Version or purge + TTL safety"
+      ],
+      "tags": [
+        "exam",
+        "invalidation"
+      ]
+    }
+  ]
+}

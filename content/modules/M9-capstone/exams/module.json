@@ -1,0 +1,1087 @@
+{
+  "id": "M9-exam",
+  "title": "Module 9 Exam — Capstone",
+  "description": "Full design rubrics across streaming, URL shortener, chat, news feed, and rate limiting: requirements, estimates, HLD, deep dives, and trade-offs.",
+  "scope": "M9",
+  "questions": [
+    {
+      "id": "M9-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In adaptive bitrate streaming (player on Auto), what happens when network throughput drops below the bitrate of the segments being downloaded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The player fetches the next segments at a lower resolution"
+        },
+        {
+          "id": "b",
+          "text": "The player re-downloads the whole video in 4K"
+        },
+        {
+          "id": "c",
+          "text": "The server deletes the higher resolutions"
+        },
+        {
+          "id": "d",
+          "text": "Playback stops until the network fully recovers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — throughput below segment bitrate means step down (e.g. 4K to 480p); throughput above it means step back up.",
+        "b": "Higher quality needs more bandwidth, making buffering worse.",
+        "c": "All renditions stay stored; the client just chooses a different one per segment.",
+        "d": "Avoiding that stall is the whole point of ABR; already-buffered segments keep playing while lower-quality ones load."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "URL shortener peak risk is",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hot code on read path"
+        },
+        {
+          "id": "b",
+          "text": "Too many fonts"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "No reads"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Partial.",
+        "d": "Wrong."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Chat ACK after",
+      "options": [
+        {
+          "id": "a",
+          "text": "Persist message"
+        },
+        {
+          "id": "b",
+          "text": "Random delay"
+        },
+        {
+          "id": "c",
+          "text": "Never store"
+        },
+        {
+          "id": "d",
+          "text": "CDN only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Bad.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "News feed celebrity problem solved by",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid push/pull"
+        },
+        {
+          "id": "b",
+          "text": "Delete followers"
+        },
+        {
+          "id": "c",
+          "text": "Offset only pagination"
+        },
+        {
+          "id": "d",
+          "text": "No posts"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Weak.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Rate limit atomicity via",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redis Lua/INCR scripts"
+        },
+        {
+          "id": "b",
+          "text": "Two separate GETs"
+        },
+        {
+          "id": "c",
+          "text": "Browser only"
+        },
+        {
+          "id": "d",
+          "text": "Fax"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Races.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "HLS segments are cached primarily at",
+      "options": [
+        {
+          "id": "a",
+          "text": "CDN edge"
+        },
+        {
+          "id": "b",
+          "text": "Client DNS only"
+        },
+        {
+          "id": "c",
+          "text": "SMTP"
+        },
+        {
+          "id": "d",
+          "text": "Ledger DB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "301 redirect caching helps shorteners by",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reducing origin hits"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating DB"
+        },
+        {
+          "id": "c",
+          "text": "Blocking HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Removing keys"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "WebSocket gateways are",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stateful"
+        },
+        {
+          "id": "b",
+          "text": "Stateless always"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Batch only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e9",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Fan-out on write prepends",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post ids to follower feed cache"
+        },
+        {
+          "id": "b",
+          "text": "DNS records"
+        },
+        {
+          "id": "c",
+          "text": "TLS certs"
+        },
+        {
+          "id": "d",
+          "text": "GPU shaders"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-e10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Token bucket burst is capped by",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bucket capacity"
+        },
+        {
+          "id": "b",
+          "text": "DNS TTL"
+        },
+        {
+          "id": "c",
+          "text": "Logo size"
+        },
+        {
+          "id": "d",
+          "text": "Git branches"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "2M viewers × 2.5 Mbps is approximately",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 Tbps aggregate"
+        },
+        {
+          "id": "b",
+          "text": "5 bps"
+        },
+        {
+          "id": "c",
+          "text": "5 KB/day"
+        },
+        {
+          "id": "d",
+          "text": "Zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "100:1 R/W with 40 creates/s → reads ~",
+      "options": [
+        {
+          "id": "a",
+          "text": "4k/s"
+        },
+        {
+          "id": "b",
+          "text": "40/s"
+        },
+        {
+          "id": "c",
+          "text": "400k/s creates"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Group chat shared log reduces",
+      "options": [
+        {
+          "id": "a",
+          "text": "Per-member duplicate message rows on write"
+        },
+        {
+          "id": "b",
+          "text": "All persistence"
+        },
+        {
+          "id": "c",
+          "text": "TLS"
+        },
+        {
+          "id": "d",
+          "text": "IDs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Feed cursor uses",
+      "options": [
+        {
+          "id": "a",
+          "text": "(score, post_id)"
+        },
+        {
+          "id": "b",
+          "text": "Random page number only"
+        },
+        {
+          "id": "c",
+          "text": "MAC address"
+        },
+        {
+          "id": "d",
+          "text": "Only offsets forever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Local approximate counters are",
+      "options": [
+        {
+          "id": "a",
+          "text": "More permissive but faster"
+        },
+        {
+          "id": "b",
+          "text": "Always exact"
+        },
+        {
+          "id": "c",
+          "text": "Illegal"
+        },
+        {
+          "id": "d",
+          "text": "Only for SQL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Transcode ladder exists to support",
+      "options": [
+        {
+          "id": "a",
+          "text": "ABR playback"
+        },
+        {
+          "id": "b",
+          "text": "Only audio podcasts"
+        },
+        {
+          "id": "c",
+          "text": "DNSSEC"
+        },
+        {
+          "id": "d",
+          "text": "Git merge"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "SSRF in shortener relates to",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server-side URL fetches"
+        },
+        {
+          "id": "b",
+          "text": "Emoji"
+        },
+        {
+          "id": "c",
+          "text": "CSS"
+        },
+        {
+          "id": "d",
+          "text": "Print drivers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Presence TTL expires to mark",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offline"
+        },
+        {
+          "id": "b",
+          "text": "Premium"
+        },
+        {
+          "id": "c",
+          "text": "Encoded"
+        },
+        {
+          "id": "d",
+          "text": "Sharded"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Async fan-out workers read from",
+      "options": [
+        {
+          "id": "a",
+          "text": "Event bus"
+        },
+        {
+          "id": "b",
+          "text": "Only stderr"
+        },
+        {
+          "id": "c",
+          "text": "Fax"
+        },
+        {
+          "id": "d",
+          "text": "Client cookies"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-m10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Retry-After supports",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client backoff"
+        },
+        {
+          "id": "b",
+          "text": "Deleting quotas"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "Binlog purge"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "WebRTC mass concert vs HLS:",
+      "options": [
+        {
+          "id": "a",
+          "text": "HLS+CDN for millions"
+        },
+        {
+          "id": "b",
+          "text": "WebRTC default to 2M passive viewers"
+        },
+        {
+          "id": "c",
+          "text": "Neither works"
+        },
+        {
+          "id": "d",
+          "text": "FTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region short code without central counter:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake IDs"
+        },
+        {
+          "id": "b",
+          "text": "Hope"
+        },
+        {
+          "id": "c",
+          "text": "Duplicate codes OK"
+        },
+        {
+          "id": "d",
+          "text": "No DB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Megagroup chat uses",
+      "options": [
+        {
+          "id": "a",
+          "text": "Broadcast/channel read model"
+        },
+        {
+          "id": "b",
+          "text": "500k duplicate inserts per msg always"
+        },
+        {
+          "id": "c",
+          "text": "No storage"
+        },
+        {
+          "id": "d",
+          "text": "Email only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Celebrity post synchronous push to 50M:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Impractical — use hybrid"
+        },
+        {
+          "id": "b",
+          "text": "Best practice always"
+        },
+        {
+          "id": "c",
+          "text": "Free"
+        },
+        {
+          "id": "d",
+          "text": "Required for SQL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Limiter fail-open risks",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abuse spike"
+        },
+        {
+          "id": "b",
+          "text": "Perfect safety"
+        },
+        {
+          "id": "c",
+          "text": "Lower traffic always"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Chat router needs",
+      "options": [
+        {
+          "id": "a",
+          "text": "Live connection map"
+        },
+        {
+          "id": "b",
+          "text": "Only cron"
+        },
+        {
+          "id": "c",
+          "text": "No IDs"
+        },
+        {
+          "id": "d",
+          "text": "Static file"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Origin overload fix",
+      "options": [
+        {
+          "id": "a",
+          "text": "CDN affinity + multi-origin"
+        },
+        {
+          "id": "b",
+          "text": "One server"
+        },
+        {
+          "id": "c",
+          "text": "Disable video"
+        },
+        {
+          "id": "d",
+          "text": "Remove auth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot API key limiter fix",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shard/subkeys"
+        },
+        {
+          "id": "b",
+          "text": "Ignore"
+        },
+        {
+          "id": "c",
+          "text": "Shutdown product"
+        },
+        {
+          "id": "d",
+          "text": "Remove HTTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Push feed cache cap K means",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trim old ids"
+        },
+        {
+          "id": "b",
+          "text": "Infinite RAM"
+        },
+        {
+          "id": "c",
+          "text": "No posts"
+        },
+        {
+          "id": "d",
+          "text": "No graph"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-mcq-h10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sliding window log is",
+      "options": [
+        {
+          "id": "a",
+          "text": "Precise but heavier memory"
+        },
+        {
+          "id": "b",
+          "text": "Always free"
+        },
+        {
+          "id": "c",
+          "text": "Only for TCP"
+        },
+        {
+          "id": "d",
+          "text": "Same as fixed always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List the five case studies in Module 9 and one primary scaling challenge for each.",
+      "modelAnswer": "Streaming: egress/CDN. URL shortener: read-heavy hot keys. Chat: connection fan-out. News feed: fan-out/celebrities. Rate limiter: distributed atomic counters.",
+      "rubric": [
+        "All five systems",
+        "One challenge each"
+      ],
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Draw the interview flow you use for any capstone (requirements → estimate → HLD → deep dive → trade-offs).",
+      "modelAnswer": "Clarify users/actions; FR/NFR with numbers; scope assumptions; BOE QPS/storage; boxes+arrows HLD; pick bottleneck; alternatives table; summarize risks.",
+      "rubric": [
+        "Requirements with NFR numbers",
+        "BOE or HLD",
+        "Deep dive + trade-offs"
+      ],
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design URL shortener + rate limiter together: where does limiter sit and what keys/rules?",
+      "modelAnswer": "Gateway limits creates per API key (e.g. 10/min) and redirects per IP (higher); redirect service trusts edge; 429 with Retry-After; Redis token bucket; analytics async.",
+      "rubric": [
+        "Placement at gateway",
+        "Distinct rules create vs redirect",
+        "429 contract"
+      ],
+      "tags": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M9-exam-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Pick streaming OR news feed: give BOE, HLD components, and two production trade-offs.",
+      "modelAnswer": "Example streaming: 2M×2.5Mbps egress; ingest/transcode/origin/CDN/chat bus; trade HLS latency vs scale, chat degrade before video. Or feed: 6k posts/s; push+pull hybrid; trade write amp vs read latency, eventual fan-out lag.",
+      "rubric": [
+        "BOE with numbers",
+        "≥4 components",
+        "Two trade-offs"
+      ],
+      "tags": [
+        "M9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "lessonId": "M3-L04",
+  "title": "DB Joins — Quiz",
+  "questions": [
+    {
+      "id": "M3-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "INNER JOIN returns rows when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Match exists in both tables"
+        },
+        {
+          "id": "b",
+          "text": "Only left has rows"
+        },
+        {
+          "id": "c",
+          "text": "No predicate"
+        },
+        {
+          "id": "d",
+          "text": "DNS matches"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "LEFT join.",
+        "c": "CROSS.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LEFT JOIN keeps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "All left rows; nulls if no right match"
+        },
+        {
+          "id": "b",
+          "text": "Only matches"
+        },
+        {
+          "id": "c",
+          "text": "No rows ever"
+        },
+        {
+          "id": "d",
+          "text": "Only DNS records"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "INNER.",
+        "c": "Wrong.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Join predicate usually equates:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key columns like customer_id"
+        },
+        {
+          "id": "b",
+          "text": "Random columns"
+        },
+        {
+          "id": "c",
+          "text": "HTTP verbs"
+        },
+        {
+          "id": "d",
+          "text": "TLS ciphers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Accidental cartesian.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "N+1 query problem is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 query + N per-item queries in a loop"
+        },
+        {
+          "id": "b",
+          "text": "One query total always"
+        },
+        {
+          "id": "c",
+          "text": "DNS failure"
+        },
+        {
+          "id": "d",
+          "text": "Index-only scan"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "No.",
+        "d": "Optimization."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Students can enroll in many courses and each course has many students. This relationship is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One-to-one"
+        },
+        {
+          "id": "b",
+          "text": "One-to-many"
+        },
+        {
+          "id": "c",
+          "text": "Many-to-many"
+        },
+        {
+          "id": "d",
+          "text": "No relationship"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Each side has many matches, not one.",
+        "b": "That would mean a course belongs to only one student, or vice versa.",
+        "c": "Correct — the video's LMS example of students and courses.",
+        "d": "Enrollment is clearly a relationship."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "INNER vs LEFT in one sentence each.",
+      "modelAnswer": "INNER: only matches. LEFT: all left rows, nulls if no match.",
+      "rubric": [
+        "Both defined"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Using the video's blog example (users and blogs), explain one-to-many vs many-to-one.",
+      "modelAnswer": "One-to-many reads from users to blogs: one user (Akshay) has many blogs (HTML, System Design). Many-to-one reads the same relationship from the blogs side: many blogs belong to one user. It is one relationship seen from two directions, implemented with an author_id foreign key on the blogs table (the many side).",
+      "rubric": [
+        "Defines one-to-many with the users-to-blogs direction",
+        "Defines many-to-one as the reverse direction",
+        "Notes the foreign key lives on the many side (blogs.author_id)"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Customers with zero orders visible in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LEFT JOIN orders"
+        },
+        {
+          "id": "b",
+          "text": "INNER JOIN orders only"
+        },
+        {
+          "id": "c",
+          "text": "CROSS JOIN only"
+        },
+        {
+          "id": "d",
+          "text": "No join possible"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Drops customers w/o orders.",
+        "c": "Cartesian.",
+        "d": "False."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Accidental CROSS JOIN symptom:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exploding row counts / slow query"
+        },
+        {
+          "id": "b",
+          "text": "Instant index-only scan"
+        },
+        {
+          "id": "c",
+          "text": "Fewer rows always"
+        },
+        {
+          "id": "d",
+          "text": "Free durability"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Opposite.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fix API N+1 often by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single join or batch IN query"
+        },
+        {
+          "id": "b",
+          "text": "More loops"
+        },
+        {
+          "id": "c",
+          "text": "Disable indexes"
+        },
+        {
+          "id": "d",
+          "text": "Store only in DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Worse.",
+        "c": "Bad.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Denormalize instead of join when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measured read pain; bounded staleness OK"
+        },
+        {
+          "id": "b",
+          "text": "Never"
+        },
+        {
+          "id": "c",
+          "text": "No writes exist"
+        },
+        {
+          "id": "d",
+          "text": "Only for DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Sometimes valid.",
+        "c": "Writes exist.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "How do you implement the students-courses many-to-many relationship in SQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a course_id column to students"
+        },
+        {
+          "id": "b",
+          "text": "Add a student_id column to courses"
+        },
+        {
+          "id": "c",
+          "text": "A junction table (students_courses) with student_id and course_id foreign keys"
+        },
+        {
+          "id": "d",
+          "text": "Store a comma-separated list of course names in students"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "A single FK column lets each student have only one course.",
+        "b": "A single FK column lets each course have only one student.",
+        "c": "Correct — one row per enrollment; a composite key (student_id, course_id) also prevents duplicates.",
+        "d": "Breaks first normal form; cannot be indexed or constrained properly."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "SQL: customers + sum balances (incl. zero).",
+      "modelAnswer": "FROM customer c LEFT JOIN account a ... GROUP BY c.id",
+      "rubric": [
+        "LEFT JOIN",
+        "GROUP BY"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "N+1 in REST API example.",
+      "modelAnswer": "GET /users then GET /users/:id/orders per user; fix with join or batch.",
+      "rubric": [
+        "Shows loop pattern",
+        "Fix"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Report needs unmatched rows both sides:",
+      "options": [
+        {
+          "id": "a",
+          "text": "FULL OUTER JOIN"
+        },
+        {
+          "id": "b",
+          "text": "INNER only"
+        },
+        {
+          "id": "c",
+          "text": "No SQL feature"
+        },
+        {
+          "id": "d",
+          "text": "CDN"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — reconciliation.",
+        "b": "Drops unmatched.",
+        "c": "False.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "10M row join slow; first check:",
+      "options": [
+        {
+          "id": "a",
+          "text": "EXPLAIN — missing index on join keys"
+        },
+        {
+          "id": "b",
+          "text": "Change logo"
+        },
+        {
+          "id": "c",
+          "text": "Remove PRIMARY KEY"
+        },
+        {
+          "id": "d",
+          "text": "Use UDP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Bad.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "ORM lazy load in loop causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "N+1 DB round trips"
+        },
+        {
+          "id": "b",
+          "text": "Fewer queries"
+        },
+        {
+          "id": "c",
+          "text": "Stronger ACID"
+        },
+        {
+          "id": "d",
+          "text": "Graph DB auto"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Unrelated.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video's one-to-one design stores (content_id, type) in a contents table, where content_id points to videos, audios, or blogs depending on type. Main weakness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It cannot store video titles"
+        },
+        {
+          "id": "b",
+          "text": "A single FK cannot enforce a reference into one of three tables chosen by type (polymorphic association)"
+        },
+        {
+          "id": "c",
+          "text": "It forces many-to-many joins"
+        },
+        {
+          "id": "d",
+          "text": "It makes the contents table larger than the single-table design"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Searchable metadata like names lives in contents by design.",
+        "b": "Correct — integrity must be enforced in app code; an alternative is subtype tables whose PK is also an FK to contents.id.",
+        "c": "Each content maps to exactly one detail row; no junction table is involved.",
+        "d": "The lean contents table is smaller, which is the point of the design."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "LEFT JOIN + WHERE on right column can:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accidentally filter to INNER semantics"
+        },
+        {
+          "id": "b",
+          "text": "Improve FK integrity"
+        },
+        {
+          "id": "c",
+          "text": "Disable NOT NULL"
+        },
+        {
+          "id": "d",
+          "text": "Create PK"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — filter nulls.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Choose join + index for txn history by account.",
+      "modelAnswer": "WHERE account_id=? ORDER BY created_at; index (account_id, created_at DESC).",
+      "rubric": [
+        "Join or single table",
+        "Index order"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    },
+    {
+      "id": "M3-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When FULL OUTER in production reporting?",
+      "modelAnswer": "Reconciliation when need unmatched from both sides; not hot path OLTP.",
+      "rubric": [
+        "Both sides unmatched",
+        "Not OLTP hot path"
+      ],
+      "tags": [
+        "db-joins"
+      ]
+    }
+  ]
+}

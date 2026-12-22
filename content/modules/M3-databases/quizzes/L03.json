@@ -1,0 +1,603 @@
+{
+  "lessonId": "M3-L03",
+  "title": "DB Constraints — Quiz",
+  "questions": [
+    {
+      "id": "M3-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "PRIMARY KEY ensures:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unique identity per row"
+        },
+        {
+          "id": "b",
+          "text": "Free CDN hosting"
+        },
+        {
+          "id": "c",
+          "text": "Faster DNS"
+        },
+        {
+          "id": "d",
+          "text": "No backups needed"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "FOREIGN KEY enforces:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Referential integrity"
+        },
+        {
+          "id": "b",
+          "text": "Image compression"
+        },
+        {
+          "id": "c",
+          "text": "TLS 1.3 only"
+        },
+        {
+          "id": "d",
+          "text": "UUID version"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "UNIQUE constraint prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate values in column(s)"
+        },
+        {
+          "id": "b",
+          "text": "All SELECT queries"
+        },
+        {
+          "id": "c",
+          "text": "Indexes"
+        },
+        {
+          "id": "d",
+          "text": "Transactions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Unique often uses index.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "NOT NULL means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Column must have a value"
+        },
+        {
+          "id": "b",
+          "text": "Table is read-only"
+        },
+        {
+          "id": "c",
+          "text": "No indexes allowed"
+        },
+        {
+          "id": "d",
+          "text": "Row auto-deletes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CHECK constraint can enforce:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row predicates like balance >= 0"
+        },
+        {
+          "id": "b",
+          "text": "HTTP status codes only"
+        },
+        {
+          "id": "c",
+          "text": "CSS themes"
+        },
+        {
+          "id": "d",
+          "text": "DNSSEC"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name the six constraints covered in this lesson and give a one-line example of each.",
+      "modelAnswer": "UNIQUE: username cannot repeat (Instagram/Gmail). NOT NULL: first_name is required. PRIMARY KEY: id uniquely identifies a row. CHECK: phone digits only, or balance >= 0. FOREIGN KEY: posts.author_id references authors.id. DEFAULT: role defaults to 'student' or plan defaults to 'free'.",
+      "rubric": [
+        "Names at least five of the six constraints",
+        "Gives a concrete example for each named constraint",
+        "Includes DEFAULT and FOREIGN KEY correctly"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why FK beats app-only checks?",
+      "modelAnswer": "All writers enforced; races and scripts covered.",
+      "rubric": [
+        "All writers",
+        "Integrity"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Idempotency key column should often be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "UNIQUE per scope"
+        },
+        {
+          "id": "b",
+          "text": "Always NULL"
+        },
+        {
+          "id": "c",
+          "text": "Unindexed always"
+        },
+        {
+          "id": "d",
+          "text": "Only in cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — dedupe retries.",
+        "b": "Defeats purpose.",
+        "c": "Hurts lookups.",
+        "d": "Not durable dedupe."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ON DELETE CASCADE is risky because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parent delete may wipe many children"
+        },
+        {
+          "id": "b",
+          "text": "Speeds all reads"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for PK"
+        },
+        {
+          "id": "d",
+          "text": "Blocks UNIQUE"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "App-only FK checks fail when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "New writer bypasses app (job, script)"
+        },
+        {
+          "id": "b",
+          "text": "SQL exists"
+        },
+        {
+          "id": "c",
+          "text": "Using Postgres"
+        },
+        {
+          "id": "d",
+          "text": "Using indexes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — defense in depth.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Adding FK on huge table concern:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Validation/migration time and locks"
+        },
+        {
+          "id": "b",
+          "text": "Removes durability"
+        },
+        {
+          "id": "c",
+          "text": "Forbids SELECT"
+        },
+        {
+          "id": "d",
+          "text": "Deletes all data"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — plan migrations.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "(tenant_id, external_id) UNIQUE supports:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multi-tenant idempotency per customer"
+        },
+        {
+          "id": "b",
+          "text": "Global single-tenant only"
+        },
+        {
+          "id": "c",
+          "text": "CDN routing"
+        },
+        {
+          "id": "d",
+          "text": "Graph traversal"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Design UNIQUE for idempotent payment API.",
+      "modelAnswer": "UNIQUE on (merchant_id, idempotency_key) or tenant scope; return same result on retry.",
+      "rubric": [
+        "Scope",
+        "Dedup on retry"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "CASCADE delete: when acceptable?",
+      "modelAnswer": "Rare; only if children meaningless without parent and product agrees; prefer soft delete.",
+      "rubric": [
+        "Risk named",
+        "Safer alternative"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Shard relational DB: FK pain because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-shard references not enforced locally"
+        },
+        {
+          "id": "b",
+          "text": "FKs impossible in SQL"
+        },
+        {
+          "id": "c",
+          "text": "PK illegal"
+        },
+        {
+          "id": "d",
+          "text": "CHECK too fast"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "False.",
+        "d": "Silly."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Duplicate emails slip through with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "No UNIQUE on email + race without constraint"
+        },
+        {
+          "id": "b",
+          "text": "Too many indexes"
+        },
+        {
+          "id": "c",
+          "text": "CHECK on balance"
+        },
+        {
+          "id": "d",
+          "text": "FK to users"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Would help integrity."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "CHECK balance>=0 vs app validation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both; DB is last line of defense"
+        },
+        {
+          "id": "b",
+          "text": "App only is enough always"
+        },
+        {
+          "id": "c",
+          "text": "DB only; skip app"
+        },
+        {
+          "id": "d",
+          "text": "Neither for money"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — UX + safety.",
+        "b": "Risky.",
+        "c": "Bad UX.",
+        "d": "Absurd."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Column `role TEXT DEFAULT 'student'` (no NOT NULL). An admin script runs `INSERT INTO users (name, role) VALUES ('Om', NULL)`. What is stored in role?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'student', because DEFAULT forbids NULL"
+        },
+        {
+          "id": "b",
+          "text": "NULL, because DEFAULT only applies when the column is omitted"
+        },
+        {
+          "id": "c",
+          "text": "The insert fails with a constraint violation"
+        },
+        {
+          "id": "d",
+          "text": "An empty string"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "A common misconception (the video loosely implies it). DEFAULT does not reject NULL.",
+        "b": "Correct — an explicit NULL is stored; add NOT NULL alongside DEFAULT to forbid it.",
+        "c": "Nothing here rejects NULL; there is no NOT NULL constraint.",
+        "d": "SQL does not convert NULL to an empty string."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A teammate proposes a CHECK constraint enforcing password length >= 8 and a special character, as suggested in the video. Best production response?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Great idea; the DB should validate passwords"
+        },
+        {
+          "id": "b",
+          "text": "The DB should store only a password hash, so enforce policy in the app before hashing"
+        },
+        {
+          "id": "c",
+          "text": "Use a UNIQUE constraint on passwords instead"
+        },
+        {
+          "id": "d",
+          "text": "Store passwords in plaintext so the CHECK can see them"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The DB never sees the plaintext password if you hash correctly, so the CHECK cannot work.",
+        "b": "Correct — store bcrypt/argon2 hashes; password policy is application validation.",
+        "c": "Unique passwords would leak information and is meaningless with salted hashes.",
+        "d": "Plaintext password storage is a serious security failure."
+      },
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Alien Bank non-negative balance + transfer FKs.",
+      "modelAnswer": "CHECK balance>=0; FK from transfer to accounts; txn wraps debit/credit.",
+      "rubric": [
+        "CHECK",
+        "FK",
+        "Transaction"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    },
+    {
+      "id": "M3-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Migrate add FK on 1B-row table safely.",
+      "modelAnswer": "Validate data first; online migration; concurrent index; backfill; monitor locks; possibly phased enforcement.",
+      "rubric": [
+        "Validation",
+        "Online/phased",
+        "Ops monitoring"
+      ],
+      "tags": [
+        "db-constraints"
+      ]
+    }
+  ]
+}

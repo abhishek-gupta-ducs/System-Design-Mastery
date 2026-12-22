@@ -1,0 +1,608 @@
+{
+  "lessonId": "M5-L01",
+  "title": "Load Balancer — Quiz",
+  "questions": [
+    {
+      "id": "M5-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Once a load balancer is added, what IP address does DNS return to clients?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IP of the database"
+        },
+        {
+          "id": "b",
+          "text": "The IP of the load balancer"
+        },
+        {
+          "id": "c",
+          "text": "A list of every server IP for the client to choose from"
+        },
+        {
+          "id": "d",
+          "text": "The IP of the least-loaded server, recalculated by DNS"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — clients never talk to the database directly.",
+        "b": "Correct — the video stresses DNS now points to the LB, which then picks a server.",
+        "c": "No — that pushes server choice onto clients, which the LB avoids.",
+        "d": "No — server choice is the LB's job, not DNS's."
+      },
+      "tags": [
+        "load-balancer",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Horizontal scaling typically means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bigger single server only"
+        },
+        {
+          "id": "b",
+          "text": "Adding more servers behind a load balancer"
+        },
+        {
+          "id": "c",
+          "text": "Deleting replicas"
+        },
+        {
+          "id": "d",
+          "text": "Turning off caching"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is vertical scaling.",
+        "b": "Correct — scale out with more instances.",
+        "c": "Reduces capacity.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A reverse proxy load balancer sits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "On each user's laptop only"
+        },
+        {
+          "id": "b",
+          "text": "Between clients and application servers"
+        },
+        {
+          "id": "c",
+          "text": "Inside the primary database only"
+        },
+        {
+          "id": "d",
+          "text": "Only on DNS root servers"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Client-side LB is different pattern.",
+        "b": "Correct — server-side entry point.",
+        "c": "DB has its own routing.",
+        "d": "DNS resolves names; LB routes connections."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "One hostname for many backends helps clients because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients must track every server IP"
+        },
+        {
+          "id": "b",
+          "text": "Clients use one stable endpoint while pools change"
+        },
+        {
+          "id": "c",
+          "text": "HTTP is disabled"
+        },
+        {
+          "id": "d",
+          "text": "TLS is impossible"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite of LB benefit.",
+        "b": "Correct — stable DNS/LB front.",
+        "c": "HTTP remains.",
+        "d": "TLS commonly terminates at LB."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Load balancers are often deployed:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single AZ only with no redundancy"
+        },
+        {
+          "id": "b",
+          "text": "Highly available pairs or managed multi-AZ services"
+        },
+        {
+          "id": "c",
+          "text": "Only on developer laptops"
+        },
+        {
+          "id": "d",
+          "text": "Behind clients without internet"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Production needs HA.",
+        "b": "Correct — avoid LB as SPOF.",
+        "c": "Not production pattern.",
+        "d": "Public services face clients."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Sticky sessions are most often justified when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "All state is in a shared Redis cluster"
+        },
+        {
+          "id": "b",
+          "text": "Backends keep session state only in local memory"
+        },
+        {
+          "id": "c",
+          "text": "API is fully stateless JWT"
+        },
+        {
+          "id": "d",
+          "text": "You use CDN for static only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Shared store removes stickiness need.",
+        "b": "Correct — legacy local session.",
+        "c": "Stateless needs no stickiness.",
+        "d": "CDN is separate concern."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Per the video, what are a load balancer's two main jobs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypting the database and compressing images"
+        },
+        {
+          "id": "b",
+          "text": "Choosing a server for each request and health-checking servers"
+        },
+        {
+          "id": "c",
+          "text": "Resolving domain names and issuing certificates"
+        },
+        {
+          "id": "d",
+          "text": "Caching responses and replicating the database"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — neither is a core LB responsibility.",
+        "b": "Correct — algorithms pick the server; health checks keep traffic away from unhealthy or overloaded servers.",
+        "c": "No — DNS resolves names; certificates are a separate concern.",
+        "d": "No — caching and replication are other components."
+      },
+      "tags": [
+        "load-balancer",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "TLS termination at the load balancer means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients never use HTTPS"
+        },
+        {
+          "id": "b",
+          "text": "LB decrypts TLS and may forward plain HTTP to private backends"
+        },
+        {
+          "id": "c",
+          "text": "Backends must use self-signed certs for clients"
+        },
+        {
+          "id": "d",
+          "text": "DNSSEC is required"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Client link often still HTTPS to LB.",
+        "b": "Correct — common split-horizon security.",
+        "c": "Client cert is to LB, not self-signed to user.",
+        "d": "DNSSEC unrelated."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "An undersized load balancer may cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automatic database sharding"
+        },
+        {
+          "id": "b",
+          "text": "Connection drops and latency spikes under peak"
+        },
+        {
+          "id": "c",
+          "text": "Higher hit ratio in Redis"
+        },
+        {
+          "id": "d",
+          "text": "Stronger CAP consistency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Sharding is architecture choice.",
+        "b": "Correct — capacity limits at LB.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stateless app tier behind LB implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any healthy instance can handle any request"
+        },
+        {
+          "id": "b",
+          "text": "Same user must always hit server A"
+        },
+        {
+          "id": "c",
+          "text": "No database is allowed"
+        },
+        {
+          "id": "d",
+          "text": "Sessions must be in RAM only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — ideal LB behavior.",
+        "b": "That is stickiness.",
+        "c": "DB still used for persistence.",
+        "d": "External session store is fine."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You place LB in front of DB replicas for reads. Risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LB may not understand replication lag or read-your-writes without routing rules"
+        },
+        {
+          "id": "b",
+          "text": "LB automatically fixes split brain"
+        },
+        {
+          "id": "c",
+          "text": "TCP round robin guarantees serializable transactions"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL must be zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — need read routing awareness.",
+        "b": "LB does not fix consensus.",
+        "c": "Wrong layer semantics.",
+        "d": "DNS not core issue."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region active-active public API. LB/DNS concern:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Geo routing and health-driven failover between regional pools"
+        },
+        {
+          "id": "b",
+          "text": "Only round robin on one machine"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate all caches globally"
+        },
+        {
+          "id": "d",
+          "text": "Use sticky sessions per planet"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — global LB/DNS strategy.",
+        "b": "Insufficient at scale.",
+        "c": "Caches still useful.",
+        "d": "Not realistic stickiness scope."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "LB becomes bottleneck. First scaling lever often:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scale LB tier (bigger instances, more LB nodes, connection pooling)"
+        },
+        {
+          "id": "b",
+          "text": "Delete half the app servers"
+        },
+        {
+          "id": "c",
+          "text": "Remove TLS"
+        },
+        {
+          "id": "d",
+          "text": "Disable health checks permanently"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — right-size or scale LB plane.",
+        "b": "Reduces app capacity.",
+        "c": "Security regression.",
+        "d": "Unsafe."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Interview: why not have mobile app call individual server IPs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ops cannot rotate/replace instances; no graceful drain; poor failover"
+        },
+        {
+          "id": "b",
+          "text": "HTTP forbids multiple IPs"
+        },
+        {
+          "id": "c",
+          "text": "Mobile OS blocks TCP"
+        },
+        {
+          "id": "d",
+          "text": "JSON requires single host"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — operability and HA.",
+        "b": "HTTP allows any host.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Central entry LB enables:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rate limiting, WAF, and uniform TLS policy before app tier"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating observability"
+        },
+        {
+          "id": "c",
+          "text": "Guaranteed zero latency"
+        },
+        {
+          "id": "d",
+          "text": "Removing need for authentication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — policy enforcement point.",
+        "b": "LB adds metrics instead.",
+        "c": "Extra hop adds small cost.",
+        "d": "Auth still required."
+      },
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–4 sentences, what problem does a load balancer solve for a web API?",
+      "modelAnswer": "It gives clients one endpoint while traffic spreads across many identical servers, improving capacity and availability. Backends can be added, removed, or updated behind the same hostname with draining and health checks.",
+      "rubric": [
+        "Names distribution or scale",
+        "Stable endpoint for clients",
+        "Mentions HA or maintenance"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Differentiate vertical scaling from horizontal scaling in one paragraph.",
+      "modelAnswer": "Vertical scaling upgrades one machine (more CPU/RAM). Horizontal scaling adds more machines and usually requires a load balancer to share traffic.",
+      "rubric": [
+        "Defines vertical",
+        "Defines horizontal",
+        "LB tied to horizontal"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Sketch where a load balancer sits in a three-tier web architecture (client, app, database).",
+      "modelAnswer": "Client → Internet → LB → multiple stateless app servers → primary/replica database. TLS often terminates at LB; DB not in generic HTTP round-robin pool.",
+      "rubric": [
+        "LB between client and app",
+        "Multiple app instances",
+        "DB behind apps not naive RR LB"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When would sticky sessions be a reasonable choice, and what is the better long-term alternative?",
+      "modelAnswer": "Reasonable for legacy in-memory sessions during migration. Better: externalize session to Redis/DB so any instance serves any user.",
+      "rubric": [
+        "Justifies stickiness scenario",
+        "Names shared session store",
+        "Stateless goal"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design the entry path for a banking API requiring TLS, multi-AZ, and zero-downtime deploys.",
+      "modelAnswer": "Multi-AZ managed LB or HA pair, TLS termination, health-checked app pool, rolling drain per instance, private subnets for backends, monitoring on LB 5xx/latency.",
+      "rubric": [
+        "Multi-AZ / HA",
+        "TLS + health checks",
+        "Drain / rolling deploy"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M5-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Argue against putting authoritative database writes behind a simple HTTP round-robin load balancer.",
+      "modelAnswer": "DB needs leader-aware routing, consistency, and connection semantics; blind RR can hit replicas for writes or wrong roles; use proxy/router designed for DB (or driver-level targeting).",
+      "rubric": [
+        "Leader/replica awareness",
+        "Write vs read routing",
+        "Specialized routing not generic LB"
+      ],
+      "tags": [
+        "load-balancer"
+      ]
+    }
+  ]
+}

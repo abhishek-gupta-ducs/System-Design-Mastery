@@ -1,0 +1,603 @@
+{
+  "lessonId": "M9-L03",
+  "title": "Chat Application Design — Quiz",
+  "questions": [
+    {
+      "id": "M9-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Real-time chat commonly uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "WebSockets on gateway tier"
+        },
+        {
+          "id": "b",
+          "text": "SMTP only"
+        },
+        {
+          "id": "c",
+          "text": "FTP"
+        },
+        {
+          "id": "d",
+          "text": "Batch files nightly"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not real-time chat.",
+        "c": "No.",
+        "d": "Too slow."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Messages should be persisted:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Before ACK to sender"
+        },
+        {
+          "id": "b",
+          "text": "Only if user online"
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "Only in RAM"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct durability story.",
+        "b": "Loses offline history.",
+        "c": "Unacceptable.",
+        "d": "Volatile."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Per-conversation ordering typically uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single partition key / ordered IDs"
+        },
+        {
+          "id": "b",
+          "text": "Random order"
+        },
+        {
+          "id": "c",
+          "text": "Alphabetical usernames global"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad UX.",
+        "c": "Wrong scope.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Offline users are notified via:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push notifications after persist"
+        },
+        {
+          "id": "b",
+          "text": "Only hope"
+        },
+        {
+          "id": "c",
+          "text": "Deleting messages"
+        },
+        {
+          "id": "d",
+          "text": "CDN purge"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Presence is often tracked in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redis with TTL heartbeats"
+        },
+        {
+          "id": "b",
+          "text": "Static HTML"
+        },
+        {
+          "id": "c",
+          "text": "Spreadsheet"
+        },
+        {
+          "id": "d",
+          "text": "Only client clock"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Server must know."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "10M concurrent connections implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many stateful gateway instances"
+        },
+        {
+          "id": "b",
+          "text": "One monolith thread"
+        },
+        {
+          "id": "c",
+          "text": "No load balancer"
+        },
+        {
+          "id": "d",
+          "text": "UDP-only SQL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct scale-out.",
+        "b": "Impossible.",
+        "c": "Need LB.",
+        "d": "Nonsense."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Group fan-out on write for 500 members means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "500 delivery paths per message"
+        },
+        {
+          "id": "b",
+          "text": "Zero storage"
+        },
+        {
+          "id": "c",
+          "text": "One email"
+        },
+        {
+          "id": "d",
+          "text": "No router"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — motivates shared log model.",
+        "b": "Still store once.",
+        "c": "No.",
+        "d": "Need routing."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Sticky load balancing helps because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "WebSocket connections are long-lived to a gateway"
+        },
+        {
+          "id": "b",
+          "text": "SQL requires it always"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Shorter URLs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not primary reason.",
+        "c": "Partial.",
+        "d": "No."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Idempotent message_id handles:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client retries without duplicates"
+        },
+        {
+          "id": "b",
+          "text": "CSS bugs"
+        },
+        {
+          "id": "c",
+          "text": "Video encoding"
+        },
+        {
+          "id": "d",
+          "text": "CDN certs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Different system.",
+        "d": "No."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Media in chat is usually stored in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Object storage with URL in metadata"
+        },
+        {
+          "id": "b",
+          "text": "Inside each websocket frame permanently"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "Only localStorage authoritative"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not durable.",
+        "c": "No.",
+        "d": "Untrusted."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Megagroup >100k members often shifts to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Channel/broadcast read model vs full fan-out write"
+        },
+        {
+          "id": "b",
+          "text": "No persistence"
+        },
+        {
+          "id": "c",
+          "text": "Single socket broadcast without infra"
+        },
+        {
+          "id": "d",
+          "text": "Email BCC all"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Won't work.",
+        "d": "Not chat UX."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sync API role for mobile reconnect:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fetch messages after cursor"
+        },
+        {
+          "id": "b",
+          "text": "Replace WebSockets entirely"
+        },
+        {
+          "id": "c",
+          "text": "Delete history"
+        },
+        {
+          "id": "d",
+          "text": "Only analytics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Live still needs WS.",
+        "c": "Bad.",
+        "d": "Partial."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Router service needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "user_id → gateway mapping from presence store"
+        },
+        {
+          "id": "b",
+          "text": "Only static config"
+        },
+        {
+          "id": "c",
+          "text": "No message IDs"
+        },
+        {
+          "id": "d",
+          "text": "Global lock per message forever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Dynamic.",
+        "c": "IDs required.",
+        "d": "Too coarse."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "At-least-once delivery implies clients:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deduplicate by message_id"
+        },
+        {
+          "id": "b",
+          "text": "Show duplicates always"
+        },
+        {
+          "id": "c",
+          "text": "Never ACK"
+        },
+        {
+          "id": "d",
+          "text": "Skip storage"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad UX.",
+        "c": "Wrong.",
+        "d": "No."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "10B messages/day storage favors:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Time-partitioned wide-column or sharded SQL"
+        },
+        {
+          "id": "b",
+          "text": "One CSV file"
+        },
+        {
+          "id": "c",
+          "text": "Only cache"
+        },
+        {
+          "id": "d",
+          "text": "No indexes ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Not durable alone.",
+        "d": "Need query patterns."
+      },
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name gateway, messaging service, and one data store in chat architecture.",
+      "modelAnswer": "Gateways terminate WebSockets; messaging validates, assigns IDs, persists; store: Cassandra/Dynamo/SQL partition by conversation.",
+      "rubric": [
+        "Three layers",
+        "Storage named"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why persist before ACK?",
+      "modelAnswer": "Ensures durability for offline sync and crash recovery; ACK promises message won't be lost.",
+      "rubric": [
+        "Persist before ACK",
+        "Offline/history"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Walk through 1:1 send in 5 steps.",
+      "modelAnswer": "WS to gateway → messaging validate → assign ID → DB append → route to recipient gateway → ACK sender; push if offline.",
+      "rubric": [
+        "≥5 steps",
+        "Routing",
+        "ACK"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare fan-out on write vs shared conversation log for 200-member group.",
+      "modelAnswer": "Write fan-out: 200 deliveries per message, fast inbox read. Shared log: one write, readers pull — better as N grows.",
+      "rubric": [
+        "Both models",
+        "Trade-off vs N"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design presence at 10M connections with acceptable staleness.",
+      "modelAnswer": "Heartbeats to gateway; aggregate to Redis with TTL; router reads mapping; tolerate few-second lag on 'last seen'.",
+      "rubric": [
+        "Heartbeats",
+        "TTL store",
+        "Router use"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    },
+    {
+      "id": "M9-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "How handle gateway crash mid-conversation?",
+      "modelAnswer": "Clients reconnect to another gateway via LB; sync from cursor after reconnect; messages already persisted remain; presence TTL expires and refreshes.",
+      "rubric": [
+        "Reconnect + sync",
+        "Persistence survives",
+        "Presence refresh"
+      ],
+      "tags": [
+        "Chat Application Design"
+      ]
+    }
+  ]
+}

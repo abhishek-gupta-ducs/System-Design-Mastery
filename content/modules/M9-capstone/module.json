@@ -1,0 +1,60 @@
+{
+  "id": "M9",
+  "slug": "M9-capstone",
+  "title": "Capstone",
+  "description": "End-to-end system design case studies: live streaming, URL shortener, chat, news feed, and rate limiting — requirements, estimates, HLD, deep dives, and interview rubrics.",
+  "order": 9,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M9-L01",
+      "slug": "L01-streaming-application",
+      "title": "System Design of Streaming Application",
+      "order": 1,
+      "clips": ["42-system-design-streaming-application"],
+      "estimatedMinutes": 48,
+      "lessonPath": "lessons/L01-streaming-application.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M9-L02",
+      "slug": "L02-url-shortener",
+      "title": "URL Shortener Design",
+      "order": 2,
+      "clips": [],
+      "estimatedMinutes": 38,
+      "lessonPath": "lessons/L02-url-shortener.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M9-L03",
+      "slug": "L03-chat-application",
+      "title": "Chat Application Design",
+      "order": 3,
+      "clips": [],
+      "estimatedMinutes": 42,
+      "lessonPath": "lessons/L03-chat-application.md",
+      "quizPath": "quizzes/L03.json"
+    },
+    {
+      "id": "M9-L04",
+      "slug": "L04-news-feed",
+      "title": "News Feed Design",
+      "order": 4,
+      "clips": [],
+      "estimatedMinutes": 40,
+      "lessonPath": "lessons/L04-news-feed.md",
+      "quizPath": "quizzes/L04.json"
+    },
+    {
+      "id": "M9-L05",
+      "slug": "L05-rate-limiter",
+      "title": "Rate Limiter Design",
+      "order": 5,
+      "clips": [],
+      "estimatedMinutes": 35,
+      "lessonPath": "lessons/L05-rate-limiter.md",
+      "quizPath": "quizzes/L05.json"
+    }
+  ]
+}

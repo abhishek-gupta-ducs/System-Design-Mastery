@@ -1,0 +1,946 @@
+{
+  "id": "M8-exam",
+  "title": "Module 8 Exam — Reliability and Observability",
+  "description": "Covers faults and errors, observability pillars, API and machine monitoring, SLI/SLO/SLA, retries, and circuit breakers.",
+  "scope": "M8",
+  "questions": [
+    {
+      "id": "M8-exam-mcq-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A fault is best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "User-visible outage"
+        },
+        {
+          "id": "b",
+          "text": "Underlying cause or defect"
+        },
+        {
+          "id": "c",
+          "text": "Successful request"
+        },
+        {
+          "id": "d",
+          "text": "Metric label"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is closer to failure.",
+        "b": "Correct — root condition.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "An error in reliability terminology is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incorrect internal state"
+        },
+        {
+          "id": "b",
+          "text": "Marketing outage page"
+        },
+        {
+          "id": "c",
+          "text": "DNS A record"
+        },
+        {
+          "id": "d",
+          "text": "Load balancer algorithm"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not the definition.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The three pillars of observability are:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metrics, logs, traces"
+        },
+        {
+          "id": "b",
+          "text": "CPU, GPU, RAM"
+        },
+        {
+          "id": "c",
+          "text": "Git, CI, CD"
+        },
+        {
+          "id": "d",
+          "text": "SOAP, REST, gRPC"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Resources not pillars.",
+        "c": "Delivery pipeline.",
+        "d": "API styles."
+      },
+      "tags": [
+        "observability",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Why does the video prefer percentiles (P50/P90/P99) over averages for API latency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Averages are illegal in SLAs"
+        },
+        {
+          "id": "b",
+          "text": "Outliers skew the mean and hide how most requests (and the tail) actually perform"
+        },
+        {
+          "id": "c",
+          "text": "Percentiles need no data"
+        },
+        {
+          "id": "d",
+          "text": "Averages only work for CPU"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No such rule.",
+        "b": "Correct.",
+        "c": "Percentiles need full distributions/histograms.",
+        "d": "Averages apply anywhere but mislead for skewed latency."
+      },
+      "tags": [
+        "exam",
+        "latency",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-05",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "For APIs, availability SLOs usually count against:",
+      "options": [
+        {
+          "id": "a",
+          "text": "5xx server errors"
+        },
+        {
+          "id": "b",
+          "text": "All 4xx including typos"
+        },
+        {
+          "id": "c",
+          "text": "Browser cache hits"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — server responsibility.",
+        "b": "Often excluded.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Latency SLIs are often expressed with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Percentiles like p95/p99"
+        },
+        {
+          "id": "b",
+          "text": "Git branch count"
+        },
+        {
+          "id": "c",
+          "text": "Number of tables"
+        },
+        {
+          "id": "d",
+          "text": "CSS selectors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-07",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "USE stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Utilization, Saturation, Errors"
+        },
+        {
+          "id": "b",
+          "text": "User, Service, Edge"
+        },
+        {
+          "id": "c",
+          "text": "Upload, Save, Exit"
+        },
+        {
+          "id": "d",
+          "text": "Uniform, Secure, Encrypt"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "machine-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-08",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Disk full on a database host typically causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write failures and incidents"
+        },
+        {
+          "id": "b",
+          "text": "Higher hit ratio"
+        },
+        {
+          "id": "c",
+          "text": "Free unlimited storage"
+        },
+        {
+          "id": "d",
+          "text": "Lower DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Cache term.",
+        "c": "False.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "machine-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SLI is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Service level indicator — a measured aspect"
+        },
+        {
+          "id": "b",
+          "text": "Service legal invoice"
+        },
+        {
+          "id": "c",
+          "text": "Single log index"
+        },
+        {
+          "id": "d",
+          "text": "Secure load isolated"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Fake.",
+        "c": "Partial observability.",
+        "d": "Fake."
+      },
+      "tags": [
+        "slo-retries",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-10",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SLO is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal target for an SLI"
+        },
+        {
+          "id": "b",
+          "text": "Customer contract penalty document only"
+        },
+        {
+          "id": "c",
+          "text": "Source line of code"
+        },
+        {
+          "id": "d",
+          "text": "Storage layout option"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct objective.",
+        "b": "Closer to SLA.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "slo-retries",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A bad disk sector is primarily classified as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardware fault"
+        },
+        {
+          "id": "b",
+          "text": "Operator fault"
+        },
+        {
+          "id": "c",
+          "text": "Client 4xx"
+        },
+        {
+          "id": "d",
+          "text": "Feature flag"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Human/process issue.",
+        "c": "HTTP class.",
+        "d": "Software control."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "RED stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rate, Errors, Duration"
+        },
+        {
+          "id": "b",
+          "text": "Read, Encrypt, Delete"
+        },
+        {
+          "id": "c",
+          "text": "Replicate, Evict, Deploy"
+        },
+        {
+          "id": "d",
+          "text": "Route, Edit, Debug"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct for request services.",
+        "b": "Unrelated.",
+        "c": "Mixed terms.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "observability",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-13",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Route template `/accounts/{id}` in metrics avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unbounded cardinality from raw IDs"
+        },
+        {
+          "id": "b",
+          "text": "All latency measurement"
+        },
+        {
+          "id": "c",
+          "text": "HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Authentication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still measure latency.",
+        "c": "Transport.",
+        "d": "Security separate."
+      },
+      "tags": [
+        "api-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-14",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Saturation differs from utilization because saturation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measures queued work waiting for resource"
+        },
+        {
+          "id": "b",
+          "text": "Is always zero"
+        },
+        {
+          "id": "c",
+          "text": "Only applies to CSS"
+        },
+        {
+          "id": "d",
+          "text": "Replaces API metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — e.g. run queue, iowait.",
+        "b": "False.",
+        "c": "No.",
+        "d": "Complements."
+      },
+      "tags": [
+        "machine-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-15",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "99.9% monthly availability allows roughly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~43 minutes downtime per month"
+        },
+        {
+          "id": "b",
+          "text": "0 seconds downtime"
+        },
+        {
+          "id": "c",
+          "text": "24 hours daily"
+        },
+        {
+          "id": "d",
+          "text": "Unlimited errors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct order of magnitude.",
+        "b": "Would be 100%.",
+        "c": "Absurd.",
+        "d": "No."
+      },
+      "tags": [
+        "slo-retries",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-16",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Duplicate charge after timeout is often caused by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retries without idempotency on writes"
+        },
+        {
+          "id": "b",
+          "text": "Too many metrics"
+        },
+        {
+          "id": "c",
+          "text": "Using HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Reading from cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — classic failure mode.",
+        "b": "Unrelated.",
+        "c": "Transport.",
+        "d": "Read path."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-17",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Novel microservice regression — fastest path:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redeploy with printf only"
+        },
+        {
+          "id": "b",
+          "text": "Metrics pinpoint route + trace waterfall + filtered logs"
+        },
+        {
+          "id": "c",
+          "text": "Disable all alerts"
+        },
+        {
+          "id": "d",
+          "text": "Add more INFO logs without IDs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Slow loop.",
+        "b": "Correct observability workflow.",
+        "c": "Dangerous.",
+        "d": "Hard to correlate."
+      },
+      "tags": [
+        "observability",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-18",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Deploy raises 400s due to strict validation; 5xx SLO green. Risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partners cannot integrate — functional outage masked by SLO choice"
+        },
+        {
+          "id": "b",
+          "text": "No risk"
+        },
+        {
+          "id": "c",
+          "text": "Only CDN issue"
+        },
+        {
+          "id": "d",
+          "text": "Trace too cheap"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — monitor 4xx separately.",
+        "b": "Real user impact.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-19",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "iowait rising while API p99 rises suggests:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk/storage bottleneck affecting requests"
+        },
+        {
+          "id": "b",
+          "text": "Pure CDN miss"
+        },
+        {
+          "id": "c",
+          "text": "Client 404 only"
+        },
+        {
+          "id": "d",
+          "text": "DNS only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct correlate.",
+        "b": "Different layer.",
+        "c": "4xx class.",
+        "d": "Weaker signal alone."
+      },
+      "tags": [
+        "machine-monitoring",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-20",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Aggressive client retries during backend outage:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amplify load and deepen outage"
+        },
+        {
+          "id": "b",
+          "text": "Always fix server"
+        },
+        {
+          "id": "c",
+          "text": "Reduce QPS"
+        },
+        {
+          "id": "d",
+          "text": "Remove need for breakers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct retry storm.",
+        "b": "Can worsen.",
+        "c": "Opposite.",
+        "d": "Breakers help."
+      },
+      "tags": [
+        "slo-retries",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-21",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Failure means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Silent data fix"
+        },
+        {
+          "id": "b",
+          "text": "Broken promised behavior visible to users or dependents"
+        },
+        {
+          "id": "c",
+          "text": "Only hardware smoke"
+        },
+        {
+          "id": "d",
+          "text": "Unit test pass"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "May stay hidden.",
+        "b": "Correct — observable break.",
+        "c": "Too narrow.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-22",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The video groups faults into which three categories?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardware, software, human"
+        },
+        {
+          "id": "b",
+          "text": "DNS, CDN, cache"
+        },
+        {
+          "id": "c",
+          "text": "Read, write, delete"
+        },
+        {
+          "id": "d",
+          "text": "Client, server, proxy"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — human error is called the least predictable (and the most accountable) component.",
+        "b": "Those are components, not fault categories.",
+        "c": "Operations, not fault categories.",
+        "d": "Network roles, not fault categories."
+      },
+      "tags": [
+        "exam",
+        "fault-error",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-23",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Fault tolerance aims to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminate all bugs forever"
+        },
+        {
+          "id": "b",
+          "text": "Continue acceptable service despite faults"
+        },
+        {
+          "id": "c",
+          "text": "Remove monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Disable backups"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Unrealistic.",
+        "b": "Correct.",
+        "c": "Opposite.",
+        "d": "Worse reliability."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-24",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fail-closed on fraud check outage means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skip fraud and approve"
+        },
+        {
+          "id": "b",
+          "text": "Reject or defer transfers when check cannot complete"
+        },
+        {
+          "id": "c",
+          "text": "Return 200 with empty body"
+        },
+        {
+          "id": "d",
+          "text": "Disable logging"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Fail-open — riskier.",
+        "b": "Correct — safety first.",
+        "c": "Misleading success.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-mcq-25",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Not every fault becomes user failure because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users never notice latency"
+        },
+        {
+          "id": "b",
+          "text": "Redundancy, retries, or masking may contain errors"
+        },
+        {
+          "id": "c",
+          "text": "HTTP has no status codes"
+        },
+        {
+          "id": "d",
+          "text": "Databases cannot error"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "False.",
+        "b": "Correct — containment and detection.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "fault-error",
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 3–5 sentences, explain fault vs failure and why the distinction matters in postmortems.",
+      "modelAnswer": "A fault is the underlying cause; failure is user-visible broken behavior. Postmortems use the chain to avoid blaming symptoms only and to design fixes (timeouts, redundancy) that stop faults from becoming customer impact.",
+      "rubric": [
+        "Defines fault and failure",
+        "Mentions postmortem or remediation",
+        "Not conflating terms"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "How would you use metrics, logs, and traces together during a 5xx spike on one API route?",
+      "modelAnswer": "Metrics show which route and when; traces on errors find slow/failing spans; logs with trace_id show exception details. Compare deploy time and region labels to isolate regression.",
+      "rubric": [
+        "Each pillar role",
+        "Correlation ID",
+        "Isolation step"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Contrast machine USE signals with API RED when diagnosing rising p99.",
+      "modelAnswer": "RED shows user-facing rate/errors/latency on the route; USE shows if CPU, disk iowait, or memory saturation explains tail growth. Align timestamps to see platform bottleneck vs code regression.",
+      "rubric": [
+        "RED for API",
+        "USE for resources",
+        "Correlation"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M8-exam-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design reliability for Alien Bank transfers: SLOs, monitoring, retries, and circuit breaker on fraud dependency.",
+      "modelAnswer": "Gateway SLIs: non-5xx availability 99.95% and p99 latency target; RED dashboards; alert on budget burn. Fraud calls: timeouts, max 2 jittered retries on transient errors, breaker on high failure rate, idempotency keys on POST, fail-closed with 503; machine saturation on DB pools.",
+      "rubric": [
+        "SLI/SLO defined",
+        "Observability stack",
+        "Retry/breaker/idempotency",
+        "Fail-closed policy"
+      ],
+      "tags": [
+        "exam"
+      ]
+    }
+  ]
+}

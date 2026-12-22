@@ -1,0 +1,924 @@
+{
+  "id": "M5-exam",
+  "title": "Module 5 Exam — Load Balancing",
+  "description": "Covers load balancers, routing algorithms, health checks, and L4 versus L7 trade-offs.",
+  "scope": "M5",
+  "questions": [
+    {
+      "id": "M5-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Load balancer primary benefit:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single stable endpoint + distributed backends"
+        },
+        {
+          "id": "b",
+          "text": "Replace all databases"
+        },
+        {
+          "id": "c",
+          "text": "Compile code"
+        },
+        {
+          "id": "d",
+          "text": "Disable HTTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Round robin:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cycles backends in order"
+        },
+        {
+          "id": "b",
+          "text": "Always picks highest CPU"
+        },
+        {
+          "id": "c",
+          "text": "Uses JWT only"
+        },
+        {
+          "id": "d",
+          "text": "Ban multiple servers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Least connections targets:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewest active connections"
+        },
+        {
+          "id": "b",
+          "text": "Most memory free always"
+        },
+        {
+          "id": "c",
+          "text": "Random shard"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not LC metric.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "L4 routing key:",
+      "options": [
+        {
+          "id": "a",
+          "text": "IP and port"
+        },
+        {
+          "id": "b",
+          "text": "URL path only"
+        },
+        {
+          "id": "c",
+          "text": "Cookie value"
+        },
+        {
+          "id": "d",
+          "text": "SQL query"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "L7.",
+        "c": "L7.",
+        "d": "App."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Draining means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "No new traffic; finish in-flight"
+        },
+        {
+          "id": "b",
+          "text": "Instant kill"
+        },
+        {
+          "id": "c",
+          "text": "Disable TLS"
+        },
+        {
+          "id": "d",
+          "text": "Delete DB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Readiness probe should gate:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepting new user traffic"
+        },
+        {
+          "id": "b",
+          "text": "Writing git tags"
+        },
+        {
+          "id": "c",
+          "text": "CDN purge only"
+        },
+        {
+          "id": "d",
+          "text": "Kernel upgrades on laptops"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Horizontal scaling usually needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load balancer in front of multiple app instances"
+        },
+        {
+          "id": "b",
+          "text": "One giant server only"
+        },
+        {
+          "id": "c",
+          "text": "Disabling DNS"
+        },
+        {
+          "id": "d",
+          "text": "Removing replicas"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Vertical scale.",
+        "c": "DNS still used.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Weighted RR used for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heterogeneous capacity or canary %"
+        },
+        {
+          "id": "b",
+          "text": "Only databases"
+        },
+        {
+          "id": "c",
+          "text": "Removing health checks"
+        },
+        {
+          "id": "d",
+          "text": "Static HTML only always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Too narrow."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "IP hash stickiness risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "NAT concentrates users on one backend"
+        },
+        {
+          "id": "b",
+          "text": "Perfect global balance"
+        },
+        {
+          "id": "c",
+          "text": "No sessions possible"
+        },
+        {
+          "id": "d",
+          "text": "TLS impossible"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Shallow TCP health check risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "App wedged but port open"
+        },
+        {
+          "id": "b",
+          "text": "Too much DB load always"
+        },
+        {
+          "id": "c",
+          "text": "Automatic CAP proof"
+        },
+        {
+          "id": "d",
+          "text": "Free zero latency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Deep checks do.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "L7 path routing enables:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Different backend pools per URL prefix"
+        },
+        {
+          "id": "b",
+          "text": "Only one backend forever"
+        },
+        {
+          "id": "c",
+          "text": "UDP parsing always"
+        },
+        {
+          "id": "d",
+          "text": "No TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "HTTP focus.",
+        "d": "TLS common."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A known weakness of geo-based routing is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "It ignores where the user is"
+        },
+        {
+          "id": "b",
+          "text": "VPNs/proxies can misreport location, and each region needs its own data with replication"
+        },
+        {
+          "id": "c",
+          "text": "It always increases latency"
+        },
+        {
+          "id": "d",
+          "text": "It cannot work for Google-scale apps"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — location is exactly what it uses.",
+        "b": "Correct — both are disadvantages the video lists.",
+        "c": "No — it reduces latency by serving users from nearby servers.",
+        "d": "No — global apps rely on it."
+      },
+      "tags": [
+        "exam",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Passive health uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Real traffic errors/timeouts"
+        },
+        {
+          "id": "b",
+          "text": "Only scheduled ICMP"
+        },
+        {
+          "id": "c",
+          "text": "Git SHA"
+        },
+        {
+          "id": "d",
+          "text": "Compiler version"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Active.",
+        "c": "Deploy.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Consistent hashing benefit:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bounded key movement on node change"
+        },
+        {
+          "id": "b",
+          "text": "Requires L7 host header"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates hot keys always"
+        },
+        {
+          "id": "d",
+          "text": "Only for SMTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Hot keys remain.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "TLS terminate at LB:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Central cert ops; private network to apps"
+        },
+        {
+          "id": "b",
+          "text": "Clients must use HTTP only"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for HTTPS ever"
+        },
+        {
+          "id": "d",
+          "text": "Forbids WAF"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Client HTTPS to LB.",
+        "c": "Edge still TLS.",
+        "d": "WAF often at L7."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "DB write pool behind naive HTTP LB:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dangerous without leader-aware routing"
+        },
+        {
+          "id": "b",
+          "text": "Best practice always"
+        },
+        {
+          "id": "c",
+          "text": "Required for Redis"
+        },
+        {
+          "id": "d",
+          "text": "Fixes replication lag automatically"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Unrelated.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "HTTP/2 multiplexing affects:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connection-based balancing metrics"
+        },
+        {
+          "id": "b",
+          "text": "DNS only"
+        },
+        {
+          "id": "c",
+          "text": "UDP gaming"
+        },
+        {
+          "id": "d",
+          "text": "Batch ETL only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Many nodes rejoin after outage:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Warmup/ramp weights to avoid herd"
+        },
+        {
+          "id": "b",
+          "text": "Instant 100% traffic always safe"
+        },
+        {
+          "id": "c",
+          "text": "Disable readiness"
+        },
+        {
+          "id": "d",
+          "text": "Remove LB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "End-to-end TLS + client cert to app:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Often passthrough or careful cert forwarding"
+        },
+        {
+          "id": "b",
+          "text": "Must terminate at L7 always"
+        },
+        {
+          "id": "c",
+          "text": "Impossible"
+        },
+        {
+          "id": "d",
+          "text": "UDP only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "May break cert.",
+        "c": "Possible.",
+        "d": "No."
+      },
+      "tags": [
+        "exam",
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "S1 has 30 heavy AI-call connections; S2 has 50 lightweight REST connections. Least connections sends the next request to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "S2, because it is doing less real work"
+        },
+        {
+          "id": "b",
+          "text": "S1, because it has fewer connections — even though it may be the busier server"
+        },
+        {
+          "id": "c",
+          "text": "Whichever has more RAM"
+        },
+        {
+          "id": "d",
+          "text": "Both, alternately"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — least connections only counts connections, not their cost.",
+        "b": "Correct — this is the video's main criticism; least response time or weighted variants address it.",
+        "c": "No — capacity is not considered.",
+        "d": "No — that would be round robin."
+      },
+      "tags": [
+        "exam",
+        "video"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "L7 buffering for large streaming:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can break/lag streams if misconfigured"
+        },
+        {
+          "id": "b",
+          "text": "Always improves streaming"
+        },
+        {
+          "id": "c",
+          "text": "Only L4 issue"
+        },
+        {
+          "id": "d",
+          "text": "Removes WebSockets"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "L7 concern.",
+        "d": "No."
+      },
+      "tags": [
+        "exam",
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region API failover needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Health-checked regional pools + DNS/GSLB"
+        },
+        {
+          "id": "b",
+          "text": "Single VM"
+        },
+        {
+          "id": "c",
+          "text": "Sticky sessions globally only"
+        },
+        {
+          "id": "d",
+          "text": "No probes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Insufficient.",
+        "d": "Unsafe."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Canary via header is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "L7 routing rule"
+        },
+        {
+          "id": "b",
+          "text": "Pure L4 default"
+        },
+        {
+          "id": "c",
+          "text": "DB index"
+        },
+        {
+          "id": "d",
+          "text": "Cache eviction"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h9",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "False healthy /health with broken dependency:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use readiness checking critical deps"
+        },
+        {
+          "id": "b",
+          "text": "Remove all probes"
+        },
+        {
+          "id": "c",
+          "text": "Use TCP only forever"
+        },
+        {
+          "id": "d",
+          "text": "Disable drain"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Insufficient.",
+        "d": "Bad."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-h10",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "NLB front + L7 gateway pattern reason:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scale connections; apply HTTP policy at L7"
+        },
+        {
+          "id": "b",
+          "text": "Remove observability"
+        },
+        {
+          "id": "c",
+          "text": "Ban TLS"
+        },
+        {
+          "id": "d",
+          "text": "Single layer only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam",
+        "l4-l7"
+      ]
+    },
+    {
+      "id": "M5-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain why load balancers help availability during deploys.",
+      "modelAnswer": "Drain instances, remove from pool, deploy, pass health checks, rejoin—users keep using same endpoint.",
+      "rubric": [
+        "Drain/remove",
+        "Health check rejoin",
+        "Stable endpoint"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare round robin, least connections, and weighted RR for a mixed workload API.",
+      "modelAnswer": "RR for uniform short requests; LC when durations vary; weighted RR for canaries or different instance sizes.",
+      "rubric": [
+        "Three algorithms",
+        "Scenario fit",
+        "At least one concrete case"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-desc-h3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design health checks + deploy for service depending on DB and Redis.",
+      "modelAnswer": "Separate liveness/readiness; readiness fails if DB/Redis unreachable; rolling drain; avoid heavy DB ping every second; passive 5xx alerts.",
+      "rubric": [
+        "Live vs ready",
+        "Dependencies",
+        "Drain + threshold tuning"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M5-exam-desc-h4",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Choose L4 vs L7 for: (a) public REST API with path routing (b) TLS passthrough to backend (c) UDP game server.",
+      "modelAnswer": "(a) L7 ALB/gateway (b) L4 passthrough NLB (c) L4 UDP NLB.",
+      "rubric": [
+        "Three cases answered",
+        "Correct layer per case",
+        "Brief justification each"
+      ],
+      "tags": [
+        "exam",
+        "l4-l7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "lessonId": "M8-L05",
+  "title": "SLI, SLO, SLA, Retries & Circuit Breakers — Quiz",
+  "questions": [
+    {
+      "id": "M8-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SLI is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Service level indicator — a measured aspect"
+        },
+        {
+          "id": "b",
+          "text": "Service legal invoice"
+        },
+        {
+          "id": "c",
+          "text": "Single log index"
+        },
+        {
+          "id": "d",
+          "text": "Secure load isolated"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Fake.",
+        "c": "Partial observability.",
+        "d": "Fake."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SLO is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal target for an SLI"
+        },
+        {
+          "id": "b",
+          "text": "Customer contract penalty document only"
+        },
+        {
+          "id": "c",
+          "text": "Source line of code"
+        },
+        {
+          "id": "d",
+          "text": "Storage layout option"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct objective.",
+        "b": "Closer to SLA.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "SLA typically:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Is a customer-facing agreement with remedies"
+        },
+        {
+          "id": "b",
+          "text": "Replaces all metrics"
+        },
+        {
+          "id": "c",
+          "text": "Cannot be measured"
+        },
+        {
+          "id": "d",
+          "text": "Means 0% errors required"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Measured via SLIs.",
+        "d": "Unrealistic literal."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Exponential backoff with jitter reduces:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Synchronized retry storms"
+        },
+        {
+          "id": "b",
+          "text": "Need for timeouts"
+        },
+        {
+          "id": "c",
+          "text": "All errors"
+        },
+        {
+          "id": "d",
+          "text": "Idempotency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still need deadlines.",
+        "c": "No.",
+        "d": "Separate concern."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Circuit breaker open state:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fails fast without calling unhealthy dependency"
+        },
+        {
+          "id": "b",
+          "text": "Increases retries infinitely"
+        },
+        {
+          "id": "c",
+          "text": "Deletes database"
+        },
+        {
+          "id": "d",
+          "text": "Disables TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "99.9% monthly availability allows roughly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "~43 minutes downtime per month"
+        },
+        {
+          "id": "b",
+          "text": "0 seconds downtime"
+        },
+        {
+          "id": "c",
+          "text": "24 hours daily"
+        },
+        {
+          "id": "d",
+          "text": "Unlimited errors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct order of magnitude.",
+        "b": "Would be 100%.",
+        "c": "Absurd.",
+        "d": "No."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Error budget policy might freeze releases when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast SLO burn rate detected"
+        },
+        {
+          "id": "b",
+          "text": "All tests green"
+        },
+        {
+          "id": "c",
+          "text": "Low traffic holiday"
+        },
+        {
+          "id": "d",
+          "text": "New logo shipped"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct SRE practice.",
+        "b": "Insufficient alone.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Retries on POST without idempotency risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate side effects"
+        },
+        {
+          "id": "b",
+          "text": "Lower load"
+        },
+        {
+          "id": "c",
+          "text": "Stronger TLS"
+        },
+        {
+          "id": "d",
+          "text": "Better caching"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Retries increase load.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Half-open state in circuit breaker:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trial probes to test recovery"
+        },
+        {
+          "id": "b",
+          "text": "Permanent shutdown"
+        },
+        {
+          "id": "c",
+          "text": "Ignore all errors"
+        },
+        {
+          "id": "d",
+          "text": "Double traffic always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Open/closed cycle.",
+        "c": "No.",
+        "d": "Dangerous."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Internal SLO vs external SLA relationship:",
+      "options": [
+        {
+          "id": "a",
+          "text": "SLO usually stricter than SLA to leave margin"
+        },
+        {
+          "id": "b",
+          "text": "SLA always stricter"
+        },
+        {
+          "id": "c",
+          "text": "Identical always"
+        },
+        {
+          "id": "d",
+          "text": "Unrelated"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky if reversed.",
+        "c": "Not always.",
+        "d": "Related."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Aggressive client retries during backend outage:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amplify load and deepen outage"
+        },
+        {
+          "id": "b",
+          "text": "Always fix server"
+        },
+        {
+          "id": "c",
+          "text": "Reduce QPS"
+        },
+        {
+          "id": "d",
+          "text": "Remove need for breakers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct retry storm.",
+        "b": "Can worsen.",
+        "c": "Opposite.",
+        "d": "Breakers help."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Good outbound call chain order:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timeout → limited retries with jitter → circuit breaker"
+        },
+        {
+          "id": "b",
+          "text": "Infinite retries → no timeout"
+        },
+        {
+          "id": "c",
+          "text": "Breaker only, no timeout"
+        },
+        {
+          "id": "d",
+          "text": "Retry 400 errors forever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct layered defense.",
+        "b": "Hazardous.",
+        "c": "Hangs possible.",
+        "d": "Client errors."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "When breaker opens, transferring service should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Define policy: fail fast, queue, or degrade with clear errors"
+        },
+        {
+          "id": "b",
+          "text": "Hide errors with 200 empty"
+        },
+        {
+          "id": "c",
+          "text": "Block all metrics"
+        },
+        {
+          "id": "d",
+          "text": "Disable idempotency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct explicit behavior.",
+        "b": "Dangerous masking.",
+        "c": "Bad.",
+        "d": "Worse."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Latency SLO as SLI often uses:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Histogram fraction under threshold or percentile objective"
+        },
+        {
+          "id": "b",
+          "text": "Average CPU only"
+        },
+        {
+          "id": "c",
+          "text": "Git commits per day"
+        },
+        {
+          "id": "d",
+          "text": "Log byte size"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong signal.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Idempotency keys pair with retries because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server can dedupe duplicate attempts to same logical operation"
+        },
+        {
+          "id": "b",
+          "text": "They speed disks"
+        },
+        {
+          "id": "c",
+          "text": "They remove SLA"
+        },
+        {
+          "id": "d",
+          "text": "They disable HTTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain SLI, SLO, and SLA in plain language.",
+      "modelAnswer": "SLI is what you measure. SLO is the target for that measure. SLA is the customer contract if you miss, often with credits.",
+      "rubric": [
+        "Three distinct definitions",
+        "Measurement vs target vs contract"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name two rules for safe retries.",
+      "modelAnswer": "Cap attempts; use backoff with jitter; retry only idempotent ops or use idempotency keys; respect deadlines; retry transient codes like 503 not all 4xx.",
+      "rubric": [
+        "At least two valid rules",
+        "Mentions idempotency or caps"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Define availability SLI and SLO for a read API at 99.95% monthly.",
+      "modelAnswer": "SLI: successful non-5xx / total at gateway. SLO: ≥99.95% over 30d rolling; document exclusions (maintenance windows if any).",
+      "rubric": [
+        "SLI formula",
+        "SLO target and window"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe circuit breaker states and transitions.",
+      "modelAnswer": "Closed: normal, track failures. Open: fail fast. Half-open: limited probes; success closes, failure reopens.",
+      "rubric": [
+        "All three states",
+        "Transitions"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Fraud dependency flaky at 30% errors — design retries, breaker, and user-visible behavior for transfers.",
+      "modelAnswer": "Short timeouts, max 2 retries with jitter on 503/timeout only, breaker opens on high error rate, transfers fail closed with 503 and Retry-After; idempotency keys; metrics on retry_count and breaker state.",
+      "rubric": [
+        "Retry limits + jitter",
+        "Breaker thresholds concept",
+        "Fail-closed + idempotency"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    },
+    {
+      "id": "M8-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "How should error budget drive engineering when burn is 10× for 24h?",
+      "modelAnswer": "Halt risky launches, focus on reliability fixes, daily review, maybe increase staffing on incident; after recovery analyze contributing deploys and add evals/alerts; document policy in team agreement.",
+      "rubric": [
+        "Stop risky change",
+        "Reliability work priority",
+        "Post-incident learning"
+      ],
+      "tags": [
+        "slo-retries"
+      ]
+    }
+  ]
+}

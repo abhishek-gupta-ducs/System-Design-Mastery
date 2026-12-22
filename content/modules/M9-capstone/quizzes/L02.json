@@ -1,0 +1,603 @@
+{
+  "lessonId": "M9-L02",
+  "title": "URL Shortener Design — Quiz",
+  "questions": [
+    {
+      "id": "M9-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "URL shorteners are typically:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-heavy"
+        },
+        {
+          "id": "b",
+          "text": "Read-heavy"
+        },
+        {
+          "id": "c",
+          "text": "Neither"
+        },
+        {
+          "id": "d",
+          "text": "Only batch jobs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Creates are fewer.",
+        "b": "Correct — redirects dominate.",
+        "c": "Skews read.",
+        "d": "No."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "HTTP 301 on redirect usually means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Permanent — more cacheable"
+        },
+        {
+          "id": "b",
+          "text": "Server error"
+        },
+        {
+          "id": "c",
+          "text": "Payment required"
+        },
+        {
+          "id": "d",
+          "text": "WebSocket upgrade"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "That's 5xx.",
+        "c": "402.",
+        "d": "Different."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Short codes are commonly generated via:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counter encoded in base62"
+        },
+        {
+          "id": "b",
+          "text": "UUID in plain text only"
+        },
+        {
+          "id": "c",
+          "text": "MD5 displayed raw 32 chars always"
+        },
+        {
+          "id": "d",
+          "text": "Random emojis only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Classic interview pattern.",
+        "b": "Long.",
+        "c": "Possible but not default story.",
+        "d": "No."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Analytics clicks should usually be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recorded synchronously before redirect returns"
+        },
+        {
+          "id": "b",
+          "text": "Recorded asynchronously off the redirect hot path"
+        },
+        {
+          "id": "c",
+          "text": "Never recorded"
+        },
+        {
+          "id": "d",
+          "text": "Stored only in browser cookies"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Adds latency.",
+        "b": "Correct.",
+        "c": "Product may need stats.",
+        "d": "Not authoritative."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A unique index on short code prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate codes mapping to different URLs"
+        },
+        {
+          "id": "b",
+          "text": "HTTPS"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "Caching"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "100:1 read/write with 40 create/s implies about:",
+      "options": [
+        {
+          "id": "a",
+          "text": "4k redirect/s average"
+        },
+        {
+          "id": "b",
+          "text": "4 redirect/s"
+        },
+        {
+          "id": "c",
+          "text": "400k create/s"
+        },
+        {
+          "id": "d",
+          "text": "No reads"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Math error.",
+        "c": "Inverted.",
+        "d": "Wrong."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Viral short link handling emphasizes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "CDN/edge cache of redirect responses"
+        },
+        {
+          "id": "b",
+          "text": "Disabling cache"
+        },
+        {
+          "id": "c",
+          "text": "One-row DB lock globally"
+        },
+        {
+          "id": "d",
+          "text": "Email each click"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — hot key.",
+        "b": "Wrong.",
+        "c": "Bottleneck.",
+        "d": "No."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Custom aliases require:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uniqueness check and abuse controls"
+        },
+        {
+          "id": "b",
+          "text": "No storage"
+        },
+        {
+          "id": "c",
+          "text": "Only UDP"
+        },
+        {
+          "id": "d",
+          "text": "Deleting all 301s"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Need DB.",
+        "c": "HTTP uses TCP.",
+        "d": "No."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Open redirect vulnerabilities are mitigated by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "URL allowlists/blocklists and scheme validation"
+        },
+        {
+          "id": "b",
+          "text": "Longer passwords"
+        },
+        {
+          "id": "c",
+          "text": "Bigger logos"
+        },
+        {
+          "id": "d",
+          "text": "Removing HTTPS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Worse."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Deduping identical long URLs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saves storage but changes per-link analytics semantics"
+        },
+        {
+          "id": "b",
+          "text": "Impossible"
+        },
+        {
+          "id": "c",
+          "text": "Requires no DB"
+        },
+        {
+          "id": "d",
+          "text": "Blocks CDN"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct product trade-off.",
+        "b": "Possible.",
+        "c": "Still need store.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region writers without single DB counter often use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake-style distributed IDs"
+        },
+        {
+          "id": "b",
+          "text": "All pods share one thread"
+        },
+        {
+          "id": "c",
+          "text": "Only timestamps with no collision handling"
+        },
+        {
+          "id": "d",
+          "text": "Client-chosen sequential ints without check"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not distributed.",
+        "c": "Collisions.",
+        "d": "Unsafe."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "302 vs 301 for marketing campaigns that change destinations:",
+      "options": [
+        {
+          "id": "a",
+          "text": "302 allows easier target updates; 301 caches harder"
+        },
+        {
+          "id": "b",
+          "text": "301 always better for rotating ads"
+        },
+        {
+          "id": "c",
+          "text": "No difference"
+        },
+        {
+          "id": "d",
+          "text": "Only 404 works"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "301 sticks in caches.",
+        "c": "Different caching.",
+        "d": "No."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "SSRF risk in URL shorteners relates to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server fetching internal URLs during preview/scan"
+        },
+        {
+          "id": "b",
+          "text": "Font choice"
+        },
+        {
+          "id": "c",
+          "text": "CSS"
+        },
+        {
+          "id": "d",
+          "text": "Git hooks"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Read path DB access should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rare — cache miss only"
+        },
+        {
+          "id": "b",
+          "text": "Every request always"
+        },
+        {
+          "id": "c",
+          "text": "Never — no DB"
+        },
+        {
+          "id": "d",
+          "text": "Only on creates for redirects"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct layered design.",
+        "b": "Too slow.",
+        "c": "Need source of truth.",
+        "d": "Creates don't serve redirects."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sharding URL metadata by short code supports:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Horizontal scale of KV lookups"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating uniqueness"
+        },
+        {
+          "id": "c",
+          "text": "Removing CDN"
+        },
+        {
+          "id": "d",
+          "text": "Only analytics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still unique per shard.",
+        "c": "CDN still helps.",
+        "d": "Partial."
+      },
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List four components in a URL shortener architecture.",
+      "modelAnswer": "Write API, redirect/read service, primary KV/SQL store, Redis cache, CDN edge; optional analytics queue and warehouse.",
+      "rubric": [
+        "At least four sensible components",
+        "Includes cache or CDN"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why is 301 often chosen for permanent short links?",
+      "modelAnswer": "Browsers and CDNs cache 301 targets, reducing origin load on repeat clicks.",
+      "rubric": [
+        "Mentions caching",
+        "Permanent mapping"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "With 100M URLs/month and 100:1 read/write, estimate average and mention peak.",
+      "modelAnswer": "Creates ~40/s; reads ~4k/s avg; peak ~10× with CDN absorbing most.",
+      "rubric": [
+        "Create QPS",
+        "Read QPS",
+        "Peak or CDN"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe create and redirect paths in 4–6 sentences.",
+      "modelAnswer": "Create validates URL, generates unique code, writes DB, returns short URL. Redirect checks CDN/cache, on miss loads DB, caches, returns 301/302; analytics async.",
+      "rubric": [
+        "Both paths",
+        "Cache layer",
+        "Async analytics"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design collision handling for random 7-char base62 codes at 40 creates/s.",
+      "modelAnswer": "Insert with unique constraint; on conflict retry with new random; optional small retry budget; monitor collision rate; alternative counter encoding avoids retries.",
+      "rubric": [
+        "Unique constraint/retry",
+        "Alternative counter acceptable"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    },
+    {
+      "id": "M9-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A link gets 1M redirects/minute. What breaks first and how do you fix it?",
+      "modelAnswer": "Hot key on cache/DB; fix with CDN caching redirect, local replicas, read-through Redis, possibly prewarm; separate analytics from redirect.",
+      "rubric": [
+        "Identifies hot key",
+        "CDN/cache",
+        "Analytics off path"
+      ],
+      "tags": [
+        "URL Shortener Design"
+      ]
+    }
+  ]
+}

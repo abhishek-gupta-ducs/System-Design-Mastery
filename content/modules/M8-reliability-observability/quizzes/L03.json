@@ -1,0 +1,609 @@
+{
+  "lessonId": "M8-L03",
+  "title": "API Handling Monitoring — Quiz",
+  "questions": [
+    {
+      "id": "M8-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "For APIs, availability SLOs usually count against:",
+      "options": [
+        {
+          "id": "a",
+          "text": "5xx server errors"
+        },
+        {
+          "id": "b",
+          "text": "All 4xx including typos"
+        },
+        {
+          "id": "c",
+          "text": "Browser cache hits"
+        },
+        {
+          "id": "d",
+          "text": "DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — server responsibility.",
+        "b": "Often excluded.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Latency SLIs are often expressed with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Percentiles like p95/p99"
+        },
+        {
+          "id": "b",
+          "text": "Git branch count"
+        },
+        {
+          "id": "c",
+          "text": "Number of tables"
+        },
+        {
+          "id": "d",
+          "text": "CSS selectors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "'P90 latency = 12 s' means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The average request takes 12 s"
+        },
+        {
+          "id": "b",
+          "text": "90% of requests completed in 12 s or less"
+        },
+        {
+          "id": "c",
+          "text": "90 requests took 12 s"
+        },
+        {
+          "id": "d",
+          "text": "The slowest request took 12 s"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That's the mean, which percentiles avoid.",
+        "b": "Correct — a percentile is the value below which that share of requests falls.",
+        "c": "P is percentile, not a count.",
+        "d": "That would be the max (P100)."
+      },
+      "tags": [
+        "api-monitoring",
+        "latency",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "4xx spikes often indicate:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Client or validation issues"
+        },
+        {
+          "id": "b",
+          "text": "Guaranteed database corruption"
+        },
+        {
+          "id": "c",
+          "text": "Successful overload"
+        },
+        {
+          "id": "d",
+          "text": "Trace sampling"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — may still be your bug if validation wrong.",
+        "b": "Too strong.",
+        "c": "Opposite.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Rate in RED for APIs means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Requests per second"
+        },
+        {
+          "id": "b",
+          "text": "Interest rate APR"
+        },
+        {
+          "id": "c",
+          "text": "Replication lag"
+        },
+        {
+          "id": "d",
+          "text": "Eviction rate"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Finance.",
+        "c": "DB metric.",
+        "d": "Cache."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Route template `/accounts/{id}` in metrics avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unbounded cardinality from raw IDs"
+        },
+        {
+          "id": "b",
+          "text": "All latency measurement"
+        },
+        {
+          "id": "c",
+          "text": "HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Authentication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still measure latency.",
+        "c": "Transport.",
+        "d": "Security separate."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "429 responses during intentional rate limiting:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Should be documented whether they count toward availability SLO"
+        },
+        {
+          "id": "b",
+          "text": "Must always be 5xx"
+        },
+        {
+          "id": "c",
+          "text": "Cannot be measured"
+        },
+        {
+          "id": "d",
+          "text": "Replace metrics"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — product decision.",
+        "b": "Wrong class.",
+        "c": "Measurable.",
+        "d": "No."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Saturation for APIs includes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connection/thread pool wait"
+        },
+        {
+          "id": "b",
+          "text": "Font size"
+        },
+        {
+          "id": "c",
+          "text": "Markdown headings"
+        },
+        {
+          "id": "d",
+          "text": "Mermaid colors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — predicts upcoming 5xx.",
+        "b": "UI.",
+        "c": "Docs.",
+        "d": "Diagrams."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In the video's 10-request example, the average latency is 6.8 s but P50 is 4 s. Why prefer percentiles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Averages are always lower than percentiles"
+        },
+        {
+          "id": "b",
+          "text": "A few slow outliers drag the mean, so it gives a wrong impression of typical and tail experience; percentiles show both"
+        },
+        {
+          "id": "c",
+          "text": "Percentiles are cheaper to store than averages"
+        },
+        {
+          "id": "d",
+          "text": "Averages cannot be computed for HTTP"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not true; here the mean is higher than the median.",
+        "b": "Correct — the mean hides the distribution; P50/P90/P99 show typical vs tail.",
+        "c": "Storage cost is not the reason (histograms are needed).",
+        "d": "Averages are computable, just misleading."
+      },
+      "tags": [
+        "api-monitoring",
+        "latency",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stable `error_code` in JSON bodies helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Group failures in logs and monitors"
+        },
+        {
+          "id": "b",
+          "text": "Remove need for HTTP status"
+        },
+        {
+          "id": "c",
+          "text": "Disable tracing"
+        },
+        {
+          "id": "d",
+          "text": "Increase 5xx"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Status still needed.",
+        "c": "Complements traces.",
+        "d": "No."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Deploy raises 400s due to strict validation; 5xx SLO green. Risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partners cannot integrate — functional outage masked by SLO choice"
+        },
+        {
+          "id": "b",
+          "text": "No risk"
+        },
+        {
+          "id": "c",
+          "text": "Only CDN issue"
+        },
+        {
+          "id": "d",
+          "text": "Trace too cheap"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — monitor 4xx separately.",
+        "b": "Real user impact.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Best latency SLI measurement point for mobile users:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gateway or edge closest to clients"
+        },
+        {
+          "id": "b",
+          "text": "Only deep DB replica"
+        },
+        {
+          "id": "c",
+          "text": "Batch cron pod"
+        },
+        {
+          "id": "d",
+          "text": "Developer laptop"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct user-perceived path.",
+        "b": "Misses network.",
+        "c": "Wrong path.",
+        "d": "Not production."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An API shows P50 = 4 s and P90 = 12 s. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing — the median looks fine"
+        },
+        {
+          "id": "b",
+          "text": "Raise all timeouts to 15 s"
+        },
+        {
+          "id": "c",
+          "text": "Identify which endpoints/requests make up the slow tail (break down by route, trace slow requests) and optimise them; alert if the tail jumps unusually (e.g. 50 s)"
+        },
+        {
+          "id": "d",
+          "text": "Switch to reporting averages"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "A 3× gap means a meaningful slice of users is suffering.",
+        "b": "That hides the problem and holds resources longer.",
+        "c": "Correct — the video says the P50/P90 gap means 'something is off'; find those slow APIs and optimise, with alerts on unusual latency.",
+        "d": "Averages would hide the tail further."
+      },
+      "tags": [
+        "api-monitoring",
+        "latency",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Histogram buckets for latency should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover expected SLO thresholds and tail"
+        },
+        {
+          "id": "b",
+          "text": "Be a single bucket only"
+        },
+        {
+          "id": "c",
+          "text": "Omit p99"
+        },
+        {
+          "id": "d",
+          "text": "Use strings not numbers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct SLO alignment.",
+        "b": "Useless percentile math.",
+        "c": "Tails matter.",
+        "d": "Buckets are numeric boundaries."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Dual instrumentation gateway + service helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separate network/LB issues from app regressions"
+        },
+        {
+          "id": "b",
+          "text": "Double charge users"
+        },
+        {
+          "id": "c",
+          "text": "Remove logs"
+        },
+        {
+          "id": "d",
+          "text": "Disable auth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct triage split.",
+        "b": "Unrelated.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name the three RED signals and what each tells you for an API.",
+      "modelAnswer": "Rate: traffic volume. Errors: failure fraction (often 5xx). Duration: latency distribution — detects slowdowns under load.",
+      "rubric": [
+        "All three RED",
+        "Brief interpretation"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why split 4xx and 5xx on dashboards?",
+      "modelAnswer": "5xx reflect service health and SLOs; 4xx often reflect client mistakes or contract issues — different fixes and owners.",
+      "rubric": [
+        "Different root causes",
+        "SLO linkage for 5xx"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Define availability and latency SLIs for `POST /transfers`.",
+      "modelAnswer": "Availability: non-5xx responses / total at gateway over 30d. Latency: fraction < 500ms or p99 < 500ms from histogram at gateway; exclude client abort if policy says so.",
+      "rubric": [
+        "Clear good request definition",
+        "Measurement point",
+        "Window or percentile"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "What labels are safe on API metrics vs what belongs in logs?",
+      "modelAnswer": "Safe: method, route template, status_class, region, version. Logs: user_id, account_id, detailed validation errors (with privacy).",
+      "rubric": [
+        "Low vs high cardinality split",
+        "Examples"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "API p99 up, 5xx flat, CPU moderate — investigation steps.",
+      "modelAnswer": "Compare gateway vs service latency; check pool saturation, GC, DB slow queries; trace tails; look for dependency timeouts; check recent deploy and traffic mix shift.",
+      "rubric": [
+        "Gateway vs service split",
+        "Trace/saturation",
+        "Dependency or deploy"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    },
+    {
+      "id": "M8-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design SLO alert policy for 99.9% monthly availability.",
+      "modelAnswer": "Multi-window burn alerts (e.g. 1h and 6h); page on fast burn; ticket on slow burn; tie to error budget policy for deploy freezes; dashboard with remaining budget.",
+      "rubric": [
+        "Burn rates",
+        "Page vs ticket",
+        "Budget policy"
+      ],
+      "tags": [
+        "api-monitoring"
+      ]
+    }
+  ]
+}

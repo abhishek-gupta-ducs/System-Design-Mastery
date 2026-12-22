@@ -1,0 +1,607 @@
+{
+  "lessonId": "M6-L04",
+  "title": "Partitioning — Quiz",
+  "questions": [
+    {
+      "id": "M6-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Partitioning (sharding) splits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key space across nodes"
+        },
+        {
+          "id": "b",
+          "text": "One row into columns only"
+        },
+        {
+          "id": "c",
+          "text": "CPU threads only"
+        },
+        {
+          "id": "d",
+          "text": "Logs into JSON"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Vertical split not sharding definition.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Hash partitioning helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spread keys evenly when hash input is high-cardinality"
+        },
+        {
+          "id": "b",
+          "text": "Range scans on timestamps without design"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate hot keys always"
+        },
+        {
+          "id": "d",
+          "text": "Remove replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Range strategy better for scans.",
+        "c": "Hot keys still possible.",
+        "d": "Replication separate."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Range partitioning is natural for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Time-series or ordered key ranges"
+        },
+        {
+          "id": "b",
+          "text": "Random UUID primary keys only with no ordering need"
+        },
+        {
+          "id": "c",
+          "text": "Eliminating hotspots automatically"
+        },
+        {
+          "id": "d",
+          "text": "Global secondary indexes free"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Hash often better.",
+        "c": "Latest range can be hot.",
+        "d": "GSIs cost extra."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Shard key should match:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dominant query access pattern"
+        },
+        {
+          "id": "b",
+          "text": "Engineer's favorite column"
+        },
+        {
+          "id": "c",
+          "text": "Alphabetical table names"
+        },
+        {
+          "id": "d",
+          "text": "Random choice yearly"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad practice.",
+        "c": "Silly.",
+        "d": "Bad practice."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "According to the video, which two conditions must a partitioning scheme satisfy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every partition must be replicated three times and use SQL"
+        },
+        {
+          "id": "b",
+          "text": "All partitions combined give the entire dataset, and data/load is evenly distributed"
+        },
+        {
+          "id": "c",
+          "text": "Each partition must live in a different country and hold exactly 10,000 rows"
+        },
+        {
+          "id": "d",
+          "text": "Partitions must be ordered by timestamp and never resized"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Replication count and SQL aren't partitioning conditions.",
+        "b": "Correct — no data loss (union = whole dataset) and no 90%/10% skew.",
+        "c": "Region and the 10,000-row cap were examples, not rules.",
+        "d": "Ordering and fixed size aren't required; resizing/splitting is normal."
+      },
+      "tags": [
+        "partitioning",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Celebrity user hot partition mitigation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salt key, cache, dedicated shard, or rate limit"
+        },
+        {
+          "id": "b",
+          "text": "Ignore skew"
+        },
+        {
+          "id": "c",
+          "text": "Delete celebrity account"
+        },
+        {
+          "id": "d",
+          "text": "Turn off hashing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct toolkit.",
+        "b": "Fails at scale.",
+        "c": "Not a strategy.",
+        "d": "Worse spread."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cross-shard transfer between account A and B requires:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distributed transaction/saga or colocation design"
+        },
+        {
+          "id": "b",
+          "text": "Single SQL join always"
+        },
+        {
+          "id": "c",
+          "text": "Nothing special"
+        },
+        {
+          "id": "d",
+          "text": "Disabling replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Shards may not co-locate.",
+        "c": "Risky.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Adding shards to hash mod N cluster pain point:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most keys remap causing large data movement"
+        },
+        {
+          "id": "b",
+          "text": "Zero movement"
+        },
+        {
+          "id": "c",
+          "text": "Impossible online"
+        },
+        {
+          "id": "d",
+          "text": "Removes hot keys automatically"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — why consistent hashing helps.",
+        "b": "False for mod N.",
+        "c": "Possible with effort.",
+        "d": "No."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Global secondary index on non-shard-key attribute often:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creates separate index partitions; writes fan out"
+        },
+        {
+          "id": "b",
+          "text": "Is free"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for shard key"
+        },
+        {
+          "id": "d",
+          "text": "Forbids queries"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Extra storage/write cost.",
+        "c": "Shard key still primary route.",
+        "d": "Enables different queries."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Users 1–50,000 are on P1 and 50,001–100,000 on P2. P1's users are mostly in India, P2's mostly in the US, and the app is far more popular in the US. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both partitions stay balanced because the ID ranges are equal"
+        },
+        {
+          "id": "b",
+          "text": "P1 becomes the hotspot"
+        },
+        {
+          "id": "c",
+          "text": "P2 becomes a hotspot (e.g. ~10,000 req/s vs ~100 req/s on P1)"
+        },
+        {
+          "id": "d",
+          "text": "Range partitioning automatically rebalances by traffic"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Equal key counts don't mean equal traffic.",
+        "b": "P1 holds the less-active India users.",
+        "c": "Correct — this is the video's hotspot example: equal ranges, very unequal load.",
+        "d": "Range partitioning doesn't rebalance on its own; you must split or move data."
+      },
+      "tags": [
+        "partitioning",
+        "hotspots",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest shard key for messaging app listing all chats per user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "message_id only"
+        },
+        {
+          "id": "b",
+          "text": "user_id"
+        },
+        {
+          "id": "c",
+          "text": "user_id hash"
+        },
+        {
+          "id": "d",
+          "text": "(user_id, conversation_id)"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — queries fan out to all shards.",
+        "b": "Good for per-user.",
+        "c": "Good.",
+        "d": "Good for convo locality."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Rebalance strategy with minimal user impact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Background copy + dual-write/dual-read validation + cutover"
+        },
+        {
+          "id": "b",
+          "text": "Delete all data"
+        },
+        {
+          "id": "c",
+          "text": "Stop traffic for weeks unplanned"
+        },
+        {
+          "id": "d",
+          "text": "Change shard key daily"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Destructive.",
+        "c": "Bad RTO.",
+        "d": "Chaos."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mega-tenant on shared hash shard:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move tenant to dedicated shard or sub-partition"
+        },
+        {
+          "id": "b",
+          "text": "Assume hash always fixes"
+        },
+        {
+          "id": "c",
+          "text": "Disable monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Use only range on date"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Skew breaks uniform hash assumption.",
+        "c": "Bad ops.",
+        "d": "May worsen if not query-aligned."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Local secondary index vs global in Dynamo-style systems:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Local cheaper but query scoped to partition key"
+        },
+        {
+          "id": "b",
+          "text": "Identical cost"
+        },
+        {
+          "id": "c",
+          "text": "Global is always free"
+        },
+        {
+          "id": "d",
+          "text": "Neither supported"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct trade-off.",
+        "b": "Different.",
+        "c": "Global fans out.",
+        "d": "Both exist."
+      },
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Cars are partitioned by ID, and each partition keeps a local secondary index on color (the Cassandra/Elasticsearch approach). What is the main cost of a 'color = blue' query compared with a global index?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writes must update an index on another node"
+        },
+        {
+          "id": "b",
+          "text": "The query must be sent to every partition, even ones with no blue cars"
+        },
+        {
+          "id": "c",
+          "text": "Local indexes cannot answer equality queries"
+        },
+        {
+          "id": "d",
+          "text": "Each partition must scan all its rows"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is the cost of a global index; local indexes are updated on the same partition as the row.",
+        "b": "Correct — each partition only indexes its own rows, so reads are scatter-gather; a global index routes only to P1 and P2.",
+        "c": "Local indexes handle equality fine within each partition.",
+        "d": "The index avoids full scans inside each partition; the cost is fan-out, not scanning."
+      },
+      "tags": [
+        "partitioning",
+        "secondary-index",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Difference between partitioning and replication?",
+      "modelAnswer": "Partitioning splits different keys across shards; replication copies same data to multiple nodes.",
+      "rubric": [
+        "Split vs copy",
+        "Both stated clearly"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name hash vs range partitioning each in one line.",
+      "modelAnswer": "Hash: hash(key) to shard for even spread. Range: contiguous key ranges per shard for ordered scans.",
+      "rubric": [
+        "Both named",
+        "Primary benefit each"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Choose shard key for URL shortener (redirect by short_code).",
+      "modelAnswer": "short_code hash — all redirects single-shard; avoid sharding only by user_id if lookups are by code.",
+      "rubric": [
+        "Key matches lookup path",
+        "Reasoning"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Hot partition symptoms and two fixes.",
+      "modelAnswer": "Symptoms: one shard high CPU/disk/lag vs peers. Fixes: salt hot key, dedicated shard, aggressive cache, rate limit source.",
+      "rubric": [
+        "Symptoms per-shard",
+        "Two fixes"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design sharding for orders: query by user history and by order_id.",
+      "modelAnswer": "Shard base table by order_id; GSI on user_id with awareness of fan-out cost; or shard by user_id if history dominates and order_id lookup via index; state trade-offs.",
+      "rubric": [
+        "Addresses both access paths",
+        "Mentions GSI/fan-out or alternative",
+        "Trade-off explicit"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    },
+    {
+      "id": "M6-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Plan online migration from mod 32 to mod 64 hash sharding.",
+      "modelAnswer": "Dual-write both mappings, backfill new shards, verify checksums, read shadow compare, gradual cutover per key range, rollback path, monitor per-shard lag.",
+      "rubric": [
+        "Backfill + verification",
+        "Cutover",
+        "Rollback/monitoring"
+      ],
+      "tags": [
+        "partitioning"
+      ]
+    }
+  ]
+}

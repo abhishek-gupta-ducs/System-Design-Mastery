@@ -1,0 +1,602 @@
+{
+  "lessonId": "M9-L05",
+  "title": "Rate Limiter Design — Quiz",
+  "questions": [
+    {
+      "id": "M9-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "HTTP status for throttled clients is commonly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "429"
+        },
+        {
+          "id": "b",
+          "text": "200"
+        },
+        {
+          "id": "c",
+          "text": "301"
+        },
+        {
+          "id": "d",
+          "text": "418 only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct Too Many Requests.",
+        "b": "Success.",
+        "c": "Redirect.",
+        "d": "Joke — not standard quota."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Token bucket allows:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Controlled bursts with average rate cap"
+        },
+        {
+          "id": "b",
+          "text": "Unlimited always"
+        },
+        {
+          "id": "c",
+          "text": "No state"
+        },
+        {
+          "id": "d",
+          "text": "Only one request total"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Defeats purpose.",
+        "c": "Needs counters.",
+        "d": "Too strict."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Rate limits are keyed typically by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "API key or user id"
+        },
+        {
+          "id": "b",
+          "text": "Font family"
+        },
+        {
+          "id": "c",
+          "text": "Git SHA only"
+        },
+        {
+          "id": "d",
+          "text": "CPU serial only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct identity.",
+        "b": "No.",
+        "c": "Optional tag.",
+        "d": "Not alone."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Retry-After header suggests:",
+      "options": [
+        {
+          "id": "a",
+          "text": "When client may retry safely"
+        },
+        {
+          "id": "b",
+          "text": "Delete account"
+        },
+        {
+          "id": "c",
+          "text": "Change DNS"
+        },
+        {
+          "id": "d",
+          "text": "Disable TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Redis helps rate limiters because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast atomic counters/Lua across instances"
+        },
+        {
+          "id": "b",
+          "text": "It replaces APIs"
+        },
+        {
+          "id": "c",
+          "text": "It is only cache for HTML"
+        },
+        {
+          "id": "d",
+          "text": "It removes need for rules"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Too narrow.",
+        "d": "Rules still needed."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fixed window weakness:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic spikes at window boundaries"
+        },
+        {
+          "id": "b",
+          "text": "Perfect accuracy always"
+        },
+        {
+          "id": "c",
+          "text": "Uses too little memory always"
+        },
+        {
+          "id": "d",
+          "text": "Only for DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — double burst at edges.",
+        "b": "Sliding is stricter.",
+        "c": "Varies.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "1M RPS global checks may need:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Local token cache + periodic Redis sync"
+        },
+        {
+          "id": "b",
+          "text": "Single Redis thread only always"
+        },
+        {
+          "id": "c",
+          "text": "No approximation ever"
+        },
+        {
+          "id": "d",
+          "text": "Manual review each request"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct latency/scale trade.",
+        "b": "Hotspot risk.",
+        "c": "Often approximate OK.",
+        "d": "Impossible."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Lua scripts in Redis provide:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Atomic read-modify-write for tokens"
+        },
+        {
+          "id": "b",
+          "text": "Slower non-atomic ops"
+        },
+        {
+          "id": "c",
+          "text": "Only logging"
+        },
+        {
+          "id": "d",
+          "text": "DNS updates"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct race safety.",
+        "b": "Opposite.",
+        "c": "Partial.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Per-endpoint limits allow:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protecting expensive mutations separately"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating all limits"
+        },
+        {
+          "id": "c",
+          "text": "Only cosmetic APIs"
+        },
+        {
+          "id": "d",
+          "text": "Removing auth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Too narrow.",
+        "d": "Bad."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Whitelist internal services:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prevents mesh-to-mesh false throttling"
+        },
+        {
+          "id": "b",
+          "text": "Removes all security"
+        },
+        {
+          "id": "c",
+          "text": "Disables metrics"
+        },
+        {
+          "id": "d",
+          "text": "Blocks TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct ops need.",
+        "b": "Still authenticate.",
+        "c": "Should still metric.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Fail-open vs fail-closed choice depends on:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Risk of outage vs abuse (product context)"
+        },
+        {
+          "id": "b",
+          "text": "Logo color"
+        },
+        {
+          "id": "c",
+          "text": "IDE theme"
+        },
+        {
+          "id": "d",
+          "text": "Git host only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot tenant key mitigation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shard counters or dedicated quota with monitoring"
+        },
+        {
+          "id": "b",
+          "text": "Ignore"
+        },
+        {
+          "id": "c",
+          "text": "Global shutdown"
+        },
+        {
+          "id": "d",
+          "text": "Remove Redis"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Extreme.",
+        "d": "Worse."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sliding window log trade-off:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accurate but memory-heavy per key"
+        },
+        {
+          "id": "b",
+          "text": "Free memory"
+        },
+        {
+          "id": "c",
+          "text": "No per-request cost"
+        },
+        {
+          "id": "d",
+          "text": "Only for static sites"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Opposite.",
+        "c": "Costly.",
+        "d": "No."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Gateway vs service-level limiting:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gateway uniform; service fine-grained — often both"
+        },
+        {
+          "id": "b",
+          "text": "Only CSS"
+        },
+        {
+          "id": "c",
+          "text": "Mutually exclusive always"
+        },
+        {
+          "id": "d",
+          "text": "Neither works"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct layered defense.",
+        "b": "No.",
+        "c": "Can combine.",
+        "d": "Both work."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Distributed race without atomicity causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Over-admission beyond quota"
+        },
+        {
+          "id": "b",
+          "text": "Perfect enforcement"
+        },
+        {
+          "id": "c",
+          "text": "Fewer requests than allowed always"
+        },
+        {
+          "id": "d",
+          "text": "DNS failure"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct lost updates.",
+        "b": "Need atomicity.",
+        "c": "Opposite problem.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Describe token bucket in 2–3 sentences.",
+      "modelAnswer": "Tokens refill at rate r up to capacity B; each request consumes one; allows bursts up to B while bounding average rate.",
+      "rubric": [
+        "Refill rate",
+        "Burst capacity",
+        "Consume per request"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What should a 429 response include?",
+      "modelAnswer": "Clear error body, Retry-After or rate limit headers (X-RateLimit-*), correlation id for support.",
+      "rubric": [
+        "429 mentioned",
+        "Retry guidance"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare fixed window and sliding window for 100 req/min.",
+      "modelAnswer": "Fixed: simple INCR per minute but edge spikes; sliding: smoother enforcement, more state or approximate counters.",
+      "rubric": [
+        "Fixed simplicity + edge spike",
+        "Sliding accuracy"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Where place limiter in architecture and why?",
+      "modelAnswer": "At API gateway for coarse protection close to edge; optional per-service for costly endpoints — minimizes backend load early.",
+      "rubric": [
+        "Gateway placement",
+        "Reason"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design Redis token bucket Lua outline for 10k RPS per key.",
+      "modelAnswer": "Keys store tokens+timestamp; Lua computes refill, decrement if enough, else reject; INCR metrics; hash tag per tenant for cluster slot.",
+      "rubric": [
+        "Atomic Lua",
+        "State fields",
+        "Scale note"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    },
+    {
+      "id": "M9-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Limiter Redis down — payments API fail-open or closed? Justify.",
+      "modelAnswer": "Payments often fail-closed or strict degraded mode to prevent fraud/cost; document alert and bypass only for break-glass internal roles.",
+      "rubric": [
+        "Choice stated",
+        "Risk reasoning"
+      ],
+      "tags": [
+        "Rate Limiter Design"
+      ]
+    }
+  ]
+}

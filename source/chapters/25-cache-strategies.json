@@ -1,0 +1,597 @@
+{
+  "slug": "25-cache-strategies",
+  "title": "Cache Strategies",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.12,
+      "text": "refresh the content again and again. Now it's time to go a bit deeper. Let's go into the"
+    },
+    {
+      "start": 6.12,
+      "end": 12.2,
+      "text": "strategies through which we can update the cache data. The first strategy is read through"
+    },
+    {
+      "start": 12.2,
+      "end": 18.3,
+      "text": "cache. As the name suggests read through cache strategy is designed to handle the"
+    },
+    {
+      "start": 18.3,
+      "end": 23.44,
+      "text": "reads from the cache only not the writes. So let me create a diagram. Let's say this"
+    },
+    {
+      "start": 23.44,
+      "end": 29.16,
+      "text": "is our server. Here we have our backend and our cache and with this we have our"
+    },
+    {
+      "start": 29.28,
+      "end": 34.88,
+      "text": "actual database here. So read through the query suggests that every time we have a"
+    },
+    {
+      "start": 34.88,
+      "end": 41.4,
+      "text": "request of getting any information we are only going to read through cache. We are"
+    },
+    {
+      "start": 41.4,
+      "end": 47.28,
+      "text": "not going to hit database. We are only going to read the information from cache"
+    },
+    {
+      "start": 47.28,
+      "end": 52.0,
+      "text": "and if and only if the data is not present in our cache then only we will"
+    },
+    {
+      "start": 52.0,
+      "end": 57.88,
+      "text": "need to hit our database. Again for write we are not going to write any value in"
+    },
+    {
+      "start": 57.88,
+      "end": 63.76,
+      "text": "our cache. We are directly going to write our data into our database. So in order"
+    },
+    {
+      "start": 63.76,
+      "end": 68.32,
+      "text": "to read we are going to hit our cache and in order to write we are going to hit our"
+    },
+    {
+      "start": 68.32,
+      "end": 75.0,
+      "text": "databases. Here clearly we can have two cases. The first case is cache hit. In"
+    },
+    {
+      "start": 75.0,
+      "end": 79.6,
+      "text": "case of cache hit that means we are trying to get some information the backend"
+    },
+    {
+      "start": 79.6,
+      "end": 84.68,
+      "text": "is going to hit our cache and cache have that value right cache returns that"
+    },
+    {
+      "start": 84.72,
+      "end": 89.4,
+      "text": "value to our backend system. So this is good. This means that we are going to have"
+    },
+    {
+      "start": 89.4,
+      "end": 95.68,
+      "text": "a faster retrieval. Then we have our case two for cache miss. What happens here"
+    },
+    {
+      "start": 95.68,
+      "end": 100.68,
+      "text": "is our backend is again going to ask our cache whether they have the"
+    },
+    {
+      "start": 100.68,
+      "end": 105.28,
+      "text": "information or not and in this case as this is cache miss that means we don't"
+    },
+    {
+      "start": 105.28,
+      "end": 110.04,
+      "text": "have that information into our cache. So here cache itself is going to ask"
+    },
+    {
+      "start": 110.08,
+      "end": 115.68,
+      "text": "to our database and fetch that particular data. So database is going to give that"
+    },
+    {
+      "start": 115.68,
+      "end": 121.04,
+      "text": "information to our cache and then cache will return the data again to be. So"
+    },
+    {
+      "start": 121.04,
+      "end": 126.56,
+      "text": "clearly it adds a next level step to get the data from database which is going"
+    },
+    {
+      "start": 126.56,
+      "end": 131.6,
+      "text": "to make this request call slower. So that means whenever we are reading any"
+    },
+    {
+      "start": 131.6,
+      "end": 136.52,
+      "text": "data we are not going to go to database directly. Our cache will be"
+    },
+    {
+      "start": 136.52,
+      "end": 140.16,
+      "text": "connecting to database and getting the value which is required for our"
+    },
+    {
+      "start": 140.16,
+      "end": 144.96,
+      "text": "backend and from cache we are going to give that value again to backend in order"
+    },
+    {
+      "start": 144.96,
+      "end": 149.36,
+      "text": "to process it. So here if you see what we are doing we are not adding any"
+    },
+    {
+      "start": 149.36,
+      "end": 153.92,
+      "text": "recently added data directly to our cache. We are adding data directly to"
+    },
+    {
+      "start": 153.92,
+      "end": 159.28,
+      "text": "our databases and only the data which is getting retrieved from our users are"
+    },
+    {
+      "start": 159.28,
+      "end": 163.84,
+      "text": "going to be in our cache. Let's say from our backend we are making an order"
+    },
+    {
+      "start": 163.88,
+      "end": 168.16,
+      "text": "replacement and that data we are not seeing that again. So that means that"
+    },
+    {
+      "start": 168.16,
+      "end": 172.6,
+      "text": "data is never going to come to our cache because no one is accessing that."
+    },
+    {
+      "start": 173.24,
+      "end": 177.64,
+      "text": "Only the data which user is accessing are going to come to our cache which"
+    },
+    {
+      "start": 177.64,
+      "end": 181.88,
+      "text": "makes our cache always ready with the information which user wants."
+    },
+    {
+      "start": 182.16,
+      "end": 186.92,
+      "text": "So this is all about RTC. Let's move to the second strategy which is WTC."
+    },
+    {
+      "start": 187.28,
+      "end": 193.28,
+      "text": "WTC stands for write through cache. As in RTC the strategy is"
+    },
+    {
+      "start": 193.44,
+      "end": 198.76,
+      "text": "only for reading. Here this strategy is only for writing. So that means we have"
+    },
+    {
+      "start": 198.76,
+      "end": 203.68,
+      "text": "again our client application. Here we have our backend and our cache with our"
+    },
+    {
+      "start": 203.68,
+      "end": 208.56,
+      "text": "database. Now whenever we are going to write any data we are going to write"
+    },
+    {
+      "start": 208.56,
+      "end": 213.36,
+      "text": "it into cache and then eventually from cache the data is going to be there"
+    },
+    {
+      "start": 213.36,
+      "end": 217.52,
+      "text": "into our databases. So this means whenever we are writing any data we"
+    },
+    {
+      "start": 217.52,
+      "end": 222.2,
+      "text": "are going to write it into our cache first and from cache the data is going"
+    },
+    {
+      "start": 222.24,
+      "end": 226.8,
+      "text": "to be written into databases finally. So by doing this our cache data is"
+    },
+    {
+      "start": 227.12,
+      "end": 231.32,
+      "text": "always going to be updated with the latest value where it can be used."
+    },
+    {
+      "start": 231.36,
+      "end": 235.64,
+      "text": "It can be used if we talk about stock values where we always want to see"
+    },
+    {
+      "start": 235.64,
+      "end": 239.48,
+      "text": "the latest data and with this it can be used to any other application where"
+    },
+    {
+      "start": 239.48,
+      "end": 243.16,
+      "text": "we want to see the latest data first. With this let's move to the third"
+    },
+    {
+      "start": 243.16,
+      "end": 249.52,
+      "text": "strategy which is WAC. WAC basically stands for write around cache."
+    },
+    {
+      "start": 249.92,
+      "end": 255.08,
+      "text": "So up to now we have only talked about either read or write. With WAC we"
+    },
+    {
+      "start": 255.08,
+      "end": 259.96,
+      "text": "are going to talk about read and write both into one strategy. So read"
+    },
+    {
+      "start": 259.96,
+      "end": 264.48,
+      "text": "around cache. So when it comes to write we are going to write the data"
+    },
+    {
+      "start": 264.48,
+      "end": 268.64,
+      "text": "from any query from our client. It is going to call our backend"
+    },
+    {
+      "start": 268.64,
+      "end": 272.36,
+      "text": "services and from backend we are directly going to write the data"
+    },
+    {
+      "start": 272.88,
+      "end": 277.48,
+      "text": "into our databases. No cache is in between. So that means all the"
+    },
+    {
+      "start": 277.52,
+      "end": 281.64,
+      "text": "writes will be directly dumped into our database and we haven't"
+    },
+    {
+      "start": 281.64,
+      "end": 286.6,
+      "text": "updated any cache here. So this is about write and with read what"
+    },
+    {
+      "start": 286.6,
+      "end": 289.96,
+      "text": "we are doing whenever we are reading any data we are going to"
+    },
+    {
+      "start": 289.96,
+      "end": 294.68,
+      "text": "read it always from cache. If the data is there in our cache"
+    },
+    {
+      "start": 294.68,
+      "end": 299.24,
+      "text": "that is a cache hit situation then we are going to get this"
+    },
+    {
+      "start": 299.24,
+      "end": 302.88,
+      "text": "information directly. So this is good if we get any cache a"
+    },
+    {
+      "start": 302.88,
+      "end": 306.52,
+      "text": "miskind of situation where the data is not there in our cache"
+    },
+    {
+      "start": 306.72,
+      "end": 310.36,
+      "text": "the cache is going to call database and update the value in"
+    },
+    {
+      "start": 310.36,
+      "end": 315.04,
+      "text": "the cache first and then we'll give the value to our backend."
+    },
+    {
+      "start": 315.44,
+      "end": 318.88,
+      "text": "So this is how WAC works. You may think that it is a"
+    },
+    {
+      "start": 318.88,
+      "end": 324.12,
+      "text": "combination of RTC and WTC which is correct. So in RTC and WTC"
+    },
+    {
+      "start": 324.12,
+      "end": 328.52,
+      "text": "we are only talking about read and write respectively. But in"
+    },
+    {
+      "start": 328.52,
+      "end": 333.0,
+      "text": "WAC we are talking about the entire flow of data. So it is"
+    },
+    {
+      "start": 333.04,
+      "end": 336.92,
+      "text": "heavily used in applications like Twitter. Now it is called"
+    },
+    {
+      "start": 336.92,
+      "end": 342.12,
+      "text": "X. So here the scenario is we have a lot of users who are"
+    },
+    {
+      "start": 342.12,
+      "end": 346.8,
+      "text": "going to create tweets but we can't directly create those"
+    },
+    {
+      "start": 346.8,
+      "end": 350.4,
+      "text": "tweets and save them in our cache. And whenever the"
+    },
+    {
+      "start": 350.4,
+      "end": 354.68,
+      "text": "users are trying to access any tweet at this point it is"
+    },
+    {
+      "start": 354.68,
+      "end": 359.32,
+      "text": "decided to keep this tweet in cache memory because now it"
+    },
+    {
+      "start": 359.32,
+      "end": 363.96,
+      "text": "can be used by some other users as well. So we don't decide"
+    },
+    {
+      "start": 363.96,
+      "end": 368.12,
+      "text": "the importance of any tweet at the time of its creation. We"
+    },
+    {
+      "start": 368.12,
+      "end": 371.16,
+      "text": "decide the importance at the time of reading those tweets."
+    },
+    {
+      "start": 371.24,
+      "end": 377.16,
+      "text": "Right. So with WAC we also have one more strategy which is WBC."
+    },
+    {
+      "start": 377.28,
+      "end": 382.28,
+      "text": "WBC basically stands for write back cache which basically"
+    },
+    {
+      "start": 382.28,
+      "end": 386.28,
+      "text": "means whenever we are trying to write any data it is going to"
+    },
+    {
+      "start": 386.28,
+      "end": 389.8,
+      "text": "be written into our cache and at this point our write"
+    },
+    {
+      "start": 389.8,
+      "end": 393.24,
+      "text": "operation is completed. We are going to write this data into"
+    },
+    {
+      "start": 393.24,
+      "end": 397.56,
+      "text": "our database but this is an async process. So that"
+    },
+    {
+      "start": 397.56,
+      "end": 401.8,
+      "text": "means while writing our data we don't care about consistency"
+    },
+    {
+      "start": 401.8,
+      "end": 406.36,
+      "text": "much but we care about speed. We want to get the update"
+    },
+    {
+      "start": 406.36,
+      "end": 409.88,
+      "text": "faster. So whenever we write any data into our cache it is"
+    },
+    {
+      "start": 409.88,
+      "end": 414.52,
+      "text": "going to give us the okay response maybe. And after"
+    },
+    {
+      "start": 414.6,
+      "end": 418.6,
+      "text": "that the data will be dropped into our databases eventually."
+    },
+    {
+      "start": 418.6,
+      "end": 423.72,
+      "text": "Now as this is async process it is very possible that we may"
+    },
+    {
+      "start": 423.72,
+      "end": 427.72,
+      "text": "get some or other error here. So we have to handle this"
+    },
+    {
+      "start": 427.72,
+      "end": 431.4,
+      "text": "kind of scenario or strategy very carefully. And now let's"
+    },
+    {
+      "start": 431.4,
+      "end": 434.68,
+      "text": "talk about read. While reading the data again we are"
+    },
+    {
+      "start": 434.68,
+      "end": 437.48,
+      "text": "going to read the entire data from our cache itself."
+    },
+    {
+      "start": 437.48,
+      "end": 440.68,
+      "text": "Right. That is the whole point of having a cache."
+    },
+    {
+      "start": 440.68,
+      "end": 445.0,
+      "text": "So as most of our data is directly written into cache it is"
+    },
+    {
+      "start": 445.0,
+      "end": 448.84,
+      "text": "most likely to have the most updated values. So normally it"
+    },
+    {
+      "start": 448.84,
+      "end": 452.68,
+      "text": "is going to give cache a hit and if we get cache a miss"
+    },
+    {
+      "start": 452.68,
+      "end": 456.84,
+      "text": "kind of situation. So we are again going to call our database"
+    },
+    {
+      "start": 456.84,
+      "end": 460.76,
+      "text": "update our cache and from cache we are again going to"
+    },
+    {
+      "start": 460.76,
+      "end": 465.8,
+      "text": "read the value from our application. So as you can see the WAC and WVC"
+    },
+    {
+      "start": 465.8,
+      "end": 470.6,
+      "text": "are pretty common but here we are using async to write the data."
+    },
+    {
+      "start": 471.08,
+      "end": 477.08,
+      "text": "That means we are trading off between speed and consistency."
+    },
+    {
+      "start": 477.08,
+      "end": 480.6,
+      "text": "So even if our data is not consistent we are making sure"
+    },
+    {
+      "start": 480.6,
+      "end": 486.68,
+      "text": "that the speed of application remains fast. Now WVCs are basically used where we"
+    },
+    {
+      "start": 486.68,
+      "end": 492.2,
+      "text": "have a high write traffic. The most common example of this can be"
+    },
+    {
+      "start": 492.2,
+      "end": 496.44,
+      "text": "any food delivery application let's say suigi or zomato."
+    },
+    {
+      "start": 496.44,
+      "end": 500.6,
+      "text": "So in zomato or suigi kind of application what normally happens is"
+    },
+    {
+      "start": 500.6,
+      "end": 504.2,
+      "text": "at a particular time we may be handling multiple orders"
+    },
+    {
+      "start": 504.2,
+      "end": 509.48,
+      "text": "with multiple status and the status keeps on changing. So instead of"
+    },
+    {
+      "start": 509.48,
+      "end": 512.92,
+      "text": "saving all the data changes into our database"
+    },
+    {
+      "start": 512.92,
+      "end": 517.8,
+      "text": "we choose to save them into cache because we know that the status of this"
+    },
+    {
+      "start": 517.8,
+      "end": 522.2,
+      "text": "particular order will change very fast. So we use"
+    },
+    {
+      "start": 522.2,
+      "end": 525.8,
+      "text": "WAL here because we need to update the information"
+    },
+    {
+      "start": 525.8,
+      "end": 529.72,
+      "text": "fast and also the user who have created the order"
+    },
+    {
+      "start": 529.72,
+      "end": 533.48,
+      "text": "are also going to see the latest information through this cache only"
+    },
+    {
+      "start": 533.48,
+      "end": 537.72,
+      "text": "and in the back process or in the back end or async manner"
+    },
+    {
+      "start": 537.72,
+      "end": 541.64,
+      "text": "we are going to keep updating our databases. So this way it is going to"
+    },
+    {
+      "start": 541.64,
+      "end": 547.64,
+      "text": "handle million of requests and status updates at a particular time."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "M1",
+  "slug": "M1-foundations",
+  "title": "Foundations",
+  "description": "What system design is, Alien Bank case study, components, data vs compute intensity, functional and non-functional requirements, and back-of-envelope estimation.",
+  "order": 1,
+  "examPath": "exams/module.json",
+  "lessons": [
+    {
+      "id": "M1-L01",
+      "slug": "L01-hello-system-design",
+      "title": "Hello System Design",
+      "order": 1,
+      "clips": ["01-introduction", "03-hello-system-design"],
+      "estimatedMinutes": 18,
+      "lessonPath": "lessons/L01-hello-system-design.md",
+      "quizPath": "quizzes/L01.json"
+    },
+    {
+      "id": "M1-L02",
+      "slug": "L02-designing-alien-bank",
+      "title": "Designing Alien Bank",
+      "order": 2,
+      "clips": ["04-designing-alien-bank"],
+      "estimatedMinutes": 35,
+      "lessonPath": "lessons/L02-designing-alien-bank.md",
+      "quizPath": "quizzes/L02.json"
+    },
+    {
+      "id": "M1-L03",
+      "slug": "L03-components-of-system-design",
+      "title": "Components of System Design",
+      "order": 3,
+      "clips": ["05-components-of-system-design"],
+      "estimatedMinutes": 30,
+      "lessonPath": "lessons/L03-components-of-system-design.md",
+      "quizPath": "quizzes/L03.json"
+    },
+    {
+      "id": "M1-L04",
+      "slug": "L04-data-vs-compute-intensive",
+      "title": "Data vs Compute Intensive Apps",
+      "order": 4,
+      "clips": [
+        "06-types-of-applications",
+        "07-data-intensive-application",
+        "08-compute-intensive-application"
+      ],
+      "estimatedMinutes": 28,
+      "lessonPath": "lessons/L04-data-vs-compute-intensive.md",
+      "quizPath": "quizzes/L04.json"
+    },
+    {
+      "id": "M1-L05",
+      "slug": "L05-functional-non-functional-requirements",
+      "title": "Functional & Non-Functional Requirements",
+      "order": 5,
+      "clips": [
+        "09-types-of-requirement",
+        "10-functional-requirement",
+        "11-non-functional-requirement"
+      ],
+      "estimatedMinutes": 32,
+      "lessonPath": "lessons/L05-functional-non-functional-requirements.md",
+      "quizPath": "quizzes/L05.json"
+    },
+    {
+      "id": "M1-L06",
+      "slug": "L06-back-of-envelope-estimation",
+      "title": "Back-of-Envelope Estimation",
+      "order": 6,
+      "clips": [],
+      "estimatedMinutes": 25,
+      "lessonPath": "lessons/L06-back-of-envelope-estimation.md",
+      "quizPath": "quizzes/L06.json"
+    }
+  ]
+}

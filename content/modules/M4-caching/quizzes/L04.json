@@ -1,0 +1,627 @@
+{
+  "lessonId": "M4-L04",
+  "title": "Invalidation & Cache Stampede — Quiz",
+  "questions": [
+    {
+      "id": "M4-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cache invalidation aims to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase staleness indefinitely"
+        },
+        {
+          "id": "b",
+          "text": "Remove or supersede stale entries so readers get fresh data"
+        },
+        {
+          "id": "c",
+          "text": "Delete the primary database"
+        },
+        {
+          "id": "d",
+          "text": "Disable TTL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite goal.",
+        "b": "Correct — freshness control.",
+        "c": "DB remains source of truth.",
+        "d": "TTL is one tactic."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cache stampede (thundering herd) is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single client slow read"
+        },
+        {
+          "id": "b",
+          "text": "Many concurrent misses on the same hot key hammering the backing store"
+        },
+        {
+          "id": "c",
+          "text": "Eviction of cold keys only"
+        },
+        {
+          "id": "d",
+          "text": "A CDN geographic routing feature"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not correlated misses.",
+        "b": "Correct — parallel reload storm.",
+        "c": "Different phenomenon.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "After DB commit in cache-aside, a common invalidation tactic is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "DELETE the cache key"
+        },
+        {
+          "id": "b",
+          "text": "Shutdown all app servers"
+        },
+        {
+          "id": "c",
+          "text": "Drop the database"
+        },
+        {
+          "id": "d",
+          "text": "Set TTL to 10 years"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — lazy reload on next read.",
+        "b": "Extreme and wrong.",
+        "c": "Destroys truth.",
+        "d": "Increases staleness."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Versioned cache keys (`item:42:v7`) help because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old versions remain valid forever"
+        },
+        {
+          "id": "b",
+          "text": "Publish bumps version; old entries become unreachable without mass delete"
+        },
+        {
+          "id": "c",
+          "text": "Versions disable HTTP"
+        },
+        {
+          "id": "d",
+          "text": "They remove need for DB"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Old versions are ignored by new readers.",
+        "b": "Correct — immutable URL/key pattern.",
+        "c": "HTTP still works.",
+        "d": "DB still needed."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Singleflight on cache miss:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicates parallel identical loads into one in-flight request"
+        },
+        {
+          "id": "b",
+          "text": "Deletes all cache keys hourly"
+        },
+        {
+          "id": "c",
+          "text": "Disables locking"
+        },
+        {
+          "id": "d",
+          "text": "Writes only to CDN"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — request coalescing.",
+        "b": "Unrelated.",
+        "c": "Uses coordination.",
+        "d": "App-level pattern."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stale-while-revalidate means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Never serve stale data"
+        },
+        {
+          "id": "b",
+          "text": "Serve slightly stale value while one worker refreshes asynchronously"
+        },
+        {
+          "id": "c",
+          "text": "Only DB reads allowed"
+        },
+        {
+          "id": "d",
+          "text": "TTL must be zero"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Allows controlled staleness.",
+        "b": "Correct — protects DB during refresh.",
+        "c": "Cache still used.",
+        "d": "TTL still positive."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "TTL jitter primarily prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher hit ratio"
+        },
+        {
+          "id": "b",
+          "text": "Aligned expirations causing correlated misses"
+        },
+        {
+          "id": "c",
+          "text": "JSON parsing"
+        },
+        {
+          "id": "d",
+          "text": "SSL handshakes"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Jitter spreads expiry.",
+        "b": "Correct — anti-stampede.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Negative caching caches:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only successful DB rows"
+        },
+        {
+          "id": "b",
+          "text": "Short-lived 'not found' responses to protect DB"
+        },
+        {
+          "id": "c",
+          "text": "User passwords"
+        },
+        {
+          "id": "d",
+          "text": "TLS private keys"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Also caches misses.",
+        "b": "Correct — reduces repeat miss load.",
+        "c": "Security risk — never.",
+        "d": "Never cache secrets."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Multi-layer invalidation order after write:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Purge CDN before DB commit"
+        },
+        {
+          "id": "b",
+          "text": "Commit DB first, then invalidate outward (Redis, in-process, CDN) or use versions"
+        },
+        {
+          "id": "c",
+          "text": "Only invalidate browser"
+        },
+        {
+          "id": "d",
+          "text": "Never invalidate"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Can serve inconsistent state.",
+        "b": "Correct — durable write first.",
+        "c": "Incomplete.",
+        "d": "Causes staleness."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Tag-based purge is useful when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "One logical entity maps to many cache keys"
+        },
+        {
+          "id": "b",
+          "text": "No writes occur"
+        },
+        {
+          "id": "c",
+          "text": "Cache is disabled"
+        },
+        {
+          "id": "d",
+          "text": "Only FIFO is used"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — surrogate keys / tags.",
+        "b": "Writes trigger invalidation.",
+        "c": "Opposite.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "homepage `home:feed` 30s TTL, 5k RPS at expiry. Best mitigation stack?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove cache entirely without replacement"
+        },
+        {
+          "id": "b",
+          "text": "Singleflight + TTL jitter + stale-while-revalidate + optional pre-warm"
+        },
+        {
+          "id": "c",
+          "text": "Set TTL to 30 days only"
+        },
+        {
+          "id": "d",
+          "text": "One global lock on entire API"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DB still needs protection.",
+        "b": "Correct — layered stampede controls.",
+        "c": "Huge staleness.",
+        "d": "Global lock bottleneck."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Aggressive delete-on-write for hot key with many readers can cause:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zero DB load always"
+        },
+        {
+          "id": "b",
+          "text": "Miss storm on next read wave if not coalesced"
+        },
+        {
+          "id": "c",
+          "text": "Immutable data"
+        },
+        {
+          "id": "d",
+          "text": "Higher TTL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Misses increase load.",
+        "b": "Correct — balance freshness vs herd.",
+        "c": "Unrelated.",
+        "d": "Delete is not TTL."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Probabilistic early refresh before TTL ends:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spreads recomputation so fewer keys expire empty simultaneously"
+        },
+        {
+          "id": "b",
+          "text": "Eliminates need for DB"
+        },
+        {
+          "id": "c",
+          "text": "Disables caching"
+        },
+        {
+          "id": "d",
+          "text": "Only works on FIFO"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — smooth refresh.",
+        "b": "DB still authoritative.",
+        "c": "Opposite.",
+        "d": "Policy-agnostic technique."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Event bus tells all app nodes to drop in-process cache after Redis DEL. Why both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layers are independent; local cache can still serve stale after remote delete"
+        },
+        {
+          "id": "b",
+          "text": "Redis cannot delete keys"
+        },
+        {
+          "id": "c",
+          "text": "In-process is always empty"
+        },
+        {
+          "id": "d",
+          "text": "Events replace DB"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — multi-layer coherence.",
+        "b": "Redis DEL works.",
+        "c": "In-process often populated.",
+        "d": "DB still truth."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Load test should include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only cold cache forever"
+        },
+        {
+          "id": "b",
+          "text": "Expiring a hot key under realistic RPS to observe stampede"
+        },
+        {
+          "id": "c",
+          "text": "Disabling monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Mock DB that never responds"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Need expiry scenario.",
+        "b": "Correct — validates mitigations.",
+        "c": "Bad practice.",
+        "d": "Tests failure not stampede."
+      },
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List three invalidation tactics.",
+      "modelAnswer": "Delete key on write, update cache in place, TTL expiry, versioned keys, tag/CDN purge, event-driven purge across layers.",
+      "rubric": [
+        "At least three distinct tactics",
+        "Includes delete or version",
+        "Recognizes TTL as blunt tool"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What triggers a cache stampede?",
+      "modelAnswer": "Hot key expires or is deleted, cold start/deploy, or synchronized TTL causing many concurrent misses on the same expensive backing query.",
+      "rubric": [
+        "Hot key + correlated miss",
+        "At least one trigger",
+        "Mentions backing store load"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe singleflight and per-key lock for miss handling.",
+      "modelAnswer": "Per-key lock ensures one loader refreshes while others wait or read stale. Singleflight merges duplicate in-flight loads so only one DB query runs for concurrent misses.",
+      "rubric": [
+        "Explains coalescing",
+        "Mentions one loader",
+        "Contrast wait vs stale option"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "How do versioned keys help CDN + Redis together?",
+      "modelAnswer": "Bump version on publish so new URLs/keys fetch fresh content; old cached entries harmless. Avoids mass purge failures missing keys.",
+      "rubric": [
+        "Version bump on change",
+        "Old cache harmless",
+        "Multi-layer angle"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design invalidation for product update affecting listing + detail + CDN HTML.",
+      "modelAnswer": "DB commit → delete/publish events for Redis keys (product, listings tags) → CDN surrogate/tag purge → in-process event; or versioned asset URLs.",
+      "rubric": [
+        "Order after DB commit",
+        "Multiple key/tag surfaces",
+        "CDN or version mention"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    },
+    {
+      "id": "M4-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Interview: top two caching pitfalls and mitigations.",
+      "modelAnswer": "Invalidation gaps (explicit keys, tests on write paths) and stampede (singleflight, jitter, SWR, pre-warm).",
+      "rubric": [
+        "Names invalidation and stampede",
+        "Mitigation for each",
+        "Production-minded"
+      ],
+      "tags": [
+        "invalidation",
+        "cache-stampede"
+      ]
+    }
+  ]
+}

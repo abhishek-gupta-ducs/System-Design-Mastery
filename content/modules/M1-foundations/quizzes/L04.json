@@ -1,0 +1,611 @@
+{
+  "lessonId": "M1-L04",
+  "title": "Data vs Compute Intensive Apps \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L04-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A data-intensive application is mainly constrained by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "CPU per request only"
+        },
+        {
+          "id": "b",
+          "text": "Storage, I/O, and query patterns"
+        },
+        {
+          "id": "c",
+          "text": "Font rendering"
+        },
+        {
+          "id": "d",
+          "text": "IDE plugins"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That's compute-heavy focus.",
+        "b": "Correct \u2014 data volume and access paths.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Video transcoding at scale is primarily:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compute-intensive"
+        },
+        {
+          "id": "b",
+          "text": "Purely data-intensive with no CPU"
+        },
+        {
+          "id": "c",
+          "text": "DNS configuration"
+        },
+        {
+          "id": "d",
+          "text": "Static file only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 heavy CPU/GPU work.",
+        "b": "Also stores data but CPU dominates.",
+        "c": "Unrelated.",
+        "d": "Transcode is compute."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Social news feed at billions of reads is typically:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read-heavy data-intensive"
+        },
+        {
+          "id": "b",
+          "text": "Compute-only with no storage"
+        },
+        {
+          "id": "c",
+          "text": "Batch-only offline"
+        },
+        {
+          "id": "d",
+          "text": "Single-machine only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 fan-out reads and storage.",
+        "b": "Needs storage.",
+        "c": "Online feeds are realtime.",
+        "d": "Distributed at scale."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The video's rule of thumb: if most of the time is lost in data movement, the feature is probably:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compute-intensive"
+        },
+        {
+          "id": "b",
+          "text": "Data-intensive"
+        },
+        {
+          "id": "c",
+          "text": "GPU-bound"
+        },
+        {
+          "id": "d",
+          "text": "Neither"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Compute-intensive means time is lost in calculation.",
+        "b": "Correct \u2014 time in DB, network, and data movement signals data-intensive.",
+        "c": "GPU-bound is a compute-intensive symptom.",
+        "d": "The rule is meant to classify it as one or the other."
+      },
+      "tags": [
+        "app-types",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "OLTP ledger for a bank is best labeled:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data-intensive with strict consistency needs"
+        },
+        {
+          "id": "b",
+          "text": "Compute-intensive only"
+        },
+        {
+          "id": "c",
+          "text": "Neither"
+        },
+        {
+          "id": "d",
+          "text": "Static site"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 data + transactional integrity.",
+        "b": "CPU not dominant vs I/O/TX.",
+        "c": "It is data-centric.",
+        "d": "Not static."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Adding 50 more API pods while the database is disk-saturated likely:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixes DB bottleneck"
+        },
+        {
+          "id": "b",
+          "text": "Increases load on the DB without fixing root cause"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates need for indexes"
+        },
+        {
+          "id": "d",
+          "text": "Removes need for caching"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "DB still bottleneck.",
+        "b": "Correct \u2014 wrong dimension optimized.",
+        "c": "Indexes still matter.",
+        "d": "Cache may help reads."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "How does the video describe Instagram handling images and videos at scale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Store media blobs directly in the relational DB and add GPUs"
+        },
+        {
+          "id": "b",
+          "text": "Serve media via a CDN and store only the file location in the database"
+        },
+        {
+          "id": "c",
+          "text": "Render every image on the client CPU"
+        },
+        {
+          "id": "d",
+          "text": "Compress everything into one large file per user"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Media is not stored directly in the DB, and the video says Instagram hardly touches CPU/GPU to scale.",
+        "b": "Correct \u2014 CDN for media, DB holds the pointer; plus multiple databases and aggressive caching.",
+        "c": "Client rendering is not the scaling strategy discussed.",
+        "d": "Not a real or discussed approach."
+      },
+      "tags": [
+        "app-types",
+        "video",
+        "instagram"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ML inference with 30ms CPU per request should be scaled by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Horizontal inference replicas and queue depth/CPU"
+        },
+        {
+          "id": "b",
+          "text": "Only adding read replicas to Postgres"
+        },
+        {
+          "id": "c",
+          "text": "CDN caching POST bodies"
+        },
+        {
+          "id": "d",
+          "text": "Disabling GPUs always"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 compute scaling pattern.",
+        "b": "Replicas help DB not model CPU.",
+        "c": "POST not CDN.",
+        "d": "GPUs may help."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A logging pipeline ingesting 1M events/sec is chiefly:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data-intensive ingestion and storage"
+        },
+        {
+          "id": "b",
+          "text": "Compute-intensive rendering"
+        },
+        {
+          "id": "c",
+          "text": "Manual spreadsheet"
+        },
+        {
+          "id": "d",
+          "text": "Single UDP packet"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 volume and write throughput.",
+        "b": "Rendering unrelated.",
+        "c": "Not manual.",
+        "d": "Many events."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Mixed workloads should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use one generic autoscaler metric for everything"
+        },
+        {
+          "id": "b",
+          "text": "Separate pipelines with metrics matched to each bottleneck"
+        },
+        {
+          "id": "c",
+          "text": "Avoid queues"
+        },
+        {
+          "id": "d",
+          "text": "Store everything in L1 cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Different bottlenecks.",
+        "b": "Correct \u2014 tailored scaling.",
+        "c": "Queues help decouple.",
+        "d": "L1 tiny."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "YouTube-like design splits blob storage/CDN (data) from transcode farm (compute) because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each path has different dominant costs and scaling knobs"
+        },
+        {
+          "id": "b",
+          "text": "One monolith always cheaper at infinite scale"
+        },
+        {
+          "id": "c",
+          "text": "Video cannot be stored"
+        },
+        {
+          "id": "d",
+          "text": "Compute never needs queues"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 specialize scaling.",
+        "b": "False at scale.",
+        "c": "Videos stored in object store.",
+        "d": "Transcode uses job queues."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Running heavy OLAP queries on the production OLTP primary risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Noisy neighbor latency on user transactions"
+        },
+        {
+          "id": "b",
+          "text": "Free infinite CPU"
+        },
+        {
+          "id": "c",
+          "text": "Automatic sharding"
+        },
+        {
+          "id": "d",
+          "text": "Eliminating backups"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 separate analytics tier.",
+        "b": "CPU not free.",
+        "c": "Sharding planned.",
+        "d": "Backups needed."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Feature precomputation in Redis for fraud shifts work from:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Online inference path to offline/batch compute"
+        },
+        {
+          "id": "b",
+          "text": "Database to DNS"
+        },
+        {
+          "id": "c",
+          "text": "Users to CDN"
+        },
+        {
+          "id": "d",
+          "text": "TLS to HTTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 amortize compute.",
+        "b": "Unrelated.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Two apps have the same users and network and both show high latency: a flight simulator and a social feed. The team doubles GPU capacity for both. The likely result is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both get much faster"
+        },
+        {
+          "id": "b",
+          "text": "The simulator may improve; the feed barely changes and the money is wasted"
+        },
+        {
+          "id": "c",
+          "text": "The feed improves; the simulator gets slower"
+        },
+        {
+          "id": "d",
+          "text": "Neither changes because latency is always network-bound"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The feed's bottleneck is data movement (DB, network, cache), not GPU.",
+        "b": "Correct \u2014 the simulator is compute-bound; the feed is data-intensive, so GPU spend misses the bottleneck.",
+        "c": "Extra GPUs don't hurt a compute-bound simulator, and they don't fix the feed's data bottleneck.",
+        "d": "Compute-bound workloads like simulators are limited by computation, not the network."
+      },
+      "tags": [
+        "app-types",
+        "video",
+        "cost"
+      ]
+    },
+    {
+      "id": "M1-L04-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "First question to classify an unknown 'design Dropbox' prompt:",
+      "options": [
+        {
+          "id": "a",
+          "text": "What unit of work and is bottleneck bytes, IOPS, or CPU?"
+        },
+        {
+          "id": "b",
+          "text": "Which color is the logo?"
+        },
+        {
+          "id": "c",
+          "text": "Preferred IDE theme?"
+        },
+        {
+          "id": "d",
+          "text": "Number of engineers' shoes?"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 resource framing.",
+        "b": "Irrelevant.",
+        "c": "Irrelevant.",
+        "d": "Joke."
+      },
+      "tags": [
+        "data-compute"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define data-intensive vs compute-intensive in one sentence each.",
+      "modelAnswer": "Data-intensive: growth and access to data (storage, bandwidth, queries) dominate. Compute-intensive: CPU/GPU work per unit dominates (encoding, simulation, inference).",
+      "rubric": [
+        "Both definitions present",
+        "Mentions dominant resource",
+        "Clear contrast"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Give one example product of each type.",
+      "modelAnswer": "Data-intensive: banking ledger/history. Compute-intensive: video transcoding or ML training.",
+      "rubric": [
+        "One data example",
+        "One compute example",
+        "Recognizable products"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Alien Bank compliance export is data-heavy. What architecture pieces do you add?",
+      "modelAnswer": "ETL/CDC to warehouse or object archive; tiered storage; async jobs; keep OLTP lean; indexes for auditor queries on cold store not primary.",
+      "rubric": [
+        "Separates OLTP from analytics/archive",
+        "Async/batch mentioned",
+        "Storage tier or warehouse"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Real-time fraud scoring is compute-heavy. How do you protect transfer latency?",
+      "modelAnswer": "Separate inference service, timeouts, circuit breaker to rules fallback, optional async review, autoscale on CPU/queue, precomputed features.",
+      "rubric": [
+        "Isolation from ledger path",
+        "Timeout/fallback or circuit breaker",
+        "Scaling inference"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A startup runs OCR on uploaded check images. Diagram the phases and label data vs compute bottlenecks.",
+      "modelAnswer": "Upload\u2192object store (data ingress/storage); queue\u2192OCR workers (compute); results DB (data writes). Bottleneck shifts: upload bandwidth, then GPU/CPU pool, then DB write rate.",
+      "rubric": [
+        "At least three phases",
+        "Labels data vs compute",
+        "Mentions shifting bottleneck"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L04-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When would you refuse to colocate analytics on OLTP even if it saves money short term?",
+      "modelAnswer": "When p99 transaction SLO or regulatory isolation requires it; risk of analytics starving IOPS; need blast-radius separation; compliance mandates separate stores.",
+      "rubric": [
+        "SLO or risk cited",
+        "Mentions IOPS/noisy neighbor or compliance",
+        "Clear refusal rationale"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

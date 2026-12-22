@@ -1,0 +1,609 @@
+{
+  "lessonId": "M1-L01",
+  "title": "Hello System Design \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the primary goal of system design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pick the coolest framework"
+        },
+        {
+          "id": "b",
+          "text": "Define how components interact to meet requirements at scale"
+        },
+        {
+          "id": "c",
+          "text": "Minimize lines of code"
+        },
+        {
+          "id": "d",
+          "text": "Replace all meetings"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Frameworks are means, not goals.",
+        "b": "Correct \u2014 architecture for functional and non-functional needs.",
+        "c": "Code size does not define architecture.",
+        "d": "Communication supports design but is not the goal."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "According to the course's definition, a system is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A single program running on one server"
+        },
+        {
+          "id": "b",
+          "text": "Components plus a common goal"
+        },
+        {
+          "id": "c",
+          "text": "Any database with an API"
+        },
+        {
+          "id": "d",
+          "text": "A diagram drawn before coding"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "A system can have one or many components; one program is not the definition.",
+        "b": "Correct \u2014 the video writes 'system = components + common goal'.",
+        "c": "A database and API are components, not the definition of a system.",
+        "d": "A diagram describes a system; it is not the system."
+      },
+      "tags": [
+        "foundations",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In a design interview, clarifying requirements first helps you:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Avoid drawing any diagram"
+        },
+        {
+          "id": "b",
+          "text": "Scope the problem and avoid solving the wrong system"
+        },
+        {
+          "id": "c",
+          "text": "Skip non-functional concerns"
+        },
+        {
+          "id": "d",
+          "text": "Memorize more buzzwords"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Diagrams still matter after scoping.",
+        "b": "Correct \u2014 scope prevents wasted deep dives.",
+        "c": "NFRs remain important.",
+        "d": "Buzzwords without requirements fail interviews."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The course opens with 'Anyone can write code that works.' What does it say system design adds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Code that compiles faster"
+        },
+        {
+          "id": "b",
+          "text": "Making it work for millions of people at once"
+        },
+        {
+          "id": "c",
+          "text": "A nicer user interface"
+        },
+        {
+          "id": "d",
+          "text": "Fewer lines of code"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Compile speed is a developer-tooling concern.",
+        "b": "Correct \u2014 code that works for 10 users must still work for 10 million concurrent users.",
+        "c": "UI design is separate from system design.",
+        "d": "Code size is unrelated to the system's ability to scale."
+      },
+      "tags": [
+        "foundations",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Trade-offs in system design mean:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every choice has benefits and costs"
+        },
+        {
+          "id": "b",
+          "text": "You must always pick microservices"
+        },
+        {
+          "id": "c",
+          "text": "You can maximize all qualities at once"
+        },
+        {
+          "id": "d",
+          "text": "Only databases matter"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 e.g., consistency vs latency.",
+        "b": "Microservices are one option, not a rule.",
+        "c": "Qualities often conflict.",
+        "d": "Many components beyond DB matter."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A PM asks for 'Instagram-scale on day one' with a team of four. The best response is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clone Instagram's entire stack immediately"
+        },
+        {
+          "id": "b",
+          "text": "Clarify near-term DAU, core features, and NFRs; propose phased architecture"
+        },
+        {
+          "id": "c",
+          "text": "Refuse to design anything"
+        },
+        {
+          "id": "d",
+          "text": "Start with sharding before any users"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Blind copying ignores constraints.",
+        "b": "Correct \u2014 scope and phase to team and risk.",
+        "c": "Refusal without framing is weak.",
+        "d": "Premature sharding adds complexity."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why does the instructor contrast the human digestive system with IT systems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both are built by engineers"
+        },
+        {
+          "id": "b",
+          "text": "IT systems are built by us, so we can choose and improve components based on requirements and load"
+        },
+        {
+          "id": "c",
+          "text": "Natural systems scale better than software"
+        },
+        {
+          "id": "d",
+          "text": "IT systems cannot be changed after launch"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Natural systems were discovered, not built.",
+        "b": "Correct \u2014 engineered systems let us pick components and evolve them with traffic.",
+        "c": "The comparison is about who builds the system and whether we can change it, not about scale.",
+        "d": "The opposite \u2014 engineered systems can be redesigned as load grows."
+      },
+      "tags": [
+        "foundations",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Structured interview flow usually places back-of-envelope estimates:",
+      "options": [
+        {
+          "id": "a",
+          "text": "After the deep dive only"
+        },
+        {
+          "id": "b",
+          "text": "After requirements clarification and before or with HLD"
+        },
+        {
+          "id": "c",
+          "text": "Never \u2014 math is forbidden"
+        },
+        {
+          "id": "d",
+          "text": "Only when designing compilers"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Estimates inform HLD early.",
+        "b": "Correct \u2014 math guides component sizing.",
+        "c": "Estimates are expected.",
+        "d": "Estimates apply broadly."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Saying 'it depends' in an interview is strong when you:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it to avoid all decisions"
+        },
+        {
+          "id": "b",
+          "text": "Name the axes it depends on (read ratio, consistency needs, etc.)"
+        },
+        {
+          "id": "c",
+          "text": "Never follow up"
+        },
+        {
+          "id": "d",
+          "text": "Only discuss hobbies"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Avoidance hurts.",
+        "b": "Correct \u2014 dependency axes show judgment.",
+        "c": "Follow-up is required.",
+        "d": "Off-topic."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "At work, an RFC primarily exists to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace code review"
+        },
+        {
+          "id": "b",
+          "text": "Align stakeholders on problem, approach, and risks before build"
+        },
+        {
+          "id": "c",
+          "text": "Hide decisions from the team"
+        },
+        {
+          "id": "d",
+          "text": "Satisfy lint rules"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Code review is separate.",
+        "b": "Correct \u2014 alignment and risk visibility.",
+        "c": "RFCs should increase transparency.",
+        "d": "Lint is unrelated."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You inherit a monolith hitting scale limits. The FIRST system-design step should be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split into 50 microservices overnight"
+        },
+        {
+          "id": "b",
+          "text": "Measure bottlenecks, clarify NFRs, then choose decomposition boundaries"
+        },
+        {
+          "id": "c",
+          "text": "Rewrite in a new language"
+        },
+        {
+          "id": "d",
+          "text": "Delete all documentation"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Big-bang splits often fail.",
+        "b": "Correct \u2014 evidence and requirements drive boundaries.",
+        "c": "Language rarely fixes architecture alone.",
+        "d": "Docs help migrations."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An interviewer penalizes a candidate who jumps straight to Kafka. The likely reason is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kafka is always wrong"
+        },
+        {
+          "id": "b",
+          "text": "They did not tie the choice to requirements or async volume"
+        },
+        {
+          "id": "c",
+          "text": "Kafka cannot scale"
+        },
+        {
+          "id": "d",
+          "text": "Kafka is only for batch jobs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Kafka is fine when justified.",
+        "b": "Correct \u2014 resume-driven architecture.",
+        "c": "Kafka scales well.",
+        "d": "Kafka handles streaming and queues."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Which scenario BEST demonstrates senior system design judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Naming every AWS service in one minute"
+        },
+        {
+          "id": "b",
+          "text": "Explaining why a simpler v1 can meet stated NFRs and what would trigger redesign"
+        },
+        {
+          "id": "c",
+          "text": "Refusing to discuss failures"
+        },
+        {
+          "id": "d",
+          "text": "Optimizing emoji picker latency only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Name-dropping is shallow.",
+        "b": "Correct \u2014 phased design with triggers.",
+        "c": "Failures must be discussed.",
+        "d": "Too narrow."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Design docs and interview answers both fail when they:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Include diagrams"
+        },
+        {
+          "id": "b",
+          "text": "List components without linking them to requirements or failure behavior"
+        },
+        {
+          "id": "c",
+          "text": "Mention monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Discuss cost"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Diagrams help.",
+        "b": "Correct \u2014 orphan boxes show weak thinking.",
+        "c": "Monitoring is good.",
+        "d": "Cost matters."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Your team's architects debate 'perfect' vs 'shippable' for months. The productive framing is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfect is always free"
+        },
+        {
+          "id": "b",
+          "text": "Define MVP NFRs, explicit trade-offs, and decision review dates"
+        },
+        {
+          "id": "c",
+          "text": "Ship without any design"
+        },
+        {
+          "id": "d",
+          "text": "Let only infra decide"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Perfect has cost.",
+        "b": "Correct \u2014 time-bound decisions with stated NFRs.",
+        "c": "No design risks incidents.",
+        "d": "Product and eng share design."
+      },
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 3\u20135 sentences, what is system design and how does it differ from implementing a single feature?",
+      "modelAnswer": "System design defines how multiple components (services, data stores, networks) work together to meet functional and non-functional requirements at expected scale. Implementation focuses on code within a boundary; design chooses boundaries, data flows, and quality targets. Design artifacts guide teams and reveal trade-offs before build.",
+      "rubric": [
+        "Defines system design as multi-component architecture",
+        "Mentions functional and/or non-functional requirements or scale",
+        "Contrasts with narrower implementation work"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List three questions you would ask in the first five minutes of a system design interview.",
+      "modelAnswer": "Examples: Who are the users and what is the core action? What scale (DAU, QPS, data size)? What latency/availability/consistency targets? What is in scope for v1? Are there regulatory or multi-region constraints?",
+      "rubric": [
+        "At least three distinct clarifying questions",
+        "Mix of functional scope and non-functional or scale",
+        "Questions are open-ended and design-relevant"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe a reasonable 35-minute timeline for a system design interview and what you accomplish in each segment.",
+      "modelAnswer": "~5\u20138 min: clarify FR/NFR and assumptions. ~5 min: back-of-envelope QPS/storage. ~10\u201312 min: HLD diagram and walkthrough. ~10 min: deep dive on bottlenecks (e.g., DB, cache, hot keys). ~3 min: trade-offs and extensions.",
+      "rubric": [
+        "Includes requirements and estimation segments",
+        "Includes HLD and at least one deep dive",
+        "Time adds up to roughly 35\u201345 minutes"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Give an example trade-off you might discuss for a new mobile banking app and both sides of the decision.",
+      "modelAnswer": "Example: Strong consistency on transfers vs faster async acknowledgment. Strong consistency prevents double-spend and simplifies user trust but increases latency and complicates multi-region. Async feels faster but needs idempotency and reconciliation if downstream fails.",
+      "rubric": [
+        "Names a concrete trade-off",
+        "Explains benefit of each side",
+        "Links to banking or similar domain"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "A junior engineer proposes microservices because 'that's what big companies do.' How do you respond as a tech lead without shutting them down?",
+      "modelAnswer": "Acknowledge the goal (independent deploy, scale teams). Ask what NFRs and team topology require splitting now vs later. Propose modular monolith with clear module boundaries and metrics; define triggers for extraction (deploy coupling, scale hotspot). Document trade-offs: ops overhead, distributed debugging cost.",
+      "rubric": [
+        "Validates intent",
+        "Ties decision to requirements or team size",
+        "Offers phased approach with extraction triggers"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "How would you connect system design work to on-call pain? Give two concrete practices.",
+      "modelAnswer": "Design reviews should list dependency failure modes and SLOs so on-call knows degradation paths. Run game days on partial outages assumed in the doc. Postmortems update the architecture narrative when incidents reveal missing caches, backoff, or capacity.",
+      "rubric": [
+        "Links design to reliability or incidents",
+        "Two distinct practices",
+        "Mentions SLOs, game days, or postmortems"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

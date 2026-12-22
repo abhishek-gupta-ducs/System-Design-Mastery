@@ -1,0 +1,610 @@
+{
+  "lessonId": "M2-L01",
+  "title": "DNS — Quiz",
+  "questions": [
+    {
+      "id": "M2-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the primary purpose of DNS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypt traffic between client and server"
+        },
+        {
+          "id": "b",
+          "text": "Map human-readable domain names to routable network targets"
+        },
+        {
+          "id": "c",
+          "text": "Compile source code to bytecode"
+        },
+        {
+          "id": "d",
+          "text": "Store relational database tables"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Encryption is TLS's role.",
+        "b": "Correct — DNS resolves names to IPs or other records.",
+        "c": "Unrelated to naming.",
+        "d": "Databases store application data, not Internet naming."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "An A record in DNS typically contains:",
+      "options": [
+        {
+          "id": "a",
+          "text": "An IPv4 address for a hostname"
+        },
+        {
+          "id": "b",
+          "text": "An email server's priority"
+        },
+        {
+          "id": "c",
+          "text": "A TLS certificate"
+        },
+        {
+          "id": "d",
+          "text": "A SQL connection string"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — A records map names to IPv4.",
+        "b": "That is MX.",
+        "c": "Certs are issued by CAs, not stored in A records.",
+        "d": "Not a DNS record type."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "TTL in DNS stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total Transfer Limit"
+        },
+        {
+          "id": "b",
+          "text": "Time To Live — how long a record may be cached"
+        },
+        {
+          "id": "c",
+          "text": "Transport Type Label"
+        },
+        {
+          "id": "d",
+          "text": "Trusted Token List"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not a DNS term.",
+        "b": "Correct — TTL controls cache freshness.",
+        "c": "Not a DNS term.",
+        "d": "Not a DNS term."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which record type creates an alias from one hostname to another?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TXT"
+        },
+        {
+          "id": "b",
+          "text": "CNAME"
+        },
+        {
+          "id": "c",
+          "text": "PTR"
+        },
+        {
+          "id": "d",
+          "text": "SOA"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "TXT holds arbitrary text.",
+        "b": "Correct — CNAME aliases names.",
+        "c": "PTR is reverse DNS.",
+        "d": "SOA marks zone authority metadata."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's example, how are docs.telescope.com and courses.telescope.com related to telescope.com?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are subdomains under the telescope.com domain"
+        },
+        {
+          "id": "b",
+          "text": "They are top-level domains like .com"
+        },
+        {
+          "id": "c",
+          "text": "They are IP addresses"
+        },
+        {
+          "id": "d",
+          "text": "They are unrelated domains owned by other companies"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — telescope.com acts as an umbrella; docs. and courses. are subdomains created under it.",
+        "b": "TLDs are the last label (.com, .net, .in), not full names like docs.telescope.com.",
+        "c": "They are names; DNS still has to resolve them to IP addresses.",
+        "d": "Subdomains belong to the parent domain's owner."
+      },
+      "tags": [
+        "dns",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Operations lowers DNS TTL from 3600s to 60s before a failover. The main benefit is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faster propagation of new records to resolvers"
+        },
+        {
+          "id": "b",
+          "text": "Eliminates the need for load balancers"
+        },
+        {
+          "id": "c",
+          "text": "Guarantees zero downtime"
+        },
+        {
+          "id": "d",
+          "text": "Disables TLS certificate validation"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — shorter TTL reduces stale cache lifetime.",
+        "b": "LBs are still needed for traffic distribution.",
+        "c": "Failover still depends on health and routing.",
+        "d": "TLS is independent of TTL."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A mobile user still hits an old API region after DNS was updated. A plausible cause is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cached DNS answers within TTL on the resolver path"
+        },
+        {
+          "id": "b",
+          "text": "HTTP GET is never cacheable"
+        },
+        {
+          "id": "c",
+          "text": "IPv6 cannot use DNS"
+        },
+        {
+          "id": "d",
+          "text": "CNAME records cannot point to CDNs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — caching delays uniform cutover.",
+        "b": "HTTP caching is separate from DNS caching.",
+        "c": "AAAA records exist for IPv6.",
+        "d": "CNAME to CDNs is common."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Pointing api.bank.com CNAME to vendor.cdn.net is attractive because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor can manage edge endpoints without you publishing many A records"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need for HTTPS"
+        },
+        {
+          "id": "c",
+          "text": "It guarantees strong consistency for database writes"
+        },
+        {
+          "id": "d",
+          "text": "It replaces API authentication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — indirection simplifies CDN operations.",
+        "b": "HTTPS is still required for secure APIs.",
+        "c": "DNS does not affect DB consistency.",
+        "d": "Auth remains your responsibility."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Compared to a long TTL, a short TTL on a heavily read hostname tends to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase DNS query volume and can add lookup latency for cold clients"
+        },
+        {
+          "id": "b",
+          "text": "Make all API responses uncacheable at CDN"
+        },
+        {
+          "id": "c",
+          "text": "Prevent any resolver from caching"
+        },
+        {
+          "id": "d",
+          "text": "Convert A records to MX records"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — freshness trades off against DNS load and latency.",
+        "b": "HTTP CDN caching uses different headers.",
+        "c": "Resolvers still cache until TTL expires.",
+        "d": "Record types do not convert."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why can't a browser simply ship with a built-in list mapping every domain to its IP?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are 350M+ domains and IPs change over time, so the list would be huge and constantly stale"
+        },
+        {
+          "id": "b",
+          "text": "Browsers are not allowed to store any data locally"
+        },
+        {
+          "id": "c",
+          "text": "IP addresses are secret and cannot be published"
+        },
+        {
+          "id": "d",
+          "text": "Domains cannot be mapped to IP addresses"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video's two reasons: size/performance (350M+ domains) and staleness when a site's IP changes.",
+        "b": "Browsers do cache data locally (including DNS answers); the problem is scale and freshness.",
+        "c": "Public site IPs are published via DNS; they are not secret.",
+        "d": "Mapping names to IPs is exactly what DNS does."
+      },
+      "tags": [
+        "dns",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "During incident failover you swap A records to a healthy region. Users report mixed success for ~15 minutes. Best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distributed resolver caches and connection reuse cause staggered migration"
+        },
+        {
+          "id": "b",
+          "text": "DNS updates are synchronous globally within milliseconds"
+        },
+        {
+          "id": "c",
+          "text": "GET requests cannot follow redirects"
+        },
+        {
+          "id": "d",
+          "text": "TLS 1.3 forbids multiple A records"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — TTL + persistent connections create staggered behavior.",
+        "b": "DNS has no instant global consistency.",
+        "c": "Redirects are unrelated to DNS propagation.",
+        "d": "Multiple A records are valid."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A proposal: keep the entire domain→IP table on one powerful central server that all browsers query. What is the decisive flaw the video highlights?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a single point of failure — if it breaks, no one can reach any website or API"
+        },
+        {
+          "id": "b",
+          "text": "Servers cannot store tabular data"
+        },
+        {
+          "id": "c",
+          "text": "Browsers cannot send network requests to servers"
+        },
+        {
+          "id": "d",
+          "text": "It would make HTTPS impossible"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — beyond size, one server makes the whole internet depend on one machine; DNS is distributed and replicated instead.",
+        "b": "Storing a table is trivial; the problem is scale, load and availability.",
+        "c": "Browsers query servers all the time; that is how DNS resolvers work.",
+        "d": "TLS is unrelated to where name mappings are stored."
+      },
+      "tags": [
+        "dns",
+        "video",
+        "availability"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A team hard-codes the load balancer IP in mobile apps to 'skip DNS.' Riskiest outcome in production?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Failover and migrations require app releases instead of DNS/LB changes"
+        },
+        {
+          "id": "b",
+          "text": "JSON payloads become invalid"
+        },
+        {
+          "id": "c",
+          "text": "HTTP methods lose idempotency"
+        },
+        {
+          "id": "d",
+          "text": "Certificates cannot include hostnames"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — bypassing DNS couples clients to fragile infrastructure.",
+        "b": "Payload format is independent.",
+        "c": "Idempotency is API design.",
+        "d": "Certs can use IPs but hostname validation matters."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Enterprise split-horizon DNS returns different answers on VPN vs public internet. Debugging 'works on laptop, fails in prod cell' should include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which resolver path and view answered the query"
+        },
+        {
+          "id": "b",
+          "text": "Only checking browser devtools for CSS"
+        },
+        {
+          "id": "c",
+          "text": "Assuming NXDOMAIN means TLS failure"
+        },
+        {
+          "id": "d",
+          "text": "Disabling all TTL values"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — resolver context changes the answer.",
+        "b": "CSS is unrelated.",
+        "c": "NXDOMAIN is name missing, not TLS.",
+        "d": "TTL cannot be 'disabled'—only set low."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Lowering TTL to 0 for all records 24/7 is generally a bad ops default because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "It amplifies DNS QPS and tail latency without eliminating connection-level stickiness"
+        },
+        {
+          "id": "b",
+          "text": "Authoritative servers reject TTL=0"
+        },
+        {
+          "id": "c",
+          "text": "It prevents HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "It forces SOAP instead of REST"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — you pay ongoing cost; TCP/TLS sessions may still stick.",
+        "b": "Very low TTL is allowed.",
+        "c": "HTTPS unaffected.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–4 sentences, why do applications use DNS instead of hard-coded IP addresses?",
+      "modelAnswer": "IPs change when services move behind load balancers, scale across regions, or fail over. DNS provides a stable human-readable name that can be updated with TTL-controlled caching. Hard-coded IPs tie releases to infrastructure changes and slow incident response.",
+      "rubric": [
+        "States that infrastructure IPs change over time",
+        "Names DNS as indirection between name and target",
+        "Mentions operational or failover implications"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Briefly explain the difference between an A record and a CNAME record.",
+      "modelAnswer": "An A record maps a hostname directly to an IPv4 address. A CNAME maps a hostname to another hostname (an alias), which then resolves further. CNAMEs are common for CDNs; apex/root usage has provider-specific constraints.",
+      "rubric": [
+        "A record points to IP (or describes IPv4 mapping)",
+        "CNAME is an alias to another name",
+        "Does not confuse with MX or TXT"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Your team plans a maintenance window to move api.alienbank.com to a new load balancer. Describe two DNS-related steps that reduce user impact.",
+      "modelAnswer": "Lower TTL on the relevant records 24–48 hours before the change so caches refresh faster. Perform the record swap during low traffic and verify from multiple resolver locations. After stable cutover, optionally restore longer TTL. Communicate that some clients may lag until caches expire.",
+      "rubric": [
+        "Mentions lowering TTL ahead of time",
+        "Describes record change / verification",
+        "Acknowledges cache propagation delay"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare long vs short DNS TTL for a high-traffic public API hostname.",
+      "modelAnswer": "Long TTL reduces DNS queries and repeat lookup latency but slows failover and amplifies stale routing during incidents. Short TTL speeds cutover and experimentation but increases resolver load and can add cold-path latency. Production often uses longer TTL with planned lowering before migrations.",
+      "rubric": [
+        "Benefit of long TTL (cache efficiency)",
+        "Benefit of short TTL (faster change propagation)",
+        "Frames as a trade-off, not one-sided"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "After a region outage, DNS points to healthy edges but support still sees errors tied to the old region. List three distinct mechanisms that could explain stale routing.",
+      "modelAnswer": "Resolver or OS stub cache still serving old A records within TTL. Clients reusing HTTP keep-alive/TLS connections to old IPs established before the change. Application-level hostname pinning or custom connection pools ignoring refresh. Secondary: CDN edge maps or split-horizon views returning old answers in some geographies.",
+      "rubric": [
+        "Mentions DNS cache/TTL",
+        "Mentions connection reuse or pinning beyond DNS",
+        "Third plausible mechanism (CDN, split-horizon, local hosts file, etc.)"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "In an interview, sketch how DNS fits into the first hop of a mobile app calling your REST API. What would you mention beyond 'it resolves the name'?",
+      "modelAnswer": "Client stub resolver queries recursive resolver; answers cached per TTL. Result may be multiple A/AAAA records or CNAME chain to CDN/LB. TLS SNI uses the hostname; cert must match. DNS latency and failure are on critical path; geo-DNS or anycast affects which edge is reached. TTL impacts failover speed.",
+      "rubric": [
+        "Mentions resolver/caching/TTL",
+        "Connects to LB/CDN/edge routing",
+        "Links to TLS or latency/failover concerns"
+      ],
+      "tags": [
+        "dns"
+      ]
+    }
+  ]
+}

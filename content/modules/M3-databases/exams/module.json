@@ -1,0 +1,952 @@
+{
+  "id": "M3-exam",
+  "title": "Module 3 Exam — Databases",
+  "description": "Covers relational SQL, constraints, joins, NoSQL families, indexing, and datastore choice.",
+  "scope": "M3",
+  "questions": [
+    {
+      "id": "M3-exam-mcq-1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "The system of record in most apps is the:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Database"
+        },
+        {
+          "id": "b",
+          "text": "Browser"
+        },
+        {
+          "id": "c",
+          "text": "CDN"
+        },
+        {
+          "id": "d",
+          "text": "Load balancer config"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not authoritative.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A many-to-many relationship between students and courses is implemented with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "A junction table holding student_id and course_id"
+        },
+        {
+          "id": "b",
+          "text": "A single foreign key on students"
+        },
+        {
+          "id": "c",
+          "text": "A CHECK constraint"
+        },
+        {
+          "id": "d",
+          "text": "A DEFAULT value"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — one row per enrollment.",
+        "b": "Allows only one course per student.",
+        "c": "CHECK validates values; it does not model relationships.",
+        "d": "DEFAULT fills omitted values."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "FOREIGN KEY prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Orphan references"
+        },
+        {
+          "id": "b",
+          "text": "All indexes"
+        },
+        {
+          "id": "c",
+          "text": "Backups"
+        },
+        {
+          "id": "d",
+          "text": "HTTPS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "INNER JOIN keeps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Matching rows only"
+        },
+        {
+          "id": "b",
+          "text": "All left rows always"
+        },
+        {
+          "id": "c",
+          "text": "DNS rows"
+        },
+        {
+          "id": "d",
+          "text": "No rows"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "LEFT join.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Redis is often used as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key-value cache/store"
+        },
+        {
+          "id": "b",
+          "text": "Graph analytics DB"
+        },
+        {
+          "id": "c",
+          "text": "DNS root"
+        },
+        {
+          "id": "d",
+          "text": "SMTP server"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different class.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "On an LMS, most new users should get role 'student' unless specified. Which constraint does this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "UNIQUE"
+        },
+        {
+          "id": "b",
+          "text": "DEFAULT"
+        },
+        {
+          "id": "c",
+          "text": "FOREIGN KEY"
+        },
+        {
+          "id": "d",
+          "text": "PRIMARY KEY"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "UNIQUE prevents duplicates; many users share the role.",
+        "b": "Correct — DEFAULT supplies the value when the insert omits it.",
+        "c": "FK references another table's key.",
+        "d": "PK identifies rows uniquely."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Index on a column speeds:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Filtered lookups on that column"
+        },
+        {
+          "id": "b",
+          "text": "All writes with zero cost"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "Removing FK"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Write cost increases.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "ACID Atomicity means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "All-or-nothing transactions"
+        },
+        {
+          "id": "b",
+          "text": "Infinite scale"
+        },
+        {
+          "id": "c",
+          "text": "No schema"
+        },
+        {
+          "id": "d",
+          "text": "DNS failover"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "N+1 queries often fixed by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Joining or batching"
+        },
+        {
+          "id": "b",
+          "text": "More per-row queries"
+        },
+        {
+          "id": "c",
+          "text": "Removing PK"
+        },
+        {
+          "id": "d",
+          "text": "Using DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Worse.",
+        "c": "Bad.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "CHECK (balance >= 0) is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Database-enforced invariant"
+        },
+        {
+          "id": "b",
+          "text": "CDN policy"
+        },
+        {
+          "id": "c",
+          "text": "UI theme"
+        },
+        {
+          "id": "d",
+          "text": "TLS mode"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-11",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Eventual consistency acceptable for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "View counts when documented"
+        },
+        {
+          "id": "b",
+          "text": "Ledger balances without txn"
+        },
+        {
+          "id": "c",
+          "text": "FK integrity optional"
+        },
+        {
+          "id": "d",
+          "text": "Never anything"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — product choice.",
+        "b": "Need strong consistency.",
+        "c": "Integrity matters.",
+        "d": "Sometimes OK."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cassandra query must usually include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partition key"
+        },
+        {
+          "id": "b",
+          "text": "Random full scan only"
+        },
+        {
+          "id": "c",
+          "text": "DNS name"
+        },
+        {
+          "id": "d",
+          "text": "HTTP verb"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Inefficient.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-13",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Polyglot persistence means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiple DB types by pattern"
+        },
+        {
+          "id": "b",
+          "text": "One SQL only forever"
+        },
+        {
+          "id": "c",
+          "text": "No cache"
+        },
+        {
+          "id": "d",
+          "text": "No APIs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Often multiple.",
+        "c": "Caches common.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-14",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Composite index (user_id, created_at) supports:",
+      "options": [
+        {
+          "id": "a",
+          "text": "user_id=? AND created_at range"
+        },
+        {
+          "id": "b",
+          "text": "created_at alone always"
+        },
+        {
+          "id": "c",
+          "text": "No queries"
+        },
+        {
+          "id": "d",
+          "text": "DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct prefix.",
+        "b": "Often no.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-15",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read replica for balance UI risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stale reads"
+        },
+        {
+          "id": "b",
+          "text": "SQL syntax ban"
+        },
+        {
+          "id": "c",
+          "text": "No decimals"
+        },
+        {
+          "id": "d",
+          "text": "Loses ACID on primary"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct lag.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-16",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Graph DB best when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traversals are core"
+        },
+        {
+          "id": "b",
+          "text": "Only CRUD by id"
+        },
+        {
+          "id": "c",
+          "text": "Only CDN"
+        },
+        {
+          "id": "d",
+          "text": "Only SMTP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "SQL/doc fine.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-17",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "NoSQL does NOT automatically mean:",
+      "options": [
+        {
+          "id": "a",
+          "text": "No consistency choices"
+        },
+        {
+          "id": "b",
+          "text": "Different models"
+        },
+        {
+          "id": "c",
+          "text": "Scale-out options"
+        },
+        {
+          "id": "d",
+          "text": "Flexible schemas"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — tunable.",
+        "b": "True characteristic.",
+        "c": "True.",
+        "d": "Often true."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-18",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Alien Bank transfer needs:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transactional SQL updates"
+        },
+        {
+          "id": "b",
+          "text": "Cache-only writes"
+        },
+        {
+          "id": "c",
+          "text": "DNS updates"
+        },
+        {
+          "id": "d",
+          "text": "Client-only state"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not authoritative.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-19",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Which statement about 'column' databases is accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "BigQuery and Cassandra are the same kind of store"
+        },
+        {
+          "id": "b",
+          "text": "Columnar warehouses (BigQuery, Redshift) optimize analytical reads; wide-column stores (Cassandra, HBase) optimize partitioned high-volume writes"
+        },
+        {
+          "id": "c",
+          "text": "All column databases are slow to write"
+        },
+        {
+          "id": "d",
+          "text": "Column databases cannot aggregate data"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "One is a SQL OLAP warehouse, the other a partitioned NoSQL store.",
+        "b": "Correct — similar names, different designs and workloads.",
+        "c": "True-ish for row-at-a-time inserts into warehouses; false for Cassandra.",
+        "d": "Aggregation is the columnar warehouse's strength."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-20",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Ledger on eventually consistent KV:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usually rejected"
+        },
+        {
+          "id": "b",
+          "text": "Always ideal"
+        },
+        {
+          "id": "c",
+          "text": "Required"
+        },
+        {
+          "id": "d",
+          "text": "CDN rule"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-21",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "LEFT JOIN + filter right table can:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Act like INNER"
+        },
+        {
+          "id": "b",
+          "text": "Remove FK"
+        },
+        {
+          "id": "c",
+          "text": "Disable ACID"
+        },
+        {
+          "id": "d",
+          "text": "Fix hot partition"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-22",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot partition mitigation:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salting / key design"
+        },
+        {
+          "id": "b",
+          "text": "Delete data"
+        },
+        {
+          "id": "c",
+          "text": "DNS only"
+        },
+        {
+          "id": "d",
+          "text": "Remove partitions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-23",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Covering index helps when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Query columns ⊆ index"
+        },
+        {
+          "id": "b",
+          "text": "Never"
+        },
+        {
+          "id": "c",
+          "text": "Only DNS"
+        },
+        {
+          "id": "d",
+          "text": "No table exists"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct index-only.",
+        "b": "Sometimes.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-24",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Choose SQL when you need:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multi-row transactions + ad-hoc joins"
+        },
+        {
+          "id": "b",
+          "text": "Only single-key TTL"
+        },
+        {
+          "id": "c",
+          "text": "Only graph hops"
+        },
+        {
+          "id": "d",
+          "text": "No reporting ever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "KV.",
+        "c": "Graph.",
+        "d": "SQL does reports."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-25",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Defer sharding SQL because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-shard ops hard"
+        },
+        {
+          "id": "b",
+          "text": "Impossible"
+        },
+        {
+          "id": "c",
+          "text": "Removes schema"
+        },
+        {
+          "id": "d",
+          "text": "Fixes all joins"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-26",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Idempotency keys often use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "UNIQUE constraint"
+        },
+        {
+          "id": "b",
+          "text": "No indexes"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "CROSS JOIN"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct dedupe.",
+        "b": "Bad.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-desc-1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain system of record vs cache in 3 sentences.",
+      "modelAnswer": "DB holds committed truth; cache is optimization and may be stale; outages to DB are critical.",
+      "rubric": [
+        "Defines system of record",
+        "Cache role",
+        "Production impact"
+      ],
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-desc-2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Pick SQL vs document for product catalog + checkout; justify.",
+      "modelAnswer": "Catalog: flexible attributes → document OK with search index. Checkout/orders: SQL for transactions and constraints.",
+      "rubric": [
+        "Split by entity",
+        "SQL for money/orders",
+        "Document rationale"
+      ],
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-desc-3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Alien Bank: schema sketch + how transfer stays atomic.",
+      "modelAnswer": "Tables accounts/transactions; BEGIN txn debit+credit; FK/CHECK; commit or rollback.",
+      "rubric": [
+        "Schema entities",
+        "Transaction",
+        "Constraints"
+      ],
+      "tags": [
+        "M3-exam"
+      ]
+    },
+    {
+      "id": "M3-exam-desc-4",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "DB CPU spike after release — debugging checklist.",
+      "modelAnswer": "Slow query log, EXPLAIN new queries, indexes, locks, pool, replicas, batch jobs on primary.",
+      "rubric": [
+        "≥3 angles",
+        "Index/query",
+        "Ops signals"
+      ],
+      "tags": [
+        "M3-exam"
+      ]
+    }
+  ]
+}

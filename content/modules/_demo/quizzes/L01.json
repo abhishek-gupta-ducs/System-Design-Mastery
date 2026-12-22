@@ -1,0 +1,58 @@
+{
+  "lessonId": "DEMO-L01",
+  "title": "Smoke Test — Quiz",
+  "questions": [
+    {
+      "id": "DEMO-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does system design primarily focus on?",
+      "options": [
+        { "id": "a", "text": "Syntax of one language" },
+        { "id": "b", "text": "How components interact to meet requirements at scale" },
+        { "id": "c", "text": "Writing unit tests only" },
+        { "id": "d", "text": "Choosing a logo" }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Language is an implementation detail.",
+        "b": "Correct — architecture for functional and non-functional needs.",
+        "c": "Tests support quality but do not define architecture.",
+        "d": "Branding is unrelated."
+      },
+      "tags": ["foundations"]
+    },
+    {
+      "id": "DEMO-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A product owner asks for 99.99% availability. This is primarily a:",
+      "options": [
+        { "id": "a", "text": "Functional requirement" },
+        { "id": "b", "text": "Non-functional requirement" },
+        { "id": "c", "text": "Database join type" },
+        { "id": "d", "text": "UI color palette" }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Features describe what the system does.",
+        "b": "Correct — availability is a quality attribute.",
+        "c": "Joins are a SQL concept.",
+        "d": "Visual design is separate."
+      }
+    },
+    {
+      "id": "DEMO-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–3 sentences, why are trade-offs central to system design?",
+      "modelAnswer": "Every meaningful choice (consistency vs latency, cost vs reliability) has downsides. Naming trade-offs shows you can ship in production, not just draw boxes.",
+      "rubric": [
+        "States that choices have costs or downsides",
+        "Gives at least one concrete trade-off example",
+        "Links trade-offs to production or interview context"
+      ],
+      "tags": ["foundations"]
+    }
+  ]
+}

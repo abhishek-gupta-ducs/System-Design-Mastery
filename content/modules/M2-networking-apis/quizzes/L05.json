@@ -1,0 +1,611 @@
+{
+  "lessonId": "M2-L05",
+  "title": "RESTful Request — Quiz",
+  "questions": [
+    {
+      "id": "M2-L05-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which HTTP method is safe and should not change server state?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GET"
+        },
+        {
+          "id": "b",
+          "text": "POST"
+        },
+        {
+          "id": "c",
+          "text": "PATCH"
+        },
+        {
+          "id": "d",
+          "text": "DELETE"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — GET is safe.",
+        "b": "POST may create.",
+        "c": "PATCH mutates.",
+        "d": "DELETE removes."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In REST terms, what forms an endpoint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The HTTP method combined with the path (e.g. GET /users)"
+        },
+        {
+          "id": "b",
+          "text": "Only the domain name"
+        },
+        {
+          "id": "c",
+          "text": "Only the JSON body"
+        },
+        {
+          "id": "d",
+          "text": "The database table name"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video defines an endpoint as method + path; GET /users and POST /users are different endpoints.",
+        "b": "The domain identifies the server, not a specific operation.",
+        "c": "The body carries data; it does not identify the endpoint.",
+        "d": "Endpoints expose resources, not raw tables."
+      },
+      "tags": [
+        "rest",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Authorization headers commonly carry:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Credentials such as Bearer tokens"
+        },
+        {
+          "id": "b",
+          "text": "HTML templates"
+        },
+        {
+          "id": "c",
+          "text": "Disk partition tables"
+        },
+        {
+          "id": "d",
+          "text": "Git merge commits"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — auth metadata.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "REST paths should usually use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nouns representing resources"
+        },
+        {
+          "id": "b",
+          "text": "Verbs like /getUser"
+        },
+        {
+          "id": "c",
+          "text": "Random GUIDs only with no hierarchy"
+        },
+        {
+          "id": "d",
+          "text": "SQL queries in the path"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — resource nouns.",
+        "b": "Verb in path anti-pattern.",
+        "c": "Hierarchy helps.",
+        "d": "No SQL in URLs."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Content-Type header indicates:",
+      "options": [
+        {
+          "id": "a",
+          "text": "How to interpret the request body"
+        },
+        {
+          "id": "b",
+          "text": "DNS TTL"
+        },
+        {
+          "id": "c",
+          "text": "Pagination cursor"
+        },
+        {
+          "id": "d",
+          "text": "Kubernetes namespace"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — serialization.",
+        "b": "DNS.",
+        "c": "May be elsewhere.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "PUT is considered idempotent because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeating the same full replace yields the same resource state"
+        },
+        {
+          "id": "b",
+          "text": "It cannot have a body"
+        },
+        {
+          "id": "c",
+          "text": "It always returns 404"
+        },
+        {
+          "id": "d",
+          "text": "It disables TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — replace semantics.",
+        "b": "PUT may have body.",
+        "c": "False.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "POST /v1/transfers without idempotency keys and automatic retries risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate financial side effects"
+        },
+        {
+          "id": "b",
+          "text": "Faster DNS propagation"
+        },
+        {
+          "id": "c",
+          "text": "Mandatory HTTP caching"
+        },
+        {
+          "id": "d",
+          "text": "Loss of JSON support"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — duplicate writes.",
+        "b": "Unrelated.",
+        "c": "POST not cacheable by default.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Query parameters on GET are appropriate for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Filtering and pagination of collections"
+        },
+        {
+          "id": "b",
+          "text": "Large binary uploads"
+        },
+        {
+          "id": "c",
+          "text": "Storing passwords"
+        },
+        {
+          "id": "d",
+          "text": "Replacing entire resources"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — filters.",
+        "b": "Use body methods.",
+        "c": "Sensitive data should not be in URLs.",
+        "d": "Use PUT/PATCH."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "X-Request-Id or trace headers help primarily with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Correlating logs across gateway and services"
+        },
+        {
+          "id": "b",
+          "text": "Choosing programming language"
+        },
+        {
+          "id": "c",
+          "text": "Setting DNS NS records"
+        },
+        {
+          "id": "d",
+          "text": "Eliminating need for auth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — observability.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "User 1 is {id, name, username, age}. A client sends PUT /users/1 with only {\"username\": \"ak\"}. Under REST semantics, what is the expected result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The whole user is replaced, so name and age become default/null"
+        },
+        {
+          "id": "b",
+          "text": "Only username changes; other fields are untouched"
+        },
+        {
+          "id": "c",
+          "text": "The user is deleted"
+        },
+        {
+          "id": "d",
+          "text": "A new user is created with ID 2"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — PUT replaces the entire resource; send the full object or use PATCH for partial updates.",
+        "b": "That is PATCH behavior, which is why the video recommends PATCH for partial updates.",
+        "c": "Deletion uses DELETE.",
+        "d": "Creation uses POST /users."
+      },
+      "tags": [
+        "rest",
+        "video",
+        "put-patch"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "PATCH idempotency is tricky because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch documents may be relative/non-commutative across retries"
+        },
+        {
+          "id": "b",
+          "text": "PATCH cannot send JSON"
+        },
+        {
+          "id": "c",
+          "text": "PATCH is always safe"
+        },
+        {
+          "id": "d",
+          "text": "PATCH forces SOAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — design-dependent.",
+        "b": "JSON patch common.",
+        "c": "PATCH mutates.",
+        "d": "No."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Automatic retry policies should retry POST only when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Idempotency keys or naturally idempotent design exists"
+        },
+        {
+          "id": "b",
+          "text": "Never under any circumstances including idempotency"
+        },
+        {
+          "id": "c",
+          "text": "Response was 400 Bad Request"
+        },
+        {
+          "id": "d",
+          "text": "Response was 401 Unauthorized"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — safe retries.",
+        "b": "Idempotent POST is OK.",
+        "c": "4xx usually not retried.",
+        "d": "401 needs new credentials."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You need (1) all comments on blog 42 and (2) products filtered by color and price range. Which design matches the video's guidance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GET /blogs/42/comments for (1); GET /products?color=red&minPrice=500&maxPrice=2000 for (2)"
+        },
+        {
+          "id": "b",
+          "text": "GET /comments?blogId=42 for (1); GET /products/red/500/2000 for (2)"
+        },
+        {
+          "id": "c",
+          "text": "POST /getComments with blogId in body for (1); GET /products/color/red/price/500-2000 for (2)"
+        },
+        {
+          "id": "d",
+          "text": "GET /comments for (1) and filter on the client; GET /products for (2) and filter on the client"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — clear parent–child relationships are nested in the path; filtering/sorting/pagination go in query parameters.",
+        "b": "Reversed: the direct blog→comments relationship should be nested, and multi-criteria filters belong in query params, not long paths.",
+        "c": "Verb-style paths and body-based reads break REST conventions; filters as path segments become unmanageable.",
+        "d": "Fetching everything and filtering client-side wastes bandwidth and does not scale."
+      },
+      "tags": [
+        "rest",
+        "video",
+        "url-design"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Design: file upload API. RESTfully you might use:",
+      "options": [
+        {
+          "id": "a",
+          "text": "POST to /uploads with streaming/chunked body or signed URL pattern—not GET with file in query"
+        },
+        {
+          "id": "b",
+          "text": "GET with 10MB base64 in query string"
+        },
+        {
+          "id": "c",
+          "text": "DELETE only"
+        },
+        {
+          "id": "d",
+          "text": "HEAD with body"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — POST/streaming or presigned.",
+        "b": "URL limits and logging risk.",
+        "c": "Wrong method.",
+        "d": "HEAD has no body."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "HTTP/2 multiplexing on same connection to API edge mainly benefits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reducing connection setup overhead for parallel requests"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating need for authentication"
+        },
+        {
+          "id": "c",
+          "text": "Making all methods non-idempotent"
+        },
+        {
+          "id": "d",
+          "text": "Removing headers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — connection efficiency.",
+        "b": "Auth still needed.",
+        "c": "Semantics unchanged.",
+        "d": "Headers still exist."
+      },
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "State which HTTP methods are safe vs idempotent (high level).",
+      "modelAnswer": "Safe: GET, HEAD (and OPTIONS). Idempotent: GET, HEAD, PUT, DELETE (and OPTIONS). POST is neither safe nor idempotent by default; PATCH varies.",
+      "rubric": [
+        "Mentions safe methods",
+        "Mentions idempotent set",
+        "POST called out"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name three important HTTP request headers for production APIs.",
+      "modelAnswer": "Authorization, Content-Type, and Idempotency-Key or X-Request-Id/trace context. Accept can negotiate response format.",
+      "rubric": [
+        "Lists three real headers",
+        "Auth or tracing included",
+        "Relevant to APIs"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Walk through DNS→TLS→gateway→service for GET /v1/accounts/{id}.",
+      "modelAnswer": "Resolve hostname, TCP+TLS to edge, gateway auth/rate-limit/route, service handler loads account, response returns through chain with trace ID logged at each hop.",
+      "rubric": [
+        "DNS/TLS/edge mentioned",
+        "Gateway auth or routing",
+        "Service handler + return path"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why use nouns in paths and verbs via HTTP methods?",
+      "modelAnswer": "Keeps URLs stable resources, enables HTTP semantics (caching for GET, idempotency expectations), and avoids RPC-style action explosion in paths.",
+      "rubric": [
+        "Resource-oriented URLs",
+        "HTTP semantics/caching",
+        "Avoid verb soup"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design idempotent POST for payment initiation—headers, storage, responses.",
+      "modelAnswer": "Require Idempotency-Key scoped to principal; store key hash → response + status; on duplicate return same response; conflict if same key different body returns 409; TTL 24-72h.",
+      "rubric": [
+        "Idempotency-Key",
+        "Server-side store + duplicate behavior",
+        "Conflict/TTL nuance"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    },
+    {
+      "id": "M2-L05-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Gateway adds internal user header after JWT validation. Risk if services trust it blindly on internal network?",
+      "modelAnswer": "SSRF/forged internal calls if network perimeter breached; services should validate gateway mTLS or signed internal tokens, not trust spoofable headers from arbitrary pods.",
+      "rubric": [
+        "Spoofing/forged header risk",
+        "mTLS/signature mitigation",
+        "Zero-trust angle"
+      ],
+      "tags": [
+        "rest-request"
+      ]
+    }
+  ]
+}

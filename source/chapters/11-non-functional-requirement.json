@@ -1,0 +1,312 @@
+{
+  "slug": "11-non-functional-requirement",
+  "title": "Non-Functional Requirement",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.8,
+      "text": "All the features which you are going to have in your application are the functional requirements."
+    },
+    {
+      "start": 4.8,
+      "end": 9.52,
+      "text": "Now let's move forward to the non-functional requirements. For non-functional requirements"
+    },
+    {
+      "start": 9.52,
+      "end": 15.76,
+      "text": "also let's start with the example of Amazon only. Let's say the first non-functional requirement is"
+    },
+    {
+      "start": 15.76,
+      "end": 22.96,
+      "text": "that on our Amazon site we have approximately 1 million users. So that means our system should"
+    },
+    {
+      "start": 22.96,
+      "end": 29.84,
+      "text": "be able to handle 1 million daily active users. Now in order to give our users a good experience"
+    },
+    {
+      "start": 30.16,
+      "end": 35.2,
+      "text": "we can say that the response time should be less. But in non-functional requirements we have to"
+    },
+    {
+      "start": 35.2,
+      "end": 43.6,
+      "text": "define how less. So let's say for Amazon application the response time should be less than 200 milliseconds"
+    },
+    {
+      "start": 43.6,
+      "end": 50.08,
+      "text": "for each request. Now our application is built and is running that means our application can't handle"
+    },
+    {
+      "start": 50.08,
+      "end": 56.24,
+      "text": "failure but that is not possible right. So we should define up to how much is our availability"
+    },
+    {
+      "start": 57.04,
+      "end": 64.16,
+      "text": "that means for how much time our system will be available that are defined under SLA's and SLO's"
+    },
+    {
+      "start": 64.16,
+      "end": 70.32,
+      "text": "so we have to define them that for one year our system downtime should be this much amount only"
+    },
+    {
+      "start": 70.32,
+      "end": 77.12,
+      "text": "and for 99.9% time our system should be up that is defined under availability."
+    },
+    {
+      "start": 77.12,
+      "end": 82.88,
+      "text": "After availability we don't want our data to be flowing easily so we want to encrypt our data"
+    },
+    {
+      "start": 82.88,
+      "end": 90.0,
+      "text": "and let's say on any sale day let's say Black Friday sale or Diwali sale or Holy sale in those"
+    },
+    {
+      "start": 90.0,
+      "end": 96.0,
+      "text": "times our normal users can go up to 10x so our system should be able to handle that much traffic"
+    },
+    {
+      "start": 96.0,
+      "end": 102.64,
+      "text": "also. So let's write that down with this our system should be also able to handle the faults"
+    },
+    {
+      "start": 102.64,
+      "end": 107.36,
+      "text": "because there are going to be faults in the system no application is perfect so far"
+    },
+    {
+      "start": 107.36,
+      "end": 114.0,
+      "text": "every system have their own faults have their own downtime but we need to see how can we track them"
+    },
+    {
+      "start": 114.0,
+      "end": 120.24,
+      "text": "and how can we fix them as fast as possible so that is we need to make our system fault tolerant."
+    },
+    {
+      "start": 120.24,
+      "end": 126.08,
+      "text": "So with this example of Amazon we get to know that our functional requirement are the features of"
+    },
+    {
+      "start": 126.08,
+      "end": 132.8,
+      "text": "the system that we can say what our system is going to do and with non-functional requirements"
+    },
+    {
+      "start": 132.8,
+      "end": 139.68,
+      "text": "we define how our system is going to perform so these are the specific non-functional requirements"
+    },
+    {
+      "start": 139.68,
+      "end": 145.52,
+      "text": "for Amazon if we have to write it in a genetic way there are some generic terms which we can write."
+    },
+    {
+      "start": 145.52,
+      "end": 151.36,
+      "text": "So we can talk about scalability let's say our current configuration of server is reaching to"
+    },
+    {
+      "start": 151.36,
+      "end": 156.88,
+      "text": "a point where it is not able to handle the kind of traffic it is getting so now in order to scale"
+    },
+    {
+      "start": 157.44,
+      "end": 164.0,
+      "text": "will you scale it horizontally or vertically that will be taken care under non-functional requirements"
+    },
+    {
+      "start": 164.0,
+      "end": 169.2,
+      "text": "apart from that as we have discussed availability of every system will be defined and the non-functional"
+    },
+    {
+      "start": 169.2,
+      "end": 174.8,
+      "text": "as we have already discussed that means our system up time will be calculated here"
+    },
+    {
+      "start": 175.6,
+      "end": 183.2,
+      "text": "which is defined under SLA's and SLO's so in these agreements it is already defined that let's"
+    },
+    {
+      "start": 183.2,
+      "end": 189.36,
+      "text": "say we are using Amazon server in order to deploy our application then Amazon will give us some contract"
+    },
+    {
+      "start": 189.36,
+      "end": 195.44,
+      "text": "that we will be down up to this time and apart from that you will not see any issues now in those"
+    },
+    {
+      "start": 195.44,
+      "end": 202.16,
+      "text": "cases if we see any issues let's say for a day Amazon says that we will be down maybe for five"
+    },
+    {
+      "start": 202.16,
+      "end": 208.8,
+      "text": "minutes maximum but then if Amazon fails to keep that promise or that agreement the companies which"
+    },
+    {
+      "start": 208.8,
+      "end": 216.0,
+      "text": "are using the Amazon service can sue them because the Amazon services have given us the SLA's in writing"
+    },
+    {
+      "start": 216.0,
+      "end": 222.24,
+      "text": "that the services will not be down after a certain point so availability plays a huge concern there"
+    },
+    {
+      "start": 222.24,
+      "end": 227.84,
+      "text": "next we have reliability in reliability we can say that our system should be reliable that means"
+    },
+    {
+      "start": 228.4,
+      "end": 233.84,
+      "text": "there should be no data loss in our system after reliability comes the performance under"
+    },
+    {
+      "start": 233.84,
+      "end": 239.52,
+      "text": "performance we are going to define how our system is going to work how much latency can we feel in"
+    },
+    {
+      "start": 239.52,
+      "end": 247.68,
+      "text": "the system what is our p95 what is our p90 what is our p99 these all things are defined under"
+    },
+    {
+      "start": 247.68,
+      "end": 252.8,
+      "text": "performance so all the words which I have said in this particular video we are going to cover"
+    },
+    {
+      "start": 252.8,
+      "end": 257.12,
+      "text": "each and every topic in details in the coming video so don't worry about this if you don't"
+    },
+    {
+      "start": 257.12,
+      "end": 263.04,
+      "text": "get it now after performance we can jump to security in security we can have features like"
+    },
+    {
+      "start": 263.04,
+      "end": 269.84,
+      "text": "authentication authorization and encryption with security we are also dealing with a lot of code"
+    },
+    {
+      "start": 269.84,
+      "end": 276.4,
+      "text": "that means we can say our code should be in perfect modules so that each code or each junk of code"
+    },
+    {
+      "start": 276.4,
+      "end": 282.0,
+      "text": "can use different apis or different modules in order to work in a efficient way after this we"
+    },
+    {
+      "start": 282.0,
+      "end": 287.84,
+      "text": "have last but not the least requirement that is observability even if our code is pushed to"
+    },
+    {
+      "start": 287.84,
+      "end": 293.52,
+      "text": "production there are a lot of use cases which are handled after that because we don't know the exact"
+    },
+    {
+      "start": 293.52,
+      "end": 299.76,
+      "text": "behavior of users that how they are going to use it so we need to keep track of all the monitoring"
+    },
+    {
+      "start": 299.76,
+      "end": 304.96,
+      "text": "tools all the tools which are going to track the user behavior on our application so that we can"
+    },
+    {
+      "start": 304.96,
+      "end": 310.56,
+      "text": "improve our system and also we will be able to track if there are any bugs and solve them so"
+    },
+    {
+      "start": 310.56,
+      "end": 316.48,
+      "text": "let me write monitoring and logging so this is all about functional and non-functional requirements"
+    },
+    {
+      "start": 316.48,
+      "end": 322.56,
+      "text": "I hope you all get it but in order to completely get it we all go through a lot of applications on"
+    },
+    {
+      "start": 322.56,
+      "end": 327.2,
+      "text": "a d2d basis right we may be scrolling through Instagram maybe watching YouTube maybe watching"
+    },
+    {
+      "start": 327.2,
+      "end": 332.72,
+      "text": "Netflix or Amazon Prime or purchasing anything from Flipkart Amazon or any other application"
+    },
+    {
+      "start": 332.72,
+      "end": 338.4,
+      "text": "e-commerce platform or we may be scrolling through our WhatsApp messages now I want you"
+    },
+    {
+      "start": 338.4,
+      "end": 344.16,
+      "text": "while using our application just sit back for a few minutes and think about all the functional"
+    },
+    {
+      "start": 344.16,
+      "end": 349.04,
+      "text": "features which you are working or all the functional requirements which you are using"
+    },
+    {
+      "start": 349.04,
+      "end": 354.08,
+      "text": "and all the non-functional requirements which the app must have configured or thought of"
+    },
+    {
+      "start": 354.08,
+      "end": 359.12,
+      "text": "while grading that applications also comment down the application on which you worked on"
+    },
+    {
+      "start": 359.12,
+      "end": 364.24,
+      "text": "and write down three to four functional and non-functional requirements that will help you"
+    },
+    {
+      "start": 364.24,
+      "end": 368.24,
+      "text": "and me also in order to understand that we are learning on a similar page"
+    }
+  ]
+}

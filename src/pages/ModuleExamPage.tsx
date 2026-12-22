@@ -1,0 +1,65 @@
+import { Link, useParams } from "react-router-dom";
+import { getModuleBySlug, getModuleExamBySlug } from "../lib/content";
+import { ExamRunner } from "../components/ExamRunner";
+import { useProgress } from "../hooks/useProgress";
+import { getLessonProgress } from "../lib/progress";
+import { isModuleExamUnlocked } from "../lib/stats";
+
+export function ModuleExamPage() {
+  const { moduleSlug } = useParams<{ moduleSlug: string }>();
+  const { progress, setUnlockOverride } = useProgress();
+
+  if (!moduleSlug) return <p>Missing module.</p>;
+
+  const mod = getModuleBySlug(moduleSlug);
+  const exam = getModuleExamBySlug(moduleSlug);
+
+  if (!mod || !exam) return <p>Exam not found.</p>;
+
+  const unlocked = isModuleExamUnlocked(progress, mod.id);
+  const incompleteLessons = mod.lessons
+    .filter((l) => !getLessonProgress(progress, l.id).completed)
+    .sort((a, b) => a.order - b.order);
+
+  return (
+    <div className="page exam-page">
+      <p className="breadcrumb">
+        <Link to="/">Dashboard</Link> /{" "}
+        <Link to={`/module/${moduleSlug}`}>{mod.title}</Link>
+      </p>
+      <h1>{exam.title}</h1>
+      {!unlocked ? (
+        <div className="exam-locked">
+          <p className="locked-msg">
+            Complete all lessons in this module to unlock the exam.
+          </p>
+          {incompleteLessons.length > 0 && (
+            <>
+              <h2>Incomplete lessons</h2>
+              <ul className="incomplete-lesson-list">
+                {incompleteLessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <Link
+                      to={`/module/${moduleSlug}/lesson/${lesson.slug}`}
+                    >
+                      {lesson.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <button
+            type="button"
+            className="btn-secondary unlock-anyway"
+            onClick={() => setUnlockOverride(true)}
+          >
+            Unlock anyway
+          </button>
+        </div>
+      ) : (
+        <ExamRunner exam={exam} storageKey="module" moduleId={mod.id} />
+      )}
+    </div>
+  );
+}

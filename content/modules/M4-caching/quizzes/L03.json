@@ -1,0 +1,608 @@
+{
+  "lessonId": "M4-L03",
+  "title": "Eviction Policies — Quiz",
+  "questions": [
+    {
+      "id": "M4-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LRU evicts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The most frequently used key ever"
+        },
+        {
+          "id": "b",
+          "text": "The key not accessed for the longest time"
+        },
+        {
+          "id": "c",
+          "text": "Random keys only"
+        },
+        {
+          "id": "d",
+          "text": "The newest key always"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is closer to LFU.",
+        "b": "Correct — least recently used.",
+        "c": "Some policies use random; not LRU.",
+        "d": "LRU can evict old cold keys, not always newest."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LFU evicts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keys with lowest access frequency"
+        },
+        {
+          "id": "b",
+          "text": "Keys with highest TTL"
+        },
+        {
+          "id": "c",
+          "text": "Keys inserted first regardless of use (FIFO)"
+        },
+        {
+          "id": "d",
+          "text": "All keys at midnight"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — least frequently used.",
+        "b": "TTL is expiration, not LFU.",
+        "c": "FIFO description.",
+        "d": "Not LFU semantics."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "FIFO evicts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Least recently used"
+        },
+        {
+          "id": "b",
+          "text": "Oldest inserted entry regardless of access pattern"
+        },
+        {
+          "id": "c",
+          "text": "Only keys without TTL"
+        },
+        {
+          "id": "d",
+          "text": "The largest value only"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "LRU.",
+        "b": "Correct — queue order.",
+        "c": "Not FIFO definition.",
+        "d": "Size-aware is different."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "TTL on a cache key:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replaces need for any memory limit"
+        },
+        {
+          "id": "b",
+          "text": "Expires the key after a duration"
+        },
+        {
+          "id": "c",
+          "text": "Increases key size"
+        },
+        {
+          "id": "d",
+          "text": "Forbids eviction"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Capacity eviction still needed if keys keep arriving.",
+        "b": "Correct — time-based expiration.",
+        "c": "Unrelated.",
+        "d": "TTL and eviction coexist."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "LIFO (last in, first out) eviction removes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The entry inserted most recently"
+        },
+        {
+          "id": "b",
+          "text": "The entry inserted earliest"
+        },
+        {
+          "id": "c",
+          "text": "The entry accessed least often"
+        },
+        {
+          "id": "d",
+          "text": "The entry accessed most recently"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — like popping a stack; the earliest-inserted entries stay longest.",
+        "b": "No — that is FIFO.",
+        "c": "No — that is LFU.",
+        "d": "No — that is MRU, which looks at access time rather than insertion order."
+      },
+      "tags": [
+        "eviction-policies",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video's YouTube example: segments you have already watched are dropped while upcoming segments stay buffered. Which policy does this illustrate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LRU"
+        },
+        {
+          "id": "b",
+          "text": "MRU (most recently used)"
+        },
+        {
+          "id": "c",
+          "text": "LFU"
+        },
+        {
+          "id": "d",
+          "text": "FIFO"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — LRU would keep the just-watched segment because it was used most recently.",
+        "b": "Correct — the item just used is the least likely to be needed again, so it is evicted first.",
+        "c": "No — every segment is played roughly once, so frequency does not separate them.",
+        "d": "No — FIFO evicts by insertion order, not by what was just consumed."
+      },
+      "tags": [
+        "eviction-policies",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "One-time scan of many new keys can hurt LRU because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "LRU never evicts"
+        },
+        {
+          "id": "b",
+          "text": "Working set temporarily larger than cache; cold scan displaces hot data"
+        },
+        {
+          "id": "c",
+          "text": "LFU is always worse"
+        },
+        {
+          "id": "d",
+          "text": "TTL cannot be set"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "LRU evicts when full.",
+        "b": "Correct — cache pollution / churn.",
+        "c": "Context-specific.",
+        "d": "TTL independent."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "volatile-lru in Redis evicts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "All keys including those without TTL"
+        },
+        {
+          "id": "b",
+          "text": "Among keys with TTL when memory pressure hits"
+        },
+        {
+          "id": "c",
+          "text": "Only replica keys"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; same as noeviction"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is allkeys-lru.",
+        "b": "Correct — TTL keys only pool.",
+        "c": "Nonsense.",
+        "d": "Different policy."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Session keys with idle timeout map naturally to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "TTL aligned to session timeout plus LRU under cap"
+        },
+        {
+          "id": "b",
+          "text": "FIFO only with no TTL"
+        },
+        {
+          "id": "c",
+          "text": "Permanent keys"
+        },
+        {
+          "id": "d",
+          "text": "CDN surrogate keys only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — TTL + capacity policy.",
+        "b": "Sessions need expiry.",
+        "c": "Would leak memory.",
+        "d": "Sessions usually app/Redis."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Identical TTL on millions of keys risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher hit ratio always"
+        },
+        {
+          "id": "b",
+          "text": "Synchronized expiry and thundering herd"
+        },
+        {
+          "id": "c",
+          "text": "LFU becomes FIFO"
+        },
+        {
+          "id": "d",
+          "text": "Redis cannot store strings"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Sync expiry hurts.",
+        "b": "Correct — correlate misses.",
+        "c": "Nonsense.",
+        "d": "Redis stores strings."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "8GB Redis, 10GB of cache-aside keys without TTL. Best fix combo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hope memory grows infinitely"
+        },
+        {
+          "id": "b",
+          "text": "Per-key TTL, maxmemory cap, allkeys-lru (or similar)"
+        },
+        {
+          "id": "c",
+          "text": "noeviction and ignore errors"
+        },
+        {
+          "id": "d",
+          "text": "Delete Redis permanently"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "OOM or write failures.",
+        "b": "Correct — TTL + capacity eviction.",
+        "c": "Writes fail under pressure.",
+        "d": "Throws away cache benefits."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "One huge cache value evicts thousands of small hot keys. Mitigation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore value sizes"
+        },
+        {
+          "id": "b",
+          "text": "Size-aware caching, separate clusters, or reject huge values"
+        },
+        {
+          "id": "c",
+          "text": "Switch to FIFO only"
+        },
+        {
+          "id": "d",
+          "text": "Disable monitoring"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Worsens problem.",
+        "b": "Correct — elephant key problem.",
+        "c": "FIFO does not fix size skew.",
+        "d": "Bad ops practice."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "LFU weakness for newly viral content:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Admits hot items instantly always"
+        },
+        {
+          "id": "b",
+          "text": "Slow to promote new keys vs established high-count keys"
+        },
+        {
+          "id": "c",
+          "text": "Cannot count accesses"
+        },
+        {
+          "id": "d",
+          "text": "Same as TTL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite — admission problem.",
+        "b": "Correct — cache pollution / slow warm.",
+        "c": "LFU tracks frequency.",
+        "d": "Different mechanisms."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A job repeatedly scans 1,000 items in the same order through a cache that holds 800. Which policy gives a better hit ratio, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LRU — it always keeps the hottest items"
+        },
+        {
+          "id": "b",
+          "text": "MRU — evicting the just-read item keeps most of the earlier items cached for the next pass"
+        },
+        {
+          "id": "c",
+          "text": "FIFO — insertion order matches scan order so everything hits"
+        },
+        {
+          "id": "d",
+          "text": "No policy matters; the hit ratio is always 80%"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — in a cyclic scan larger than the cache, LRU always evicts exactly the item needed next, giving near-0% hits.",
+        "b": "Correct — this sequential-scan pattern is the textbook case where MRU beats LRU.",
+        "c": "No — FIFO behaves like LRU here and also misses almost every time.",
+        "d": "No — the policy decides whether you get near 0% or a large share of hits."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "noeviction can be correct when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache is optional and failing writes should surface overload vs silent data loss"
+        },
+        {
+          "id": "b",
+          "text": "You want random eviction always"
+        },
+        {
+          "id": "c",
+          "text": "Memory is unlimited"
+        },
+        {
+          "id": "d",
+          "text": "You never read data"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — fail fast vs wrong evictions.",
+        "b": "Opposite.",
+        "c": "Memory is bounded.",
+        "d": "Reads still happen."
+      },
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Compare LRU and LFU in 2–3 sentences.",
+      "modelAnswer": "LRU removes the key unused for the longest time, favoring recency. LFU removes the least frequently accessed key, favoring long-term popularity. LRU is a common default; LFU helps stable hot sets.",
+      "rubric": [
+        "LRU defined",
+        "LFU defined",
+        "When each helps"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why use both TTL and an eviction policy like LRU?",
+      "modelAnswer": "TTL bounds staleness and lifetime; LRU (or LFU) frees space when memory is full even if keys have not expired.",
+      "rubric": [
+        "TTL role",
+        "Eviction role",
+        "Both needed for cap + freshness"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Pick eviction/TTL for session store vs product metadata cache.",
+      "modelAnswer": "Sessions: TTL = idle timeout, LRU under maxmemory. Product metadata: longer TTL + invalidate on change, LRU/allkeys-lru for cap.",
+      "rubric": [
+        "Sessions use idle TTL",
+        "Metadata TTL + invalidation",
+        "Capacity policy named"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Explain cache pollution in the context of LRU.",
+      "modelAnswer": "A burst of one-time keys fills the cache and evicts repeatedly used items, dropping hit ratio until hot data warms again.",
+      "rubric": [
+        "One-time scan/displacement",
+        "Hit ratio impact",
+        "Tied to LRU behavior"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Redis evicted_keys metric spikes after launch. Diagnostic steps?",
+      "modelAnswer": "Check maxmemory, policy, key TTL distribution, sudden key cardinality growth, object sizes; correlate with traffic and miss latency.",
+      "rubric": [
+        "Checks maxmemory/policy",
+        "Key growth or size",
+        "Correlates evictions with latency"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    },
+    {
+      "id": "M4-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design policy for feed chunks cached 5 minutes with bounded 4GB memory.",
+      "modelAnswer": "TTL ~300s with jitter; allkeys-lru or volatile-lru if all have TTL; monitor evictions; avoid synchronized TTL; consider separate hot tier for celebrities.",
+      "rubric": [
+        "TTL with jitter",
+        "Named eviction policy",
+        "Monitoring or skew handling"
+      ],
+      "tags": [
+        "eviction-policies"
+      ]
+    }
+  ]
+}

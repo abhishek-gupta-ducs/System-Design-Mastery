@@ -1,0 +1,887 @@
+{
+  "slug": "15-types-of-apis",
+  "title": "Types of APIs",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.44,
+      "text": "also use the same API."
+    },
+    {
+      "start": 1.44,
+      "end": 4.16,
+      "text": "Now let's move forward to the type of APIs."
+    },
+    {
+      "start": 4.16,
+      "end": 8.24,
+      "text": "The first type of API is called as REST API."
+    },
+    {
+      "start": 8.24,
+      "end": 10.8,
+      "text": "If you are a developer, you already are using this."
+    },
+    {
+      "start": 10.8,
+      "end": 12.44,
+      "text": "Also if you are creating projects,"
+    },
+    {
+      "start": 12.44,
+      "end": 14.62,
+      "text": "you might already have created them"
+    },
+    {
+      "start": 14.62,
+      "end": 16.6,
+      "text": "or use them in your application."
+    },
+    {
+      "start": 16.6,
+      "end": 19.56,
+      "text": "Now REST basically stands for"
+    },
+    {
+      "start": 19.56,
+      "end": 22.36,
+      "text": "representational state transfer."
+    },
+    {
+      "start": 22.36,
+      "end": 25.24,
+      "text": "REST is one of those APIs which you will see"
+    },
+    {
+      "start": 25.24,
+      "end": 27.08,
+      "text": "in most of the application nowadays"
+    },
+    {
+      "start": 27.08,
+      "end": 30.84,
+      "text": "because of its easiness, structure and its ability"
+    },
+    {
+      "start": 30.84,
+      "end": 33.24,
+      "text": "to easily maintain a large amount of data"
+    },
+    {
+      "start": 33.24,
+      "end": 35.0,
+      "text": "with low volume."
+    },
+    {
+      "start": 35.0,
+      "end": 36.96,
+      "text": "So that's why we use REST."
+    },
+    {
+      "start": 36.96,
+      "end": 40.4,
+      "text": "Mostly in REST we use JSON,"
+    },
+    {
+      "start": 40.4,
+      "end": 43.08,
+      "text": "which is JavaScript object notation,"
+    },
+    {
+      "start": 43.08,
+      "end": 45.32,
+      "text": "which is a way or a format through which"
+    },
+    {
+      "start": 45.32,
+      "end": 47.76,
+      "text": "we will send or retrieve the data."
+    },
+    {
+      "start": 47.76,
+      "end": 49.4,
+      "text": "It is a easy to use format."
+    },
+    {
+      "start": 49.4,
+      "end": 51.56,
+      "text": "That's why we are sticking with this"
+    },
+    {
+      "start": 51.56,
+      "end": 52.88,
+      "text": "for this today's video"
+    },
+    {
+      "start": 52.88,
+      "end": 55.56,
+      "text": "and we are going to cover this in details in a minute."
+    },
+    {
+      "start": 55.56,
+      "end": 59.8,
+      "text": "Also we have some other types that is SOAP."
+    },
+    {
+      "start": 59.8,
+      "end": 62.0,
+      "text": "SOAP basically stands for"
+    },
+    {
+      "start": 62.0,
+      "end": 63.76,
+      "text": "simple object access protocol."
+    },
+    {
+      "start": 63.76,
+      "end": 66.28,
+      "text": "This is also one way of handling the data"
+    },
+    {
+      "start": 66.28,
+      "end": 69.28,
+      "text": "across applications, across different platforms."
+    },
+    {
+      "start": 69.28,
+      "end": 72.76,
+      "text": "And SOAP basically use XML formats"
+    },
+    {
+      "start": 72.76,
+      "end": 74.88,
+      "text": "in order to transfer the data."
+    },
+    {
+      "start": 74.88,
+      "end": 77.6,
+      "text": "XMLs are replaced by JSON"
+    },
+    {
+      "start": 77.6,
+      "end": 80.64,
+      "text": "because XMLs were really bulky in nature"
+    },
+    {
+      "start": 80.64,
+      "end": 84.8,
+      "text": "because in order to create every object or every array,"
+    },
+    {
+      "start": 84.8,
+      "end": 88.0,
+      "text": "we have to mention the attributes again and again,"
+    },
+    {
+      "start": 88.0,
+      "end": 90.04,
+      "text": "which is solved by JSON."
+    },
+    {
+      "start": 90.04,
+      "end": 93.56,
+      "text": "So that's why we prefer JSON over XML"
+    },
+    {
+      "start": 93.56,
+      "end": 95.36,
+      "text": "any day in today's time."
+    },
+    {
+      "start": 95.36,
+      "end": 99.04,
+      "text": "But the SOAP or the XML was famous back then."
+    },
+    {
+      "start": 99.04,
+      "end": 101.32,
+      "text": "So that means there are a lot of applications"
+    },
+    {
+      "start": 101.32,
+      "end": 103.52,
+      "text": "which are still using XMLs."
+    },
+    {
+      "start": 103.52,
+      "end": 104.36,
+      "text": "Why?"
+    },
+    {
+      "start": 104.36,
+      "end": 106.0,
+      "text": "Because there are legacy applications,"
+    },
+    {
+      "start": 106.0,
+      "end": 108.28,
+      "text": "they are built way earlier"
+    },
+    {
+      "start": 108.28,
+      "end": 111.8,
+      "text": "when JSON was introduced and still are using XML."
+    },
+    {
+      "start": 111.84,
+      "end": 113.4,
+      "text": "So in legacy system,"
+    },
+    {
+      "start": 113.4,
+      "end": 118.12,
+      "text": "if the APIs are created and exposed using XML,"
+    },
+    {
+      "start": 118.12,
+      "end": 121.88,
+      "text": "that means in order to make our system work,"
+    },
+    {
+      "start": 121.88,
+      "end": 124.28,
+      "text": "we also need to know about XMLs"
+    },
+    {
+      "start": 124.28,
+      "end": 127.72,
+      "text": "so that we can integrate those APIs into our system."
+    },
+    {
+      "start": 127.72,
+      "end": 131.16,
+      "text": "Also, you can use some middleware application"
+    },
+    {
+      "start": 131.16,
+      "end": 134.92,
+      "text": "where the data will be taken in the form of XML"
+    },
+    {
+      "start": 134.92,
+      "end": 137.92,
+      "text": "and will be converted into JSON"
+    },
+    {
+      "start": 137.92,
+      "end": 141.28,
+      "text": "and your application can use the data afterwards."
+    },
+    {
+      "start": 141.28,
+      "end": 143.64,
+      "text": "So that's why if you are working with a legacy system,"
+    },
+    {
+      "start": 143.64,
+      "end": 146.72,
+      "text": "it is preferred to understand the XMLs also"
+    },
+    {
+      "start": 146.72,
+      "end": 148.92,
+      "text": "so that you can convert them in JSON"
+    },
+    {
+      "start": 148.92,
+      "end": 152.08,
+      "text": "or you can work them without converting them as well."
+    },
+    {
+      "start": 152.08,
+      "end": 154.52,
+      "text": "So after SOAP, let's jump to the third one,"
+    },
+    {
+      "start": 154.52,
+      "end": 156.48,
+      "text": "which is GraphQL."
+    },
+    {
+      "start": 156.48,
+      "end": 158.88,
+      "text": "So GraphQL is also used widely"
+    },
+    {
+      "start": 158.88,
+      "end": 161.84,
+      "text": "across many applications, many platforms."
+    },
+    {
+      "start": 161.84,
+      "end": 164.56,
+      "text": "So the basic thing in GraphQL is,"
+    },
+    {
+      "start": 164.56,
+      "end": 169.12,
+      "text": "GraphQL basically says that I'll provide a single endpoint,"
+    },
+    {
+      "start": 169.12,
+      "end": 172.12,
+      "text": "only a single endpoint and based on that,"
+    },
+    {
+      "start": 172.12,
+      "end": 174.92,
+      "text": "you can send whichever query you want."
+    },
+    {
+      "start": 174.92,
+      "end": 177.36,
+      "text": "So in FE from FE side,"
+    },
+    {
+      "start": 177.36,
+      "end": 179.76,
+      "text": "we will not hit multiple endpoints,"
+    },
+    {
+      "start": 179.76,
+      "end": 182.72,
+      "text": "but we will send our request as a query."
+    },
+    {
+      "start": 182.72,
+      "end": 186.72,
+      "text": "That's why the GraphQL stands for Graph Query Language."
+    },
+    {
+      "start": 186.72,
+      "end": 189.2,
+      "text": "So GraphQL also have a query language"
+    },
+    {
+      "start": 189.2,
+      "end": 190.72,
+      "text": "that is similar to SQL."
+    },
+    {
+      "start": 190.72,
+      "end": 192.92,
+      "text": "In SQL also, we have multiple queries"
+    },
+    {
+      "start": 192.92,
+      "end": 195.28,
+      "text": "from which we can do our things."
+    },
+    {
+      "start": 195.28,
+      "end": 198.28,
+      "text": "In this also, only one point is exposed,"
+    },
+    {
+      "start": 198.28,
+      "end": 201.28,
+      "text": "as I told earlier, and using that only,"
+    },
+    {
+      "start": 201.28,
+      "end": 204.28,
+      "text": "the front end now can send multiple queries"
+    },
+    {
+      "start": 204.28,
+      "end": 206.88,
+      "text": "and access that particular endpoint"
+    },
+    {
+      "start": 206.88,
+      "end": 208.52,
+      "text": "and get the data which they want."
+    },
+    {
+      "start": 208.52,
+      "end": 210.96,
+      "text": "So this is the core concept of GraphQL."
+    },
+    {
+      "start": 210.96,
+      "end": 213.36,
+      "text": "So as I said, GraphQL is also present"
+    },
+    {
+      "start": 213.36,
+      "end": 214.92,
+      "text": "in our today's time also."
+    },
+    {
+      "start": 214.92,
+      "end": 217.76,
+      "text": "So there can be a chance that you're learning GraphQL"
+    },
+    {
+      "start": 217.76,
+      "end": 219.0,
+      "text": "and working on it."
+    },
+    {
+      "start": 219.0,
+      "end": 222.24,
+      "text": "The other type of API is GRPC."
+    },
+    {
+      "start": 222.24,
+      "end": 225.88,
+      "text": "Here, the RPC stands for Remote Procedural Calls."
+    },
+    {
+      "start": 225.88,
+      "end": 229.08,
+      "text": "And for G, some may say that G stands for Google"
+    },
+    {
+      "start": 229.08,
+      "end": 231.28,
+      "text": "because it is created by Google,"
+    },
+    {
+      "start": 231.28,
+      "end": 236.28,
+      "text": "but it is GRCP, Remote Procedural Calls only."
+    },
+    {
+      "start": 237.4,
+      "end": 239.72,
+      "text": "So instead of using XML and JSON,"
+    },
+    {
+      "start": 239.72,
+      "end": 242.88,
+      "text": "we have a new format here, which is called Protocol Buffers."
+    },
+    {
+      "start": 242.88,
+      "end": 247.16,
+      "text": "It is very much efficient than JSON and XML combined."
+    },
+    {
+      "start": 247.16,
+      "end": 249.68,
+      "text": "So that means the size of protocol buffers"
+    },
+    {
+      "start": 249.68,
+      "end": 252.72,
+      "text": "are usually very small than XML or JSON."
+    },
+    {
+      "start": 252.72,
+      "end": 256.2,
+      "text": "So that will enable the data to transfer faster."
+    },
+    {
+      "start": 256.2,
+      "end": 260.16,
+      "text": "So because of this only, Google created this and uses this."
+    },
+    {
+      "start": 260.16,
+      "end": 264.88,
+      "text": "So this is small in size and faster to transfer."
+    },
+    {
+      "start": 264.88,
+      "end": 268.64,
+      "text": "In today's applications where we have microservices, right?"
+    },
+    {
+      "start": 268.64,
+      "end": 272.32,
+      "text": "So in microservices, this is our entire application."
+    },
+    {
+      "start": 272.32,
+      "end": 275.24,
+      "text": "And let's say our applications is divided"
+    },
+    {
+      "start": 275.24,
+      "end": 277.48,
+      "text": "into multiple applications,"
+    },
+    {
+      "start": 277.48,
+      "end": 280.96,
+      "text": "which is combining the data of their endpoints"
+    },
+    {
+      "start": 280.96,
+      "end": 281.8,
+      "text": "through each other."
+    },
+    {
+      "start": 281.8,
+      "end": 284.24,
+      "text": "Let's say these are the connections."
+    },
+    {
+      "start": 284.24,
+      "end": 285.08,
+      "text": "And through this,"
+    },
+    {
+      "start": 285.08,
+      "end": 288.56,
+      "text": "they are going to provide the actual API to the outer world."
+    },
+    {
+      "start": 288.56,
+      "end": 292.56,
+      "text": "Now for this communication between these microservices,"
+    },
+    {
+      "start": 292.56,
+      "end": 294.4,
+      "text": "we often use GRPC."
+    },
+    {
+      "start": 294.4,
+      "end": 295.24,
+      "text": "Why?"
+    },
+    {
+      "start": 295.24,
+      "end": 297.28,
+      "text": "Because internally, at least,"
+    },
+    {
+      "start": 297.28,
+      "end": 299.04,
+      "text": "the communication should be faster"
+    },
+    {
+      "start": 299.04,
+      "end": 302.84,
+      "text": "to provide the relevant information in a low latency."
+    },
+    {
+      "start": 302.84,
+      "end": 306.64,
+      "text": "This will also help us having multiple microservices"
+    },
+    {
+      "start": 306.64,
+      "end": 309.6,
+      "text": "and having various kind of communications between them"
+    },
+    {
+      "start": 309.64,
+      "end": 312.36,
+      "text": "before giving the actual data to the other application"
+    },
+    {
+      "start": 312.36,
+      "end": 313.52,
+      "text": "or the frontend."
+    },
+    {
+      "start": 313.52,
+      "end": 316.56,
+      "text": "Now let's jump to the last one in our list today,"
+    },
+    {
+      "start": 316.56,
+      "end": 318.6,
+      "text": "which is WebSockets."
+    },
+    {
+      "start": 318.6,
+      "end": 320.96,
+      "text": "WebSockets are also used in today's time,"
+    },
+    {
+      "start": 320.96,
+      "end": 323.76,
+      "text": "in today's application for various purposes."
+    },
+    {
+      "start": 323.76,
+      "end": 327.2,
+      "text": "For every notifications, if we see WebSockets are used,"
+    },
+    {
+      "start": 327.2,
+      "end": 329.84,
+      "text": "in order to maintain a chatting stream,"
+    },
+    {
+      "start": 329.84,
+      "end": 331.16,
+      "text": "WebSockets are used,"
+    },
+    {
+      "start": 331.16,
+      "end": 334.0,
+      "text": "wherever you need some real-time connections,"
+    },
+    {
+      "start": 334.0,
+      "end": 335.4,
+      "text": "WebSockets are used."
+    },
+    {
+      "start": 335.4,
+      "end": 338.08,
+      "text": "So its architecture is slightly different"
+    },
+    {
+      "start": 338.08,
+      "end": 339.72,
+      "text": "from the other services."
+    },
+    {
+      "start": 339.72,
+      "end": 340.84,
+      "text": "In other services,"
+    },
+    {
+      "start": 340.84,
+      "end": 343.0,
+      "text": "frontend or the other application"
+    },
+    {
+      "start": 343.0,
+      "end": 345.68,
+      "text": "will place some request to the application"
+    },
+    {
+      "start": 345.68,
+      "end": 348.08,
+      "text": "and then they will provide the response."
+    },
+    {
+      "start": 348.08,
+      "end": 350.0,
+      "text": "But in WebSockets,"
+    },
+    {
+      "start": 350.0,
+      "end": 353.0,
+      "text": "whenever frontend creates a request,"
+    },
+    {
+      "start": 353.0,
+      "end": 354.48,
+      "text": "a channel is created."
+    },
+    {
+      "start": 354.48,
+      "end": 356.6,
+      "text": "Now once the channel is established,"
+    },
+    {
+      "start": 356.6,
+      "end": 360.08,
+      "text": "then the conversation can be lead through back-end also."
+    },
+    {
+      "start": 360.08,
+      "end": 361.68,
+      "text": "Whereas in other forms,"
+    },
+    {
+      "start": 361.68,
+      "end": 363.56,
+      "text": "only frontend or the other application"
+    },
+    {
+      "start": 363.56,
+      "end": 365.6,
+      "text": "which is trying to access the information,"
+    },
+    {
+      "start": 365.6,
+      "end": 367.76,
+      "text": "they send the request and get the request."
+    },
+    {
+      "start": 367.76,
+      "end": 369.0,
+      "text": "But in this case,"
+    },
+    {
+      "start": 369.0,
+      "end": 372.16,
+      "text": "since the back-end also can initiate the conversation,"
+    },
+    {
+      "start": 372.16,
+      "end": 375.04,
+      "text": "that means it can also send"
+    },
+    {
+      "start": 375.04,
+      "end": 377.92,
+      "text": "some or the other information by itself."
+    },
+    {
+      "start": 377.92,
+      "end": 380.44,
+      "text": "Those information can be the chat"
+    },
+    {
+      "start": 380.44,
+      "end": 382.28,
+      "text": "or the notifications,"
+    },
+    {
+      "start": 382.28,
+      "end": 384.44,
+      "text": "which is very helpful for frontend to get."
+    },
+    {
+      "start": 384.44,
+      "end": 386.64,
+      "text": "Because if this channel is not there,"
+    },
+    {
+      "start": 386.64,
+      "end": 389.76,
+      "text": "the frontend have to constantly ask the back-end"
+    },
+    {
+      "start": 389.76,
+      "end": 392.12,
+      "text": "whether there are some new notifications or not,"
+    },
+    {
+      "start": 392.12,
+      "end": 394.32,
+      "text": "or whether the chat is there or not."
+    },
+    {
+      "start": 394.32,
+      "end": 397.32,
+      "text": "But once the channel is maintained through WebSockets,"
+    },
+    {
+      "start": 397.36,
+      "end": 400.76,
+      "text": "it is easy to navigate message from back-end to frontend"
+    },
+    {
+      "start": 400.76,
+      "end": 402.44,
+      "text": "and frontend to back-end as well."
+    },
+    {
+      "start": 402.44,
+      "end": 404.92,
+      "text": "With this, also if you have played quizzes"
+    },
+    {
+      "start": 404.92,
+      "end": 407.72,
+      "text": "on our Telescope platform only, the Telescope channel,"
+    },
+    {
+      "start": 407.72,
+      "end": 409.8,
+      "text": "in which you may see an application"
+    },
+    {
+      "start": 409.8,
+      "end": 413.16,
+      "text": "which Davin Sir presents in order to share the quiz with you all,"
+    },
+    {
+      "start": 413.16,
+      "end": 416.28,
+      "text": "you use that application in order to give the responses."
+    },
+    {
+      "start": 416.28,
+      "end": 419.2,
+      "text": "Now those responses or the marks are calculated"
+    },
+    {
+      "start": 419.2,
+      "end": 420.96,
+      "text": "based on the response time"
+    },
+    {
+      "start": 420.96,
+      "end": 422.96,
+      "text": "and the correctness of the answer."
+    },
+    {
+      "start": 422.96,
+      "end": 426.76,
+      "text": "Now those connections are also maintained through WebSockets."
+    },
+    {
+      "start": 426.76,
+      "end": 428.68,
+      "text": "That's why you see many notifications"
+    },
+    {
+      "start": 428.68,
+      "end": 430.64,
+      "text": "or some GIF or something something."
+    },
+    {
+      "start": 430.64,
+      "end": 432.12,
+      "text": "So this is about WebSocket."
+    },
+    {
+      "start": 432.12,
+      "end": 434.32,
+      "text": "And with this I would like to conclude this session"
+    },
+    {
+      "start": 434.32,
+      "end": 436.68,
+      "text": "because it is going to be a long session"
+    },
+    {
+      "start": 436.68,
+      "end": 439.72,
+      "text": "and it is better to understand these things in parts."
+    },
+    {
+      "start": 439.72,
+      "end": 444.28,
+      "text": "So these are the most used five type of APIs,"
+    },
+    {
+      "start": 444.28,
+      "end": 445.48,
+      "text": "which we have."
+    },
+    {
+      "start": 445.48,
+      "end": 447.76,
+      "text": "Now in order to understand them briefly,"
+    },
+    {
+      "start": 447.76,
+      "end": 450.92,
+      "text": "in the next video I'm going to talk about RESTful APIs,"
+    },
+    {
+      "start": 450.92,
+      "end": 453.44,
+      "text": "in which we will discuss the various aspects"
+    },
+    {
+      "start": 453.44,
+      "end": 456.28,
+      "text": "or the parts of the APIs"
+    },
+    {
+      "start": 456.28,
+      "end": 458.48,
+      "text": "and also see what are the recommendations"
+    },
+    {
+      "start": 458.48,
+      "end": 460.28,
+      "text": "and usage of those APIs."
+    }
+  ]
+}

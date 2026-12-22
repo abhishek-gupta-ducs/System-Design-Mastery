@@ -1,0 +1,610 @@
+{
+  "lessonId": "M6-L02",
+  "title": "Replication — Quiz",
+  "questions": [
+    {
+      "id": "M6-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Replication means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keeping copies of data on multiple nodes"
+        },
+        {
+          "id": "b",
+          "text": "Splitting keys across unrelated shards only"
+        },
+        {
+          "id": "c",
+          "text": "Compressing backups"
+        },
+        {
+          "id": "d",
+          "text": "Encrypting TLS only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "That is partitioning.",
+        "c": "Backup ≠ replication alone.",
+        "d": "Transport security."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the first reason the video gives for replicating a database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To reduce storage cost"
+        },
+        {
+          "id": "b",
+          "text": "To split a dataset that is too big for one node"
+        },
+        {
+          "id": "c",
+          "text": "To avoid needing indexes"
+        },
+        {
+          "id": "d",
+          "text": "To remove the database as a single point of failure"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Copies increase storage cost.",
+        "b": "Splitting a too-large dataset is partitioning, not replication.",
+        "c": "Replicas still need indexes.",
+        "d": "Correct — if one database fails, another copy keeps the system working."
+      },
+      "tags": [
+        "replication",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Replication lag is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delay between leader commit and follower apply"
+        },
+        {
+          "id": "b",
+          "text": "DNS TTL"
+        },
+        {
+          "id": "c",
+          "text": "GC pause only"
+        },
+        {
+          "id": "d",
+          "text": "HTTP keep-alive timeout"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "DNS concept.",
+        "c": "Different.",
+        "d": "HTTP concept."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In leader-follower replication, writes typically go to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The leader (primary) only"
+        },
+        {
+          "id": "b",
+          "text": "Any random follower"
+        },
+        {
+          "id": "c",
+          "text": "CDN edge only"
+        },
+        {
+          "id": "d",
+          "text": "Client browser cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — single writer.",
+        "b": "Followers are read-scaled.",
+        "c": "CDN caches, not authoritative writes.",
+        "d": "Not durable store."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Replicas complement backups because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backups enable point-in-time recovery; replicas alone may replicate mistakes quickly"
+        },
+        {
+          "id": "b",
+          "text": "Backups are unnecessary with replicas"
+        },
+        {
+          "id": "c",
+          "text": "Replicas never lose data"
+        },
+        {
+          "id": "d",
+          "text": "Backups increase lag"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still need backups.",
+        "c": "Replicas can lose recent async commits.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "User posts content then immediately refreshes feed from a read replica. Bug likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read replica lag — post not applied yet"
+        },
+        {
+          "id": "b",
+          "text": "TLS version mismatch"
+        },
+        {
+          "id": "c",
+          "text": "UUID collision"
+        },
+        {
+          "id": "d",
+          "text": "CDN immutable cache on POST"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — classic stale read.",
+        "b": "Would fail earlier.",
+        "c": "Rare.",
+        "d": "POST not cached like GET."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Best read routing after user updates profile when read-your-writes matters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Route that user's reads to leader or track replication position"
+        },
+        {
+          "id": "b",
+          "text": "Random replica always"
+        },
+        {
+          "id": "c",
+          "text": "Cache forever"
+        },
+        {
+          "id": "d",
+          "text": "Disable replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "May read stale.",
+        "c": "Staleness persists.",
+        "d": "Removes scale benefit."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Cross-AZ read replica primarily helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability and read locality within region"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating need for primary"
+        },
+        {
+          "id": "c",
+          "text": "Automatic global strong consistency"
+        },
+        {
+          "id": "d",
+          "text": "Removing monitoring"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Primary still required for writes.",
+        "c": "Strong global is hard.",
+        "d": "Need more monitoring."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Async replication during primary failure implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Possible loss of commits not yet replicated (RPO > 0)"
+        },
+        {
+          "id": "b",
+          "text": "Zero data loss always"
+        },
+        {
+          "id": "c",
+          "text": "Automatic merge without failover steps"
+        },
+        {
+          "id": "d",
+          "text": "Followers become writable without promotion"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Requires sync/quorum.",
+        "c": "Failover is operational.",
+        "d": "Need controlled promotion."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Replication vs caching for hot product page?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache is disposable copy; replica is durable full database copy"
+        },
+        {
+          "id": "b",
+          "text": "They are identical"
+        },
+        {
+          "id": "c",
+          "text": "Cache is authoritative"
+        },
+        {
+          "id": "d",
+          "text": "Replica cannot serve reads"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different semantics.",
+        "c": "DB is authoritative.",
+        "d": "Replicas serve reads."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Split-brain after failover is prevented by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fencing old primary (STONITH/epoch) so it cannot accept writes"
+        },
+        {
+          "id": "b",
+          "text": "Hope both primaries cooperate"
+        },
+        {
+          "id": "c",
+          "text": "Increasing TTL"
+        },
+        {
+          "id": "d",
+          "text": "Disabling health checks"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unsafe.",
+        "c": "Irrelevant.",
+        "d": "Worse availability detection."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Running heavy analytics on production replicas without care can:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase replica lag and hurt user-facing read latency"
+        },
+        {
+          "id": "b",
+          "text": "Improve write throughput on leader automatically"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate need for warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Remove disk usage"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — replica load competes with apply/read.",
+        "b": "Opposite.",
+        "c": "Warehouse still valuable.",
+        "d": "Queries consume resources."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest DR plan:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Async replica never tested for promotion; no RPO/RTO targets"
+        },
+        {
+          "id": "b",
+          "text": "Documented runbook with quarterly failover drill"
+        },
+        {
+          "id": "c",
+          "text": "Monitoring replication lag with alerts"
+        },
+        {
+          "id": "d",
+          "text": "Separate region replica with connection failover"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — untested DR fails in crisis.",
+        "b": "Strong practice.",
+        "c": "Good ops.",
+        "d": "Reasonable architecture."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Semi-sync replication (one sync replica) trades:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Better durability than pure async with less latency cost than all-sync"
+        },
+        {
+          "id": "b",
+          "text": "Infinite write throughput"
+        },
+        {
+          "id": "c",
+          "text": "No need for leader"
+        },
+        {
+          "id": "d",
+          "text": "Elimination of lag on all replicas"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — hybrid.",
+        "b": "Still bounded.",
+        "c": "Leader remains.",
+        "d": "Other replicas can lag."
+      },
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "One database serves ~10,000 reads/s. The video says adding a second identical copy roughly doubles throughput. Which statement is most accurate in a leader-follower setup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read capacity roughly doubles in the ideal case, but write capacity does not — every copy still applies every write"
+        },
+        {
+          "id": "b",
+          "text": "Both read and write capacity double"
+        },
+        {
+          "id": "c",
+          "text": "Write capacity doubles but reads stay the same"
+        },
+        {
+          "id": "d",
+          "text": "Neither changes, because replicas only exist for backups"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — replication scales reads (ideally ~2×, a bit less in practice); writes still go through one leader and are applied on all copies.",
+        "b": "Writes do not scale with replicas in leader-follower replication; that needs partitioning.",
+        "c": "Backwards — reads scale, writes don't.",
+        "d": "Replicas serve live reads; they are not merely backups (and are not a substitute for backups)."
+      },
+      "tags": [
+        "replication",
+        "throughput",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name two benefits of database replication.",
+      "modelAnswer": "Higher availability via failover copies; scale read throughput; geographic read proximity; disaster recovery copy—any two with brief explanation.",
+      "rubric": [
+        "Two distinct benefits",
+        "Not just 'faster' without context",
+        "Tied to replicas"
+      ],
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is replication lag and why can it matter to users?",
+      "modelAnswer": "Lag is delay before followers reflect leader commits. Users may not see their own recent writes on replica reads, showing stale data.",
+      "rubric": [
+        "Defines lag",
+        "Connects to staleness",
+        "User-visible example"
+      ],
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Sketch read/write routing for a blog: editors write posts; public reads articles.",
+      "modelAnswer": "Writes to primary; public reads from replicas with moderate lag OK. After publish, editor preview hits primary or session-sticky consistent read; use cache for hot articles with invalidation on update.",
+      "rubric": [
+        "Writes to leader",
+        "Reads mostly replicas",
+        "Publish freshness addressed"
+      ],
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Compare using replication vs Redis cache for read-heavy API.",
+      "modelAnswer": "Replicas: durable, full query SQL, higher lag/cost. Redis: sub-ms, TTL staleness, memory bound, must design keys/invalidation. Often both: cache hot keys, replica for complex queries.",
+      "rubric": [
+        "Durability difference",
+        "Latency/staleness trade-off",
+        "Sensible combined use"
+      ],
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Primary dies; automatic promotion chosen. List four steps/concerns for safe failover.",
+      "modelAnswer": "Detect failure; elect/promote replica with highest log; fence old primary; update DNS/proxy/pool; verify replication resync; check RPO gap; runbook communication; test write acceptance.",
+      "rubric": [
+        "Promotion + fencing",
+        "Client routing update",
+        "RPO awareness",
+        "At least four items"
+      ],
+      "tags": [
+        "replication"
+      ]
+    },
+    {
+      "id": "M6-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When would sync replication be worth higher write latency?",
+      "modelAnswer": "Financial ledger commits, inventory deduction, leader election metadata—when losing acknowledged writes is unacceptable and brief write latency increase is acceptable versus data loss window.",
+      "rubric": [
+        "Names high-durability domain",
+        "Latency trade acknowledged",
+        "Contrasts with async"
+      ],
+      "tags": [
+        "replication"
+      ]
+    }
+  ]
+}

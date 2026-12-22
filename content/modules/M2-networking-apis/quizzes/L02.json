@@ -1,0 +1,611 @@
+{
+  "lessonId": "M2-L02",
+  "title": "DNS System Architecture — Quiz",
+  "questions": [
+    {
+      "id": "M2-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Authoritative nameservers are responsible for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storing the source-of-truth records for a DNS zone"
+        },
+        {
+          "id": "b",
+          "text": "Browsing the web on behalf of users"
+        },
+        {
+          "id": "c",
+          "text": "Issuing TLS certificates"
+        },
+        {
+          "id": "d",
+          "text": "Running Kubernetes pods"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — authoritative servers publish zone data.",
+        "b": "That is not DNS's role.",
+        "c": "CAs issue certs.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Recursive resolvers primarily:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Query other servers on behalf of clients and cache answers"
+        },
+        {
+          "id": "b",
+          "text": "Replace all load balancers"
+        },
+        {
+          "id": "c",
+          "text": "Compile GraphQL schemas"
+        },
+        {
+          "id": "d",
+          "text": "Store user passwords"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — recursion + caching for clients.",
+        "b": "LBs distribute traffic after resolution.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "NS records are used to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delegate a subdomain to specific nameservers"
+        },
+        {
+          "id": "b",
+          "text": "Map hostnames to IPv4 only"
+        },
+        {
+          "id": "c",
+          "text": "Encode HTTP status codes"
+        },
+        {
+          "id": "d",
+          "text": "Sign API requests"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — NS is delegation.",
+        "b": "That is A/AAAA.",
+        "c": "HTTP layer.",
+        "d": "Auth layer."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the DNS hierarchy, which comes first when walking from a hostname like api.bank.com?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Root, then TLD, then authoritative zone"
+        },
+        {
+          "id": "b",
+          "text": "Authoritative, then root, then TLD"
+        },
+        {
+          "id": "c",
+          "text": "Only the recursive resolver, always"
+        },
+        {
+          "id": "d",
+          "text": "TLS handshake before any DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — root → TLD → zone.",
+        "b": "Wrong order.",
+        "c": "Resolver orchestrates but hierarchy still exists.",
+        "d": "DNS precedes TCP/TLS."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "How are the DNS root servers organized?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13 root server identities named A to M, each replicated across many machines worldwide"
+        },
+        {
+          "id": "b",
+          "text": "Exactly 13 physical machines in one data center"
+        },
+        {
+          "id": "c",
+          "text": "One root server per country"
+        },
+        {
+          "id": "d",
+          "text": "One root server per top-level domain"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — 13 logical identities (A–M), run by 12 organizations and served by 1,500+ anycast instances. (The video says '13 companies'; it is 12 operators.)",
+        "b": "The video stresses they are not physically 13; each letter is heavily replicated.",
+        "c": "Root servers are not allocated per country.",
+        "d": "TLDs have their own TLD servers; the root points to them."
+      },
+      "tags": [
+        "dns",
+        "video"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why do clients rarely contact authoritative DNS directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recursive resolvers simplify clients and centralize caching"
+        },
+        {
+          "id": "b",
+          "text": "Authoritative servers forbid all queries"
+        },
+        {
+          "id": "c",
+          "text": "HTTP/2 removed DNS"
+        },
+        {
+          "id": "d",
+          "text": "Only browsers may query authoritative DNS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — resolvers handle iteration.",
+        "b": "They answer queries but not meant for every client.",
+        "c": "False.",
+        "d": "Any client could but typically does not."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Changing nameservers at the registrar affects:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which authoritative servers answer for your zone"
+        },
+        {
+          "id": "b",
+          "text": "Only email MX internally"
+        },
+        {
+          "id": "c",
+          "text": "JavaScript bundle size"
+        },
+        {
+          "id": "d",
+          "text": "Database primary key indexes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — delegation shift.",
+        "b": "MX may change separately in zone.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Private DNS zones (e.g., inside a VPC) help microservices by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Providing internal name resolution scoped to the network"
+        },
+        {
+          "id": "b",
+          "text": "Eliminating need for service ports"
+        },
+        {
+          "id": "c",
+          "text": "Making all traffic public"
+        },
+        {
+          "id": "d",
+          "text": "Replacing API gateways"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — internal discovery.",
+        "b": "Ports still required.",
+        "c": "Opposite intent.",
+        "d": "Different layer."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When debugging DNS from a laptop vs production pod, answers may differ due to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Different configured recursive resolvers or split-horizon views"
+        },
+        {
+          "id": "b",
+          "text": "Identical resolver path guaranteed"
+        },
+        {
+          "id": "c",
+          "text": "REST vs SOAP choice"
+        },
+        {
+          "id": "d",
+          "text": "Pagination cursors"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — resolver context matters.",
+        "b": "Often not identical.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A user looks up courses.telescope.com. Where does the final answer come from in the video's model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The authoritative name server, from the telescope.com zone that holds the domain and its subdomains"
+        },
+        {
+          "id": "b",
+          "text": "The root server, which stores all subdomains"
+        },
+        {
+          "id": "c",
+          "text": "The .com TLD server, which stores every subdomain's IP"
+        },
+        {
+          "id": "d",
+          "text": "The browser, which invents an IP if none is cached"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the resolver still walks root → .com TLD → authoritative; the authoritative server answers from the telescope zone.",
+        "b": "The root only knows where TLD servers are.",
+        "c": "The TLD only points to the authoritative name servers for telescope.com.",
+        "d": "Browsers only use cached answers; they never invent IPs."
+      },
+      "tags": [
+        "dns",
+        "video",
+        "zones"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Geo-DNS returns different A records per region. A risk if health checks lag is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic may route to unhealthy regional edges until detection catches up"
+        },
+        {
+          "id": "b",
+          "text": "Instant global consistency of writes"
+        },
+        {
+          "id": "c",
+          "text": "Automatic idempotency for POST"
+        },
+        {
+          "id": "d",
+          "text": "Elimination of TLS handshakes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — DNS steering needs health signals.",
+        "b": "DNS does not fix data consistency.",
+        "c": "API pattern.",
+        "d": "No."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Self-hosting authoritative BIND vs managed DNS is often rejected for public APIs because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "You assume DDoS resilience, anycast, and ops toil"
+        },
+        {
+          "id": "b",
+          "text": "Managed DNS cannot set TTL"
+        },
+        {
+          "id": "c",
+          "text": "BIND cannot serve A records"
+        },
+        {
+          "id": "d",
+          "text": "Cloud providers forbid CNAME"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — operational burden and resilience.",
+        "b": "TTL is configurable.",
+        "c": "BIND serves A records.",
+        "d": "False."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "During cutover to a new DNS provider, safest sequencing includes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pre-lower TTL, replicate records, switch NS/delegation, verify from multiple resolvers"
+        },
+        {
+          "id": "b",
+          "text": "Delete all records first for cleanliness"
+        },
+        {
+          "id": "c",
+          "text": "Skip verification if dig works once locally"
+        },
+        {
+          "id": "d",
+          "text": "Disable caching globally"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — staged migration.",
+        "b": "Causes outage.",
+        "c": "Insufficient validation.",
+        "d": "Not feasible."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A user opens telescope.com for the second time within the TTL. Which statement best describes what happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IP is likely served from the browser, OS, or resolver cache, skipping the root → TLD → authoritative walk"
+        },
+        {
+          "id": "b",
+          "text": "The resolver must always repeat all three calls for every request"
+        },
+        {
+          "id": "c",
+          "text": "The root server answers directly with the site's IP"
+        },
+        {
+          "id": "d",
+          "text": "The authoritative server pushes the IP to the browser proactively"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the full three-call walk is mainly for cold lookups; the video names browser, OS and resolver as cache locations.",
+        "b": "That would make every page load slow; caching exists precisely to avoid this.",
+        "c": "The root never returns a site's IP; it only refers to TLD servers.",
+        "d": "DNS is pull-based; servers do not push answers to clients."
+      },
+      "tags": [
+        "dns",
+        "video",
+        "caching"
+      ]
+    },
+    {
+      "id": "M2-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "If internal services use service.mesh.local and public uses api.bank.com, incident triage should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Identify which resolver/zone answered and separate public vs private paths"
+        },
+        {
+          "id": "b",
+          "text": "Assume one global DNS table"
+        },
+        {
+          "id": "c",
+          "text": "Ignore NS delegation"
+        },
+        {
+          "id": "d",
+          "text": "Convert all calls to SOAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — multiple namespaces.",
+        "b": "DNS is partitioned.",
+        "c": "Delegation still matters.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–3 sentences, what is the difference between a recursive resolver and an authoritative nameserver?",
+      "modelAnswer": "A recursive resolver looks up names on behalf of clients, following referrals and caching results. An authoritative nameserver holds the official records for a zone and answers without going elsewhere for that data.",
+      "rubric": [
+        "Defines recursive resolver role",
+        "Defines authoritative role",
+        "Contrasts client-facing vs source of truth"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What does DNS delegation mean in one short paragraph?",
+      "modelAnswer": "Parent zones use NS records to point to nameservers responsible for child domains. Registrars delegate domains to DNS hosts by changing NS. Each level answers only for its slice of the hierarchy.",
+      "rubric": [
+        "Mentions NS or parent/child relationship",
+        "Ties to who operates the zone",
+        "Avoids confusing with HTTP redirects"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Describe why NXDOMAIN vs a wrong A record causes different user-visible symptoms.",
+      "modelAnswer": "NXDOMAIN fails before a TCP connection—clients often show 'host not found.' A wrong A record connects to an unintended IP, which may present TLS errors, wrong app, or silent misrouting. Debugging steps differ (name exists vs target correct).",
+      "rubric": [
+        "NXDOMAIN = name missing",
+        "Wrong A = connects elsewhere",
+        "Contrasts failure modes"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "How would you validate a DNS migration beyond running dig on your laptop?",
+      "modelAnswer": "Query from multiple regions/resolvers, compare answers to expected records/TTL, run synthetic checks through actual client paths, verify NS propagation at parent, monitor error rates and TLS/SNI failures post-cutover.",
+      "rubric": [
+        "Multiple resolver vantage points",
+        "Synthetic or production-adjacent checks",
+        "Mentions NS/delegation or monitoring"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Explain split-horizon DNS and one production pitfall when developers forget it exists.",
+      "modelAnswer": "Different answers for the same name depending on resolver location (corp VPN vs internet). Pitfall: code works in office/VPN using internal IPs but fails in cloud cells or partners see only public view—bugs blamed on application logic.",
+      "rubric": [
+        "Defines split-horizon",
+        "Gives concrete pitfall",
+        "Links to debugging mindset"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    },
+    {
+      "id": "M2-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design review: multi-region API active-active. Where does DNS fit relative to health-checked load balancers?",
+      "modelAnswer": "DNS/ge steering sends users to regional edges; LB health checks shift traffic among instances inside a region. DNS TTL limits how fast DNS moves users between regions; LBs handle finer-grained failover. Both must align in runbooks.",
+      "rubric": [
+        "DNS for regional/edge routing",
+        "LB for in-region health",
+        "TTL / timing trade-off acknowledged"
+      ],
+      "tags": [
+        "dns-architecture"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "slug": "03-hello-system-design",
+  "title": "Hello System Design",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.36,
+      "text": "Well, that is our motivation and I hope you are motivated."
+    },
+    {
+      "start": 3.36,
+      "end": 5.36,
+      "text": "Let's get started. Akshay is all set."
+    },
+    {
+      "start": 5.36,
+      "end": 10.69,
+      "text": "Hello everyone. Welcome back to Telugu."
+    },
+    {
+      "start": 10.69,
+      "end": 15.01,
+      "text": "My name is Akshay Garbal and today we are going to start the system design course."
+    },
+    {
+      "start": 15.01,
+      "end": 19.41,
+      "text": "In this course, we are covering each and every topic which includes in system design."
+    },
+    {
+      "start": 19.41,
+      "end": 23.49,
+      "text": "So let's start with understanding why do we need system design at all."
+    },
+    {
+      "start": 23.49,
+      "end": 26.93,
+      "text": "In systems, we have a lot of systems around us."
+    },
+    {
+      "start": 26.93,
+      "end": 32.29,
+      "text": "If we talk about human body only, we have digested system and also we have a respiratory"
+    },
+    {
+      "start": 32.77,
+      "end": 34.85,
+      "text": "system. Along with this, we have a lot of systems."
+    },
+    {
+      "start": 34.85,
+      "end": 39.57,
+      "text": "But these kind of systems are pre-built. It means we have not created them."
+    },
+    {
+      "start": 39.57,
+      "end": 43.97,
+      "text": "We just discovered them with time and we got to know about various components which are"
+    },
+    {
+      "start": 43.97,
+      "end": 48.05,
+      "text": "required for us to breathe or to digest our food."
+    },
+    {
+      "start": 48.05,
+      "end": 52.61,
+      "text": "So in these systems as they are not built by us, we can't actually change anything."
+    },
+    {
+      "start": 52.61,
+      "end": 57.25,
+      "text": "Maybe through surgery, we can change some of the other component, but not much."
+    },
+    {
+      "start": 57.25,
+      "end": 61.73,
+      "text": "But the kind of system we talk about in IT industry are the systems which are"
+    },
+    {
+      "start": 61.81,
+      "end": 65.25,
+      "text": "built by human or engineers like us only."
+    },
+    {
+      "start": 65.25,
+      "end": 70.85,
+      "text": "So in that, there is a possibility that we can pick our systems based on our requirement"
+    },
+    {
+      "start": 70.85,
+      "end": 76.29,
+      "text": "and also based on our requirement, we can pick the components which are required in our system"
+    },
+    {
+      "start": 76.29,
+      "end": 81.01,
+      "text": "and we can basically improve our system based on the request we are getting,"
+    },
+    {
+      "start": 81.01,
+      "end": 85.41,
+      "text": "based on the load our system is managing, based on the kind of traffic which we are"
+    },
+    {
+      "start": 85.41,
+      "end": 89.81,
+      "text": "getting in our system. So in system design, if we go through the words, we have two words"
+    },
+    {
+      "start": 89.81,
+      "end": 96.21,
+      "text": "here, right? One is system and one is design. What is a system? If we go through the definition,"
+    },
+    {
+      "start": 96.21,
+      "end": 100.37,
+      "text": "system basically means there are a lot of components. There can be more than one"
+    },
+    {
+      "start": 100.37,
+      "end": 105.65,
+      "text": "components in that system. So let me write components and those components are working"
+    },
+    {
+      "start": 105.65,
+      "end": 110.69,
+      "text": "eventually to solve a particular use case or maybe multiple use cases, but the common"
+    },
+    {
+      "start": 110.69,
+      "end": 115.81,
+      "text": "purpose of the application remains same. So that means if we write system is equal to"
+    },
+    {
+      "start": 115.81,
+      "end": 122.69,
+      "text": "components plus common goal, this sums up our definition of system. Now when we talk about design,"
+    },
+    {
+      "start": 122.69,
+      "end": 127.09,
+      "text": "there are various components which we are going to learn and there are various common goals"
+    },
+    {
+      "start": 127.09,
+      "end": 130.85,
+      "text": "based on the requirement analysis of different applications which we are going to cover in"
+    },
+    {
+      "start": 130.85,
+      "end": 133.25,
+      "text": "this particular series. But in order to"
+    }
+  ]
+}

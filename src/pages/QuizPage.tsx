@@ -1,0 +1,36 @@
+import { Link, useParams } from "react-router-dom";
+import { getModuleBySlug, getQuizForLesson } from "../lib/content";
+import { QuizRunner } from "../components/QuizRunner";
+import { useProgress } from "../hooks/useProgress";
+
+export function QuizPage() {
+  const { moduleSlug, lessonSlug } = useParams<{
+    moduleSlug: string;
+    lessonSlug: string;
+  }>();
+  const { patchLesson } = useProgress();
+
+  if (!moduleSlug || !lessonSlug) return <p>Missing quiz.</p>;
+
+  const mod = getModuleBySlug(moduleSlug);
+  const lesson = mod?.lessons.find((l) => l.slug === lessonSlug);
+  const quiz = getQuizForLesson(moduleSlug, lessonSlug);
+
+  if (!mod || !lesson || !quiz) return <p>Quiz not found.</p>;
+
+  return (
+    <div className="page quiz-page">
+      <p className="breadcrumb">
+        <Link to={`/module/${moduleSlug}/lesson/${lessonSlug}`}>
+          ← Back to lesson
+        </Link>
+      </p>
+      <QuizRunner
+        lessonId={lesson.id}
+        title={quiz.title}
+        questions={quiz.questions}
+        onComplete={() => patchLesson(lesson.id, { completed: true })}
+      />
+    </div>
+  );
+}

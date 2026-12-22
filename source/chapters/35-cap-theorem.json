@@ -1,0 +1,337 @@
+{
+  "slug": "35-cap-theorem",
+  "title": "CAP Theorem",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.84,
+      "text": "So these are the ways of handling partitioning into our system."
+    },
+    {
+      "start": 3.84,
+      "end": 8.32,
+      "text": "After understanding about partitioning, replication and load balancing,"
+    },
+    {
+      "start": 8.32,
+      "end": 14.32,
+      "text": "we now know that we need to segregate our data into multiple nodes in order to scale them."
+    },
+    {
+      "start": 14.32,
+      "end": 18.48,
+      "text": "We can't scale them into a single database after an extent."
+    },
+    {
+      "start": 18.48,
+      "end": 23.44,
+      "text": "So after understanding this, let's see what cap theorem basically says."
+    },
+    {
+      "start": 24.16,
+      "end": 29.12,
+      "text": "Cap theorem is one of those theorems which we have to know whenever you think about trade-offs"
+    },
+    {
+      "start": 29.2,
+      "end": 34.88,
+      "text": "between capacity and availability. So first see what cap theorem really stands for."
+    },
+    {
+      "start": 34.88,
+      "end": 41.76,
+      "text": "In cap theorem, there are three terms basically. C stands for consistency whereas A stands for"
+    },
+    {
+      "start": 41.76,
+      "end": 48.24,
+      "text": "availability and P stands for partition tolerance. So cap theorem basically states that you can"
+    },
+    {
+      "start": 48.24,
+      "end": 54.56,
+      "text": "only provide two of these three variables which means if we talk about consistency,"
+    },
+    {
+      "start": 54.56,
+      "end": 59.76,
+      "text": "what does it mean? Consistency basically means providing latest information to every user."
+    },
+    {
+      "start": 60.32,
+      "end": 66.08,
+      "text": "So consistency stands for latest information. Now if we are providing latest information,"
+    },
+    {
+      "start": 66.08,
+      "end": 71.6,
+      "text": "let's see what it really means. Let's say this is our partition 1, this is our partition 2."
+    },
+    {
+      "start": 71.6,
+      "end": 79.2,
+      "text": "Some data is updated on partition 1 and someone is reading that data immediately after the"
+    },
+    {
+      "start": 79.2,
+      "end": 85.92,
+      "text": "updation. So this updation from partition 1 and partition 2 will also take some time and at"
+    },
+    {
+      "start": 85.92,
+      "end": 92.24,
+      "text": "that time we basically show something like system is loading or data is loading kind of thing to"
+    },
+    {
+      "start": 92.24,
+      "end": 98.16,
+      "text": "user until the change is completed on P2. Then only we can show the latest data."
+    },
+    {
+      "start": 98.16,
+      "end": 103.6,
+      "text": "So this means that we will trade off our availability of that particular information"
+    },
+    {
+      "start": 103.6,
+      "end": 109.12,
+      "text": "for consistency. The second thing is availability. Availability basically states that we will"
+    },
+    {
+      "start": 109.28,
+      "end": 115.52,
+      "text": "always respond to every request. Now what does this mean? In the same scenario,"
+    },
+    {
+      "start": 115.52,
+      "end": 122.56,
+      "text": "if it is taking time to upload a data from P1 to P2 and while updating someone request in between,"
+    },
+    {
+      "start": 122.56,
+      "end": 128.8,
+      "text": "so they will not see loading icon instead they will see the stale data. So this is what availability"
+    },
+    {
+      "start": 128.8,
+      "end": 134.56,
+      "text": "means. Now third term which is partitioning. Partitioning we all know now we need to divide"
+    },
+    {
+      "start": 134.64,
+      "end": 140.88,
+      "text": "our data into multiple nodes. Now with partition we can also see tolerance here. What does it mean?"
+    },
+    {
+      "start": 140.88,
+      "end": 148.48,
+      "text": "Let's say there are some nodes attached or linked to each other. Now this is partition tolerant"
+    },
+    {
+      "start": 148.48,
+      "end": 155.2,
+      "text": "when the network of this node is completely broken. So this can't be updated from any other method."
+    },
+    {
+      "start": 155.2,
+      "end": 160.32,
+      "text": "We can either wait to basically fix this partition connection and update the value"
+    },
+    {
+      "start": 160.32,
+      "end": 165.92,
+      "text": "or we can keep it working to provide the information. But then the information we are going to provide is"
+    },
+    {
+      "start": 166.48,
+      "end": 172.4,
+      "text": "going to be stale data. Why? Because the connections between this node and the other nodes are broken."
+    },
+    {
+      "start": 172.4,
+      "end": 179.12,
+      "text": "Now let's talk about the combinations one by one. So first combination is CA which means we are"
+    },
+    {
+      "start": 179.12,
+      "end": 184.4,
+      "text": "saying that our data will be consistent and it will be available also. In this case we can't"
+    },
+    {
+      "start": 184.4,
+      "end": 189.92,
+      "text": "provide the partitioning part because if we are saying that our data is consistent and available"
+    },
+    {
+      "start": 189.92,
+      "end": 196.16,
+      "text": "that means we are maintaining a single database. We can't basically have two data centers or two"
+    },
+    {
+      "start": 196.16,
+      "end": 201.28,
+      "text": "nodes and think about consistency and availability at the same time. Suppose we have updated any"
+    },
+    {
+      "start": 201.28,
+      "end": 207.52,
+      "text": "data here it is going to take at least some fraction of time to update the data to other node. So"
+    },
+    {
+      "start": 207.52,
+      "end": 213.04,
+      "text": "in that meantime if someone request about that particular data we can't decide basically whether"
+    },
+    {
+      "start": 213.04,
+      "end": 218.16,
+      "text": "to show that data or not because if we show that data that means we are compromising our"
+    },
+    {
+      "start": 218.16,
+      "end": 223.68,
+      "text": "consistency there and if we don't show that data and wait for the update that means we are compromising"
+    },
+    {
+      "start": 223.68,
+      "end": 229.52,
+      "text": "with the availability. So this combination is only possible when we are working with a single"
+    },
+    {
+      "start": 229.52,
+      "end": 234.56,
+      "text": "database or a single node. We can't do partitioning here. With this let's move to our second"
+    },
+    {
+      "start": 234.56,
+      "end": 241.68,
+      "text": "combination which is CP. CP means we are choosing consistency over availability. So here we are"
+    },
+    {
+      "start": 241.68,
+      "end": 247.44,
+      "text": "saying consistency and partitioning will be there but will be trade off availability."
+    },
+    {
+      "start": 247.44,
+      "end": 252.8,
+      "text": "Now we have understood this term let me take the example again these are our two nodes and the"
+    },
+    {
+      "start": 252.8,
+      "end": 258.4,
+      "text": "partition happens basically the connection between these nodes break. Now this doesn't have the"
+    },
+    {
+      "start": 258.4,
+      "end": 264.4,
+      "text": "updated value. Now when we are choosing consistency we have to let go of the availability. So we"
+    },
+    {
+      "start": 264.4,
+      "end": 270.56,
+      "text": "are saying no request will be processed by this node until when until it gets updated with the"
+    },
+    {
+      "start": 270.56,
+      "end": 275.04,
+      "text": "latest data. So this is what happens when we are working in a partition environment and choose"
+    },
+    {
+      "start": 275.04,
+      "end": 280.96,
+      "text": "consistency over availability. That means the request which are calling this node will be redirected"
+    },
+    {
+      "start": 280.96,
+      "end": 286.24,
+      "text": "to some other nodes which have the latest or consistent data. With this let's see the third"
+    },
+    {
+      "start": 286.24,
+      "end": 293.36,
+      "text": "combination as well which is AP. In AP we are providing availability to every request right."
+    },
+    {
+      "start": 293.36,
+      "end": 299.68,
+      "text": "So we are providing availability with partitioning. So what is going to happen here when there are"
+    },
+    {
+      "start": 299.68,
+      "end": 306.48,
+      "text": "two nodes and the partition tolerance happens that means this node doesn't have updated no updates."
+    },
+    {
+      "start": 306.48,
+      "end": 311.52,
+      "text": "At that time also because we have chosen availability over consistency we will keep"
+    },
+    {
+      "start": 311.52,
+      "end": 316.88,
+      "text": "addressing the request by showing them the stale data and that means we are compromising"
+    },
+    {
+      "start": 316.88,
+      "end": 321.2,
+      "text": "with consistency. So why are we learning this cap theorem. The cap theorem basically"
+    },
+    {
+      "start": 321.2,
+      "end": 326.72,
+      "text": "states that you have to do some trade-offs in order to keep your application working."
+    },
+    {
+      "start": 326.72,
+      "end": 332.24,
+      "text": "Suppose we are working on Instagram. In Instagram the availability matters over consistency."
+    },
+    {
+      "start": 332.24,
+      "end": 338.08,
+      "text": "Suppose you have updated a video or a photo it doesn't matter for your followers to see that"
+    },
+    {
+      "start": 338.08,
+      "end": 343.68,
+      "text": "photo immediately. They can wait for one or two seconds basically. So in Instagram we will be"
+    },
+    {
+      "start": 343.68,
+      "end": 349.92,
+      "text": "following AP but in any application let's say banking application where each transaction"
+    },
+    {
+      "start": 350.0,
+      "end": 357.04,
+      "text": "matters to us where each change matters to us. So if I have sent 100 rupees to any other account"
+    },
+    {
+      "start": 357.04,
+      "end": 362.72,
+      "text": "the person will have to wait in order to process that transaction and after that only they will be"
+    },
+    {
+      "start": 362.72,
+      "end": 370.08,
+      "text": "able to see. So here CP matters and for CA CA will be there if we have a single data."
+    },
+    {
+      "start": 370.08,
+      "end": 375.52,
+      "text": "That means for every small application CA can work but when the system scales we don't have"
+    },
+    {
+      "start": 375.6,
+      "end": 380.96,
+      "text": "an option to pick CA. That's when we have to choose between consistency and availability."
+    },
+    {
+      "start": 380.96,
+      "end": 383.2,
+      "text": "So this is what cap theorem is. I hope"
+    }
+  ]
+}

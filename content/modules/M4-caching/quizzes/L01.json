@@ -1,0 +1,609 @@
+{
+  "lessonId": "M4-L01",
+  "title": "Cache Fundamentals — Quiz",
+  "questions": [
+    {
+      "id": "M4-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the primary purpose of a cache in system design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the database as system of record"
+        },
+        {
+          "id": "b",
+          "text": "Store copies closer to readers to reduce latency and load"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate the need for backups"
+        },
+        {
+          "id": "d",
+          "text": "Guarantee strong consistency without coordination"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Caches are optimizations, not authoritative stores.",
+        "b": "Correct — speed and scale via proximity.",
+        "c": "Durability still needs persistent storage.",
+        "d": "Caches trade freshness for speed."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A cache hit means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The key was not found and the DB was queried"
+        },
+        {
+          "id": "b",
+          "text": "The requested data was found in the cache"
+        },
+        {
+          "id": "c",
+          "text": "The cache cluster failed over"
+        },
+        {
+          "id": "d",
+          "text": "TTL was set to zero"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That describes a miss path.",
+        "b": "Correct — served from cache.",
+        "c": "Unrelated to hit/miss semantics.",
+        "d": "TTL zero would expire immediately."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Hit ratio is defined as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "writes / reads"
+        },
+        {
+          "id": "b",
+          "text": "hits / (hits + misses)"
+        },
+        {
+          "id": "c",
+          "text": "memory used / max memory"
+        },
+        {
+          "id": "d",
+          "text": "evictions per second"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not hit ratio.",
+        "b": "Correct — fraction of reads served from cache.",
+        "c": "Memory utilization metric.",
+        "d": "Eviction rate, not hit ratio."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In caching, TTL (time to live) specifies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many clients may read a key at once"
+        },
+        {
+          "id": "b",
+          "text": "How long an entry stays in the cache before it expires"
+        },
+        {
+          "id": "c",
+          "text": "The network latency between cache and database"
+        },
+        {
+          "id": "d",
+          "text": "The number of replicas of the cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — that is concurrency, not TTL.",
+        "b": "Correct — the video defines TTL as how long data lives in the cache / when it expires.",
+        "c": "No — TTL is a lifetime, not a latency measure.",
+        "d": "No — replication factor is unrelated to TTL."
+      },
+      "tags": [
+        "cache-fundamentals",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Temporal locality means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data accessed once is never read again"
+        },
+        {
+          "id": "b",
+          "text": "Recently accessed data is likely to be accessed again soon"
+        },
+        {
+          "id": "c",
+          "text": "All keys are equally popular"
+        },
+        {
+          "id": "d",
+          "text": "Cache must never expire"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite of temporal locality.",
+        "b": "Correct — recency predicts reuse.",
+        "c": "Uniform access reduces cache value.",
+        "d": "Expiration is separate from locality."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Product page: 10k RPS, 95% cache hit ratio on `product:42`. Approximate DB read QPS for that key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "~10,000"
+        },
+        {
+          "id": "b",
+          "text": "~500"
+        },
+        {
+          "id": "c",
+          "text": "~0"
+        },
+        {
+          "id": "d",
+          "text": "~5,000"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That would be 0% hit ratio.",
+        "b": "Correct — 5% of 10k ≈ 500.",
+        "c": "Some misses always occur unless 100% hits.",
+        "d": "Would imply 50% miss rate."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When is caching often a poor first optimization?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skewed hot keys with read-heavy traffic"
+        },
+        {
+          "id": "b",
+          "text": "Uniform random access across a huge cold dataset"
+        },
+        {
+          "id": "c",
+          "text": "Product catalog with minute-level staleness tolerance"
+        },
+        {
+          "id": "d",
+          "text": "Session tokens with TTL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Skew makes caches effective.",
+        "b": "Correct — low reuse yields poor hit ratio.",
+        "c": "Catalog is a classic cache win.",
+        "d": "Sessions are commonly cached."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video's homepage shows 6 courses, and each course card needs 4 resources (CDN thumbnail, courses table, prices table, course_info table). Without a cache, how many lookups does one homepage view cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "No — 4 is per course, not per page.",
+        "b": "No — 6 is the number of courses, not lookups.",
+        "c": "No — the resources multiply, they do not add.",
+        "d": "Correct — 6 × 4 = 24 lookups per view, repeated for every user, which is why the video introduces caching."
+      },
+      "tags": [
+        "cache-fundamentals",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Price changes on a product with 60s TTL. Users may see old price because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caches always use write-through"
+        },
+        {
+          "id": "b",
+          "text": "Cached values can be stale until TTL or invalidation"
+        },
+        {
+          "id": "c",
+          "text": "CDNs cannot cache HTML"
+        },
+        {
+          "id": "d",
+          "text": "Hit ratio must be 100%"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Write-through is one strategy, not universal.",
+        "b": "Correct — staleness window without invalidation.",
+        "c": "CDNs can cache many content types.",
+        "d": "Hit ratio does not eliminate staleness."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Power-law / skewed access patterns help caching because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every key gets equal traffic"
+        },
+        {
+          "id": "b",
+          "text": "A small fraction of keys dominates reads"
+        },
+        {
+          "id": "c",
+          "text": "Writes exceed reads 100:1"
+        },
+        {
+          "id": "d",
+          "text": "Data never repeats"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Equal traffic hurts cache ROI.",
+        "b": "Correct — hot set fits in memory.",
+        "c": "Write-heavy workloads need different tactics.",
+        "d": "Repeats enable hits."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "In-process cache per app instance vs shared Redis for the same hot key:",
+      "options": [
+        {
+          "id": "a",
+          "text": "In-process always gives identical values across instances without extra design"
+        },
+        {
+          "id": "b",
+          "text": "Redis shares state; in-process can be fastest per instance but inconsistent across nodes"
+        },
+        {
+          "id": "c",
+          "text": "Redis is slower than DB on every workload"
+        },
+        {
+          "id": "d",
+          "text": "In-process caches cannot have TTL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Per-instance caches diverge without coordination.",
+        "b": "Correct — classic latency vs consistency trade-off.",
+        "c": "Redis is usually faster than DB for hot keys.",
+        "d": "In-process caches often support TTL."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Miss path must stay healthy because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caches guarantee 100% hit ratio in production"
+        },
+        {
+          "id": "b",
+          "text": "On cold start, expiry, or invalidation, traffic still reaches the backing store"
+        },
+        {
+          "id": "c",
+          "text": "Misses never occur with Redis"
+        },
+        {
+          "id": "d",
+          "text": "DB is only used during deploys"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Misses are normal.",
+        "b": "Correct — design for miss storms and baseline load.",
+        "c": "Misses always occur.",
+        "d": "DB serves authoritative reads on miss."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Account balance reads with zero staleness tolerance. What is the weakest caching plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No cache; read authoritative row with transactional semantics"
+        },
+        {
+          "id": "b",
+          "text": "60-minute TTL on balance with no invalidation on transfer"
+        },
+        {
+          "id": "c",
+          "text": "Short TTL plus invalidate on write after DB commit"
+        },
+        {
+          "id": "d",
+          "text": "Versioned balance snapshot with explicit invalidation"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Valid for strict correctness.",
+        "b": "Correct — long TTL without invalidation violates freshness needs.",
+        "c": "Reasonable pattern.",
+        "d": "Can work with care."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Why shouldn't you simply load the entire database into the cache?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hash lookups in a large cache become O(n), so a big cache is slower than the DB"
+        },
+        {
+          "id": "b",
+          "text": "RAM is far costlier than disk, memory is volatile, and every cached copy can go stale — so cache only the hot, frequently read subset and refresh it"
+        },
+        {
+          "id": "c",
+          "text": "Caches cannot store more than a few thousand keys"
+        },
+        {
+          "id": "d",
+          "text": "Databases forbid copying their data elsewhere"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "No — key-value caches use hash lookups that stay roughly O(1); the video's 'harder to find in a big space' argument is not the real reason.",
+        "b": "Correct — cost, volatility, and consistency keep caches small and focused on hot data that is refreshed as popularity changes.",
+        "c": "No — production caches hold millions to billions of keys.",
+        "d": "No — replication and caching both copy data routinely."
+      },
+      "tags": [
+        "cache-fundamentals",
+        "video"
+      ]
+    },
+    {
+      "id": "M4-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Cache is described as optional replica. Senior implication:",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can delete cache data without losing authoritative state if DB is source of truth"
+        },
+        {
+          "id": "b",
+          "text": "Cache replaces backups"
+        },
+        {
+          "id": "c",
+          "text": "Cache must survive region loss for correctness"
+        },
+        {
+          "id": "d",
+          "text": "Never persist anything to disk"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — cache loss should be recoverable from backing store.",
+        "b": "Backups are separate.",
+        "c": "Cache loss is OK if DB holds truth.",
+        "d": "DB still needs durability."
+      },
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 2–4 sentences, define cache hit, cache miss, and hit ratio.",
+      "modelAnswer": "A hit is when data is served from the cache. A miss is when the key is absent and the system loads from the backing store (and may populate the cache). Hit ratio is hits divided by total reads (hits + misses) and indicates how often the cache avoids the slower path.",
+      "rubric": [
+        "Defines hit",
+        "Defines miss and backing store",
+        "Gives hit ratio formula"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name three places caches commonly appear in a web request path.",
+      "modelAnswer": "Browser cache, CDN/edge, in-process app cache, shared cache (Redis/Memcached), and database buffer pool are all valid layers.",
+      "rubric": [
+        "Names at least three distinct layers",
+        "Includes at least one edge or client layer",
+        "Includes app or DB-adjacent cache"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "A feed service is read-heavy with skewed keys. Where would you cache and what key shape might you use?",
+      "modelAnswer": "Use Redis for shared hot keys (e.g., `feed:user:{id}:page1`) with TTL; optional CDN for public static fragments. Mention invalidation on post creation and monitoring hit ratio.",
+      "rubric": [
+        "Chooses appropriate layer (Redis/CDN)",
+        "Suggests concrete key pattern",
+        "Mentions TTL or invalidation"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "List two benefits and two costs of adding Redis to a read-heavy API.",
+      "modelAnswer": "Benefits: lower latency, reduced DB load, better spike absorption. Costs: staleness, operational complexity, memory cost, harder debugging of inconsistent views.",
+      "rubric": [
+        "Two real benefits",
+        "Two real costs",
+        "Mentions staleness or ops"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design caching for a product detail page (10k RPS, 5ms DB read). State what you cache, TTL, and consistency note on price updates.",
+      "modelAnswer": "Cache `product:{id}` in Redis with 30–120s TTL and high hit ratio expectation; on price update, delete key after DB commit or shorten TTL. Note users may see stale price within window; unacceptable for regulated pricing may need stricter invalidation.",
+      "rubric": [
+        "Key design and layer",
+        "TTL or invalidation on mutation",
+        "Addresses staleness trade-off"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    },
+    {
+      "id": "M4-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "When would you avoid caching despite high read traffic?",
+      "modelAnswer": "Highly mutable data with strict freshness, uniformly cold huge datasets, values too large for memory, or reads that must be linearizable with writes without careful coordination.",
+      "rubric": [
+        "At least two valid reasons",
+        "Connects to consistency or hit ratio",
+        "Not generic 'caching is bad'"
+      ],
+      "tags": [
+        "cache-fundamentals"
+      ]
+    }
+  ]
+}

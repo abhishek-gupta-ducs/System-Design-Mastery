@@ -1,0 +1,923 @@
+{
+  "id": "M6-exam",
+  "title": "Module 6 Exam — Distributed Data",
+  "description": "Covers distributed databases, replication algorithms, partitioning, CAP, consistent hashing, and PACELC.",
+  "scope": "M6",
+  "questions": [
+    {
+      "id": "M6-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Distributed DB scale axes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replication and partitioning"
+        },
+        {
+          "id": "b",
+          "text": "DNS only"
+        },
+        {
+          "id": "c",
+          "text": "CSS only"
+        },
+        {
+          "id": "d",
+          "text": "Logs only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Replication lag causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stale reads on followers"
+        },
+        {
+          "id": "b",
+          "text": "Faster writes always"
+        },
+        {
+          "id": "c",
+          "text": "No reads"
+        },
+        {
+          "id": "d",
+          "text": "Shard split"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Partitioning."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "W+R>N helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quorum overlap"
+        },
+        {
+          "id": "b",
+          "text": "TLS"
+        },
+        {
+          "id": "c",
+          "text": "UI"
+        },
+        {
+          "id": "d",
+          "text": "GC"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which is one of the video's two conditions for partitioning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every partition must be in a separate region"
+        },
+        {
+          "id": "b",
+          "text": "Partitions must never be replicated"
+        },
+        {
+          "id": "c",
+          "text": "Data and load should be evenly distributed across partitions"
+        },
+        {
+          "id": "d",
+          "text": "Each partition must hold exactly the same rows"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Region-based placement is optional.",
+        "b": "The video explicitly replicates partitions after splitting them.",
+        "c": "Correct — the other condition is that the partitions together form the whole dataset.",
+        "d": "Identical rows would be replication, not partitioning."
+      },
+      "tags": [
+        "partitioning",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CAP P means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partition tolerance"
+        },
+        {
+          "id": "b",
+          "text": "Performance only"
+        },
+        {
+          "id": "c",
+          "text": "Pricing"
+        },
+        {
+          "id": "d",
+          "text": "Python"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Consistent hashing reduces:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remap on node add"
+        },
+        {
+          "id": "b",
+          "text": "All data"
+        },
+        {
+          "id": "c",
+          "text": "Network"
+        },
+        {
+          "id": "d",
+          "text": "Indexes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Single-leader writes go to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leader"
+        },
+        {
+          "id": "b",
+          "text": "Any follower"
+        },
+        {
+          "id": "c",
+          "text": "CDN"
+        },
+        {
+          "id": "d",
+          "text": "Browser"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Reads maybe.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Partitioning splits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key space"
+        },
+        {
+          "id": "b",
+          "text": "Copies same row everywhere"
+        },
+        {
+          "id": "c",
+          "text": "TLS certs"
+        },
+        {
+          "id": "d",
+          "text": "CPU cores only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Replication.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Two users rename the same file A to B (via Leader 1) and to C (via Leader 2), and both get OK. Which is NOT one of the video's three resolution strategies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Last write wins"
+        },
+        {
+          "id": "b",
+          "text": "Replica with the higher ID wins"
+        },
+        {
+          "id": "c",
+          "text": "Prompt the user to choose, like a Git merge conflict"
+        },
+        {
+          "id": "d",
+          "text": "Lock the file globally before every rename so conflicts cannot occur"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "This is strategy one — the later write (C) wins.",
+        "b": "This is strategy two — ID priority regardless of timing.",
+        "c": "This is strategy three — application logic surfaces the conflict.",
+        "d": "Correct — a global lock avoids conflicts by giving up multi-leader's local-write benefit; it isn't a resolution strategy from the video."
+      },
+      "tags": [
+        "replication-algorithms",
+        "conflicts",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Hot partition fix:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salt/cache/dedicated shard"
+        },
+        {
+          "id": "b",
+          "text": "Ignore"
+        },
+        {
+          "id": "c",
+          "text": "Delete DB"
+        },
+        {
+          "id": "d",
+          "text": "Disable hash"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Async replication RPO:",
+      "options": [
+        {
+          "id": "a",
+          "text": "May be > 0"
+        },
+        {
+          "id": "b",
+          "text": "Always 0"
+        },
+        {
+          "id": "c",
+          "text": "Undefined concept"
+        },
+        {
+          "id": "d",
+          "text": "Infinite latency"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Sync needed.",
+        "c": "Defined.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Range partitioning risk:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hot latest range"
+        },
+        {
+          "id": "b",
+          "text": "No ordering"
+        },
+        {
+          "id": "c",
+          "text": "No scans"
+        },
+        {
+          "id": "d",
+          "text": "Too many nodes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Has order.",
+        "c": "Supports scans.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read-your-writes with replicas:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Route to leader or track position"
+        },
+        {
+          "id": "b",
+          "text": "Random replica"
+        },
+        {
+          "id": "c",
+          "text": "No writes"
+        },
+        {
+          "id": "d",
+          "text": "Cache only forever"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Stale risk.",
+        "c": "No.",
+        "d": "Stale."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "etcd lost quorum:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blocks writes CP"
+        },
+        {
+          "id": "b",
+          "text": "AP all writes"
+        },
+        {
+          "id": "c",
+          "text": "Erases disk"
+        },
+        {
+          "id": "d",
+          "text": "DNS issue"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Unsafe.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Virtual nodes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load balance"
+        },
+        {
+          "id": "b",
+          "text": "Encryption"
+        },
+        {
+          "id": "c",
+          "text": "Delete CAP"
+        },
+        {
+          "id": "d",
+          "text": "SQL joins"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "GSI write cost:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fan-out extra partitions"
+        },
+        {
+          "id": "b",
+          "text": "Free"
+        },
+        {
+          "id": "c",
+          "text": "Zero storage"
+        },
+        {
+          "id": "d",
+          "text": "No index"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Exists."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Semi-sync trade:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Durability vs latency"
+        },
+        {
+          "id": "b",
+          "text": "Free lunch"
+        },
+        {
+          "id": "c",
+          "text": "No leader"
+        },
+        {
+          "id": "d",
+          "text": "No followers"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-m10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "PACELC else:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latency vs consistency"
+        },
+        {
+          "id": "b",
+          "text": "Only partition"
+        },
+        {
+          "id": "c",
+          "text": "DNS TTL"
+        },
+        {
+          "id": "d",
+          "text": "HTML"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Adds else.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest money store:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multi-leader LWW balances"
+        },
+        {
+          "id": "b",
+          "text": "Sharded leader"
+        },
+        {
+          "id": "c",
+          "text": "Sync quorum"
+        },
+        {
+          "id": "d",
+          "text": "Serializable leader"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "OK pattern.",
+        "c": "OK.",
+        "d": "OK."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Split-brain fix:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fencing"
+        },
+        {
+          "id": "b",
+          "text": "Hope"
+        },
+        {
+          "id": "c",
+          "text": "TTL"
+        },
+        {
+          "id": "d",
+          "text": "Ignore"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mod N to N+1:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mass remap"
+        },
+        {
+          "id": "b",
+          "text": "Zero move"
+        },
+        {
+          "id": "c",
+          "text": "One key"
+        },
+        {
+          "id": "d",
+          "text": "Ring forbidden"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "CH better.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sloppy quorum:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Availability with repair needed"
+        },
+        {
+          "id": "b",
+          "text": "Free linearizability"
+        },
+        {
+          "id": "c",
+          "text": "No writes"
+        },
+        {
+          "id": "d",
+          "text": "CAP fake"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Cross-shard transfer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saga/2PC/design avoidance"
+        },
+        {
+          "id": "b",
+          "text": "Free join"
+        },
+        {
+          "id": "c",
+          "text": "Auto SQL"
+        },
+        {
+          "id": "d",
+          "text": "No issue"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "Costly.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mega-tenant:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated shard"
+        },
+        {
+          "id": "b",
+          "text": "Assume hash magic"
+        },
+        {
+          "id": "c",
+          "text": "No limits"
+        },
+        {
+          "id": "d",
+          "text": "Drop tenant"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Compared with local (per-partition) secondary indexes, a global secondary index:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Makes both reads and writes cheaper"
+        },
+        {
+          "id": "b",
+          "text": "Routes reads only to partitions with matches, but makes writes costlier because the index may live elsewhere"
+        },
+        {
+          "id": "c",
+          "text": "Requires every query to hit every partition"
+        },
+        {
+          "id": "d",
+          "text": "Removes the need for a partition key"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Writes get more expensive, not cheaper.",
+        "b": "Correct — targeted reads, but each write may also update an index on another node (often asynchronously).",
+        "c": "That is the drawback of local indexes (scatter-gather).",
+        "d": "Base data is still partitioned by its key."
+      },
+      "tags": [
+        "partitioning",
+        "secondary-index",
+        "video"
+      ]
+    },
+    {
+      "id": "M6-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain replication vs partitioning in 3–4 sentences.",
+      "modelAnswer": "Replication copies data for HA/read scale; partitioning splits keys across shards for size/write scale; most large systems combine both.",
+      "rubric": [
+        "Replication copy",
+        "Partition split",
+        "Combined use"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "N=3 W=2 R=2: what failures tolerated and what rule enables consistent quorum reads?",
+      "modelAnswer": "Tolerates one replica down for both read and write quorums; W+R>3 ensures overlap between read and write sets in classic model.",
+      "rubric": [
+        "Failure count",
+        "W+R>N",
+        "Brief mechanism"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-desc-h3",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Partition splits two DCs for payment service. CP vs AP choices for writes and reads.",
+      "modelAnswer": "Writes: reject without majority quorum on ledger (CP). Reads: strong from quorum leader for balance; marketing reads may use stale replica with TTL.",
+      "rubric": [
+        "Write policy",
+        "Read policy differentiated",
+        "User safety"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "M6-exam-desc-h4",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design shard key + hot-key plan for global social timeline writes per user.",
+      "modelAnswer": "Shard by user_id; fan-in followers async; hot celebrity salt buckets + cache + rate limit; optional dedicated shard for outlier; mention cross-shard read fan-out avoided via feed cache.",
+      "rubric": [
+        "Shard key",
+        "Hot key mitigation",
+        "Read path awareness"
+      ],
+      "tags": [
+        "exam"
+      ]
+    }
+  ]
+}

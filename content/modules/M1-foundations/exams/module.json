@@ -1,0 +1,923 @@
+{
+  "id": "M1-exam",
+  "title": "Module 1 Exam \u2014 Foundations",
+  "description": "Covers system design foundations, Alien Bank patterns, components, data vs compute intensity, requirements, and back-of-envelope estimation.",
+  "scope": "M1",
+  "questions": [
+    {
+      "id": "M1-exam-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "System design focuses on",
+      "options": [
+        {
+          "id": "a",
+          "text": "Syntax"
+        },
+        {
+          "id": "b",
+          "text": "Component interactions at scale"
+        },
+        {
+          "id": "c",
+          "text": "Logos"
+        },
+        {
+          "id": "d",
+          "text": "One function"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Narrow.",
+        "b": "Correct.",
+        "c": "No.",
+        "d": "Too local."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Functional requirements describe",
+      "options": [
+        {
+          "id": "a",
+          "text": "What the system does"
+        },
+        {
+          "id": "b",
+          "text": "Only latency"
+        },
+        {
+          "id": "c",
+          "text": "Server color"
+        },
+        {
+          "id": "d",
+          "text": "Git blame"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "NFR.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In Alien Bank, the middleman who sends customers to the less-busy counter is a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load balancer"
+        },
+        {
+          "id": "b",
+          "text": "Database"
+        },
+        {
+          "id": "c",
+          "text": "Cache"
+        },
+        {
+          "id": "d",
+          "text": "Message queue"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 it checks health/load and distributes requests.",
+        "b": "The centralized database stores the shared records.",
+        "c": "There is no cache in the story.",
+        "d": "Queues decouple async work; the middleman routes live traffic."
+      },
+      "tags": [
+        "alien-bank",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Load balancer helps",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distribute traffic to stateless servers"
+        },
+        {
+          "id": "b",
+          "text": "Store ledger"
+        },
+        {
+          "id": "c",
+          "text": "Replace DNS"
+        },
+        {
+          "id": "d",
+          "text": "Compile TypeScript"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "DB role.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Idempotency prevents",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate transfers on retry"
+        },
+        {
+          "id": "b",
+          "text": "CSS bugs"
+        },
+        {
+          "id": "c",
+          "text": "TLS"
+        },
+        {
+          "id": "d",
+          "text": "Caching"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Data-intensive apps worry most about",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storage and I/O"
+        },
+        {
+          "id": "b",
+          "text": "Only fonts"
+        },
+        {
+          "id": "c",
+          "text": "No data"
+        },
+        {
+          "id": "d",
+          "text": "IDE"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "~100k seconds/day is used for",
+      "options": [
+        {
+          "id": "a",
+          "text": "QPS mental math"
+        },
+        {
+          "id": "b",
+          "text": "Encryption"
+        },
+        {
+          "id": "c",
+          "text": "GPU drivers"
+        },
+        {
+          "id": "d",
+          "text": "Markdown"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "CDN caches mostly",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static/cacheable content"
+        },
+        {
+          "id": "b",
+          "text": "All POST bodies"
+        },
+        {
+          "id": "c",
+          "text": "DB primary"
+        },
+        {
+          "id": "d",
+          "text": "Private keys"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Dangerous."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Read-heavy feed implies prioritize",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache/replicas"
+        },
+        {
+          "id": "b",
+          "text": "Only write sharding first"
+        },
+        {
+          "id": "c",
+          "text": "No reads"
+        },
+        {
+          "id": "d",
+          "text": "Remove API"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Reads dominate.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Ledger source of truth should be",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transactional DB with history"
+        },
+        {
+          "id": "b",
+          "text": "Email"
+        },
+        {
+          "id": "c",
+          "text": "CDN"
+        },
+        {
+          "id": "d",
+          "text": "Browser only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Async notification after commit",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decouples side effects"
+        },
+        {
+          "id": "b",
+          "text": "Must happen before DB"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates queue"
+        },
+        {
+          "id": "d",
+          "text": "Removes audit"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong order.",
+        "c": "Uses queue.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Compute-intensive workloads scale with",
+      "options": [
+        {
+          "id": "a",
+          "text": "Worker/GPU pools"
+        },
+        {
+          "id": "b",
+          "text": "Only DNS TTL"
+        },
+        {
+          "id": "c",
+          "text": "Markdown"
+        },
+        {
+          "id": "d",
+          "text": "One mutex globally"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "BOE 50M ops/day \u2248 avg QPS",
+      "options": [
+        {
+          "id": "a",
+          "text": "500"
+        },
+        {
+          "id": "b",
+          "text": "50k"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "5M"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "High.",
+        "c": "Low.",
+        "d": "Confused."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Stale balance risk from",
+      "options": [
+        {
+          "id": "a",
+          "text": "Long cache TTL without invalidation"
+        },
+        {
+          "id": "b",
+          "text": "Idempotency"
+        },
+        {
+          "id": "c",
+          "text": "TLS"
+        },
+        {
+          "id": "d",
+          "text": "Tracing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Good.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Search index should be",
+      "options": [
+        {
+          "id": "a",
+          "text": "Derived from source DB"
+        },
+        {
+          "id": "b",
+          "text": "Only source of truth"
+        },
+        {
+          "id": "c",
+          "text": "Never updated"
+        },
+        {
+          "id": "d",
+          "text": "Ledger for cash"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Risky.",
+        "c": "Wrong.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Alien Bank's cashier is at peak skill, so the bank adds a cash-counting machine and bigger desk to the same counter (5 \u2192 3 min/customer). This is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vertical scaling, which has an upper limit"
+        },
+        {
+          "id": "b",
+          "text": "Horizontal scaling"
+        },
+        {
+          "id": "c",
+          "text": "Code optimization"
+        },
+        {
+          "id": "d",
+          "text": "Load balancing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 upgrading the same server is scaling up, bounded by hardware limits.",
+        "b": "Horizontal scaling adds a second counter (issue 3).",
+        "c": "Code optimization was training the cashier (issue 1).",
+        "d": "Load balancing came with the middleman (issue 5)."
+      },
+      "tags": [
+        "alien-bank",
+        "video",
+        "scaling"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Replication factor in storage estimates",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiplies bytes"
+        },
+        {
+          "id": "b",
+          "text": "Halves QPS"
+        },
+        {
+          "id": "c",
+          "text": "Removes peaks"
+        },
+        {
+          "id": "d",
+          "text": "Fixes CAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Hot account many debits risks",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lock contention"
+        },
+        {
+          "id": "b",
+          "text": "DNS only"
+        },
+        {
+          "id": "c",
+          "text": "No issue"
+        },
+        {
+          "id": "d",
+          "text": "Free money"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "False.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region active-active ledger hard due to",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consistency conflicts"
+        },
+        {
+          "id": "b",
+          "text": "JSON"
+        },
+        {
+          "id": "c",
+          "text": "REST"
+        },
+        {
+          "id": "d",
+          "text": "PDFs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A data-intensive feed is slow. The team buys bigger CPUs/GPUs for the app servers. According to the video's lens, why is this likely a bad design decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CPUs can't run feed code"
+        },
+        {
+          "id": "b",
+          "text": "Time is lost in DB/network/data movement, so compute spend misses the bottleneck and wastes money"
+        },
+        {
+          "id": "c",
+          "text": "GPUs make feeds less consistent"
+        },
+        {
+          "id": "d",
+          "text": "Feeds must be compute-intensive"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "CPUs run the code fine; it's just not the bottleneck.",
+        "b": "Correct \u2014 fix caching, DB, replication, sharding, or CDN instead; components cost money.",
+        "c": "GPUs don't affect consistency.",
+        "d": "Feeds are the video's classic data-intensive example."
+      },
+      "tags": [
+        "app-types",
+        "video",
+        "cost"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "OLAP on OLTP primary causes",
+      "options": [
+        {
+          "id": "a",
+          "text": "Noisy neighbor latency"
+        },
+        {
+          "id": "b",
+          "text": "Infinite scale"
+        },
+        {
+          "id": "c",
+          "text": "No backups needed"
+        },
+        {
+          "id": "d",
+          "text": "Removes NFRs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "5 nines on single AZ without DR",
+      "options": [
+        {
+          "id": "a",
+          "text": "Usually inconsistent with math/ops"
+        },
+        {
+          "id": "b",
+          "text": "Always trivial"
+        },
+        {
+          "id": "c",
+          "text": "Required for MVP"
+        },
+        {
+          "id": "d",
+          "text": "Ignores FRs"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Hard.",
+        "c": "Overkill.",
+        "d": "No."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Client timeout after successful transfer needs",
+      "options": [
+        {
+          "id": "a",
+          "text": "Idempotent retry semantics"
+        },
+        {
+          "id": "b",
+          "text": "Duplicate POST"
+        },
+        {
+          "id": "c",
+          "text": "Delete ledger"
+        },
+        {
+          "id": "d",
+          "text": "Disable auth"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Mixed data+compute pipeline should",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separate scaling per phase"
+        },
+        {
+          "id": "b",
+          "text": "One metric for all"
+        },
+        {
+          "id": "c",
+          "text": "Avoid queues"
+        },
+        {
+          "id": "d",
+          "text": "No object store"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad.",
+        "c": "Queues help.",
+        "d": "Often needed."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Poison messages need",
+      "options": [
+        {
+          "id": "a",
+          "text": "DLQ and alerting"
+        },
+        {
+          "id": "b",
+          "text": "Infinite retry only"
+        },
+        {
+          "id": "c",
+          "text": "No consumers"
+        },
+        {
+          "id": "d",
+          "text": "Ignore"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Bad loop.",
+        "c": "Bad.",
+        "d": "Bad."
+      },
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "In 4\u20136 sentences, describe the standard flow you use to open a system design interview.",
+      "modelAnswer": "Clarify users and core actions; gather FR/NFR with numbers; state assumptions and scope; rough QPS/storage; draw HLD; deep dive bottlenecks; summarize trade-offs.",
+      "rubric": [
+        "Includes requirements",
+        "Includes estimate or HLD",
+        "Mentions trade-offs or deep dive"
+      ],
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Alien Bank: list three components in the sync transfer path and two in the async path.",
+      "modelAnswer": "Sync: LB, API, auth, primary ledger DB. Async: message queue, notification worker, fraud/analytics consumers.",
+      "rubric": [
+        "Three sync components",
+        "Two async components",
+        "Correct ordering commit before async"
+      ],
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design a high-level architecture for a read-heavy URL shortener (assumptions: 100:1 read/write, global users). Include BOE snapshot and key components.",
+      "modelAnswer": "Assumptions: 100M creates/day \u2192 ~1k write/s avg; 100k read/s avg, higher peak. KV store keyed by short code, cache/CDN for hot codes, async analytics DB, idempotent create API, 301/302 policy stated.",
+      "rubric": [
+        "BOE with read/write QPS",
+        "KV/cache/CDN components",
+        "Addresses uniqueness and read-heavy path"
+      ],
+      "tags": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M1-exam-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Given 5M DAU, 10 reads and 2 writes/day, peak 3\u00d7 on 20% daily traffic, estimate peak read/write QPS and name two architectural consequences.",
+      "modelAnswer": "Avg read 500, write 100. Peak multiplier ~15\u00d7 on average \u2192 ~7.5k read, ~1.5k write (round). Consequences: aggressive caching/replicas for reads; transactional primary + idempotency for writes; monitor hot keys.",
+      "rubric": [
+        "Shows peak math",
+        "Two architecture consequences",
+        "Separates read vs write"
+      ],
+      "tags": [
+        "M1"
+      ]
+    }
+  ]
+}

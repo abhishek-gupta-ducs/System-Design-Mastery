@@ -1,0 +1,606 @@
+{
+  "lessonId": "M2-L07",
+  "title": "API Versioning, Idempotency, Pagination — Quiz",
+  "questions": [
+    {
+      "id": "M2-L07-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "URL path versioning looks like:",
+      "options": [
+        {
+          "id": "a",
+          "text": "/v1/accounts"
+        },
+        {
+          "id": "b",
+          "text": "/accounts?v=hidden-only"
+        },
+        {
+          "id": "c",
+          "text": "/TCP/IP"
+        },
+        {
+          "id": "d",
+          "text": "/JSON/XML/SOAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — path version.",
+        "b": "Different style.",
+        "c": "Unrelated.",
+        "d": "Formats not versioning."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Idempotency keys most often appear on:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write operations like POST that create side effects"
+        },
+        {
+          "id": "b",
+          "text": "Safe GET reads only"
+        },
+        {
+          "id": "c",
+          "text": "DNS NS updates only"
+        },
+        {
+          "id": "d",
+          "text": "CSS files"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — protect writes.",
+        "b": "GET already safe.",
+        "c": "Unrelated.",
+        "d": "Static assets."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Cursor pagination avoids:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Large OFFSET scans on big tables"
+        },
+        {
+          "id": "b",
+          "text": "All indexes"
+        },
+        {
+          "id": "c",
+          "text": "HTTP entirely"
+        },
+        {
+          "id": "d",
+          "text": "Authentication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — offset cost.",
+        "b": "Cursors need indexes.",
+        "c": "Still HTTP.",
+        "d": "Auth still needed."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A default page limit should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have a server-enforced maximum cap"
+        },
+        {
+          "id": "b",
+          "text": "Be unlimited"
+        },
+        {
+          "id": "c",
+          "text": "Be zero always"
+        },
+        {
+          "id": "d",
+          "text": "Random per request"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — protect DB.",
+        "b": "Allows DoS.",
+        "c": "Useless.",
+        "d": "Unpredictable."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Additive API changes mean:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adding optional fields without breaking old clients"
+        },
+        {
+          "id": "b",
+          "text": "Removing fields without notice"
+        },
+        {
+          "id": "c",
+          "text": "Changing types silently"
+        },
+        {
+          "id": "d",
+          "text": "Deleting v1 instantly"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — compatible evolution.",
+        "b": "Breaking.",
+        "c": "Breaking.",
+        "d": "Breaking."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Offset pagination performs poorly at high offset because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Database must skip many rows matching sort"
+        },
+        {
+          "id": "b",
+          "text": "HTTP cannot send numbers"
+        },
+        {
+          "id": "c",
+          "text": "JSON forbids arrays"
+        },
+        {
+          "id": "d",
+          "text": "TLS blocks LIMIT"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — O(offset) work.",
+        "b": "False.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Idempotency store TTL of 24h implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicate keys after TTL may create new resources"
+        },
+        {
+          "id": "b",
+          "text": "Keys never expire"
+        },
+        {
+          "id": "c",
+          "text": "DNS caches forever"
+        },
+        {
+          "id": "d",
+          "text": "GET becomes POST"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — TTL boundary.",
+        "b": "Opposite.",
+        "c": "Unrelated.",
+        "d": "No."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Running /v1 and /v2 in parallel during migration helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gradual client upgrades with metrics on old version traffic"
+        },
+        {
+          "id": "b",
+          "text": "Eliminate documentation"
+        },
+        {
+          "id": "c",
+          "text": "Remove need for tests"
+        },
+        {
+          "id": "d",
+          "text": "Disable auth on v1"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — strangler migration.",
+        "b": "Docs still needed.",
+        "c": "Tests still needed.",
+        "d": "Bad security."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Keyset cursor on (created_at, id) requires:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stable sort and index matching that order"
+        },
+        {
+          "id": "b",
+          "text": "Random sort each query"
+        },
+        {
+          "id": "c",
+          "text": "No primary key"
+        },
+        {
+          "id": "d",
+          "text": "SOAP envelopes"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — deterministic ordering.",
+        "b": "Breaks pagination.",
+        "c": "id helps tie-break.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Header-based versioning pros include:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleaner URLs while still routing at gateway"
+        },
+        {
+          "id": "b",
+          "text": "Impossible to test"
+        },
+        {
+          "id": "c",
+          "text": "Automatic DB sharding"
+        },
+        {
+          "id": "d",
+          "text": "Removal of TLS"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — Accept/vendor media types.",
+        "b": "Tools can set headers.",
+        "c": "Unrelated.",
+        "d": "No."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Same Idempotency-Key, different request bodies should:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return 409 conflict rather than silently merging"
+        },
+        {
+          "id": "b",
+          "text": "Create two resources"
+        },
+        {
+          "id": "c",
+          "text": "Ignore auth"
+        },
+        {
+          "id": "d",
+          "text": "Change DNS TTL"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — key ties to intent.",
+        "b": "Violates idempotency meaning.",
+        "c": "Auth still required.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Feed API with frequent inserts: best pagination for mobile infinite scroll?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cursor/keyset on stable indexed sort"
+        },
+        {
+          "id": "b",
+          "text": "Very large OFFSET pages"
+        },
+        {
+          "id": "c",
+          "text": "Return full table every scroll"
+        },
+        {
+          "id": "d",
+          "text": "Random ORDER BY"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — stable under concurrent inserts.",
+        "b": "Slow and can skip/duplicate.",
+        "c": "Unscalable.",
+        "d": "Unstable ordering."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Sunset v1 safely includes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metrics on v1 traffic, partner notices, hard dates, gateway routing removal"
+        },
+        {
+          "id": "b",
+          "text": "Silent shutdown tomorrow"
+        },
+        {
+          "id": "c",
+          "text": "Delete logs"
+        },
+        {
+          "id": "d",
+          "text": "Disable monitoring"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — governed deprecation.",
+        "b": "Breaks clients.",
+        "c": "Harms triage.",
+        "d": "Bad ops."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Gateway enforces max limit=100 but service default=50. Client sends limit=10000. Expected:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gateway caps to 100 before upstream"
+        },
+        {
+          "id": "b",
+          "text": "DB returns unlimited rows"
+        },
+        {
+          "id": "c",
+          "text": "DNS NXDOMAIN"
+        },
+        {
+          "id": "d",
+          "text": "SOAP fault only"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — defense in depth.",
+        "b": "Should not happen.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Accept: application/vnd.company.v2+json versioning downside at CDN:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache keys must vary on Accept header"
+        },
+        {
+          "id": "b",
+          "text": "CDNs cannot cache anything ever"
+        },
+        {
+          "id": "c",
+          "text": "Removes need for auth"
+        },
+        {
+          "id": "d",
+          "text": "Forces gRPC"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — cache complexity.",
+        "b": "Can cache with Vary.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Compare URL path versioning vs header versioning in one paragraph each.",
+      "modelAnswer": "URL: obvious, easy routing, visible in logs. Header: clean URLs, requires clients/tools to set Accept/vendor type; caching must vary on header.",
+      "rubric": [
+        "URL pros/cons",
+        "Header pros/cons",
+        "Not identical"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why is cursor pagination preferred for large transaction history APIs?",
+      "modelAnswer": "Offsets get slow and can skip/duplicate rows under concurrent writes; cursors use indexed sort keys for stable, efficient next pages.",
+      "rubric": [
+        "Offset cost",
+        "Concurrency stability",
+        "Large history context"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Outline idempotent POST handling algorithm in 4–6 steps.",
+      "modelAnswer": "Read key; lookup store; if hit return stored response; else validate, begin transaction, process, store response with key, return; scope key to auth principal; TTL entries.",
+      "rubric": [
+        "Key lookup short-circuit",
+        "Store response on success",
+        "Principal scoping or TTL"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Migration from offset to cursor pagination—how avoid breaking mobile clients?",
+      "modelAnswer": "Ship new cursor fields alongside old offset in v1 response; add v2 endpoint; dual-write metrics; deprecate offset with caps; document cursor opaque encoding.",
+      "rubric": [
+        "Parallel fields or version",
+        "Client upgrade window",
+        "Deprecation plan"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design pagination + versioning for /v2/transactions used by partners for 3 years.",
+      "modelAnswer": "v2 cursor-only with frozen schema; v1 offset frozen read-only; sunset policy with 12-month notice; gateway routes by path; monitor partner traffic; never remove fields without version bump.",
+      "rubric": [
+        "Long partner horizon",
+        "Parallel versions + sunset",
+        "Monitoring/traffic metrics"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    },
+    {
+      "id": "M2-L07-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Payment API: network retries cause duplicate charges without idempotency. Full fix layers?",
+      "modelAnswer": "Client keys per user action; server store; gateway dedupe optional; ledger natural keys; reconciliation job; metrics on duplicate key hits; document retry-safe windows.",
+      "rubric": [
+        "Client + server idempotency",
+        "Reconciliation/ledger angle",
+        "Observability"
+      ],
+      "tags": [
+        "api-production"
+      ]
+    }
+  ]
+}

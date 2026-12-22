@@ -1,0 +1,624 @@
+{
+  "lessonId": "M6-L06",
+  "title": "Consistent Hashing & PACELC — Quiz",
+  "questions": [
+    {
+      "id": "M6-L06-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Consistent hashing reduces:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key remapping when nodes join/leave"
+        },
+        {
+          "id": "b",
+          "text": "Need for any hash function"
+        },
+        {
+          "id": "c",
+          "text": "Total keys in system"
+        },
+        {
+          "id": "d",
+          "text": "Network usage to zero"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still hashes.",
+        "c": "Keys unchanged.",
+        "d": "Network still used."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Virtual nodes (vnodes) help:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Balance load more evenly on the ring"
+        },
+        {
+          "id": "b",
+          "text": "Eliminate hot keys always"
+        },
+        {
+          "id": "c",
+          "text": "Remove replication"
+        },
+        {
+          "id": "d",
+          "text": "Disable partitions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Hot keys may persist.",
+        "c": "Separate concern.",
+        "d": "Partitions still happen."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "PACELC 'else' branch refers to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Normal operation without partition"
+        },
+        {
+          "id": "b",
+          "text": "Power outage only"
+        },
+        {
+          "id": "c",
+          "text": "Compile time"
+        },
+        {
+          "id": "d",
+          "text": "Unit tests"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Too narrow.",
+        "c": "No.",
+        "d": "No."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "hash(key) mod N problem when N changes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nearly all keys remap"
+        },
+        {
+          "id": "b",
+          "text": "No keys move"
+        },
+        {
+          "id": "c",
+          "text": "Only one key moves"
+        },
+        {
+          "id": "d",
+          "text": "Ring is unnecessary"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "False.",
+        "c": "False.",
+        "d": "Ring helps."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "PACELC L stands for:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latency"
+        },
+        {
+          "id": "b",
+          "text": "Logging"
+        },
+        {
+          "id": "c",
+          "text": "LDAP"
+        },
+        {
+          "id": "d",
+          "text": "Leader"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Wrong.",
+        "c": "Wrong.",
+        "d": "Partial word only."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Adding a node to consistent hash ring without vnodes might:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave uneven load until many virtual points added"
+        },
+        {
+          "id": "b",
+          "text": "Guarantee perfect balance always"
+        },
+        {
+          "id": "c",
+          "text": "Delete half of keys"
+        },
+        {
+          "id": "d",
+          "text": "Stop replication"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — why vnodes.",
+        "b": "Not guaranteed.",
+        "c": "Only neighbor slice moves.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Directory map vs consistent hashing:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Directory flexible explicit placement; ring minimizes remap on membership change"
+        },
+        {
+          "id": "b",
+          "text": "Identical"
+        },
+        {
+          "id": "c",
+          "text": "Ring requires central DB always"
+        },
+        {
+          "id": "d",
+          "text": "Directory cannot move keys"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct trade-off.",
+        "b": "Different.",
+        "c": "Ring can be client-side.",
+        "d": "Can move with map update."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "PA/EL label often fits:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dynamo-family favoring availability and low-latency reads when healthy"
+        },
+        {
+          "id": "b",
+          "text": "Single-node SQLite local file"
+        },
+        {
+          "id": "c",
+          "text": "Offline batch job"
+        },
+        {
+          "id": "d",
+          "text": "CAP meaningless systems"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct caricature with tunable knobs.",
+        "b": "Not distributed.",
+        "c": "Not same class.",
+        "d": "Still can classify."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Hot key on consistent hash ring mitigation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Salt/replicate hot key reads/application cache"
+        },
+        {
+          "id": "b",
+          "text": "Shrink ring to one node"
+        },
+        {
+          "id": "c",
+          "text": "Ignore"
+        },
+        {
+          "id": "d",
+          "text": "Remove hash"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No scale.",
+        "c": "Fails.",
+        "d": "Need routing."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Memcached client consistent hashing benefit on cache expansion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Smaller fraction of keys cold after adding host"
+        },
+        {
+          "id": "b",
+          "text": "Zero misses ever"
+        },
+        {
+          "id": "c",
+          "text": "All keys deleted"
+        },
+        {
+          "id": "d",
+          "text": "Strong global transactions"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still miss on new keys.",
+        "c": "Only moved keys.",
+        "d": "Cache not transactional."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weighted vnodes on heterogeneous cluster:",
+      "options": [
+        {
+          "id": "a",
+          "text": "More virtual points on larger machines"
+        },
+        {
+          "id": "b",
+          "text": "Same points regardless of RAM"
+        },
+        {
+          "id": "c",
+          "text": "Forbidden"
+        },
+        {
+          "id": "d",
+          "text": "Only for CP systems"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct capacity weighting.",
+        "b": "Causes skew.",
+        "c": "Common practice.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "During ring membership churn, ghost node risk means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clients must get updated membership view"
+        },
+        {
+          "id": "b",
+          "text": "Hashes change meaning"
+        },
+        {
+          "id": "c",
+          "text": "No failures occur"
+        },
+        {
+          "id": "d",
+          "text": "TLS unneeded"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — gossip/controller.",
+        "b": "Hash function stable.",
+        "c": "Failures happen.",
+        "d": "Security separate."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Choosing EL over EC on healthy WAN Cassandra reads impacts:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower latency reads with possible staleness"
+        },
+        {
+          "id": "b",
+          "text": "Infinite consistency free"
+        },
+        {
+          "id": "c",
+          "text": "No replicas contacted"
+        },
+        {
+          "id": "d",
+          "text": "Deletes CAP"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Still trade-off.",
+        "c": "Still contact replicas.",
+        "d": "No."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Weakest use of PACELC in interview?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single label without tying to consistency level and failure mode"
+        },
+        {
+          "id": "b",
+          "text": "Compare two APIs in same system"
+        },
+        {
+          "id": "c",
+          "text": "Mention latency when no partition"
+        },
+        {
+          "id": "d",
+          "text": "Link to quorum reads"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — superficial.",
+        "b": "Strong.",
+        "c": "Good.",
+        "d": "Good."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Replication factor on ring (successor nodes hold replicas) affects:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fault tolerance vs write/read coordination cost"
+        },
+        {
+          "id": "b",
+          "text": "Only UI theme"
+        },
+        {
+          "id": "c",
+          "text": "Eliminates PACELC"
+        },
+        {
+          "id": "d",
+          "text": "Shard key cardinality"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "No.",
+        "c": "No.",
+        "d": "Key design separate."
+      },
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Why is consistent hashing preferred over mod N for elastic caches?",
+      "modelAnswer": "When N changes, mod N remaps most keys causing miss storm; consistent hashing moves only keys near changed node on ring.",
+      "rubric": [
+        "mod N remap problem",
+        "localized movement"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Expand PACELC acronym.",
+      "modelAnswer": "If Partition then Availability or Consistency; Else Latency or Consistency.",
+      "rubric": [
+        "P A C",
+        "E L C"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Sketch consistent hash lookup in 3 steps.",
+      "modelAnswer": "Hash nodes and keys to ring; sort ring; assign key to first node clockwise from key hash; replicas on successors.",
+      "rubric": [
+        "Ring hash",
+        "Clockwise owner",
+        "Optional replicas"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Give PACELC classification for single-region Postgres primary-replica.",
+      "modelAnswer": "P: tolerate AZ network issues; during partition likely CP on writes. E: EC/EL usually consistency on LAN with moderate latency—not AP Dynamo profile.",
+      "rubric": [
+        "Partition behavior",
+        "Else branch latency/consistency"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Plan adding 4 nodes to 16-node Redis ring serving 1M RPS.",
+      "modelAnswer": "Add with vnodes; background key migration; client dual-read validation; monitor miss ratio and per-node memory; throttle move rate; rollback membership if error budget burns.",
+      "rubric": [
+        "Minimal user impact",
+        "Monitoring",
+        "Rollback"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    },
+    {
+      "id": "M6-L06-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Two read APIs same service: EL feed vs EC wallet balance—justify.",
+      "modelAnswer": "Feed: LOCAL_ONE/ONE for speed, stale OK. Wallet: QUORUM/leader read after write, higher latency, rejects stale money view.",
+      "rubric": [
+        "Different LC per API",
+        "User impact",
+        "Concrete levels"
+      ],
+      "tags": [
+        "consistent-hashing",
+        "pacelc"
+      ]
+    }
+  ]
+}

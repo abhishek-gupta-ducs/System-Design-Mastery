@@ -1,0 +1,84 @@
+import { useEffect, useState } from "react";
+import { Link, Outlet, useLocation, useParams } from "react-router-dom";
+import { getModuleBySlug } from "../lib/content";
+import { DocumentTitle } from "./DocumentTitle";
+import { ScrollToTop } from "./ScrollToTop";
+import { Sidebar } from "./Sidebar";
+
+function useTopbarContext(): string {
+  const { pathname } = useLocation();
+  const { moduleSlug, lessonSlug } = useParams<{
+    moduleSlug?: string;
+    lessonSlug?: string;
+  }>();
+
+  if (pathname === "/") return "Dashboard";
+  if (pathname === "/final-exam") return "Final exam";
+
+  if (moduleSlug) {
+    const mod = getModuleBySlug(moduleSlug);
+    const modTitle = mod?.title ?? moduleSlug;
+
+    if (pathname.endsWith("/exam")) return `Exam · ${modTitle}`;
+    if (lessonSlug && pathname.includes("/quiz")) {
+      const lesson = mod?.lessons.find((l) => l.slug === lessonSlug);
+      return `Quiz · ${lesson?.title ?? lessonSlug}`;
+    }
+    if (lessonSlug) {
+      const lesson = mod?.lessons.find((l) => l.slug === lessonSlug);
+      return lesson?.title ?? lessonSlug;
+    }
+    return modTitle;
+  }
+
+  return "System Design Mastery";
+}
+
+export function Layout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { pathname } = useLocation();
+  const context = useTopbarContext();
+
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
+  const shellClass = sidebarOpen ? "app-shell sidebar-open" : "app-shell";
+
+  return (
+    <div className={shellClass}>
+      <ScrollToTop />
+      <DocumentTitle />
+
+      <header className="topbar">
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={sidebarOpen}
+          aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+          onClick={() => setSidebarOpen((open) => !open)}
+        >
+          <span aria-hidden="true">{sidebarOpen ? "✕" : "☰"}</span>
+        </button>
+        <Link to="/" className="topbar-brand" onClick={() => setSidebarOpen(false)}>
+          SD Mastery
+        </Link>
+        <span className="topbar-context">{context}</span>
+      </header>
+
+      <button
+        type="button"
+        className="sidebar-backdrop"
+        aria-label="Close menu"
+        tabIndex={sidebarOpen ? 0 : -1}
+        onClick={() => setSidebarOpen(false)}
+      />
+
+      <Sidebar onNavigate={() => setSidebarOpen(false)} />
+
+      <main className="main-content">
+        <Outlet />
+      </main>
+    </div>
+  );
+}

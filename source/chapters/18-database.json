@@ -1,0 +1,142 @@
+{
+  "slug": "18-database",
+  "title": "Database",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.08,
+      "text": "That's in order to build any application we have client on this side right who is going"
+    },
+    {
+      "start": 5.08,
+      "end": 12.12,
+      "text": "to interact with either a web application or a mobile device to interact with our application."
+    },
+    {
+      "start": 12.12,
+      "end": 15.44,
+      "text": "Now with this we will have our server in this side."
+    },
+    {
+      "start": 15.44,
+      "end": 21.2,
+      "text": "So this is maybe our server and if we keep the model like this only that means every"
+    },
+    {
+      "start": 21.2,
+      "end": 27.08,
+      "text": "time we restart our server all the data which user is trying to access will be"
+    },
+    {
+      "start": 27.08,
+      "end": 33.12,
+      "text": "lost because when server restarts it clears all the data but the thing is we"
+    },
+    {
+      "start": 33.12,
+      "end": 38.36,
+      "text": "need to store that data somewhere right so for that we use database in order to"
+    },
+    {
+      "start": 38.36,
+      "end": 43.36,
+      "text": "store the information which the user may require next time when they log in or see"
+    },
+    {
+      "start": 43.36,
+      "end": 47.48,
+      "text": "our application. Now one thing is very clear that most of the application"
+    },
+    {
+      "start": 47.48,
+      "end": 53.08,
+      "text": "can't live without databases. Now in order to understand how do we store"
+    },
+    {
+      "start": 53.08,
+      "end": 59.04,
+      "text": "data we have two approaches. First is the SQL approach and the other one is no"
+    },
+    {
+      "start": 59.04,
+      "end": 65.48,
+      "text": "SQL approach. So SQL basically consists of rdbms which is relational database"
+    },
+    {
+      "start": 65.48,
+      "end": 70.8,
+      "text": "model in which we will have tables rows columns and we will connect those"
+    },
+    {
+      "start": 70.8,
+      "end": 76.16,
+      "text": "tables based on different joints and everything and in no SQL we have other"
+    },
+    {
+      "start": 76.16,
+      "end": 82.12,
+      "text": "methods. See saying SQL and no SQL is like saying Java and no Java that"
+    },
+    {
+      "start": 82.16,
+      "end": 87.32,
+      "text": "means there are various options in no SQL. We can have our data as in the form"
+    },
+    {
+      "start": 87.32,
+      "end": 92.36,
+      "text": "of key value also we can have column we can also have the data in the form of"
+    },
+    {
+      "start": 92.36,
+      "end": 98.4,
+      "text": "nodes maybe and we can store them in the form of graphs also we can store the"
+    },
+    {
+      "start": 98.4,
+      "end": 104.4,
+      "text": "data in the form of document and here if we talk about SQL we have tables in"
+    },
+    {
+      "start": 104.4,
+      "end": 109.0,
+      "text": "place who is going to hold our data in the form of entities and there will be"
+    },
+    {
+      "start": 109.08,
+      "end": 113.96,
+      "text": "different relationships between different tables also in order to do in SQL"
+    },
+    {
+      "start": 113.96,
+      "end": 119.32,
+      "text": "manner we have various softwares like post address or we can go for MySQL."
+    },
+    {
+      "start": 119.88,
+      "end": 123.96,
+      "text": "Right like this we can have multiple options here for here also we have"
+    },
+    {
+      "start": 123.96,
+      "end": 129.28,
+      "text": "multiple options like Cassandra or we can go for MongoDB and based on this"
+    },
+    {
+      "start": 129.28,
+      "end": 134.04,
+      "text": "selection where we are going to do it SQL way or no SQL way we are going"
+    },
+    {
+      "start": 134.08,
+      "end": 139.4,
+      "text": "to build the entire foundation of our work like how our data or important"
+    },
+    {
+      "start": 139.4,
+      "end": 142.08,
+      "text": "data is going to store in our database."
+    }
+  ]
+}

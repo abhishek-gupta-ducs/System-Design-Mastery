@@ -1,0 +1,608 @@
+{
+  "lessonId": "M7-L03",
+  "title": "Delivery Guarantees & Backpressure \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M7-L03-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "At-least-once delivery means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Messages may be lost but never duplicated"
+        },
+        {
+          "id": "b",
+          "text": "Messages may be redelivered but are not lost under retry"
+        },
+        {
+          "id": "c",
+          "text": "Exactly one processing globally always"
+        },
+        {
+          "id": "d",
+          "text": "No ACKs needed"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is at-most-once.",
+        "b": "Correct \u2014 duplicates possible.",
+        "c": "Exactly-once is harder.",
+        "d": "ACKs central."
+      },
+      "tags": [
+        "delivery",
+        "at-least-once"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "At-most-once delivery implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duplicates common"
+        },
+        {
+          "id": "b",
+          "text": "Loss possible; duplicates unlikely"
+        },
+        {
+          "id": "c",
+          "text": "Infinite retries"
+        },
+        {
+          "id": "d",
+          "text": "DLQ required"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite.",
+        "b": "Correct \u2014 may drop on failure.",
+        "c": "Few/no retries.",
+        "d": "DLQ optional."
+      },
+      "tags": [
+        "delivery",
+        "at-most-once"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Idempotent consumer means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Processing the same message twice has the same effect as once"
+        },
+        {
+          "id": "b",
+          "text": "Consumer never ACKs"
+        },
+        {
+          "id": "c",
+          "text": "Consumer deletes the topic"
+        },
+        {
+          "id": "d",
+          "text": "Producer cannot retry"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 safe duplicates.",
+        "b": "Would cause redelivery.",
+        "c": "Destructive.",
+        "d": "Retries still happen."
+      },
+      "tags": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Dead-letter queue (DLQ) holds:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Successfully processed messages only"
+        },
+        {
+          "id": "b",
+          "text": "Messages that failed processing beyond max retries"
+        },
+        {
+          "id": "c",
+          "text": "All duplicates automatically"
+        },
+        {
+          "id": "d",
+          "text": "TLS keys"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Main queue removes on success.",
+        "b": "Correct \u2014 poison / failed messages.",
+        "c": "Not automatic definition.",
+        "d": "Security artifact."
+      },
+      "tags": [
+        "dlq"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Backpressure in messaging systems refers to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increasing queue depth without response"
+        },
+        {
+          "id": "b",
+          "text": "Signaling upstream or limiting flow when consumers cannot keep up"
+        },
+        {
+          "id": "c",
+          "text": "Disabling consumers"
+        },
+        {
+          "id": "d",
+          "text": "Removing ACK requirements"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Unchecked depth is failure mode.",
+        "b": "Correct \u2014 flow control.",
+        "c": "Opposite of healthy drain.",
+        "d": "ACKs matter more under load."
+      },
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ACK before processing completes leads to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "At-most-once risk if worker crashes after ACK"
+        },
+        {
+          "id": "b",
+          "text": "Guaranteed exactly-once everywhere"
+        },
+        {
+          "id": "c",
+          "text": "No duplicates ever"
+        },
+        {
+          "id": "d",
+          "text": "Automatic DLQ"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 work may be lost.",
+        "b": "Not guaranteed.",
+        "c": "Opposite risk profile.",
+        "d": "DLQ separate policy."
+      },
+      "tags": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Practical exactly-once user-visible effect often achieved by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hope"
+        },
+        {
+          "id": "b",
+          "text": "At-least-once delivery plus idempotent writes/dedup store"
+        },
+        {
+          "id": "c",
+          "text": "Never retrying"
+        },
+        {
+          "id": "d",
+          "text": "UDP broadcast"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not a strategy.",
+        "b": "Correct \u2014 effective-once.",
+        "c": "At-most-once loss.",
+        "d": "No durability."
+      },
+      "tags": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Queue depth growing while consumer p99 latency stable suggests:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Producer rate exceeds consumer throughput"
+        },
+        {
+          "id": "b",
+          "text": "Producer stopped"
+        },
+        {
+          "id": "c",
+          "text": "DLQ empty so broken"
+        },
+        {
+          "id": "d",
+          "text": "Automatic exactly-once"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 arrival > departure.",
+        "b": "Depth would shrink.",
+        "c": "Unrelated inference.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Prefetch / max in-flight limits help because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "They increase broker memory without bound"
+        },
+        {
+          "id": "b",
+          "text": "They prevent one consumer hoarding unbounded unacked work"
+        },
+        {
+          "id": "c",
+          "text": "They delete DLQ"
+        },
+        {
+          "id": "d",
+          "text": "They remove partitions"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Opposite goal.",
+        "b": "Correct \u2014 flow control per consumer.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Dedup table on message_id prevents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lost messages"
+        },
+        {
+          "id": "b",
+          "text": "Duplicate side effects from redelivery"
+        },
+        {
+          "id": "c",
+          "text": "All backpressure"
+        },
+        {
+          "id": "d",
+          "text": "Broker persistence"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Dedup does not stop loss.",
+        "b": "Correct \u2014 idempotency.",
+        "c": "Scaling issue separate.",
+        "d": "Broker still persists."
+      },
+      "tags": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Poison message: malformed payload causes infinite crash loop. Best containment:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Infinite immediate retry on same worker"
+        },
+        {
+          "id": "b",
+          "text": "Retry limit then move to DLQ; alert ops"
+        },
+        {
+          "id": "c",
+          "text": "Disable ACK"
+        },
+        {
+          "id": "d",
+          "text": "Increase prefetch without fix"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Stalls throughput.",
+        "b": "Correct \u2014 DLQ pattern.",
+        "c": "Worse redelivery.",
+        "d": "More hoarding."
+      },
+      "tags": [
+        "dlq"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Producer rate limit when queue depth > threshold implements:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Backpressure on producers"
+        },
+        {
+          "id": "b",
+          "text": "Exactly-once broker magic"
+        },
+        {
+          "id": "c",
+          "text": "Pub-sub fan-out"
+        },
+        {
+          "id": "d",
+          "text": "Cache stampede"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 push back upstream.",
+        "b": "Unrelated.",
+        "c": "Pattern unrelated.",
+        "d": "Caching concept."
+      },
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Webhook at-least-once + unique event_id in DB means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Second delivery can be ignored or no-op update"
+        },
+        {
+          "id": "b",
+          "text": "Must charge twice"
+        },
+        {
+          "id": "c",
+          "text": "DLQ impossible"
+        },
+        {
+          "id": "d",
+          "text": "ACK before parse"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 idempotent handling.",
+        "b": "Would be bug.",
+        "c": "DLQ still for errors.",
+        "d": "Risky ACK timing."
+      },
+      "tags": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Horizontal scale consumers fails to reduce lag when:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Work is fully parallelizable with enough partitions"
+        },
+        {
+          "id": "b",
+          "text": "Jobs are strictly single-threaded global bottleneck or ordered serial shard"
+        },
+        {
+          "id": "c",
+          "text": "CPU is low"
+        },
+        {
+          "id": "d",
+          "text": "Idempotency keys exist"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Would help lag.",
+        "b": "Correct \u2014 serial bottleneck.",
+        "c": "Low CPU hints under-scaling maybe.",
+        "d": "Keys unrelated to parallelism."
+      },
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Interview: We need exactly-once payment posting. Strongest honest answer:",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQS guarantees it always"
+        },
+        {
+          "id": "b",
+          "text": "At-least-once transport with idempotent ledger posting keyed by payment id"
+        },
+        {
+          "id": "c",
+          "text": "At-most-once is fine for money"
+        },
+        {
+          "id": "d",
+          "text": "Disable retries"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Overclaim.",
+        "b": "Correct \u2014 practical pattern.",
+        "c": "Loss unacceptable.",
+        "d": "Duplicates or loss."
+      },
+      "tags": [
+        "delivery",
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define at-most-once, at-least-once, and idempotent consumer in plain language.",
+      "modelAnswer": "At-most-once: message might be lost, not retried. At-least-once: retries until ACK, duplicates possible. Idempotent consumer: duplicate deliveries do not double-apply business effect.",
+      "rubric": [
+        "All three defined",
+        "Duplicates vs loss clear",
+        "Idempotency meaning"
+      ],
+      "tags": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "What is a dead-letter queue and when should a message land there?",
+      "modelAnswer": "DLQ stores messages that failed processing after maximum retries or unrecoverable errors, so they do not block the main queue. Ops inspects, fixes, and replays or discards with audit.",
+      "rubric": [
+        "DLQ purpose",
+        "After retries/max attempts",
+        "Ops/replay mention"
+      ],
+      "tags": [
+        "dlq"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "List three backpressure tactics for a growing queue and what each protects.",
+      "modelAnswer": "Scale consumers (raise throughput), limit producer rate (protect broker), cap prefetch/in-flight (protect consumer memory/fairness), bounded queue with 503 (protect entire system), priority lanes (protect critical traffic).",
+      "rubric": [
+        "Three tactics",
+        "Each tied to what is protected"
+      ],
+      "tags": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "When should consumer ACK relative to processing for at-least-once? Explain crash behavior.",
+      "modelAnswer": "ACK after successful processing: crash before ACK yields redelivery (duplicate risk, fix with idempotency). ACK before finish yields at-most-once loss risk. Production usually ACK after success plus idempotent handler.",
+      "rubric": [
+        "ACK after success recommended",
+        "Crash before ACK \u2192 redelivery",
+        "Mentions idempotency"
+      ],
+      "tags": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design DLQ + retry policy for third-party API consumer (transient 503 vs permanent 400).",
+      "modelAnswer": "Retry 503 with exponential backoff and visibility timeout; max attempts then DLQ with alert. 400 validation errors fast-fail to DLQ after one or few attempts; separate metrics; replay DLQ after fix.",
+      "rubric": [
+        "Distinguishes transient vs permanent",
+        "Backoff + max retries",
+        "DLQ and replay/alert"
+      ],
+      "tags": [
+        "dlq"
+      ]
+    },
+    {
+      "id": "M7-L03-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Queue lag SLO breached: depth 2M, consumers at max replicas, p95 process time doubled. Diagnostic steps and mitigations (at least four).",
+      "modelAnswer": "Check downstream dependency latency, deploy regression, poison message/DLQ rate, partition hot spots. Mitigate: fix dependency, scale DB, increase partitions if Kafka, shed load rate-limit producers, temporary extra workers, disable noncritical consumers, replay after fix.",
+      "rubric": [
+        "Multiple diagnostics",
+        "Multiple mitigations",
+        "Realistic ops"
+      ],
+      "tags": [
+        "backpressure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "lessonId": "M1-L02",
+  "title": "Designing Alien Bank \u2014 Quiz",
+  "questions": [
+    {
+      "id": "M1-L02-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "For money transfers, the source of truth should usually be:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Browser localStorage"
+        },
+        {
+          "id": "b",
+          "text": "An append-only ledger with transactional updates"
+        },
+        {
+          "id": "c",
+          "text": "Email receipts"
+        },
+        {
+          "id": "d",
+          "text": "CDN edge cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Client storage is untrusted.",
+        "b": "Correct \u2014 durable ledger with ACID boundaries.",
+        "c": "Emails are not authoritative.",
+        "d": "CDN is for static/read caching."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Idempotency keys on transfer POST primarily prevent:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow networks"
+        },
+        {
+          "id": "b",
+          "text": "Duplicate debits when clients retry"
+        },
+        {
+          "id": "c",
+          "text": "CSS bugs"
+        },
+        {
+          "id": "d",
+          "text": "DNS propagation delay"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Latency is separate.",
+        "b": "Correct \u2014 retries must not double-charge.",
+        "c": "Unrelated.",
+        "d": "DNS is unrelated."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the Alien Bank story, the 'middleman' who directs customers to counters represents:",
+      "options": [
+        {
+          "id": "a",
+          "text": "The database"
+        },
+        {
+          "id": "b",
+          "text": "The load balancer"
+        },
+        {
+          "id": "c",
+          "text": "The application code"
+        },
+        {
+          "id": "d",
+          "text": "The cache"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The database is the centralized record both counters share.",
+        "b": "Correct \u2014 the middleman checks counter health/load and distributes customers.",
+        "c": "The cashier doing the work represents application code.",
+        "d": "No cache appears in the Alien Bank story."
+      },
+      "tags": [
+        "alien-bank",
+        "video",
+        "load-balancer"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Load balancers in front of the Alien Bank API help with:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spreading requests across stateless instances"
+        },
+        {
+          "id": "b",
+          "text": "Storing account balances"
+        },
+        {
+          "id": "c",
+          "text": "Replacing the database"
+        },
+        {
+          "id": "d",
+          "text": "Encrypting ledgers automatically"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 horizontal scale and HA for stateless tier.",
+        "b": "Balances live in ledger/DB.",
+        "c": "LB does not replace DB.",
+        "d": "Encryption is a separate concern."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Giving the cashier a bigger desk and a cash-counting machine (same single counter) is an example of:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Horizontal scaling"
+        },
+        {
+          "id": "b",
+          "text": "Vertical scaling"
+        },
+        {
+          "id": "c",
+          "text": "Sharding"
+        },
+        {
+          "id": "d",
+          "text": "Load balancing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Horizontal scaling adds counters (servers); here we upgraded the existing one.",
+        "b": "Correct \u2014 upgrading the same server is vertical scaling, which has a hard upper limit.",
+        "c": "Sharding splits data across nodes; no data is split here.",
+        "d": "Load balancing needs more than one counter to distribute between."
+      },
+      "tags": [
+        "alien-bank",
+        "video",
+        "scaling"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A hot corporate treasury account receives thousands of debits/minute. The main risk is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row lock contention on that account"
+        },
+        {
+          "id": "b",
+          "text": "Too many DNS records"
+        },
+        {
+          "id": "c",
+          "text": "HTTP/2 not enabled"
+        },
+        {
+          "id": "d",
+          "text": "Missing favicon"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 serialization/contention on one account.",
+        "b": "DNS unrelated.",
+        "c": "Protocol minor vs locking.",
+        "d": "Trivial."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Caching account balances with a 10-minute TTL without invalidation on write causes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Strong consistency for reads"
+        },
+        {
+          "id": "b",
+          "text": "Stale balances after transfers"
+        },
+        {
+          "id": "c",
+          "text": "Higher ledger durability"
+        },
+        {
+          "id": "d",
+          "text": "Automatic fraud detection"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Long TTL breaks read-your-writes.",
+        "b": "Correct \u2014 users may see old balance.",
+        "c": "Durability is DB concern.",
+        "d": "Fraud is separate pipeline."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fraud scoring that calls a slow external API synchronously before commit mainly risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faster transfers"
+        },
+        {
+          "id": "b",
+          "text": "High transfer latency and availability coupling to vendor"
+        },
+        {
+          "id": "c",
+          "text": "Cheaper storage"
+        },
+        {
+          "id": "d",
+          "text": "Eliminating idempotency"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Sync vendor calls add latency.",
+        "b": "Correct \u2014 coupling and timeouts on money path.",
+        "c": "Unrelated.",
+        "d": "Idempotency still needed."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Double-entry bookkeeping in the ledger means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every debit has a matching credit in the same transaction"
+        },
+        {
+          "id": "b",
+          "text": "Two databases without sync"
+        },
+        {
+          "id": "c",
+          "text": "Users can spend twice"
+        },
+        {
+          "id": "d",
+          "text": "Only credits, no debits"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct \u2014 balanced entries per transfer.",
+        "b": "Not the accounting meaning.",
+        "c": "Opposite of goal.",
+        "d": "Both sides required."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "With two counters keeping their own unsynced records, a customer withdraws at counter 1 and then withdraws the same money again at counter 2. What fix does the video apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train the cashiers to type faster"
+        },
+        {
+          "id": "b",
+          "text": "Add a third counter"
+        },
+        {
+          "id": "c",
+          "text": "Have both counters read and write a centralized database"
+        },
+        {
+          "id": "d",
+          "text": "Close counter 2"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Faster cashiers don't fix inconsistent data.",
+        "b": "More unsynced counters make the discrepancy worse.",
+        "c": "Correct \u2014 one shared source of truth removes the data discrepancy.",
+        "d": "Closing counter 2 undoes the horizontal scaling instead of fixing the data problem."
+      },
+      "tags": [
+        "alien-bank",
+        "video",
+        "consistency"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Multi-region active-active for the ledger is hard mainly because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "JSON is not supported"
+        },
+        {
+          "id": "b",
+          "text": "Strong consistency and conflict-free debits across regions"
+        },
+        {
+          "id": "c",
+          "text": "Mobile apps dislike REST"
+        },
+        {
+          "id": "d",
+          "text": "PDF statements"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Format not core issue.",
+        "b": "Correct \u2014 distributed consensus/latency trade-offs.",
+        "c": "REST fine.",
+        "d": "Statements async."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You committed a transfer but the client timed out before reading the response. The safest server behavior is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retry transfer without idempotency"
+        },
+        {
+          "id": "b",
+          "text": "Honor idempotency key; client can safely retry GET/POST with same key"
+        },
+        {
+          "id": "c",
+          "text": "Always refund automatically"
+        },
+        {
+          "id": "d",
+          "text": "Delete the ledger row"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Creates double spend.",
+        "b": "Correct \u2014 idempotent outcomes.",
+        "c": "Refund policy is business-specific.",
+        "d": "Breaks audit trail."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Adding a second counter (horizontal scaling) created which two new problems in the Alien Bank story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow cashier and small desk"
+        },
+        {
+          "id": "b",
+          "text": "Unsynced data between counters, and one counter overloaded while the other sits idle"
+        },
+        {
+          "id": "c",
+          "text": "Too many receipts and expensive printers"
+        },
+        {
+          "id": "d",
+          "text": "Customers forgetting their account numbers and long forms"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Those were issues 1 and 2, solved before scaling out.",
+        "b": "Correct \u2014 scaling out requires shared state (central DB) and load distribution (middleman/LB).",
+        "c": "Receipts were part of the cashier's work in issue 1, not a consequence of scaling out.",
+        "d": "Forms were introduced in issue 2 to *reduce* interaction time."
+      },
+      "tags": [
+        "alien-bank",
+        "video",
+        "scaling"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Peak 2k transfer TPS with strict per-account ordering implies:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unlimited parallel debits on same account without design"
+        },
+        {
+          "id": "b",
+          "text": "Per-account serialization or sharding strategy"
+        },
+        {
+          "id": "c",
+          "text": "Only one server globally"
+        },
+        {
+          "id": "d",
+          "text": "No database"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Violates ordering/invariants.",
+        "b": "Correct \u2014 hot account paths need design.",
+        "c": "Many servers possible with sharding.",
+        "d": "Need durable store."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Compliance 7-year retention with growing daily volume pushes you toward:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deleting data weekly"
+        },
+        {
+          "id": "b",
+          "text": "Tiered storage and archival to cheaper systems"
+        },
+        {
+          "id": "c",
+          "text": "RAM-only ledger"
+        },
+        {
+          "id": "d",
+          "text": "Single unindexed table forever on primary"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Violates retention.",
+        "b": "Correct \u2014 hot/cold tiers and warehouse.",
+        "c": "Not durable.",
+        "d": "Primary would choke."
+      },
+      "tags": [
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name two functional and two non-functional requirements for Alien Bank transfers.",
+      "modelAnswer": "FR: move funds between accounts; show updated balance/history. NFR: strong consistency/durability on commits; low latency p99; high availability for reads; auditability.",
+      "rubric": [
+        "Two functional items",
+        "Two non-functional items",
+        "Banking-relevant wording"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "List the five Alien Bank issues from the video and map each fix to its system design concept.",
+      "modelAnswer": "1) Slow cashier (10 min/customer) \u2192 train cashier \u2192 optimize code (DSA/LLD). 2) Growing customers, cashier at peak \u2192 bigger desk, cash-counting machine, pre-filled forms \u2192 vertical scaling. 3) Long waits with one counter (10th customer waits 27 min) \u2192 add counters \u2192 horizontal scaling. 4) Counters' records unsynced (double withdrawal) \u2192 centralized database. 5) One counter overloaded, the other idle \u2192 middleman \u2192 load balancer (health checks + even distribution).",
+      "rubric": [
+        "Names all five issues in order",
+        "Maps fixes to code optimization, vertical scaling, horizontal scaling",
+        "Maps data discrepancy to a centralized database",
+        "Maps the middleman to a load balancer with health checks and distribution"
+      ],
+      "tags": [
+        "alien-bank",
+        "video"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Why should fraud checks often run after ledger commit? When would you block before commit?",
+      "modelAnswer": "After commit: fast user ACK, vendor latency isolated, money truth preserved; retroactive holds/reversals per policy. Before commit: regulatory mandate or unacceptable fraud loss; mitigate with timeouts, fallbacks, and circuit breakers.",
+      "rubric": [
+        "Explains async benefit",
+        "Mentions case to block synchronously",
+        "Notes timeout/fallback or policy"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "How would you scale read-heavy account history without overloading the primary DB?",
+      "modelAnswer": "Cache recent pages with invalidation/TTL on write; read replicas; precomputed summaries; pagination; optional CQRS projection updated from change stream.",
+      "rubric": [
+        "At least two mechanisms",
+        "Mentions cache or replica",
+        "Connects to read-heavy pattern"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design how you would handle a partial outage of the notification worker while transfers succeed.",
+      "modelAnswer": "Transfers remain source of truth in ledger; queue retains events with DLQ/retry; monitor backlog; users still see in-app history; replay notifications when worker recovers; alert if backlog age exceeds SLO.",
+      "rubric": [
+        "Ledger unaffected",
+        "Queue/retry/DLQ mentioned",
+        "Monitoring or user-visible state"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "M1-L02-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Argue for single-region strong consistency v1 vs multi-region for Alien Bank.",
+      "modelAnswer": "Single-region: simpler ACID, easier audits, meets early NFRs; outages contained to region DR plan. Multi-region: lower global latency/active DR but needs conflict handling/cost. Trigger multi-region when user geography or RTO/RPO demands it.",
+      "rubric": [
+        "States v1 single-region rationale",
+        "Names multi-region trade-off",
+        "Mentions trigger or RTO/RPO"
+      ],
+      "tags": [
+        "foundations"
+      ]
+    }
+  ]
+}

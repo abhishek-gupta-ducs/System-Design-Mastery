@@ -1,0 +1,617 @@
+{
+  "slug": "20-db-constraints",
+  "title": "DB Constraints",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.26,
+      "text": "with that plural name. Because then we will know that multiple entries are there and it"
+    },
+    {
+      "start": 4.26,
+      "end": 9.38,
+      "text": "is a convention to use plural things. So with this let's move to our next topic which is"
+    },
+    {
+      "start": 9.38,
+      "end": 14.18,
+      "text": "constraints. If we are building any application we can have multiple users who are coming"
+    },
+    {
+      "start": 14.18,
+      "end": 19.62,
+      "text": "with different backgrounds, different geography and everything. So it is our responsibility"
+    },
+    {
+      "start": 19.62,
+      "end": 25.46,
+      "text": "to make them enter the data correctly. We will use validations in form and in database"
+    },
+    {
+      "start": 25.46,
+      "end": 29.46,
+      "text": "we can handle them with the use of constraints. Because every wrong data and"
+    },
+    {
+      "start": 29.46,
+      "end": 34.54,
+      "text": "every faulty data is of no use. So for that let's dive into the constraints. So the"
+    },
+    {
+      "start": 34.54,
+      "end": 39.98,
+      "text": "first constraint is unique. Unique basically stands for a unique value"
+    },
+    {
+      "start": 39.98,
+      "end": 45.62,
+      "text": "throughout the table. For example in the user field let's create the user"
+    },
+    {
+      "start": 45.62,
+      "end": 50.66,
+      "text": "table again. So this was our user table let's add one more column or one more"
+    },
+    {
+      "start": 50.66,
+      "end": 54.98,
+      "text": "attribute which is username. Now we don't want two users to share the"
+    },
+    {
+      "start": 54.98,
+      "end": 59.1,
+      "text": "same username. This is a common thing which we can see on Instagram also. If"
+    },
+    {
+      "start": 59.1,
+      "end": 63.5,
+      "text": "you're trying to create a new username and if that username is already taken you"
+    },
+    {
+      "start": 63.5,
+      "end": 67.38,
+      "text": "may get some suggestions with some extra characters or you can change the name"
+    },
+    {
+      "start": 67.38,
+      "end": 72.3,
+      "text": "entirely. Similarly for Gmail also if the username is taken they suggest you"
+    },
+    {
+      "start": 72.3,
+      "end": 76.06,
+      "text": "some more username with the extra characters. So that means we can say"
+    },
+    {
+      "start": 76.06,
+      "end": 81.3,
+      "text": "that the username is unique. Every user will have their unique username. So in"
+    },
+    {
+      "start": 81.3,
+      "end": 85.18,
+      "text": "order to maintain that username uniqueness what we will do either while"
+    },
+    {
+      "start": 85.18,
+      "end": 89.9,
+      "text": "creating the table or while adding the username field like we did what we do"
+    },
+    {
+      "start": 89.9,
+      "end": 94.94,
+      "text": "we add the constraint unique to that particular username so that when any"
+    },
+    {
+      "start": 94.94,
+      "end": 102.26,
+      "text": "user comes to this entry and if they write ABC no other user can write ABC."
+    },
+    {
+      "start": 102.26,
+      "end": 106.86,
+      "text": "If they want to use the same username again they will not be added into our"
+    },
+    {
+      "start": 106.9,
+      "end": 113.46,
+      "text": "databases. Why? Because this username field is unique. The next constraint is not"
+    },
+    {
+      "start": 113.46,
+      "end": 117.82,
+      "text": "null. So not null basically represent a value which can't be null. Null is the"
+    },
+    {
+      "start": 117.82,
+      "end": 123.62,
+      "text": "default value for any entity right. So whenever you want a field to have a"
+    },
+    {
+      "start": 123.62,
+      "end": 129.42,
+      "text": "particular value either given by a system or server or given by our user"
+    },
+    {
+      "start": 129.42,
+      "end": 133.7,
+      "text": "we want to have that value. So we can't have null in that. If we see in"
+    },
+    {
+      "start": 133.74,
+      "end": 138.74,
+      "text": "user's table the first name can easily come under the not null category. So we"
+    },
+    {
+      "start": 138.74,
+      "end": 142.14,
+      "text": "don't want our first name to be null because we are going to address our"
+    },
+    {
+      "start": 142.14,
+      "end": 146.74,
+      "text": "user with their first name. So this is a required field. The next constraint is"
+    },
+    {
+      "start": 146.74,
+      "end": 151.38,
+      "text": "primary key. So our primary key acts as a unique identifier for that"
+    },
+    {
+      "start": 151.38,
+      "end": 156.46,
+      "text": "particular entity. In our whole user table there is no record which can"
+    },
+    {
+      "start": 156.46,
+      "end": 161.34,
+      "text": "share that particular value. So if we find any record with ID let's say"
+    },
+    {
+      "start": 161.38,
+      "end": 166.38,
+      "text": "ID is equal to 3 so only one record will come out of this. Okay. It"
+    },
+    {
+      "start": 166.38,
+      "end": 169.94,
+      "text": "can't give two records because the ID cannot be shared between two"
+    },
+    {
+      "start": 169.94,
+      "end": 174.7,
+      "text": "records. So it will give a unique record out of our user's table. So our"
+    },
+    {
+      "start": 174.7,
+      "end": 178.06,
+      "text": "primary key basically helps us to track down to that particular"
+    },
+    {
+      "start": 178.06,
+      "end": 182.98,
+      "text": "record and also it helps us when we deal with multiple tables because"
+    },
+    {
+      "start": 182.98,
+      "end": 187.5,
+      "text": "there we might need some ID to put into some other table as a foreign"
+    },
+    {
+      "start": 187.66,
+      "end": 192.26,
+      "text": "key. So in that concept also primary key is used. With this we can"
+    },
+    {
+      "start": 192.26,
+      "end": 197.1,
+      "text": "have a fourth option here which is check. Check is basically used in"
+    },
+    {
+      "start": 197.1,
+      "end": 201.1,
+      "text": "order to maintain the authenticity of any record. Let's say we are"
+    },
+    {
+      "start": 201.1,
+      "end": 205.18,
+      "text": "using a password. So while creating a password or while having a"
+    },
+    {
+      "start": 205.18,
+      "end": 209.78,
+      "text": "password we might want our user to use certain constraints like the"
+    },
+    {
+      "start": 209.78,
+      "end": 214.26,
+      "text": "length should be greater than 8 or maybe it should have any"
+    },
+    {
+      "start": 214.3,
+      "end": 218.74,
+      "text": "numeric values or it can have one or two spatial characters also."
+    },
+    {
+      "start": 218.94,
+      "end": 223.62,
+      "text": "So all these rules which we apply are applied in the DB for that"
+    },
+    {
+      "start": 223.62,
+      "end": 227.9,
+      "text": "particular column through the check constraint. Also the other"
+    },
+    {
+      "start": 227.9,
+      "end": 232.62,
+      "text": "example of this can be a mobile number or a phone number. So a"
+    },
+    {
+      "start": 232.62,
+      "end": 236.46,
+      "text": "phone number will only contain numeric values. It can't have"
+    },
+    {
+      "start": 236.5,
+      "end": 240.26,
+      "text": "any characters apart from that. So this is also a check which we"
+    },
+    {
+      "start": 240.26,
+      "end": 244.5,
+      "text": "can apply for our phone number field. Also the checks can be"
+    },
+    {
+      "start": 244.5,
+      "end": 248.26,
+      "text": "applied to any field. Let's say for first name we can't have any"
+    },
+    {
+      "start": 248.26,
+      "end": 253.66,
+      "text": "name whose length is less than maybe 2 because A, B, C, D this"
+    },
+    {
+      "start": 253.66,
+      "end": 256.82,
+      "text": "can't be stored as a name. The shortlist name I know is"
+    },
+    {
+      "start": 256.82,
+      "end": 260.86,
+      "text": "Ohm right. It is also two characters long. So we want to"
+    },
+    {
+      "start": 260.86,
+      "end": 264.22,
+      "text": "have that check. So all the checks are covered with the"
+    },
+    {
+      "start": 264.22,
+      "end": 267.78,
+      "text": "check constraint. Now with this let's move to the other"
+    },
+    {
+      "start": 267.82,
+      "end": 270.98,
+      "text": "constraint which is foreign key. So let's understand foreign"
+    },
+    {
+      "start": 270.98,
+      "end": 273.78,
+      "text": "key through an example. Let's say we are creating a block"
+    },
+    {
+      "start": 273.78,
+      "end": 278.3,
+      "text": "site where we have user stable again. So the user stable is"
+    },
+    {
+      "start": 278.3,
+      "end": 282.1,
+      "text": "basically the author stable or let me rename it to author"
+    },
+    {
+      "start": 282.1,
+      "end": 285.46,
+      "text": "then. So this contains the list of all the authors who are"
+    },
+    {
+      "start": 285.46,
+      "end": 289.42,
+      "text": "going to publish some or the other blogs. So there we have"
+    },
+    {
+      "start": 289.42,
+      "end": 293.02,
+      "text": "this ID and then from this ID let's say we only have two"
+    },
+    {
+      "start": 293.02,
+      "end": 297.46,
+      "text": "fields first name and last name. We can have multiple"
+    },
+    {
+      "start": 297.5,
+      "end": 300.46,
+      "text": "fields if you want. For the sake of this example I am"
+    },
+    {
+      "start": 300.46,
+      "end": 304.42,
+      "text": "creating this smaller. So let's say we have one and the"
+    },
+    {
+      "start": 304.42,
+      "end": 309.7,
+      "text": "author is Akshay Agarwal. Let's say I have two authors. Okay."
+    },
+    {
+      "start": 309.7,
+      "end": 313.34,
+      "text": "Now these two authors are not going to write only single"
+    },
+    {
+      "start": 313.34,
+      "end": 316.58,
+      "text": "posts. They are going to write multiple posts. So we will"
+    },
+    {
+      "start": 316.58,
+      "end": 320.22,
+      "text": "have to create a separate table for posts and in that"
+    },
+    {
+      "start": 320.22,
+      "end": 323.86,
+      "text": "post we will have some ID. I'll have data or maybe"
+    },
+    {
+      "start": 323.86,
+      "end": 326.7,
+      "text": "content is the better word. So I'll change the name"
+    },
+    {
+      "start": 326.74,
+      "end": 331.54,
+      "text": "data of two content and that content is provided by some"
+    },
+    {
+      "start": 331.54,
+      "end": 334.74,
+      "text": "or the other author. So here we will have author ID also."
+    },
+    {
+      "start": 334.74,
+      "end": 339.38,
+      "text": "So now let's say our post first post have some data about"
+    },
+    {
+      "start": 339.38,
+      "end": 344.22,
+      "text": "HTML and who wrote that post maybe Akshay. So for Akshay"
+    },
+    {
+      "start": 344.22,
+      "end": 347.42,
+      "text": "I'm not going to write the entire details about the"
+    },
+    {
+      "start": 347.42,
+      "end": 350.82,
+      "text": "author again into this table. So for that what I will"
+    },
+    {
+      "start": 350.82,
+      "end": 353.82,
+      "text": "use I'll use the common identifier which is our ID."
+    },
+    {
+      "start": 354.14,
+      "end": 357.66,
+      "text": "So our ID is our primary key here and which will be"
+    },
+    {
+      "start": 357.66,
+      "end": 361.34,
+      "text": "used as the foreign key here. So this is our foreign key"
+    },
+    {
+      "start": 361.34,
+      "end": 363.98,
+      "text": "and we will simply write one. With this particular"
+    },
+    {
+      "start": 363.98,
+      "end": 367.14,
+      "text": "information we are going to get that okay this author"
+    },
+    {
+      "start": 367.14,
+      "end": 370.7,
+      "text": "ID is one that means it is written by Akshay."
+    },
+    {
+      "start": 370.7,
+      "end": 373.42,
+      "text": "Similarly if we have multiple fields like this let's"
+    },
+    {
+      "start": 373.42,
+      "end": 378.5,
+      "text": "say post two is on AI maybe and it is created by"
+    },
+    {
+      "start": 378.5,
+      "end": 381.5,
+      "text": "Gaurav. So we don't have to write the entire"
+    },
+    {
+      "start": 381.54,
+      "end": 384.82,
+      "text": "fields or entire information about Gaurav. Only the"
+    },
+    {
+      "start": 384.82,
+      "end": 388.7,
+      "text": "primary key will do. So from this two we are going"
+    },
+    {
+      "start": 388.7,
+      "end": 391.66,
+      "text": "to again recognize that it is written by our second"
+    },
+    {
+      "start": 391.66,
+      "end": 394.86,
+      "text": "author who is Gaurav. So this is the role of our"
+    },
+    {
+      "start": 394.86,
+      "end": 397.5,
+      "text": "foreign key to establish the connections between"
+    },
+    {
+      "start": 397.5,
+      "end": 401.06,
+      "text": "two entities. With this we also have a next"
+    },
+    {
+      "start": 401.06,
+      "end": 404.02,
+      "text": "constraint which is default. So default basically"
+    },
+    {
+      "start": 404.02,
+      "end": 407.14,
+      "text": "stands for the area or the field where we can't"
+    },
+    {
+      "start": 407.14,
+      "end": 410.66,
+      "text": "have null. So null is not an option and we"
+    },
+    {
+      "start": 410.7,
+      "end": 413.78,
+      "text": "don't want our user also to have that entry as"
+    },
+    {
+      "start": 413.78,
+      "end": 417.06,
+      "text": "a mandatory field. We can fill in for them. Let's"
+    },
+    {
+      "start": 417.06,
+      "end": 420.02,
+      "text": "say we are building anything for subscription and"
+    },
+    {
+      "start": 420.02,
+      "end": 422.98,
+      "text": "if user have not paid anything to get our"
+    },
+    {
+      "start": 422.98,
+      "end": 426.1,
+      "text": "subscription they might be having free as the"
+    },
+    {
+      "start": 426.1,
+      "end": 428.62,
+      "text": "value because they are currently using our free"
+    },
+    {
+      "start": 428.62,
+      "end": 431.22,
+      "text": "subscription. So this is one case. The other"
+    },
+    {
+      "start": 431.22,
+      "end": 435.38,
+      "text": "case can be let's say you are into our learn.telesco.com"
+    },
+    {
+      "start": 435.38,
+      "end": 438.18,
+      "text": "right. So this is RLMS and we are creating them."
+    },
+    {
+      "start": 438.22,
+      "end": 441.94,
+      "text": "So in this every new user or the more number of"
+    },
+    {
+      "start": 441.94,
+      "end": 445.54,
+      "text": "users are going to be students only and only few"
+    },
+    {
+      "start": 445.54,
+      "end": 448.9,
+      "text": "users are going to be managers or traders or"
+    },
+    {
+      "start": 448.9,
+      "end": 452.86,
+      "text": "maybe admin. So those are few categories and"
+    },
+    {
+      "start": 452.86,
+      "end": 456.38,
+      "text": "most of them are going to be students. So the"
+    },
+    {
+      "start": 456.38,
+      "end": 460.38,
+      "text": "default value of role for every user here is"
+    },
+    {
+      "start": 460.38,
+      "end": 463.66,
+      "text": "student, student slash learner. So either"
+    },
+    {
+      "start": 463.66,
+      "end": 466.18,
+      "text": "student or learner we can have as a default"
+    },
+    {
+      "start": 466.18,
+      "end": 468.58,
+      "text": "role and with time let's say one or the other"
+    },
+    {
+      "start": 468.58,
+      "end": 470.58,
+      "text": "student or learner got hired into"
+    },
+    {
+      "start": 470.58,
+      "end": 473.38,
+      "text": "telesco only to maintain the nodes or maybe"
+    },
+    {
+      "start": 473.38,
+      "end": 476.9,
+      "text": "to teach then we will update their role to"
+    },
+    {
+      "start": 476.9,
+      "end": 479.7,
+      "text": "trainer. This is how the system works with"
+    },
+    {
+      "start": 479.7,
+      "end": 481.86,
+      "text": "default. So these are all the constraints"
+    },
+    {
+      "start": 481.86,
+      "end": 482.9,
+      "text": "which we have in our"
+    }
+  ]
+}

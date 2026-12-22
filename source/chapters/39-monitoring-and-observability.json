@@ -1,0 +1,192 @@
+{
+  "slug": "39-monitoring-and-observability",
+  "title": "Monitoring and Observability",
+  "language": "en",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.28,
+      "text": "the system perfectly or in a better manner."
+    },
+    {
+      "start": 3.28,
+      "end": 5.98,
+      "text": "So this is all about faults and errors."
+    },
+    {
+      "start": 5.98,
+      "end": 11.32,
+      "text": "Now let's understand about the last topic of system design, which is most important"
+    },
+    {
+      "start": 11.32,
+      "end": 13.56,
+      "text": "but many playlists keep this one."
+    },
+    {
+      "start": 13.56,
+      "end": 17.28,
+      "text": "This is our monitoring and observability."
+    },
+    {
+      "start": 17.28,
+      "end": 22.48,
+      "text": "We all know that in our product lifecycle, our product is once developed will be deployed"
+    },
+    {
+      "start": 22.48,
+      "end": 26.08,
+      "text": "to any of these servers and then will be maintained."
+    },
+    {
+      "start": 26.08,
+      "end": 31.12,
+      "text": "Now creating a product is entirely different from maintaining that product."
+    },
+    {
+      "start": 31.12,
+      "end": 36.04,
+      "text": "Here we don't have to maybe change a lot of code and add a lot of features but we have"
+    },
+    {
+      "start": 36.04,
+      "end": 40.8,
+      "text": "to keep monitoring whether our product is working fine or not."
+    },
+    {
+      "start": 40.8,
+      "end": 43.4,
+      "text": "So we have to take care of these following things."
+    },
+    {
+      "start": 43.4,
+      "end": 45.88,
+      "text": "Are there any errors in our system or not?"
+    },
+    {
+      "start": 45.88,
+      "end": 49.0,
+      "text": "Is every component basically is working fine or not?"
+    },
+    {
+      "start": 49.0,
+      "end": 53.4,
+      "text": "How is the health of each and every server, every component, every database?"
+    },
+    {
+      "start": 53.4,
+      "end": 58.44,
+      "text": "If there are coming edge cases or any errors in our system, are we recording them correctly?"
+    },
+    {
+      "start": 58.44,
+      "end": 63.16,
+      "text": "Do we have logs in place so that each and every customer request can be tracked"
+    },
+    {
+      "start": 63.16,
+      "end": 66.08,
+      "text": "and can be seen whether they are working fine or not?"
+    },
+    {
+      "start": 66.08,
+      "end": 70.88,
+      "text": "And if there is an error, can we like go to the RCA of that particular error"
+    },
+    {
+      "start": 70.88,
+      "end": 74.56,
+      "text": "so that our developer can debug and perform the required operation?"
+    },
+    {
+      "start": 74.56,
+      "end": 79.52,
+      "text": "And also if any other component is going down or basically down at this particular"
+    },
+    {
+      "start": 79.52,
+      "end": 83.72,
+      "text": "moment, do we have other systems in place who will take care of the system?"
+    },
+    {
+      "start": 83.72,
+      "end": 89.56,
+      "text": "And also do we have proper alert systems so that we can rectify or get these messages beforehand"
+    },
+    {
+      "start": 89.56,
+      "end": 92.12,
+      "text": "so that we can take care of the situation in a better way?"
+    },
+    {
+      "start": 92.12,
+      "end": 97.04,
+      "text": "So we need to take care of all of these things plus more in the maintenance phase or while"
+    },
+    {
+      "start": 97.04,
+      "end": 98.72,
+      "text": "maintaining our application."
+    },
+    {
+      "start": 98.72,
+      "end": 101.84,
+      "text": "For example, let's talk about microservices."
+    },
+    {
+      "start": 101.84,
+      "end": 105.16,
+      "text": "So one microservice can do two operations, right?"
+    },
+    {
+      "start": 105.16,
+      "end": 110.6,
+      "text": "Either it can handle a request and work on it or the other thing it can do is it can even"
+    },
+    {
+      "start": 110.6,
+      "end": 113.68,
+      "text": "redirect the request to any other microservices."
+    },
+    {
+      "start": 113.68,
+      "end": 116.32,
+      "text": "So in this case, we have to monitor two things."
+    },
+    {
+      "start": 116.32,
+      "end": 123.2,
+      "text": "The first thing is how our APIs are performing and while handling a request or whenever a microservice"
+    },
+    {
+      "start": 123.2,
+      "end": 129.2,
+      "text": "or a server is working on anything, we need to also check how it is affecting our machine"
+    },
+    {
+      "start": 129.2,
+      "end": 134.0,
+      "text": "like how much memory it is consuming, what are the consequences of this particular"
+    },
+    {
+      "start": 134.0,
+      "end": 137.0,
+      "text": "request if it gets overloaded or something."
+    },
+    {
+      "start": 137.0,
+      "end": 141.36,
+      "text": "So we have to take care of the machine as well as the APIs at the same time."
+    },
+    {
+      "start": 141.36,
+      "end": 143.68,
+      "text": "Now let's talk about both of them one by one."
+    },
+    {
+      "start": 143.68,
+      "end": 145.08,
+      "text": "So if we talk about API."
+    }
+  ]
+}

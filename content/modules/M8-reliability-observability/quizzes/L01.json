@@ -1,0 +1,609 @@
+{
+  "lessonId": "M8-L01",
+  "title": "Fault and Error — Quiz",
+  "questions": [
+    {
+      "id": "M8-L01-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A fault is best described as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "User-visible outage"
+        },
+        {
+          "id": "b",
+          "text": "Underlying cause or defect"
+        },
+        {
+          "id": "c",
+          "text": "Successful request"
+        },
+        {
+          "id": "d",
+          "text": "Metric label"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "That is closer to failure.",
+        "b": "Correct — root condition.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "An error in reliability terminology is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incorrect internal state"
+        },
+        {
+          "id": "b",
+          "text": "Marketing outage page"
+        },
+        {
+          "id": "c",
+          "text": "DNS A record"
+        },
+        {
+          "id": "d",
+          "text": "Load balancer algorithm"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Not the definition.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Failure means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Silent data fix"
+        },
+        {
+          "id": "b",
+          "text": "Broken promised behavior visible to users or dependents"
+        },
+        {
+          "id": "c",
+          "text": "Only hardware smoke"
+        },
+        {
+          "id": "d",
+          "text": "Unit test pass"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "May stay hidden.",
+        "b": "Correct — observable break.",
+        "c": "Too narrow.",
+        "d": "Opposite."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which is a dependency fault?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow third-party KYC API"
+        },
+        {
+          "id": "b",
+          "text": "CSS color choice"
+        },
+        {
+          "id": "c",
+          "text": "Variable naming"
+        },
+        {
+          "id": "d",
+          "text": "Local lint rule"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — external dependency.",
+        "b": "Not a fault class here.",
+        "c": "Style.",
+        "d": "Tooling."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Fault tolerance aims to:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminate all bugs forever"
+        },
+        {
+          "id": "b",
+          "text": "Continue acceptable service despite faults"
+        },
+        {
+          "id": "c",
+          "text": "Remove monitoring"
+        },
+        {
+          "id": "d",
+          "text": "Disable backups"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Unrealistic.",
+        "b": "Correct.",
+        "c": "Opposite.",
+        "d": "Worse reliability."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A bad disk sector is primarily classified as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardware fault"
+        },
+        {
+          "id": "b",
+          "text": "Operator fault"
+        },
+        {
+          "id": "c",
+          "text": "Client 4xx"
+        },
+        {
+          "id": "d",
+          "text": "Feature flag"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Human/process issue.",
+        "c": "HTTP class.",
+        "d": "Software control."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Fail-closed on fraud check outage means:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skip fraud and approve"
+        },
+        {
+          "id": "b",
+          "text": "Reject or defer transfers when check cannot complete"
+        },
+        {
+          "id": "c",
+          "text": "Return 200 with empty body"
+        },
+        {
+          "id": "d",
+          "text": "Disable logging"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Fail-open — riskier.",
+        "b": "Correct — safety first.",
+        "c": "Misleading success.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Not every fault becomes user failure because:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users never notice latency"
+        },
+        {
+          "id": "b",
+          "text": "Redundancy, retries, or masking may contain errors"
+        },
+        {
+          "id": "c",
+          "text": "HTTP has no status codes"
+        },
+        {
+          "id": "d",
+          "text": "Databases cannot error"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "False.",
+        "b": "Correct — containment and detection.",
+        "c": "False.",
+        "d": "False."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Operator misconfiguration is a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Process/operator fault"
+        },
+        {
+          "id": "b",
+          "text": "Byzantine client"
+        },
+        {
+          "id": "c",
+          "text": "Cache hit"
+        },
+        {
+          "id": "d",
+          "text": "Trace span"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct.",
+        "b": "Different fault model.",
+        "c": "Unrelated.",
+        "d": "Observability."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video contrasts hardware and software faults. Which statement is most accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardware faults are deterministic; software faults are random"
+        },
+        {
+          "id": "b",
+          "text": "Hardware faults tend to be random and abrupt (mitigate with redundancy); many software faults are reproducible, but races and leaks can look random"
+        },
+        {
+          "id": "c",
+          "text": "Software faults cannot be fixed"
+        },
+        {
+          "id": "d",
+          "text": "Both are fully preventable with testing"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Reversed.",
+        "b": "Correct — the video calls software faults deterministic; that's mostly true for logic and config bugs, but concurrency bugs and leaks are notoriously non-deterministic.",
+        "c": "Software faults are usually fixable once found.",
+        "d": "Hardware failure is inevitable; testing cannot prevent it."
+      },
+      "tags": [
+        "fault-error",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Duplicate charge after timeout is often caused by:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retries without idempotency on writes"
+        },
+        {
+          "id": "b",
+          "text": "Too many metrics"
+        },
+        {
+          "id": "c",
+          "text": "Using HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "Reading from cache"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — classic failure mode.",
+        "b": "Unrelated.",
+        "c": "Transport.",
+        "d": "Read path."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Blast radius reduction includes:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single shared DB for all tenants with no limits"
+        },
+        {
+          "id": "b",
+          "text": "Bulkheads and isolation per tenant/shard"
+        },
+        {
+          "id": "c",
+          "text": "Removing health checks"
+        },
+        {
+          "id": "d",
+          "text": "One global mutex for all APIs"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Increases blast radius.",
+        "b": "Correct — containment.",
+        "c": "Worse detection.",
+        "d": "Serializes everything — fragile."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "In a blameless postmortem, separating fault from failure helps:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Punish one engineer"
+        },
+        {
+          "id": "b",
+          "text": "Fix systems and processes without confusing impact with root cause"
+        },
+        {
+          "id": "c",
+          "text": "Hide customer impact"
+        },
+        {
+          "id": "d",
+          "text": "Skip action items"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Not blameless.",
+        "b": "Correct.",
+        "c": "Bad practice.",
+        "d": "Opposite goal."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Fail-open during dependency outage maximizes availability but risks:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower traffic"
+        },
+        {
+          "id": "b",
+          "text": "Correctness and security failures"
+        },
+        {
+          "id": "c",
+          "text": "Fewer logs"
+        },
+        {
+          "id": "d",
+          "text": "Cheaper disks"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Traffic may spike.",
+        "b": "Correct — silent bad outcomes.",
+        "c": "Unrelated.",
+        "d": "Unrelated."
+      },
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An engineer hot-patches production config at 2 a.m. and causes an outage (a human fault, in the video's categories). The strongest long-term mitigation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blame the engineer and move on"
+        },
+        {
+          "id": "b",
+          "text": "Ban all config changes"
+        },
+        {
+          "id": "c",
+          "text": "Make the change path safe: config in version control with review, staged/canary rollout, automated validation, and a root-cause fix instead of bandage fixes"
+        },
+        {
+          "id": "d",
+          "text": "Add more servers"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Blame does not change the system; blameless postmortems do.",
+        "b": "Changes are necessary; the goal is to make them safe.",
+        "c": "Correct — the video urges avoiding quick 'bandage' fixes and fixing things properly; automation and review reduce human error.",
+        "d": "Capacity does not prevent bad config."
+      },
+      "tags": [
+        "fault-error",
+        "human-error",
+        "video"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Define fault, error, and failure in one sentence each.",
+      "modelAnswer": "A fault is an underlying cause. An error is incorrect internal state caused by a fault. A failure is when system behavior breaks promises to users or dependents.",
+      "rubric": [
+        "Defines fault",
+        "Defines error",
+        "Defines failure"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-e2",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Name two hardware fault mitigations and two dependency fault mitigations.",
+      "modelAnswer": "Hardware: replication, RAID, spare capacity, multi-AZ. Dependency: timeouts, circuit breakers, fallbacks (careful), caching, graceful degradation.",
+      "rubric": [
+        "Two hardware tactics",
+        "Two dependency tactics",
+        "Reasonable production examples"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Alien Bank fraud API is down. Argue fail-closed vs fail-open for transfers.",
+      "modelAnswer": "Fail-closed: block or queue transfers — protects against fraud losses, causes user-visible errors. Fail-open: keep throughput — risks financial crime and regulatory issues. Regulated contexts usually fail-closed with clear retry messaging.",
+      "rubric": [
+        "States both policies",
+        "Trade-offs for users and risk",
+        "Picks regulated-appropriate stance"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-m2",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "Give an example where an error exists without user-visible failure.",
+      "modelAnswer": "Replicated DB: corrupted block on secondary detected and repaired from primary — internal error corrected before read path serves bad data. Or ECC memory corrects single-bit error.",
+      "rubric": [
+        "Internal error example",
+        "Explains why user unaffected",
+        "Mentions detection/repair"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Design detection and containment for a memory leak in one service behind a load balancer.",
+      "modelAnswer": "Metrics: memory working set growth, OOM restarts, request latency. Detection: alert on restart loop and memory slope. Containment: health check fail bad instances, drain connections, autoscale replacements, rate limit if pool shrinks; root fix via profiling deploy.",
+      "rubric": [
+        "Detection signals",
+        "Containment at LB/health",
+        "Longer-term fix"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    },
+    {
+      "id": "M8-L01-desc-h2",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "How do retries interact with fault→failure chain on non-idempotent POST?",
+      "modelAnswer": "Transient fault may cause timeout; client retries create duplicate errors (double writes) that become financial failures. Mitigate with idempotency keys, dedupe store, or outbox; cap retries; use circuit breaker when error rate high.",
+      "rubric": [
+        "Retries can create failures",
+        "Idempotency or dedupe",
+        "Mentions breaker or caps"
+      ],
+      "tags": [
+        "fault-error"
+      ]
+    }
+  ]
+}
