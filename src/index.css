@@ -1907,6 +1907,7 @@ kbd {
   padding: 0.1rem 0.35rem;
   border-radius: 5px;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .prose pre {
@@ -2281,6 +2282,8 @@ kbd {
 
 .option-text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .answer-badge {

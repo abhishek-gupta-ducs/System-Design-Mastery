@@ -48,8 +48,9 @@ export function courseVideoSec(): number {
 }
 
 export function formatDuration(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.round((sec % 3600) / 60);
+  const totalMin = Math.round(sec / 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
   if (h > 0) return `${h}h ${m}m`;
   return `${Math.max(1, m)}m`;
 }

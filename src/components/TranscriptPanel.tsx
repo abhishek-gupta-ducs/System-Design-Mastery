@@ -54,6 +54,14 @@ export function TranscriptPanel({
               key={i}
               className={i === activeIndex ? "active" : undefined}
               onClick={() => onSeek(seg.start)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSeek(seg.start);
+                }
+              }}
+              role="button"
+              tabIndex={0}
               title="Jump to this point"
             >
               <span className="transcript-time">
