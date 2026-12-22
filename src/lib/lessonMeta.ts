@@ -9,7 +9,7 @@ const chapters = scriptsChapters as Chapter[];
 export const COURSE_INSTRUCTOR = "Telusko";
 
 const MODULE_TINTS = [
-  "#4b5e1e",
+  "#5f5a8f",
   "#445eb2",
   "#9a5a22",
   "#7a4a6b",
@@ -17,7 +17,7 @@ const MODULE_TINTS = [
   "#16315c",
   "#8a6d1f",
   "#a0473b",
-  "#3c4c16",
+  "#3f6f66",
 ];
 
 export function moduleTint(mod: Pick<ModuleMeta, "order">): string {
