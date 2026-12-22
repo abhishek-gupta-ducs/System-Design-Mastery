@@ -57,7 +57,7 @@ function LessonPageBody({
   moduleSlug: string;
   lessonSlug: string;
 }) {
-  const { progress, patchLesson, recordVisit } = useProgress();
+  const { progress, patchLesson, updateLesson, recordVisit } = useProgress();
   const [tab, setTab] = useState<Tab>("notes");
   const [times, setTimes] = useState<Record<string, number>>({});
 
@@ -121,27 +121,33 @@ function LessonPageBody({
   const examUnlocked = isModuleExamUnlocked(progress, mod.id);
   const hasTranscript = lesson.clips.some((s) => getTranscript(s));
 
-  const clipProgress = (slug: string): ClipProgress => {
-    const saved = lp.clips?.[slug];
+  const clipProgressIn = (from: LessonProgress, slug: string): ClipProgress => {
+    const saved = from.clips?.[slug];
     if (saved) return saved;
     if (lesson.clips.length === 1) {
-      return { positionSec: lp.videoPositionSec, watched: lp.watched };
+      return { positionSec: from.videoPositionSec, watched: from.watched };
     }
     return { positionSec: 0, watched: false };
   };
+  const clipProgress = (slug: string) => clipProgressIn(lp, slug);
 
   const patchClip = (slug: string, patch: Partial<ClipProgress>) => {
-    const clips = { ...lp.clips, [slug]: { ...clipProgress(slug), ...patch } };
-    const lessonPatch: Partial<LessonProgress> = { clips };
-    if (patch.watched !== undefined) {
-      lessonPatch.watched = lesson.clips.every(
-        (s) => (clips[s] ?? clipProgress(s)).watched
-      );
-    }
-    if (patch.positionSec !== undefined) {
-      lessonPatch.videoPositionSec = patch.positionSec;
-    }
-    patchLesson(lesson.id, lessonPatch);
+    updateLesson(lesson.id, (current) => {
+      const clips = {
+        ...current.clips,
+        [slug]: { ...clipProgressIn(current, slug), ...patch },
+      };
+      const lessonPatch: Partial<LessonProgress> = { clips };
+      if (patch.watched !== undefined) {
+        lessonPatch.watched = lesson.clips.every(
+          (s) => (clips[s] ?? clipProgressIn(current, s)).watched
+        );
+      }
+      if (patch.positionSec !== undefined) {
+        lessonPatch.videoPositionSec = patch.positionSec;
+      }
+      return lessonPatch;
+    });
   };
 
   const seek = (slug: string, sec: number) => {

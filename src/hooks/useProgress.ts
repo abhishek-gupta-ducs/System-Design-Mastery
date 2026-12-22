@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { CourseProgress, LastVisited, LessonProgress } from "../types";
 import {
+  getLessonProgress,
   loadProgress,
   resetProgress as resetProgressLib,
   saveProgress,
@@ -44,6 +45,15 @@ export function useProgress() {
     []
   );
 
+  /** Patch built from the latest stored lesson, safe for back-to-back updates. */
+  const updateLesson = useCallback(
+    (lessonId: string, makePatch: (current: LessonProgress) => Partial<LessonProgress>) => {
+      const current = getLessonProgress(cached, lessonId);
+      persist(updateLessonProgress(cached, lessonId, makePatch(current)));
+    },
+    []
+  );
+
   const setUnlockOverride = useCallback((value: boolean) => {
     persist({ ...cached, unlockOverride: value });
   }, []);
@@ -64,6 +74,7 @@ export function useProgress() {
     progress,
     setProgress,
     patchLesson,
+    updateLesson,
     setUnlockOverride,
     recordVisit,
     setVideoSpeed,

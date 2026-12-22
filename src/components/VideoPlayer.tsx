@@ -20,6 +20,7 @@ const SPEEDS = [1, 1.25, 1.5, 2] as const;
 const SAVE_EVERY_SEC = 5;
 const YT_READY_TIMEOUT_MS = 15_000;
 const END_MARGIN_SEC = 0.5;
+const RESTART_WITHIN_SEC = 5;
 
 export type PlayerHandle = {
   /** Jump to a clip-relative time and start playing. */
@@ -124,13 +125,18 @@ export function VideoPlayer({
   const { progress, setVideoSpeed } = useProgress();
   const speed = nearestSpeed(progress.videoSpeed ?? 1);
   const range = youtubeClip(slug);
-  const [showResumeToast, setShowResumeToast] = useState(false);
+  const clipLength = range ? range.end - range.start : 0;
+  // A finished clip starts over rather than resuming in its last seconds.
+  const [resumeFrom] = useState(() =>
+    clipLength > 0 && positionSec >= clipLength - RESTART_WITHIN_SEC ? 0 : positionSec
+  );
+  const [showResumeToast, setShowResumeToast] = useState(resumeFrom > 5);
 
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [ended, setEnded] = useState(false);
-  const [time, setTime] = useState(positionSec);
-  const [duration, setDuration] = useState(range ? range.end - range.start : 0);
+  const [time, setTime] = useState(resumeFrom);
+  const [duration, setDuration] = useState(clipLength);
   const [muted, setMuted] = useState(false);
   const [captions, setCaptions] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -141,8 +147,8 @@ export function VideoPlayer({
   const cardRef = useRef<HTMLDivElement>(null);
   const ytHostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
-  const lastSaved = useRef(positionSec);
-  const currentPos = useRef(positionSec);
+  const lastSaved = useRef(resumeFrom);
+  const currentPos = useRef(resumeFrom);
   const speedRef = useRef(speed);
   speedRef.current = speed;
   const mutedRef = useRef(muted);
@@ -152,10 +158,6 @@ export function VideoPlayer({
 
   const latest = useRef({ onTime, onPosition, onWatched, watched });
   latest.current = { onTime, onPosition, onWatched, watched };
-
-  useEffect(() => {
-    if (positionSec > 5) setShowResumeToast(true);
-  }, [positionSec]);
 
   const report = useCallback((t: number, dur: number) => {
     const { onTime: tick, onPosition: save, onWatched: markWatched, watched: isWatched } =
@@ -466,10 +468,10 @@ export function VideoPlayer({
       aria-label={`Video: ${title}`}
       aria-keyshortcuts="Space K J L ArrowLeft ArrowRight [ ] F M"
     >
-      {showResumeToast && positionSec > 5 && (
+      {showResumeToast && (
         <div className="resume-toast" role="status">
           <span>
-            Resumed at {formatTime(positionSec)} ·{" "}
+            Resumed at {formatTime(resumeFrom)} ·{" "}
             <button type="button" className="resume-toast-action" onClick={startOver}>
               Start over
             </button>
