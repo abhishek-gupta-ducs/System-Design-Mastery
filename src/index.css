@@ -242,6 +242,12 @@ kbd {
   color: var(--text);
 }
 
+.arrow-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

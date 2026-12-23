@@ -19,6 +19,7 @@ import {
   sortedLessons,
 } from "../lib/lessonMeta";
 import { LessonCard } from "../components/LessonCard";
+import { Arrow } from "../components/Arrow";
 import { LessonCover } from "../components/LessonCover";
 import { ProgressTransfer } from "../components/ProgressTransfer";
 import type { CourseProgress, ModuleMeta } from "../types";
@@ -153,7 +154,7 @@ export function Dashboard() {
                 {moduleDone(progress, selected)}/{selected.lessons.length} done
               </span>
               <Link to={`/module/${selected.slug}`} className="plan-module-link">
-                Module overview →
+                Module overview <Arrow dir="right" />
               </Link>
             </div>
             <p className="plan-module-desc">{selected.description}</p>

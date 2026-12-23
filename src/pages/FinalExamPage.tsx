@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getAllModules, getFinalExam } from "../lib/content";
 import { ExamRunner } from "../components/ExamRunner";
+import { Arrow } from "../components/Arrow";
 import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
 import { isFinalExamUnlocked } from "../lib/stats";
@@ -38,7 +39,7 @@ export function FinalExamPage() {
                     <Link
                       to={`/module/${mod.slug}/lesson/${lesson.slug}`}
                     >
-                      {mod.title} → {lesson.title}
+                      {mod.title} <Arrow dir="right" /> {lesson.title}
                     </Link>
                   </li>
                 ))}

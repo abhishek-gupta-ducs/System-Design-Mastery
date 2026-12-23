@@ -6,6 +6,7 @@ import {
 } from "../lib/content";
 import { transcriptContext } from "../lib/aiReview";
 import { QuizRunner } from "../components/QuizRunner";
+import { Arrow } from "../components/Arrow";
 import { useProgress } from "../hooks/useProgress";
 
 export function QuizPage() {
@@ -27,7 +28,7 @@ export function QuizPage() {
     <div className="page quiz-page">
       <p className="breadcrumb">
         <Link to={`/module/${moduleSlug}/lesson/${lessonSlug}`}>
-          ← Back to lesson
+          <Arrow dir="left" /> Back to lesson
         </Link>
       </p>
       <QuizRunner

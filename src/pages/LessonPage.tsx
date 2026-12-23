@@ -13,6 +13,7 @@ import {
   stripLeadingH1,
 } from "../components/MarkdownRenderer";
 import { VideoPlayer, type PlayerHandle } from "../components/VideoPlayer";
+import { Arrow } from "../components/Arrow";
 import { TranscriptPanel } from "../components/TranscriptPanel";
 import { LessonCover } from "../components/LessonCover";
 import { useProgress } from "../hooks/useProgress";
@@ -162,7 +163,7 @@ function LessonPageBody({
     <div className="page lesson-page">
       <div className="lesson-topline">
         <Link to={`/module/${moduleSlug}`} className="back-link">
-          ← {mod.title}
+          <Arrow dir="left" /> {mod.title}
         </Link>
         <button
           type="button"
@@ -261,7 +262,7 @@ function LessonPageBody({
               {prevLesson ? (
                 <Link to={lessonUrl(prevLesson.slug)} className="nav-card">
                   <span className="nav-card-label">Previous</span>
-                  <span className="nav-card-title">← {prevLesson.title}</span>
+                  <span className="nav-card-title"><Arrow dir="left" /> {prevLesson.title}</span>
                 </Link>
               ) : (
                 <span />
@@ -269,12 +270,12 @@ function LessonPageBody({
               {nextLesson ? (
                 <Link to={lessonUrl(nextLesson.slug)} className="nav-card next">
                   <span className="nav-card-label">Next</span>
-                  <span className="nav-card-title">{nextLesson.title} →</span>
+                  <span className="nav-card-title">{nextLesson.title} <Arrow dir="right" /></span>
                 </Link>
               ) : (
                 <Link to={`/module/${moduleSlug}/exam`} className="nav-card next">
                   <span className="nav-card-label">Finish the module</span>
-                  <span className="nav-card-title">Module exam →</span>
+                  <span className="nav-card-title">Module exam <Arrow dir="right" /></span>
                 </Link>
               )}
             </nav>

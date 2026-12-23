@@ -11,6 +11,7 @@ import {
   sortedLessons,
 } from "../lib/lessonMeta";
 import { LessonCard } from "../components/LessonCard";
+import { Arrow } from "../components/Arrow";
 import { LessonCover } from "../components/LessonCover";
 
 export function ModuleOverviewPage() {
@@ -34,7 +35,7 @@ export function ModuleOverviewPage() {
   return (
     <div className="page module-overview">
       <Link to="/" className="back-link">
-        ← All modules
+        <Arrow dir="left" /> All modules
       </Link>
 
       <header className="module-hero">
