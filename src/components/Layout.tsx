@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
+import { useDataVersion } from "../hooks/useAuth";
 import { getModuleBySlug } from "../lib/content";
+import { AccountControl } from "./AccountControl";
 import { DocumentTitle } from "./DocumentTitle";
 import { ScrollToTop } from "./ScrollToTop";
 import { Sidebar } from "./Sidebar";
@@ -38,6 +40,7 @@ export function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { pathname } = useLocation();
   const context = useTopbarContext();
+  const dataVersion = useDataVersion();
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -73,6 +76,9 @@ export function Layout() {
           SD Mastery
         </Link>
         <span className="topbar-context">{context}</span>
+        <div className="topbar-account">
+          <AccountControl placement="topbar" />
+        </div>
       </header>
 
       <button
@@ -86,7 +92,9 @@ export function Layout() {
       <Sidebar onNavigate={() => setSidebarOpen(false)} />
 
       <main className="main-content">
-        <Outlet />
+        <Fragment key={dataVersion}>
+          <Outlet />
+        </Fragment>
       </main>
     </div>
   );

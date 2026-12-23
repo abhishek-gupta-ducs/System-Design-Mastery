@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useProgress } from "../hooks/useProgress";
+import { useAuth } from "../hooks/useAuth";
 import type { CourseProgress } from "../types";
 import {
   applyImportedReviews,
@@ -25,6 +26,7 @@ function formatDate(iso: string): string {
 
 export function ProgressTransfer() {
   const { progress, setProgress } = useProgress();
+  const signedIn = useAuth().status === "signedIn";
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<ImportedData | null>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
@@ -62,10 +64,11 @@ export function ProgressTransfer() {
 
   return (
     <section className="panel transfer-panel" aria-labelledby="transfer-title">
-      <h2 id="transfer-title">Move progress between devices</h2>
+      <h2 id="transfer-title">{signedIn ? "Back up your progress" : "Move progress between devices"}</h2>
       <p className="muted">
-        Progress is saved only in this browser. Export it to a file, then import that file on your
-        phone or laptop to carry on where you left off.
+        {signedIn
+          ? "Your progress syncs to your Google account, so any device you sign in on picks it up. You can still export a backup file, or import one."
+          : "Progress is saved only in this browser. Sign in to sync it automatically, or export it to a file and import that file on your phone or laptop to carry on where you left off."}
       </p>
       <div className="transfer-actions">
         <button type="button" className="btn-primary" onClick={() => exportProgress(progress)}>

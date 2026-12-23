@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllModules, getModuleBySlug, totalLessonCount } from "../lib/content";
 import { useProgress } from "../hooks/useProgress";
+import { useAuth } from "../hooks/useAuth";
 import { isFinalExamUnlocked, isModuleExamUnlocked, weakAreas } from "../lib/stats";
 import { getLessonProgress } from "../lib/progress";
 import { writeAllReviews } from "../lib/aiReview";
@@ -22,6 +23,7 @@ import { LessonCard } from "../components/LessonCard";
 import { Arrow } from "../components/Arrow";
 import { LessonCover } from "../components/LessonCover";
 import { ProgressTransfer } from "../components/ProgressTransfer";
+import { SignInBanner } from "../components/SignInBanner";
 import type { CourseProgress, ModuleMeta } from "../types";
 
 function moduleDone(progress: CourseProgress, mod: ModuleMeta): number {
@@ -30,6 +32,7 @@ function moduleDone(progress: CourseProgress, mod: ModuleMeta): number {
 
 export function Dashboard() {
   const { progress, setUnlockOverride, resetAllProgress } = useProgress();
+  const auth = useAuth();
   const modules = getAllModules();
   const totalLessons = totalLessonCount();
   const doneLessons = modules.reduce((n, m) => n + moduleDone(progress, m), 0);
@@ -51,9 +54,11 @@ export function Dashboard() {
   const selectedMinutes = selectedLessons.reduce((s, l) => s + lessonVideoSec(l), 0);
 
   const handleReset = () => {
+    const where =
+      auth.status === "signedIn" ? " This clears it from your account on every device too." : "";
     if (
       window.confirm(
-        "Reset all course progress? Quiz scores, video positions, and exam results will be cleared. This cannot be undone."
+        `Reset all course progress? Quiz scores, video positions, and exam results will be cleared.${where} This cannot be undone.`
       )
     ) {
       resetAllProgress();
@@ -74,6 +79,8 @@ export function Dashboard() {
           notes, quizzes, and exams in nine modules.
         </p>
       </header>
+
+      <SignInBanner />
 
       {continueLesson && continueMod && (
         <Link

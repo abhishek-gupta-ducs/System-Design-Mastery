@@ -563,6 +563,212 @@ kbd {
   color: var(--text);
 }
 
+/* —— Account —— */
+
+.account-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.account-signin:hover {
+  background: var(--surface-hover);
+}
+
+.account-signin.account-sidebar {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.account-menu {
+  position: relative;
+}
+
+.account-menu.account-sidebar {
+  margin-bottom: 0.5rem;
+}
+
+.account-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-line);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.account-sidebar .account-trigger {
+  width: 100%;
+  padding-right: 0.85rem;
+}
+
+.account-trigger:hover {
+  background: var(--surface-hover);
+}
+
+.account-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.account-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sync-dot {
+  position: absolute;
+  top: 2px;
+  left: 26px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: var(--accent);
+}
+
+.account-sync-dot.error {
+  background: var(--warning);
+}
+
+.account-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: calc(var(--drawer-z) + 5);
+  width: min(17rem, 80vw);
+  padding: 0.9rem 1rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--border);
+}
+
+.account-sidebar .account-popover {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+}
+
+.account-popover p {
+  margin: 0;
+}
+
+.account-popover-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.account-popover-email {
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.account-popover-sync {
+  margin-top: 0.6rem !important;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.account-popover-sync.error {
+  color: var(--warning);
+}
+
+.account-signout {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 0.85rem;
+}
+
+.topbar-account {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.topbar-account .account-signin {
+  padding: 0.4rem 0.8rem;
+}
+
+.signin-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.signin-banner p {
+  flex: 1 1 22rem;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.925rem;
+}
+
+.signin-banner strong {
+  color: var(--text);
+}
+
+.signin-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.signin-google svg {
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.signin-dismiss {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.signin-dismiss:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
 /* ==========================================================================
    Buttons
    ========================================================================== */
@@ -2901,6 +3107,10 @@ kbd {
 
   .topbar {
     display: flex;
+  }
+
+  .account-sidebar {
+    display: none !important;
   }
 
   .sidebar {

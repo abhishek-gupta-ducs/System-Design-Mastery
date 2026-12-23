@@ -1,5 +1,6 @@
 import type { CourseProgress, Difficulty, LessonProgress } from "../types";
 import { emptyLessonProgress } from "../types";
+import { notifyLocalChange } from "./syncSignal";
 
 const STORAGE_KEY = "system-design-mastery-progress";
 
@@ -34,6 +35,7 @@ export function loadProgress(): CourseProgress {
 
 export function saveProgress(progress: CourseProgress): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  notifyLocalChange();
 }
 
 export function resetProgress(): CourseProgress {

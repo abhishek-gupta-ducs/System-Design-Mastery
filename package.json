@@ -12,6 +12,7 @@
     "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "firebase": "^12.19.0",
     "mermaid": "^11.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

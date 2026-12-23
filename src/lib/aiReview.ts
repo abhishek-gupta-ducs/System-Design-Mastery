@@ -1,5 +1,6 @@
 import type { DescriptiveQuestion } from "../types";
 import { getTranscript } from "./content";
+import { notifyLocalChange } from "./syncSignal";
 
 export const MAX_SCORE = 10;
 
@@ -274,6 +275,7 @@ export function writeAllReviews(reviews: Record<string, ReviewReport>): void {
   } catch {
     // Storage full or disabled.
   }
+  notifyLocalChange();
 }
 
 export function readStore(): Record<string, ReviewReport> {
@@ -294,6 +296,7 @@ export function saveReview(report: ReviewReport): void {
   } catch {
     // Storage full or disabled; the report still shows for this visit.
   }
+  notifyLocalChange();
 }
 
 export function deleteReview(sheetId: string): void {

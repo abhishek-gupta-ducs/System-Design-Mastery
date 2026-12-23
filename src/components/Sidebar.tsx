@@ -4,6 +4,7 @@ import { getAllModules } from "../lib/content";
 import { useProgress } from "../hooks/useProgress";
 import { useTheme } from "../hooks/useTheme";
 import { getLessonProgress } from "../lib/progress";
+import { AccountControl } from "./AccountControl";
 
 type SidebarProps = {
   onNavigate?: () => void;
@@ -161,6 +162,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         );
       })}
       <div className="sidebar-footer">
+        <AccountControl placement="sidebar" />
         <button
           type="button"
           className="theme-toggle"

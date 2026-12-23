@@ -1,3 +1,5 @@
+import { notifyLocalChange } from "./syncSignal";
+
 export type ExamAttempt = {
   mcqAnswers: Record<string, string>;
   drafts: Record<string, string>;
@@ -8,7 +10,7 @@ export type ExamAttempt = {
 
 const STORE_KEY = "system-design-mastery-exam-attempts";
 
-function readAll(): Record<string, ExamAttempt> {
+export function readAllExamAttempts(): Record<string, ExamAttempt> {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}");
     return parsed && typeof parsed === "object" ? (parsed as Record<string, ExamAttempt>) : {};
@@ -17,17 +19,18 @@ function readAll(): Record<string, ExamAttempt> {
   }
 }
 
-function writeAll(all: Record<string, ExamAttempt>): void {
+export function writeAllExamAttempts(all: Record<string, ExamAttempt>): void {
   try {
     if (Object.keys(all).length === 0) localStorage.removeItem(STORE_KEY);
     else localStorage.setItem(STORE_KEY, JSON.stringify(all));
   } catch {
     // Storage full or disabled; the attempt still works for this visit.
   }
+  notifyLocalChange();
 }
 
 export function loadExamAttempt(examId: string): ExamAttempt | undefined {
-  const attempt = readAll()[examId];
+  const attempt = readAllExamAttempts()[examId];
   if (!attempt || typeof attempt !== "object") return undefined;
   return {
     mcqAnswers: attempt.mcqAnswers ?? {},
@@ -49,18 +52,18 @@ function isEmpty(attempt: ExamAttempt): boolean {
 }
 
 export function saveExamAttempt(examId: string, attempt: ExamAttempt): void {
-  const all = readAll();
+  const all = readAllExamAttempts();
   if (isEmpty(attempt)) delete all[examId];
   else all[examId] = attempt;
-  writeAll(all);
+  writeAllExamAttempts(all);
 }
 
 export function clearExamAttempt(examId: string): void {
-  const all = readAll();
+  const all = readAllExamAttempts();
   delete all[examId];
-  writeAll(all);
+  writeAllExamAttempts(all);
 }
 
 export function clearAllExamAttempts(): void {
-  writeAll({});
+  writeAllExamAttempts({});
 }

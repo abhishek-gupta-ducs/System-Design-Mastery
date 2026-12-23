@@ -25,6 +25,12 @@ function getSnapshot(): CourseProgress {
   return cached;
 }
 
+/** Re-reads progress after something other than this hook rewrote storage. */
+export function reloadProgress() {
+  cached = loadProgress();
+  emit();
+}
+
 function persist(next: CourseProgress) {
   cached = next;
   saveProgress(next);
