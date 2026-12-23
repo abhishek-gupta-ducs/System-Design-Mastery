@@ -6,31 +6,31 @@
       "id": "M6-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Replication means:",
+      "question": "How does the video define replication in one phrase?",
       "options": [
         {
           "id": "a",
-          "text": "Keeping copies of data on multiple nodes"
+          "text": "Dividing the data into parts on different databases"
         },
         {
           "id": "b",
-          "text": "Splitting keys across unrelated shards only"
+          "text": "Keeping a copy of the data on another database"
         },
         {
           "id": "c",
-          "text": "Compressing backups"
+          "text": "Moving old data into a cheaper archive"
         },
         {
           "id": "d",
-          "text": "Encrypting TLS only"
+          "text": "Sending each request to the least busy server"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "That is partitioning.",
-        "c": "Backup ≠ replication alone.",
-        "d": "Transport security."
+        "a": "Dividing data into parts is partitioning, which the course covers separately.",
+        "b": "Correct — The video says replication basically means keeping a copy of the data.",
+        "c": "Archiving old data is not what the video describes; replication keeps live copies.",
+        "d": "Choosing the least busy server is a load-balancing idea from the previous module."
       },
       "tags": [
         "replication"
@@ -40,270 +40,271 @@
       "id": "M6-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the first reason the video gives for replicating a database?",
+      "question": "What is the first reason the video gives for making copies of a database?",
       "options": [
         {
           "id": "a",
-          "text": "To reduce storage cost"
+          "text": "To make every write faster by sharing writes between copies"
         },
         {
           "id": "b",
-          "text": "To split a dataset that is too big for one node"
+          "text": "To shrink the size of each database by spreading the data out"
         },
         {
           "id": "c",
-          "text": "To avoid needing indexes"
+          "text": "To remove the single point of failure in the system"
         },
         {
           "id": "d",
-          "text": "To remove the database as a single point of failure"
+          "text": "To avoid having to build any indexes on the data"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanations": {
-        "a": "Copies increase storage cost.",
-        "b": "Splitting a too-large dataset is partitioning, not replication.",
-        "c": "Replicas still need indexes.",
-        "d": "Correct — if one database fails, another copy keeps the system working."
+        "a": "Copies do not make writes faster; each copy still has to apply every write.",
+        "b": "Each copy holds the full data, so replication does not shrink anything.",
+        "c": "Correct — The instructor's first point is avoiding the single point of failure: if one database fails, another keeps the system working.",
+        "d": "Indexes are still needed for fast searches; replication does not replace them."
       },
       "tags": [
-        "replication",
-        "video"
+        "replication"
       ]
     },
     {
       "id": "M6-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Replication lag is:",
+      "question": "In the video, one database serves about 10,000 read requests per second. With two databases holding the same data, roughly how many reads per second can the system serve in the ideal case?",
       "options": [
         {
           "id": "a",
-          "text": "Delay between leader commit and follower apply"
+          "text": "About 5,000"
         },
         {
           "id": "b",
-          "text": "DNS TTL"
+          "text": "About 10,000"
         },
         {
           "id": "c",
-          "text": "GC pause only"
+          "text": "About 15,000"
         },
         {
           "id": "d",
-          "text": "HTTP keep-alive timeout"
+          "text": "About 20,000"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "DNS concept.",
-        "c": "Different.",
-        "d": "HTTP concept."
+        "a": "Adding a copy adds capacity; it does not halve it.",
+        "b": "That is the capacity of one database; the second copy adds more.",
+        "c": "The video says two copies give two times the previous capacity, not one and a half.",
+        "d": "Correct — The video says two databases of the same data can serve two times the previous 10,000 requests per second."
       },
       "tags": [
-        "replication"
+        "read-throughput"
       ]
     },
     {
       "id": "M6-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In leader-follower replication, writes typically go to:",
+      "question": "Why does the video suggest placing a copy of the database in each region where the system has servers?",
       "options": [
         {
           "id": "a",
-          "text": "The leader (primary) only"
+          "text": "So the data is close to the servers there and can be retrieved faster"
         },
         {
           "id": "b",
-          "text": "Any random follower"
+          "text": "So each region can store different data from the other regions"
         },
         {
           "id": "c",
-          "text": "CDN edge only"
+          "text": "So that writes no longer need to be saved in any database"
         },
         {
           "id": "d",
-          "text": "Client browser cache"
+          "text": "So the system needs fewer application servers in each region"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — single writer.",
-        "b": "Followers are read-scaled.",
-        "c": "CDN caches, not authoritative writes.",
-        "d": "Not durable store."
+        "a": "Correct — The video says a database in each locality keeps the data close to the server so it is retrieved faster.",
+        "b": "Storing different data per region is partitioning; replication keeps the same data in each copy.",
+        "c": "Writes still have to be stored; copies only change where data can be read from.",
+        "d": "The video does not say the number of servers goes down; it talks about faster retrieval."
       },
       "tags": [
-        "replication"
+        "replication",
+        "latency"
       ]
     },
     {
       "id": "M6-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Replicas complement backups because:",
+      "question": "What do the notes mean by \"replication lag\"?",
       "options": [
         {
           "id": "a",
-          "text": "Backups enable point-in-time recovery; replicas alone may replicate mistakes quickly"
+          "text": "The time a user waits for a web page to finish loading in the browser"
         },
         {
           "id": "b",
-          "text": "Backups are unnecessary with replicas"
+          "text": "The delay between a change committing on the leader and applying on a follower"
         },
         {
           "id": "c",
-          "text": "Replicas never lose data"
+          "text": "The time it takes to set up and start a brand-new database server"
         },
         {
           "id": "d",
-          "text": "Backups increase lag"
+          "text": "The delay caused by a load balancer checking whether servers are healthy"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still need backups.",
-        "c": "Replicas can lose recent async commits.",
-        "d": "Unrelated."
+        "a": "Page load time includes many things; replication lag is specifically about copies catching up.",
+        "b": "Correct — The notes define replication lag as the time between commit on the leader and apply on the follower.",
+        "c": "Creating a database is a setup task, not the ongoing delay between copies.",
+        "d": "Health checks belong to load balancers; replication lag is about database copies."
       },
       "tags": [
-        "replication"
+        "replication-lag"
       ]
     },
     {
       "id": "M6-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "User posts content then immediately refreshes feed from a read replica. Bug likely cause?",
+      "question": "The notes say the video's \"two databases give 2x throughput\" idea applies to reads, not writes. Why don't writes double in a leader-follower setup?",
       "options": [
         {
           "id": "a",
-          "text": "Read replica lag — post not applied yet"
+          "text": "Because followers are not allowed to store data until the leader fails"
         },
         {
           "id": "b",
-          "text": "TLS version mismatch"
+          "text": "Because writes are always cached and so they never reach the database"
         },
         {
           "id": "c",
-          "text": "UUID collision"
+          "text": "Because every copy still has to apply every write"
         },
         {
           "id": "d",
-          "text": "CDN immutable cache on POST"
+          "text": "Because the second database can only be used during failures, not normally"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — classic stale read.",
-        "b": "Would fail earlier.",
-        "c": "Rare.",
-        "d": "POST not cached like GET."
+        "a": "Followers do store data; they hold full copies.",
+        "b": "Writes do reach the database; the caching module never said writes skip it.",
+        "c": "Correct — The notes explain that every copy still has to apply every write, so writes don't scale like reads; partitioning is needed for that.",
+        "d": "The second copy serves reads all the time, which is why reads scale."
       },
       "tags": [
-        "replication"
+        "read-throughput"
       ]
     },
     {
       "id": "M6-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Best read routing after user updates profile when read-your-writes matters?",
+      "question": "Someone accidentally deletes an important table on the main database, which has two followers. According to the notes, why don't the followers save you?",
       "options": [
         {
           "id": "a",
-          "text": "Route that user's reads to leader or track replication position"
+          "text": "They keep the table forever, because followers ignore delete commands"
         },
         {
           "id": "b",
-          "text": "Random replica always"
+          "text": "The delete is copied to the followers too, so replication is not a backup"
         },
         {
           "id": "c",
-          "text": "Cache forever"
+          "text": "Followers only store indexes, not the actual table data, so nothing is kept"
         },
         {
           "id": "d",
-          "text": "Disable replication"
+          "text": "The followers would refuse the delete and shut themselves down to be safe"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "May read stale.",
-        "c": "Staleness persists.",
-        "d": "Removes scale benefit."
+        "a": "Followers copy every change from the leader, including deletes.",
+        "b": "Correct — The notes warn that replication is not a backup: a bad delete on the primary can replicate to all nodes, so you still need tested restores.",
+        "c": "Followers hold full copies of the data, not just indexes.",
+        "d": "Followers apply changes from the leader; they do not judge whether a change is a mistake."
       },
       "tags": [
-        "replication"
+        "replication",
+        "backup"
       ]
     },
     {
       "id": "M6-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Cross-AZ read replica primarily helps:",
+      "question": "Followers may be slightly behind the leader. According to the notes, which read is the example of something that should NOT be served from a lagging follower?",
       "options": [
         {
           "id": "a",
-          "text": "Availability and read locality within region"
+          "text": "A just-created password reset token"
         },
         {
           "id": "b",
-          "text": "Eliminating need for primary"
+          "text": "A social media timeline"
         },
         {
           "id": "c",
-          "text": "Automatic global strong consistency"
+          "text": "A list of popular posts from yesterday"
         },
         {
           "id": "d",
-          "text": "Removing monitoring"
+          "text": "A user's profile photo from last month"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Primary still required for writes.",
-        "c": "Strong global is hard.",
-        "d": "Need more monitoring."
+        "a": "Correct — The notes say a just-created password reset token is not OK to read from a lagging follower without routing to the leader, because it may not be there yet.",
+        "b": "The notes give the social feed timeline as an example where slight staleness is often OK.",
+        "c": "Yesterday's popular posts do not change second to second, so a slightly stale copy is fine.",
+        "d": "A month-old photo has long since reached every follower, so lag does not matter."
       },
       "tags": [
-        "replication"
+        "replication-lag"
       ]
     },
     {
       "id": "M6-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Async replication during primary failure implies:",
+      "question": "Which of these goals is replication NOT meant to achieve?",
       "options": [
         {
           "id": "a",
-          "text": "Possible loss of commits not yet replicated (RPO > 0)"
+          "text": "Keeping the system running when one database fails"
         },
         {
           "id": "b",
-          "text": "Zero data loss always"
+          "text": "Serving more read requests per second"
         },
         {
           "id": "c",
-          "text": "Automatic merge without failover steps"
+          "text": "Storing a dataset that is too big to fit on one machine"
         },
         {
           "id": "d",
-          "text": "Followers become writable without promotion"
+          "text": "Serving reads from a copy close to users in another region"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Requires sync/quorum.",
-        "c": "Failover is operational.",
-        "d": "Need controlled promotion."
+        "a": "Surviving a database failure is the video's first reason for replication.",
+        "b": "Higher read throughput is one of the video's four reasons.",
+        "c": "Correct — Each copy holds the whole dataset, so replication does not help when the data is too large for one machine; the notes say that needs partitioning.",
+        "d": "Locality, keeping data close to servers in each region, is one of the video's reasons."
       },
       "tags": [
         "replication"
@@ -313,297 +314,221 @@
       "id": "M6-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Replication vs caching for hot product page?",
+      "question": "The notes preview synchronous and asynchronous replication. How do they compare?",
       "options": [
         {
           "id": "a",
-          "text": "Cache is disposable copy; replica is durable full database copy"
+          "text": "Sync waits for a follower's OK, so it is safer but slower; async confirms first, so it is faster but can lose recent writes"
         },
         {
           "id": "b",
-          "text": "They are identical"
+          "text": "Sync confirms to the client first and copies later, while async waits for every follower before confirming anything"
         },
         {
           "id": "c",
-          "text": "Cache is authoritative"
+          "text": "Both are equally fast for the client, but synchronous uses less disk space on the followers than asynchronous"
         },
         {
           "id": "d",
-          "text": "Replica cannot serve reads"
+          "text": "Asynchronous never copies data to followers at all, while synchronous copies every change to every follower"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Different semantics.",
-        "c": "DB is authoritative.",
-        "d": "Replicas serve reads."
+        "a": "Correct — The notes say sync waits for a follower acknowledgement (stronger durability, higher write latency) while async commits first (lower latency, risk of lost commits if the leader dies).",
+        "b": "This swaps the two definitions.",
+        "c": "The notes compare them on speed and safety, not disk space, and they are not equally fast.",
+        "d": "Asynchronous replication still copies data to followers, just after confirming to the client."
       },
       "tags": [
-        "replication"
+        "sync-async"
       ]
     },
     {
       "id": "M6-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Split-brain after failover is prevented by:",
+      "question": "One database copy can serve 8,000 reads per second. A news app needs to serve 30,000 reads per second. Using the video's ideal assumption that each copy adds the same read capacity, what is the smallest total number of database copies needed?",
       "options": [
         {
           "id": "a",
-          "text": "Fencing old primary (STONITH/epoch) so it cannot accept writes"
+          "text": "3"
         },
         {
           "id": "b",
-          "text": "Hope both primaries cooperate"
+          "text": "4"
         },
         {
           "id": "c",
-          "text": "Increasing TTL"
+          "text": "5"
         },
         {
           "id": "d",
-          "text": "Disabling health checks"
+          "text": "30"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unsafe.",
-        "c": "Irrelevant.",
-        "d": "Worse availability detection."
+        "a": "Three copies give 3 × 8,000 = 24,000 reads per second, which is not enough.",
+        "b": "Correct — 30,000 ÷ 8,000 = 3.75, so you need 4 copies (4 × 8,000 = 32,000), following the video's idea that two copies give twice the reads.",
+        "c": "Five copies would work but is more than the smallest number needed.",
+        "d": "This confuses thousands of requests with number of machines."
       },
       "tags": [
-        "replication"
+        "read-throughput"
       ]
     },
     {
       "id": "M6-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Running heavy analytics on production replicas without care can:",
+      "question": "In a leader-follower setup with three copies, each database can apply about 5,000 writes per second. Roughly how many writes per second can the whole setup handle?",
       "options": [
         {
           "id": "a",
-          "text": "Increase replica lag and hurt user-facing read latency"
+          "text": "About 15,000, because there are three databases"
         },
         {
           "id": "b",
-          "text": "Improve write throughput on leader automatically"
+          "text": "About 1,700, because the writes are divided by three"
         },
         {
           "id": "c",
-          "text": "Eliminate need for warehouse"
+          "text": "About 5,000, because every copy must apply every write"
         },
         {
           "id": "d",
-          "text": "Remove disk usage"
+          "text": "About 10,000, because the two followers share the writes"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — replica load competes with apply/read.",
-        "b": "Opposite.",
-        "c": "Warehouse still valuable.",
-        "d": "Queries consume resources."
+        "a": "Tripling works for reads, but the notes say writes do not scale this way.",
+        "b": "Copies do not slow each write down to a third; each still runs at its own speed.",
+        "c": "Correct — The notes explain that every copy has to apply every write, so write capacity stays about the same as one database.",
+        "d": "Followers do not split the writes; each one applies all of them."
       },
       "tags": [
-        "replication"
+        "read-throughput"
       ]
     },
     {
       "id": "M6-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest DR plan:",
+      "question": "A user posts a comment, and the page reloads by reading from a follower. The comment is missing for a second, then appears. What is the most likely cause?",
       "options": [
         {
           "id": "a",
-          "text": "Async replica never tested for promotion; no RPO/RTO targets"
+          "text": "The leader rejected the comment the first time and accepted it on retry"
         },
         {
           "id": "b",
-          "text": "Documented runbook with quarterly failover drill"
+          "text": "The comment was stored on a different partition and then moved over"
         },
         {
           "id": "c",
-          "text": "Monitoring replication lag with alerts"
+          "text": "Replication deleted the comment and then restored it from a backup"
         },
         {
           "id": "d",
-          "text": "Separate region replica with connection failover"
+          "text": "The follower had not yet applied the change (replication lag)"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — untested DR fails in crisis.",
-        "b": "Strong practice.",
-        "c": "Good ops.",
-        "d": "Reasonable architecture."
+        "a": "If the leader had rejected it, the comment would not appear a second later.",
+        "b": "Nothing in this setup splits data into partitions; all copies hold the same data.",
+        "c": "Replication copies changes; it does not delete and restore them.",
+        "d": "Correct — The notes say followers may serve stale reads during replication lag, which causes \"I don't see my post yet\" moments."
       },
       "tags": [
-        "replication"
+        "replication-lag"
       ]
     },
     {
       "id": "M6-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Semi-sync replication (one sync replica) trades:",
+      "question": "With asynchronous replication, the leader saves a new order, tells the user \"done\", and then crashes before sending the change to any follower. A follower takes over. What does the lesson say can happen?",
       "options": [
         {
           "id": "a",
-          "text": "Better durability than pure async with less latency cost than all-sync"
+          "text": "The new order may be lost, because it never reached a follower"
         },
         {
           "id": "b",
-          "text": "Infinite write throughput"
+          "text": "Nothing is lost, because asynchronous replication waits for followers first"
         },
         {
           "id": "c",
-          "text": "No need for leader"
+          "text": "The user is told the order failed, because the leader crashed"
         },
         {
           "id": "d",
-          "text": "Elimination of lag on all replicas"
+          "text": "The followers rebuild the order from the user's browser"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — hybrid.",
-        "b": "Still bounded.",
-        "c": "Leader remains.",
-        "d": "Other replicas can lag."
+        "a": "Correct — The notes say async commits first, so there is a risk of lost commits if the leader dies before replication.",
+        "b": "Waiting for followers before confirming is synchronous replication, not asynchronous.",
+        "c": "The user already received \"done\" before the crash.",
+        "d": "Followers only get data from the leader; they cannot recover it from the browser."
       },
       "tags": [
-        "replication"
+        "sync-async"
       ]
     },
     {
       "id": "M6-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "One database serves ~10,000 reads/s. The video says adding a second identical copy roughly doubles throughput. Which statement is most accurate in a leader-follower setup?",
+      "question": "A game keeps its only database in Europe. Asian players say profiles load slowly, and last week the game went offline when that database crashed. Which single change addresses both problems, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Read capacity roughly doubles in the ideal case, but write capacity does not — every copy still applies every write"
+          "text": "Upgrade the European database to a bigger machine, because more power fixes both speed and crashes"
         },
         {
           "id": "b",
-          "text": "Both read and write capacity double"
+          "text": "Add more copies in Europe only, because extra copies there remove the single point of failure"
         },
         {
           "id": "c",
-          "text": "Write capacity doubles but reads stay the same"
+          "text": "Add a copy in Asia: data sits close to Asian servers, and there is no single point of failure"
         },
         {
           "id": "d",
-          "text": "Neither changes, because replicas only exist for backups"
+          "text": "Split players into a Europe database and an Asia database with no copies, so each region has its own data"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — replication scales reads (ideally ~2×, a bit less in practice); writes still go through one leader and are applied on all copies.",
-        "b": "Writes do not scale with replicas in leader-follower replication; that needs partitioning.",
-        "c": "Backwards — reads scale, writes don't.",
-        "d": "Replicas serve live reads; they are not merely backups (and are not a substitute for backups)."
+        "a": "A bigger single machine is still one point of failure and is still far from Asia.",
+        "b": "Copies in Europe help with crashes, but Asian players still read from far away.",
+        "c": "Correct — The video's reasons include removing the single point of failure and placing a copy in each region so data is retrieved faster; an Asian copy does both.",
+        "d": "Splitting helps Asian speed, but each region still has only one database, so a crash still takes that region offline."
       },
       "tags": [
         "replication",
-        "throughput",
-        "video"
-      ]
-    },
-    {
-      "id": "M6-L02-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name two benefits of database replication.",
-      "modelAnswer": "Higher availability via failover copies; scale read throughput; geographic read proximity; disaster recovery copy—any two with brief explanation.",
-      "rubric": [
-        "Two distinct benefits",
-        "Not just 'faster' without context",
-        "Tied to replicas"
-      ],
-      "tags": [
-        "replication"
-      ]
-    },
-    {
-      "id": "M6-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What is replication lag and why can it matter to users?",
-      "modelAnswer": "Lag is delay before followers reflect leader commits. Users may not see their own recent writes on replica reads, showing stale data.",
-      "rubric": [
-        "Defines lag",
-        "Connects to staleness",
-        "User-visible example"
-      ],
-      "tags": [
-        "replication"
+        "latency"
       ]
     },
     {
       "id": "M6-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Sketch read/write routing for a blog: editors write posts; public reads articles.",
-      "modelAnswer": "Writes to primary; public reads from replicas with moderate lag OK. After publish, editor preview hits primary or session-sticky consistent read; use cache for hot articles with invalidation on update.",
+      "question": "List the four reasons the video gives for replicating a database, and explain why the video's \"two databases give two times the throughput\" claim applies to reads but not to writes.",
+      "modelAnswer": "The video's reasons are: removing the single point of failure, increasing availability by having data in multiple databases or data centers, improving performance by placing a copy close to the servers in each region, and increasing read throughput. Two copies can serve about twice the reads because each copy can answer read requests on its own. Writes do not double, because in leader-follower replication every copy still has to apply every write. To scale writes or data size you need partitioning.",
       "rubric": [
-        "Writes to leader",
-        "Reads mostly replicas",
-        "Publish freshness addressed"
+        "Names the four reasons: single point of failure, availability, locality/performance, read throughput",
+        "Explains that each copy can answer reads independently, so reads scale with copies",
+        "Explains that every copy must apply every write, so writes do not scale with copies"
       ],
       "tags": [
-        "replication"
-      ]
-    },
-    {
-      "id": "M6-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Compare using replication vs Redis cache for read-heavy API.",
-      "modelAnswer": "Replicas: durable, full query SQL, higher lag/cost. Redis: sub-ms, TTL staleness, memory bound, must design keys/invalidation. Often both: cache hot keys, replica for complex queries.",
-      "rubric": [
-        "Durability difference",
-        "Latency/staleness trade-off",
-        "Sensible combined use"
-      ],
-      "tags": [
-        "replication"
-      ]
-    },
-    {
-      "id": "M6-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Primary dies; automatic promotion chosen. List four steps/concerns for safe failover.",
-      "modelAnswer": "Detect failure; elect/promote replica with highest log; fence old primary; update DNS/proxy/pool; verify replication resync; check RPO gap; runbook communication; test write acceptance.",
-      "rubric": [
-        "Promotion + fencing",
-        "Client routing update",
-        "RPO awareness",
-        "At least four items"
-      ],
-      "tags": [
-        "replication"
-      ]
-    },
-    {
-      "id": "M6-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When would sync replication be worth higher write latency?",
-      "modelAnswer": "Financial ledger commits, inventory deduction, leader election metadata—when losing acknowledged writes is unacceptable and brief write latency increase is acceptable versus data loss window.",
-      "rubric": [
-        "Names high-durability domain",
-        "Latency trade acknowledged",
-        "Contrasts with async"
-      ],
-      "tags": [
-        "replication"
+        "replication",
+        "read-throughput"
       ]
     }
   ]

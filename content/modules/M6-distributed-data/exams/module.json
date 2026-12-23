@@ -1,922 +1,912 @@
 {
   "id": "M6-exam",
   "title": "Module 6 Exam — Distributed Data",
-  "description": "Covers distributed databases, replication algorithms, partitioning, CAP, consistent hashing, and PACELC.",
+  "description": "Covers distributed databases, replication and its algorithms, partitioning and secondary indexes, the CAP theorem, consistent hashing, and PACELC.",
   "scope": "M6",
   "questions": [
     {
       "id": "M6-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Distributed DB scale axes:",
+      "question": "According to the distributed databases video, what eventually happens to a single database as data keeps growing, no matter how large it started?",
       "options": [
         {
           "id": "a",
-          "text": "Replication and partitioning"
+          "text": "It automatically splits itself into partitions once it gets too full"
         },
         {
           "id": "b",
-          "text": "DNS only"
+          "text": "Storage fills up, and it can't be expanded vertically any further"
         },
         {
           "id": "c",
-          "text": "CSS only"
+          "text": "It becomes faster over time, because its indexes grow along with it"
         },
         {
           "id": "d",
-          "text": "Logs only"
+          "text": "It turns into a cache that only keeps the most popular data"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "A database does not split itself; the video says we have to add more databases.",
+        "b": "Correct — The video says the data will eventually get full and there comes a stage where you can't expand the database vertically.",
+        "c": "Growing data makes searches slower, not faster, as the partitioning video points out.",
+        "d": "A cache is a separate, smaller store; databases don't turn into caches."
       },
       "tags": [
-        "exam"
+        "distributed-db"
       ]
     },
     {
       "id": "M6-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Replication lag causes:",
+      "question": "Which of these is one of the four reasons the replication video gives for keeping copies of a database?",
       "options": [
         {
           "id": "a",
-          "text": "Stale reads on followers"
+          "text": "Reducing the amount of data on each node"
         },
         {
           "id": "b",
-          "text": "Faster writes always"
+          "text": "Making every write faster"
         },
         {
           "id": "c",
-          "text": "No reads"
+          "text": "Increasing read throughput"
         },
         {
           "id": "d",
-          "text": "Shard split"
+          "text": "Removing the need for indexes"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Partitioning."
+        "a": "Each copy holds the full data, so the amount per node does not shrink; that is partitioning.",
+        "b": "Every copy must apply every write, so writes do not get faster.",
+        "c": "Correct — The video says two copies can serve about twice the reads, so replication increases read throughput.",
+        "d": "Copies still need indexes for fast searches."
       },
       "tags": [
-        "exam"
+        "replication"
       ]
     },
     {
       "id": "M6-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "W+R>N helps:",
+      "question": "Which replication algorithm from the course has no leader at all, so reads and writes are sent to several nodes?",
       "options": [
         {
           "id": "a",
-          "text": "Quorum overlap"
+          "text": "Single-leader replication"
         },
         {
           "id": "b",
-          "text": "TLS"
+          "text": "Multi-leader replication"
         },
         {
           "id": "c",
-          "text": "UI"
+          "text": "Synchronous replication"
         },
         {
           "id": "d",
-          "text": "GC"
+          "text": "Leaderless replication"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Single-leader replication sends every write to one leader.",
+        "b": "Multi-leader replication has a leader in each data center.",
+        "c": "Synchronous describes when the leader confirms, not a setup without leaders.",
+        "d": "Correct — The video says leaderless replication has no leader, and both read and write queries go to multiple nodes."
       },
       "tags": [
-        "exam"
+        "leaderless"
       ]
     },
     {
       "id": "M6-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which is one of the video's two conditions for partitioning?",
+      "question": "In synchronous single-leader replication, when does the leader tell the user that their update is done?",
       "options": [
         {
           "id": "a",
-          "text": "Every partition must be in a separate region"
+          "text": "Only after every follower has replied OK"
         },
         {
           "id": "b",
-          "text": "Partitions must never be replicated"
+          "text": "Immediately after saving its own copy"
         },
         {
           "id": "c",
-          "text": "Data and load should be evenly distributed across partitions"
+          "text": "After more than half of the followers reply"
         },
         {
           "id": "d",
-          "text": "Each partition must hold exactly the same rows"
+          "text": "Before saving anything, to keep the user waiting less"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanations": {
-        "a": "Region-based placement is optional.",
-        "b": "The video explicitly replicates partitions after splitting them.",
-        "c": "Correct — the other condition is that the partitions together form the whole dataset.",
-        "d": "Identical rows would be replication, not partitioning."
+        "a": "Correct — The video says in the sync approach the leader gives no confirmation until it gets OK from every follower.",
+        "b": "Confirming right after its own save is the async approach.",
+        "c": "Waiting for more than half is the leaderless quorum idea, not the video's sync approach.",
+        "d": "The leader always saves the change before confirming."
       },
       "tags": [
-        "partitioning",
-        "video"
+        "sync-async"
       ]
     },
     {
       "id": "M6-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "CAP P means:",
+      "question": "Which of these is an example of partitioning by key range, as in the video?",
       "options": [
         {
           "id": "a",
-          "text": "Partition tolerance"
+          "text": "Every database holds a full copy of all the users"
         },
         {
           "id": "b",
-          "text": "Performance only"
+          "text": "Users 1–50,000 are stored on partition 1 and users 50,001–100,000 on partition 2"
         },
         {
           "id": "c",
-          "text": "Pricing"
+          "text": "Each user ID is passed through a hash function to choose its partition"
         },
         {
           "id": "d",
-          "text": "Python"
+          "text": "Users go to whichever partition is least busy at the moment they sign up"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Every database holding all users is replication.",
+        "b": "Correct — The video's key-range example puts user1 to user50000 on partition 1 and the rest up to 100,000 on partition 2.",
+        "c": "Running the ID through a hash function is the hash-of-key approach.",
+        "d": "Placement by current load is not one of the video's partitioning strategies."
       },
       "tags": [
-        "exam"
+        "key-range"
       ]
     },
     {
       "id": "M6-exam-mcq-e6",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Consistent hashing reduces:",
+      "question": "With a global secondary index, where is a query for blue cars sent?",
       "options": [
         {
           "id": "a",
-          "text": "Remap on node add"
+          "text": "To every partition, whether or not it holds blue cars"
         },
         {
           "id": "b",
-          "text": "All data"
+          "text": "Only to the partition holding the most recently added car"
         },
         {
           "id": "c",
-          "text": "Network"
+          "text": "Only to the partitions that the index says contain blue cars"
         },
         {
           "id": "d",
-          "text": "Indexes"
+          "text": "To a random partition, which forwards it to the others"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Asking every partition is the drawback of local indexes.",
+        "b": "Newness has nothing to do with the index lookup.",
+        "c": "Correct — The video says with a global index you know which partitions hold blue cars and send the request only there, leaving others free.",
+        "d": "The global index avoids random forwarding by naming the right partitions."
       },
       "tags": [
-        "exam"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Single-leader writes go to:",
+      "question": "What do the three letters in CAP stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Leader"
+          "text": "Consistency, Availability, Partition tolerance"
         },
         {
           "id": "b",
-          "text": "Any follower"
+          "text": "Capacity, Availability, Performance"
         },
         {
           "id": "c",
-          "text": "CDN"
+          "text": "Cache, Application, Partitioning"
         },
         {
           "id": "d",
-          "text": "Browser"
+          "text": "Consistency, Atomicity, Persistence"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Reads maybe.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — The video says C is consistency, A is availability and P is partition tolerance (the notes add that \"capacity\" in the video was a slip).",
+        "b": "The video says \"capacity\" once, but the notes correct it to consistency; the letters are C, A and P tolerance.",
+        "c": "These are terms from other modules, not the CAP letters.",
+        "d": "Atomicity belongs to ACID, not CAP."
       },
       "tags": [
-        "exam"
+        "cap"
       ]
     },
     {
       "id": "M6-exam-mcq-e8",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Partitioning splits:",
+      "question": "On a consistent hash ring, a node leaves. Where do the keys it owned go?",
       "options": [
         {
           "id": "a",
-          "text": "Key space"
+          "text": "To every remaining node equally"
         },
         {
           "id": "b",
-          "text": "Copies same row everywhere"
+          "text": "Nowhere; they are lost"
         },
         {
           "id": "c",
-          "text": "TLS certs"
+          "text": "To the node with the smallest number on the ring"
         },
         {
           "id": "d",
-          "text": "CPU cores only"
+          "text": "To the next node clockwise"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Replication.",
-        "c": "No.",
-        "d": "No."
+        "a": "Only the next node clockwise takes over; the others are unaffected.",
+        "b": "Keys are reassigned, not lost, because the ring still has an owner for every position.",
+        "c": "The smallest node only gets keys that wrap past the end of the ring.",
+        "d": "Correct — Keys go to the first node clockwise from their position, so with the node gone they now reach the next node clockwise."
       },
       "tags": [
-        "exam"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Two users rename the same file A to B (via Leader 1) and to C (via Leader 2), and both get OK. Which is NOT one of the video's three resolution strategies?",
+      "question": "In the distributed databases video, the instructor gives the India server its own database and the US server its own database. Why does this make requests faster and maintenance easier?",
       "options": [
         {
           "id": "a",
-          "text": "Last write wins"
+          "text": "Because both databases now hold the full data twice, for safety"
         },
         {
           "id": "b",
-          "text": "Replica with the higher ID wins"
+          "text": "Because each database only handles its own region's data"
         },
         {
           "id": "c",
-          "text": "Prompt the user to choose, like a Git merge conflict"
+          "text": "Because one database now handles all writes for both regions"
         },
         {
           "id": "d",
-          "text": "Lock the file globally before every rename so conflicts cannot occur"
+          "text": "Because databases in different regions do not need any indexes"
         }
       ],
-      "answer": "d",
+      "answer": "b",
       "explanations": {
-        "a": "This is strategy one — the later write (C) wins.",
-        "b": "This is strategy two — ID priority regardless of timing.",
-        "c": "This is strategy three — application logic surfaces the conflict.",
-        "d": "Correct — a global lock avoids conflicts by giving up multi-leader's local-write benefit; it isn't a resolution strategy from the video."
+        "a": "In this split the two databases hold different data, not the same data twice.",
+        "b": "Correct — The video segregates data so each database caters one region's server, making requests faster and the data easier to maintain.",
+        "c": "Each region's database handles its own writes; one database doing everything was the problem.",
+        "d": "Region has no effect on whether indexes are needed."
       },
       "tags": [
-        "replication-algorithms",
-        "conflicts",
-        "video"
+        "partitioning"
       ]
     },
     {
       "id": "M6-exam-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Hot partition fix:",
+      "question": "Followers can lag a second or so behind the leader. Which read is safest to serve from such a follower?",
       "options": [
         {
           "id": "a",
-          "text": "Salt/cache/dedicated shard"
+          "text": "A password reset token that was created a moment ago"
         },
         {
           "id": "b",
-          "text": "Ignore"
+          "text": "The balance just after a payment the user is waiting to see"
         },
         {
           "id": "c",
-          "text": "Delete DB"
+          "text": "A friend's new post appearing in a social feed"
         },
         {
           "id": "d",
-          "text": "Disable hash"
+          "text": "A one-time login code sent a second ago"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The notes give the just-created password reset token as the example that should not come from a lagging follower.",
+        "b": "A user waiting to see their own fresh payment would be confused by an old value.",
+        "c": "Correct — The notes say a social feed timeline is often fine with replication lag.",
+        "d": "A code sent a second ago may not have reached the follower yet, so the check could fail."
       },
       "tags": [
-        "exam"
+        "replication-lag"
       ]
     },
     {
       "id": "M6-exam-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Async replication RPO:",
+      "question": "What does the video say you give up by choosing asynchronous replication over synchronous?",
       "options": [
         {
           "id": "a",
-          "text": "May be > 0"
+          "text": "Consistency, because a follower may return stale data"
         },
         {
           "id": "b",
-          "text": "Always 0"
+          "text": "Speed, because every update waits for all the followers"
         },
         {
           "id": "c",
-          "text": "Undefined concept"
+          "text": "Availability, because the leader stops accepting writes"
         },
         {
           "id": "d",
-          "text": "Infinite latency"
+          "text": "Nothing, because async is better in every possible way"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Sync needed.",
-        "c": "Defined.",
-        "d": "No."
+        "a": "Correct — The video says async keeps resources unblocked and responses fast, but trades off consistency, so a user may see stale data from a follower.",
+        "b": "Waiting for all followers is synchronous replication.",
+        "c": "The leader keeps accepting writes in async mode.",
+        "d": "The video names a clear downside: stale data."
       },
       "tags": [
-        "exam"
+        "sync-async"
       ]
     },
     {
       "id": "M6-exam-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Range partitioning risk:",
+      "question": "When adding a new follower F3, the video says that if you take the snapshot from follower F2, you must keep using F2 for the rest of the process. Why?",
       "options": [
         {
           "id": "a",
-          "text": "Hot latest range"
+          "text": "Because F2 is the only node in the system that is allowed to write data"
         },
         {
           "id": "b",
-          "text": "No ordering"
+          "text": "Because F3 can only ever be connected to one follower for its whole life"
         },
         {
           "id": "c",
-          "text": "No scans"
+          "text": "Because the leader is not able to take snapshots of its own data"
         },
         {
           "id": "d",
-          "text": "Too many nodes"
+          "text": "Because the second capture is the changes since that F2 snapshot"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Has order.",
-        "c": "Supports scans.",
-        "d": "Unrelated."
+        "a": "F2 is a follower; writes still go to the leader.",
+        "b": "F3 ends up connected to the leader once it has caught up.",
+        "c": "The video says the snapshot can come from the leader or a follower.",
+        "d": "Correct — The second capture holds only the difference since the snapshot, so it must be taken from the same source the snapshot came from."
       },
       "tags": [
-        "exam"
+        "new-follower"
       ]
     },
     {
       "id": "M6-exam-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Read-your-writes with replicas:",
+      "question": "A team switches from key-range partitioning to hash-of-key partitioning, but most requests still go to partition 1. According to the video, what now?",
       "options": [
         {
           "id": "a",
-          "text": "Route to leader or track position"
+          "text": "Nothing, because hashing guarantees that traffic is spread evenly"
         },
         {
           "id": "b",
-          "text": "Random replica"
+          "text": "Rearrange the data again; hashing doesn't remove hotspots"
         },
         {
           "id": "c",
-          "text": "No writes"
+          "text": "Delete partition 1 so that its traffic moves to the others"
         },
         {
           "id": "d",
-          "text": "Cache only forever"
+          "text": "Switch every partition over to synchronous replication"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Stale risk.",
-        "c": "No.",
-        "d": "Stale."
+        "a": "The video says the hotspot challenge is still the same with hashing.",
+        "b": "Correct — The video says if requests are bombarded at P1 even with hashing, there is no other way but to rearrange, as in the earlier example.",
+        "c": "Deleting a partition would break the rule that partitions together hold all the data.",
+        "d": "Replication mode does not change how requests are spread across partitions."
       },
       "tags": [
-        "exam"
+        "hotspots"
       ]
     },
     {
       "id": "M6-exam-mcq-m6",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "etcd lost quorum:",
+      "question": "The partitioning video says that after splitting data into partitions, we then replicate the partitioned data. What reason does it give?",
       "options": [
         {
           "id": "a",
-          "text": "Blocks writes CP"
+          "text": "Each partition is smaller, so it is easier to manage"
         },
         {
           "id": "b",
-          "text": "AP all writes"
+          "text": "Replicating removes the need for the two partitioning rules"
         },
         {
           "id": "c",
-          "text": "Erases disk"
+          "text": "Every partition must be copied onto every other partition"
         },
         {
           "id": "d",
-          "text": "DNS issue"
+          "text": "Replication makes each partition hold the full dataset again"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unsafe.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — The video says we replicate the partitioned data because it is comparatively smaller and easier to manage.",
+        "b": "The completeness and even-distribution rules still apply.",
+        "c": "Copies of a partition hold that partition's data, not every other partition's data.",
+        "d": "A partition's copy holds only that partition's part of the data."
       },
       "tags": [
-        "exam"
+        "partitioning",
+        "replication"
       ]
     },
     {
       "id": "M6-exam-mcq-m7",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Virtual nodes:",
+      "question": "According to the CAP video, once a system has grown to many database nodes, what is the real choice left?",
       "options": [
         {
           "id": "a",
-          "text": "Load balance"
+          "text": "Between CA and CP"
         },
         {
           "id": "b",
-          "text": "Encryption"
+          "text": "Between partitioning and replication"
         },
         {
           "id": "c",
-          "text": "Delete CAP"
+          "text": "Between consistency and availability"
         },
         {
           "id": "d",
-          "text": "SQL joins"
+          "text": "There is no choice; all three can be kept"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video says CA is not an option once the system scales.",
+        "b": "Partitioning and replication are both used together; CAP is about C versus A.",
+        "c": "Correct — The video says that when the system scales we don't have the option of CA, so we choose between consistency and availability.",
+        "d": "CAP says all three cannot be kept during a partition."
       },
       "tags": [
-        "exam"
+        "cap"
       ]
     },
     {
       "id": "M6-exam-mcq-m8",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "GSI write cost:",
+      "question": "Which event is what CAP's P (partition) actually refers to, according to the notes?",
       "options": [
         {
           "id": "a",
-          "text": "Fan-out extra partitions"
+          "text": "Splitting a user table into two ranges of user IDs on two databases"
         },
         {
           "id": "b",
-          "text": "Free"
+          "text": "Adding a third full copy of the database in another region"
         },
         {
           "id": "c",
-          "text": "Zero storage"
+          "text": "Creating a secondary index on the color column of every partition"
         },
         {
           "id": "d",
-          "text": "No index"
+          "text": "The link between two data centers breaks, so updates can't pass"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Exists."
+        "a": "That is data partitioning; the notes say CAP's P is not sharding.",
+        "b": "Adding a copy is replication, not a partition.",
+        "c": "Indexes are unrelated to CAP's P.",
+        "d": "Correct — The notes correct the video: P means a network partition, where nodes cannot talk to each other."
       },
       "tags": [
-        "exam"
+        "partition-tolerance"
       ]
     },
     {
       "id": "M6-exam-mcq-m9",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Semi-sync trade:",
+      "question": "PACELC says that if there is no network partition, a system still chooses between two things. What are they?",
       "options": [
         {
           "id": "a",
-          "text": "Durability vs latency"
+          "text": "Latency and consistency"
         },
         {
           "id": "b",
-          "text": "Free lunch"
+          "text": "Availability and consistency"
         },
         {
           "id": "c",
-          "text": "No leader"
+          "text": "Replication and partitioning"
         },
         {
           "id": "d",
-          "text": "No followers"
+          "text": "Reads and writes"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — The notes say in normal operation (Else) you choose Latency or Consistency.",
+        "b": "Availability versus consistency is the choice during a partition.",
+        "c": "These are ways to scale data, not the PACELC trade-off.",
+        "d": "PACELC is not a choice between reads and writes."
       },
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M6-exam-mcq-m10",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "PACELC else:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Latency vs consistency"
-        },
-        {
-          "id": "b",
-          "text": "Only partition"
-        },
-        {
-          "id": "c",
-          "text": "DNS TTL"
-        },
-        {
-          "id": "d",
-          "text": "HTML"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Adds else.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "exam"
+        "pacelc"
       ]
     },
     {
       "id": "M6-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest money store:",
+      "question": "A photo app runs on one database. Its disk is nearly full, and it also cannot keep up with the number of reads. Using this module, which combination addresses both problems?",
       "options": [
         {
           "id": "a",
-          "text": "Multi-leader LWW balances"
+          "text": "Add more full copies only, because each copy adds disk space and read capacity"
         },
         {
           "id": "b",
-          "text": "Sharded leader"
+          "text": "Partition the data, and replicate each partition to spread the reads"
         },
         {
           "id": "c",
-          "text": "Sync quorum"
+          "text": "Move to one bigger machine, because a larger server fixes both problems for good"
         },
         {
           "id": "d",
-          "text": "Serializable leader"
+          "text": "Partition only, because splitting the data also doubles the read throughput"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "OK pattern.",
-        "c": "OK.",
-        "d": "OK."
+        "a": "Each full copy still holds everything, so copies do not solve the disk problem.",
+        "b": "Correct — Partitioning solves data that is too big for one node, and replicating each partition multiplies read capacity, which is how the lessons combine them.",
+        "c": "The video says a single database eventually cannot be expanded vertically any more.",
+        "d": "Partitioning splits data; the read-doubling idea in the course comes from adding copies."
       },
       "tags": [
-        "exam"
+        "partitioning",
+        "replication"
       ]
     },
     {
       "id": "M6-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Split-brain fix:",
+      "question": "One database can serve 12,000 reads per second and apply 4,000 writes per second. You set up a leader with two followers (three copies in total). Using the course's ideal assumptions, what can the setup roughly handle?",
       "options": [
         {
           "id": "a",
-          "text": "Fencing"
+          "text": "36,000 reads and 12,000 writes per second"
         },
         {
           "id": "b",
-          "text": "Hope"
+          "text": "12,000 reads and 4,000 writes per second"
         },
         {
           "id": "c",
-          "text": "TTL"
+          "text": "36,000 reads and 4,000 writes per second"
         },
         {
           "id": "d",
-          "text": "Ignore"
+          "text": "24,000 reads and 8,000 writes per second"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Reads scale with copies, but writes don't, because every copy applies every write.",
+        "b": "Copies do add read capacity, as the video's 10,000-to-2x example shows.",
+        "c": "Correct — Three copies give about 3 × 12,000 = 36,000 reads, but writes stay around 4,000 because every copy must apply every write.",
+        "d": "This counts only two copies and wrongly scales writes too."
       },
       "tags": [
-        "exam"
+        "read-throughput"
       ]
     },
     {
       "id": "M6-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mod N to N+1:",
+      "question": "A leaderless system has N = 5 and uses the video's majority quorum. A write has so far been confirmed by only nodes 1 and 2. Can the user be told the update is done yet?",
       "options": [
         {
           "id": "a",
-          "text": "Mass remap"
+          "text": "Yes, because two confirmations are always enough"
         },
         {
           "id": "b",
-          "text": "Zero move"
+          "text": "Yes, because node 1 acts as the leader for writes"
         },
         {
           "id": "c",
-          "text": "One key"
+          "text": "No, because all five nodes must confirm the write"
         },
         {
           "id": "d",
-          "text": "Ring forbidden"
+          "text": "No, it needs more than 5/2, so at least 3"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "CH better.",
-        "c": "No.",
-        "d": "No."
+        "a": "Two is a majority only when N = 3; here N is 5.",
+        "b": "Leaderless replication has no leader node.",
+        "c": "The video says we don't wait for every node; a majority is enough.",
+        "d": "Correct — The video's quorum needs more than N/2 confirmations; for N = 5 that means at least 3."
       },
       "tags": [
-        "exam"
+        "quorum"
       ]
     },
     {
       "id": "M6-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sloppy quorum:",
+      "question": "The leader fails. Follower F1's latest applied update is from 10:02, and follower F2's is from 10:05. Following the video, what should happen?",
       "options": [
         {
           "id": "a",
-          "text": "Availability with repair needed"
+          "text": "Promote F2 and make F1 follow F2"
         },
         {
           "id": "b",
-          "text": "Free linearizability"
+          "text": "Promote F1 because it joined the system first"
         },
         {
           "id": "c",
-          "text": "No writes"
+          "text": "Promote both F1 and F2 as leaders"
         },
         {
           "id": "d",
-          "text": "CAP fake"
+          "text": "Wait for the old leader to come back before accepting writes"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — The video says to pick the follower with the latest update by timestamp, make it the leader, and point the other follower at it.",
+        "b": "Join order is not the rule; F1 is behind F2.",
+        "c": "Promoting both would turn it into a multi-leader setup with conflicts, not the video's failover.",
+        "d": "The video elects a new leader rather than waiting for the old one."
       },
       "tags": [
-        "exam"
+        "failover"
       ]
     },
     {
       "id": "M6-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Cross-shard transfer:",
+      "question": "Two leaders use the video's IDs: L1 = 10 and L2 = 11. Users rename the same file through each leader at nearly the same time. Under which conflict rule could L1's rename ever end up as the final name?",
       "options": [
         {
           "id": "a",
-          "text": "Saga/2PC/design avoidance"
+          "text": "Under higher replica ID wins, if L1's rename was later"
         },
         {
           "id": "b",
-          "text": "Free join"
+          "text": "Under last write wins, if L1's rename happened later"
         },
         {
           "id": "c",
-          "text": "Auto SQL"
+          "text": "Under neither rule, because L1 always loses"
         },
         {
           "id": "d",
-          "text": "No issue"
+          "text": "Under both rules, as long as L1 replies first"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Costly.",
-        "d": "No."
+        "a": "Higher replica ID wins ignores timing, and L2 always has the higher ID.",
+        "b": "Correct — Last write wins only looks at time, so a later L1 rename wins; under higher ID wins, L2 (ID 11) always beats L1 (ID 10).",
+        "c": "Last write wins can pick L1 when its write is later.",
+        "d": "Replying first does not matter under either rule."
       },
       "tags": [
-        "exam"
+        "multi-leader",
+        "conflicts"
       ]
     },
     {
       "id": "M6-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mega-tenant:",
+      "question": "A logging app inserts new rows constantly across many partitions, but users rarely search by color. Which secondary index approach fits better, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Dedicated shard"
+          "text": "Global index, because rare searches should be sent to every partition anyway"
         },
         {
           "id": "b",
-          "text": "Assume hash magic"
+          "text": "Global index, because each insert becomes cheaper when the index is shared"
         },
         {
           "id": "c",
-          "text": "No limits"
+          "text": "Local indexes, because inserts only touch their own partition's index"
         },
         {
           "id": "d",
-          "text": "Drop tenant"
+          "text": "Neither, because data split into partitions cannot have secondary indexes"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "A global index sends searches only to matching partitions; asking every partition is the local approach.",
+        "b": "The video says writes get harder with a global index, not cheaper.",
+        "c": "Correct — The lesson says local indexes keep writes next to the row, while their drawback (sending queries to every partition) matters little when searches are rare.",
+        "d": "The video shows both local and global secondary indexes on partitioned data."
       },
       "tags": [
-        "exam"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Compared with local (per-partition) secondary indexes, a global secondary index:",
+      "question": "A ticket app has one seat left. The network link between its two database nodes breaks, and a buyer arrives at each node. Which CAP choice prevents selling the seat twice, and what does it cost?",
       "options": [
         {
           "id": "a",
-          "text": "Makes both reads and writes cheaper"
+          "text": "AP, at the cost of some buyers seeing stale seat data"
         },
         {
           "id": "b",
-          "text": "Routes reads only to partitions with matches, but makes writes costlier because the index may live elsewhere"
+          "text": "CA, at the cost of needing to run two separate nodes"
         },
         {
           "id": "c",
-          "text": "Requires every query to hit every partition"
+          "text": "AP, at no cost, because both nodes can sell and merge later"
         },
         {
           "id": "d",
-          "text": "Removes the need for a partition key"
+          "text": "CP, at the cost of some buyers waiting or being refused"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Writes get more expensive, not cheaper.",
-        "b": "Correct — targeted reads, but each write may also update an index on another node (often asynchronously).",
-        "c": "That is the drawback of local indexes (scatter-gather).",
-        "d": "Base data is still partitioned by its key."
+        "a": "AP keeps answering with stale data, so both nodes might think the seat is free.",
+        "b": "The video says CA is only possible with a single node.",
+        "c": "Selling the seat on both sides is exactly the double sale to avoid.",
+        "d": "Correct — Like the banking example, CP stops a node without the latest data from serving those requests, so the seat isn't sold twice, but some buyers must wait."
       },
       "tags": [
-        "partitioning",
-        "secondary-index",
-        "video"
+        "cap"
+      ]
+    },
+    {
+      "id": "M6-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A cache cluster has 4 equal nodes and grows to 5. Roughly what share of keys move with consistent hashing (with nodes spread evenly), compared with hash(key) % N?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consistent hashing: about 1/5 of keys; mod N: most keys"
+        },
+        {
+          "id": "b",
+          "text": "Consistent hashing: most keys; mod N: about 1/5 of keys"
+        },
+        {
+          "id": "c",
+          "text": "Both move about 1/5 of keys"
+        },
+        {
+          "id": "d",
+          "text": "Both move every key"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — The notes say a ring moves only the neighbour slice, about 1/N of keys (1/5 here), while mod N remaps almost every key when N changes.",
+        "b": "This is reversed: mod N is the one that remaps most keys.",
+        "c": "Mod N changes the remainder for most keys, so it moves far more than 1/5.",
+        "d": "Consistent hashing only moves the new node's slice."
+      },
+      "tags": [
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain replication vs partitioning in 3–4 sentences.",
-      "modelAnswer": "Replication copies data for HA/read scale; partitioning splits keys across shards for size/write scale; most large systems combine both.",
+      "question": "Explain the difference between replication and partitioning, and give one problem each one solves.",
+      "modelAnswer": "Replication keeps copies of the same data on several databases. It solves the single point of failure, because if one database fails another copy keeps the system working, and it also increases read throughput. Partitioning splits the data so each database holds a different part. It solves the problem of data growing too large for one node, or one database being too slow to search and serve everything.",
       "rubric": [
-        "Replication copy",
-        "Partition split",
-        "Combined use"
+        "Replication = same data copied to multiple nodes",
+        "Partitioning = data split so each node holds a different part",
+        "A correct problem for replication (failure, availability, read throughput, locality)",
+        "A correct problem for partitioning (data too big or too slow for one node)"
       ],
       "tags": [
-        "exam"
+        "replication",
+        "partitioning"
       ]
     },
     {
-      "id": "M6-exam-desc-m2",
+      "id": "M6-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "N=3 W=2 R=2: what failures tolerated and what rule enables consistent quorum reads?",
-      "modelAnswer": "Tolerates one replica down for both read and write quorums; W+R>3 ensures overlap between read and write sets in classic model.",
+      "question": "Explain why asynchronous leader-follower replication responds faster than synchronous replication but can show stale data, and connect this to CAP's choice between availability and consistency.",
+      "modelAnswer": "In async replication the leader saves the change and confirms to the user straight away, while followers update in the background. Nothing waits on the followers and nothing stays blocked, so responses are fast. But a user who reads from a follower that has not caught up sees stale data. This is like choosing availability over consistency in CAP: the system always answers, even if the answer may be old. Synchronous replication waits for every follower, which is closer to choosing consistency at the cost of waiting.",
       "rubric": [
-        "Failure count",
-        "W+R>N",
-        "Brief mechanism"
+        "Explains that async confirms before followers update, so it is fast",
+        "Explains that reading a lagging follower can return stale data",
+        "Connects async to favouring availability, and sync/waiting to favouring consistency"
       ],
       "tags": [
-        "exam"
+        "sync-async",
+        "cap"
       ]
     },
     {
-      "id": "M6-exam-desc-h3",
+      "id": "M6-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Partition splits two DCs for payment service. CP vs AP choices for writes and reads.",
-      "modelAnswer": "Writes: reject without majority quorum on ledger (CP). Reads: strong from quorum leader for balance; marketing reads may use stale replica with TTL.",
+      "question": "A photo-sharing app has users in India and the US. Its data no longer fits on one database, it must keep working if a database fails, and it is fine for a new photo to appear to followers a second or two late. Sketch a data design using only ideas from this module, and name one risk you would watch for.",
+      "modelAnswer": "Partition the data across several databases, for example by hashing the user ID so users spread evenly and no single partition holds most of the data. Replicate each partition with a leader and followers using asynchronous replication, so writes are confirmed quickly and a failed database can be replaced by promoting the most up-to-date follower. Followers can also sit near users in each region to serve reads faster. Because a short delay is fine, the app leans AP: during a network partition it keeps serving possibly stale photos. A risk to watch is a hotspot, such as one region or a very popular user getting far more requests, which may require rearranging the data.",
       "rubric": [
-        "Write policy",
-        "Read policy differentiated",
-        "User safety"
+        "Partitions the data with a sensible key and mentions even distribution",
+        "Replicates each partition and explains failover to an up-to-date follower",
+        "Justifies async replication / AP because short staleness is acceptable",
+        "Names a valid risk such as hotspots or stale reads from lagging followers"
       ],
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M6-exam-desc-h4",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design shard key + hot-key plan for global social timeline writes per user.",
-      "modelAnswer": "Shard by user_id; fan-in followers async; hot celebrity salt buckets + cache + rate limit; optional dedicated shard for outlier; mention cross-shard read fan-out avoided via feed cache.",
-      "rubric": [
-        "Shard key",
-        "Hot key mitigation",
-        "Read path awareness"
-      ],
-      "tags": [
-        "exam"
+        "design",
+        "partitioning",
+        "replication",
+        "cap"
       ]
     }
   ]

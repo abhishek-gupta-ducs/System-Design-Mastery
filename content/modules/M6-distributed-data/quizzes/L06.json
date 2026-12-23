@@ -6,69 +6,67 @@
       "id": "M6-L06-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Consistent hashing reduces:",
+      "question": "In consistent hashing, both nodes and keys are hashed onto a ring. Which node stores a given key?",
       "options": [
         {
           "id": "a",
-          "text": "Key remapping when nodes join/leave"
+          "text": "The node with the smallest hash value on the whole ring"
         },
         {
           "id": "b",
-          "text": "Need for any hash function"
+          "text": "The first node found going clockwise from the key's position"
         },
         {
           "id": "c",
-          "text": "Total keys in system"
+          "text": "A node chosen at random each time the key is read"
         },
         {
           "id": "d",
-          "text": "Network usage to zero"
+          "text": "Every node on the ring"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still hashes.",
-        "c": "Keys unchanged.",
-        "d": "Network still used."
+        "a": "The smallest node only gets keys that wrap around past the end of the ring, not every key.",
+        "b": "Correct — The notes say a key maps to the first node clockwise from its hash.",
+        "c": "Placement is fixed by the hash, so the same key always goes to the same node.",
+        "d": "Each key is assigned to one node by its position, not to all of them."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Virtual nodes (vnodes) help:",
+      "question": "What does PACELC stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Balance load more evenly on the ring"
+          "text": "If there is a Partition, choose Availability or Consistency; Else, choose Latency or Consistency"
         },
         {
           "id": "b",
-          "text": "Eliminate hot keys always"
+          "text": "Partition, Availability, Cache, Eviction, Load, Cluster"
         },
         {
           "id": "c",
-          "text": "Remove replication"
+          "text": "If there is a Partition, choose Availability and Consistency; Else, choose Load balancing"
         },
         {
           "id": "d",
-          "text": "Disable partitions"
+          "text": "Primary, Async, Copy, Elect, Leader, Commit"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Hot keys may persist.",
-        "c": "Separate concern.",
-        "d": "Partitions still happen."
+        "a": "Correct — The notes spell it out: if Partition, A or C; Else (normal operation), Latency or Consistency.",
+        "b": "These are terms from other lessons, not what the letters stand for.",
+        "c": "During a partition you choose A or C, not both, and the else branch is about latency.",
+        "d": "These are replication words, not the PACELC letters."
       },
       "tags": [
-        "consistent-hashing",
         "pacelc"
       ]
     },
@@ -76,244 +74,237 @@
       "id": "M6-L06-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "PACELC 'else' branch refers to:",
+      "question": "What are virtual nodes (vnodes) in consistent hashing?",
       "options": [
         {
           "id": "a",
-          "text": "Normal operation without partition"
+          "text": "Backup machines that are only switched on during failures"
         },
         {
           "id": "b",
-          "text": "Power outage only"
+          "text": "Nodes that store no data"
         },
         {
           "id": "c",
-          "text": "Compile time"
+          "text": "Many points on the ring owned by one physical machine"
         },
         {
           "id": "d",
-          "text": "Unit tests"
+          "text": "Copies of the hash function running on each client"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Too narrow.",
-        "c": "No.",
-        "d": "No."
+        "a": "Vnodes are not standby machines; they are extra ring positions for existing machines.",
+        "b": "Each vnode owns a slice of keys, so it does store data on its machine.",
+        "c": "Correct — The notes say each physical machine owns many points on the ring, for example 100 vnodes.",
+        "d": "Vnodes are positions on the ring, not copies of the hash function."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "vnodes"
       ]
     },
     {
       "id": "M6-L06-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "hash(key) mod N problem when N changes:",
+      "question": "With naive hashing, shard = hash(key) % N. According to the notes, what happens when N grows from 100 to 101?",
       "options": [
         {
           "id": "a",
-          "text": "Nearly all keys remap"
+          "text": "Only the keys on the newest node move"
         },
         {
           "id": "b",
-          "text": "No keys move"
+          "text": "No keys move, because the hash function stays the same"
         },
         {
           "id": "c",
-          "text": "Only one key moves"
+          "text": "About one key in a hundred moves"
         },
         {
           "id": "d",
-          "text": "Ring is unnecessary"
+          "text": "Almost every key maps to a different shard"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "False.",
-        "d": "Ring helps."
+        "a": "With mod N there is no notion of a neighbour slice; the remainder changes for most keys.",
+        "b": "The hash is the same, but dividing by 101 instead of 100 gives a different remainder for most keys.",
+        "c": "Moving only about one in a hundred keys is what consistent hashing achieves, not mod N.",
+        "d": "Correct — The notes say that when N goes from 100 to 101, almost every key remaps, causing a big data migration."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "PACELC L stands for:",
+      "question": "Which systems do the notes name as using consistent hashing?",
       "options": [
         {
           "id": "a",
-          "text": "Latency"
+          "text": "Dynamo, Cassandra, memcached clients"
         },
         {
           "id": "b",
-          "text": "Logging"
+          "text": "Only single-node SQL databases"
         },
         {
           "id": "c",
-          "text": "LDAP"
+          "text": "Only the DNS root name servers"
         },
         {
           "id": "d",
-          "text": "Leader"
+          "text": "Desktop spreadsheet programs"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong.",
-        "c": "Wrong.",
-        "d": "Partial word only."
+        "a": "Correct — The notes list Dynamo, the Cassandra token ring (conceptually), memcached clients, and some CDN and load balancer schemes.",
+        "b": "A single-node database has nothing to spread across nodes.",
+        "c": "DNS root servers are not on the notes' list.",
+        "d": "Spreadsheet programs are not distributed storage."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Adding a node to consistent hash ring without vnodes might:",
+      "question": "Why is hash(key) % N painful when you add a node?",
       "options": [
         {
           "id": "a",
-          "text": "Leave uneven load until many virtual points added"
+          "text": "Because the hash function has to be rewritten for every new node"
         },
         {
           "id": "b",
-          "text": "Guarantee perfect balance always"
+          "text": "Because the new node receives no keys at all until a restart"
         },
         {
           "id": "c",
-          "text": "Delete half of keys"
+          "text": "Because changing N changes most remainders, so most data moves"
         },
         {
           "id": "d",
-          "text": "Stop replication"
+          "text": "Because only one key can be stored on each shard at a time"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — why vnodes.",
-        "b": "Not guaranteed.",
-        "c": "Only neighbor slice moves.",
-        "d": "Unrelated."
+        "a": "The hash function stays the same; it is the % N step that changes.",
+        "b": "The new node does get keys; the problem is that many other keys move too.",
+        "c": "Correct — The notes say mod N spreads keys evenly only while N is fixed; when N changes almost every key remaps, causing a migration and cache-miss storm.",
+        "d": "Each shard holds many keys; the problem is how many of them move."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Directory map vs consistent hashing:",
+      "question": "On a consistent hash ring, a new node joins. Which keys move?",
       "options": [
         {
           "id": "a",
-          "text": "Directory flexible explicit placement; ring minimizes remap on membership change"
+          "text": "Every key on the ring is reassigned to a new node"
         },
         {
           "id": "b",
-          "text": "Identical"
+          "text": "Only keys between the new node and the node before it"
         },
         {
           "id": "c",
-          "text": "Ring requires central DB always"
+          "text": "Only keys whose hash value is an even number"
         },
         {
           "id": "d",
-          "text": "Directory cannot move keys"
+          "text": "No keys move until the whole system is restarted"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct trade-off.",
-        "b": "Different.",
-        "c": "Ring can be client-side.",
-        "d": "Can move with map update."
+        "a": "Avoiding a full reshuffle is the whole point of the ring.",
+        "b": "Correct — The notes say only keys between neighbours move when a node joins: the new node takes over the slice just before it.",
+        "c": "Keys move by position on the ring, not by being even or odd.",
+        "d": "Keys in the new node's slice now go to it straight away; no restart is described."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "PA/EL label often fits:",
+      "question": "According to the notes, why use virtual nodes?",
       "options": [
         {
           "id": "a",
-          "text": "Dynamo-family favoring availability and low-latency reads when healthy"
+          "text": "To make the hash function run faster on each client"
         },
         {
           "id": "b",
-          "text": "Single-node SQLite local file"
+          "text": "To stop any keys from ever moving when machines change"
         },
         {
           "id": "c",
-          "text": "Offline batch job"
+          "text": "To store a copy of each key on every single machine"
         },
         {
           "id": "d",
-          "text": "CAP meaningless systems"
+          "text": "To smooth out load and let bigger machines take more keys"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct caricature with tunable knobs.",
-        "b": "Not distributed.",
-        "c": "Not same class.",
-        "d": "Still can classify."
+        "a": "Vnodes change where machines sit on the ring, not how fast hashing runs.",
+        "b": "Keys still move when machines join or leave; vnodes make the load spread more even.",
+        "c": "Each key still belongs to one owner; vnodes do not copy keys everywhere.",
+        "d": "Correct — The notes say vnodes give smoother load when machines differ in capacity, and recommend weighting vnodes by each host's capacity."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "vnodes"
       ]
     },
     {
       "id": "M6-L06-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Hot key on consistent hash ring mitigation?",
+      "question": "What does the \"ELC\" part of PACELC add to CAP?",
       "options": [
         {
           "id": "a",
-          "text": "Salt/replicate hot key reads/application cache"
+          "text": "With no partition, a system still trades latency against consistency"
         },
         {
           "id": "b",
-          "text": "Shrink ring to one node"
+          "text": "During a partition, a system can have both availability and consistency"
         },
         {
           "id": "c",
-          "text": "Ignore"
+          "text": "With no partition, every system is automatically consistent and fast"
         },
         {
           "id": "d",
-          "text": "Remove hash"
+          "text": "It adds a fixed rule about how many copies of the data to keep"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No scale.",
-        "c": "Fails.",
-        "d": "Need routing."
+        "a": "Correct — The notes say PACELC covers the Else case: in normal operation, you still choose latency or consistency.",
+        "b": "During a partition, PACELC keeps the same CAP tension of choosing A or C.",
+        "c": "The point of ELC is that the healthy case also has a trade-off.",
+        "d": "PACELC is about latency and consistency choices, not a number of copies."
       },
       "tags": [
-        "consistent-hashing",
         "pacelc"
       ]
     },
@@ -321,34 +312,33 @@
       "id": "M6-L06-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Memcached client consistent hashing benefit on cache expansion?",
+      "question": "How do the notes label Dynamo/Cassandra and a traditional single-region relational database under PACELC?",
       "options": [
         {
           "id": "a",
-          "text": "Smaller fraction of keys cold after adding host"
+          "text": "Dynamo/Cassandra: PC/EC; relational database: PA/EL"
         },
         {
           "id": "b",
-          "text": "Zero misses ever"
+          "text": "Both are labelled PA/EL"
         },
         {
           "id": "c",
-          "text": "All keys deleted"
+          "text": "Dynamo/Cassandra: PA/EL; relational database: PC/EC"
         },
         {
           "id": "d",
-          "text": "Strong global transactions"
+          "text": "Both are labelled PC/EC"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still miss on new keys.",
-        "c": "Only moved keys.",
-        "d": "Cache not transactional."
+        "a": "This swaps the two labels.",
+        "b": "The notes give relational databases strong consistency, not EL.",
+        "c": "Correct — The notes say Dynamo/Cassandra are often PA/EL (available in a partition, low latency otherwise) and a single-region relational database is often PC/EC.",
+        "d": "The notes say Dynamo/Cassandra favour availability and low latency."
       },
       "tags": [
-        "consistent-hashing",
         "pacelc"
       ]
     },
@@ -356,174 +346,169 @@
       "id": "M6-L06-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weighted vnodes on heterogeneous cluster:",
+      "question": "Picture a small ring numbered 0 to 99 that wraps from 99 back to 0. Node A sits at 20, node B at 50 and node C at 80. A key hashes to 90. Which node stores it?",
       "options": [
         {
           "id": "a",
-          "text": "More virtual points on larger machines"
+          "text": "Node C, because 80 is the closest node to 90"
         },
         {
           "id": "b",
-          "text": "Same points regardless of RAM"
+          "text": "Node B, because 50 is in the middle of the ring"
         },
         {
           "id": "c",
-          "text": "Forbidden"
+          "text": "Node A, because clockwise from 90 wraps to 20"
         },
         {
           "id": "d",
-          "text": "Only for CP systems"
+          "text": "No node, because 90 is past the last node"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct capacity weighting.",
-        "b": "Causes skew.",
-        "c": "Common practice.",
-        "d": "Unrelated."
+        "a": "C is closest, but the rule is first node clockwise, and C is behind the key.",
+        "b": "B at 50 is further along than A when moving clockwise from 90.",
+        "c": "Correct — Going clockwise from 90 you pass 99, wrap to 0 and reach A at 20 first, following the notes' first-node-clockwise rule.",
+        "d": "The ring wraps around, so every key has a next node."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "During ring membership churn, ghost node risk means:",
+      "question": "On the same 0–99 ring with A at 20, B at 50 and C at 80, a new node D is added at 35. Which keys change owner?",
       "options": [
         {
           "id": "a",
-          "text": "Clients must get updated membership view"
+          "text": "Keys 21–35 move from B to D; all others stay"
         },
         {
           "id": "b",
-          "text": "Hashes change meaning"
+          "text": "Keys 36–50 move from B to D; all others stay"
         },
         {
           "id": "c",
-          "text": "No failures occur"
+          "text": "Every key is reassigned among A, B, C and D"
         },
         {
           "id": "d",
-          "text": "TLS unneeded"
+          "text": "Keys 21–35 move from A to D; all others stay"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — gossip/controller.",
-        "b": "Hash function stable.",
-        "c": "Failures happen.",
-        "d": "Security separate."
+        "a": "Correct — Keys 21–50 used to go clockwise to B; now keys 21–35 reach D first, and the notes say only keys between neighbours move.",
+        "b": "Keys 36–50 still reach B first going clockwise, so they stay on B.",
+        "c": "Only one neighbour's slice moves on a ring; the rest stay.",
+        "d": "Keys 21–35 belonged to B (the next node clockwise), not A."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choosing EL over EC on healthy WAN Cassandra reads impacts:",
+      "question": "On the 0–99 ring with A at 20, B at 50 and C at 80, node B is removed. Where do B's keys (hashes 21–50) go?",
       "options": [
         {
           "id": "a",
-          "text": "Lower latency reads with possible staleness"
+          "text": "To node A, the node before B"
         },
         {
           "id": "b",
-          "text": "Infinite consistency free"
+          "text": "They are spread evenly across A and C"
         },
         {
           "id": "c",
-          "text": "No replicas contacted"
+          "text": "They are lost until B comes back"
         },
         {
           "id": "d",
-          "text": "Deletes CAP"
+          "text": "To node C, the next node clockwise"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still trade-off.",
-        "c": "Still contact replicas.",
-        "d": "No."
+        "a": "Going clockwise from 21–50, you no longer meet B and next meet C, not A.",
+        "b": "Keys follow the clockwise rule, so they all go to one node.",
+        "c": "The keys are reassigned to the next node; the ring still has an owner for them.",
+        "d": "Correct — With B gone, going clockwise from 21–50 the first node reached is C at 80, so only B's slice moves, as the notes describe."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest use of PACELC in interview?",
+      "question": "Four keys have hash values 8, 9, 20 and 27. They are placed with hash % N. If N changes from 4 to 5, how many of these keys end up on a different shard?",
       "options": [
         {
           "id": "a",
-          "text": "Single label without tying to consistency level and failure mode"
+          "text": "0"
         },
         {
           "id": "b",
-          "text": "Compare two APIs in same system"
+          "text": "1"
         },
         {
           "id": "c",
-          "text": "Mention latency when no partition"
+          "text": "3"
         },
         {
           "id": "d",
-          "text": "Link to quorum reads"
+          "text": "4"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — superficial.",
-        "b": "Strong.",
-        "c": "Good.",
-        "d": "Good."
+        "a": "Only key 20 stays (20 % 4 = 0 and 20 % 5 = 0); the others change.",
+        "b": "Three keys change, not one: 8 goes 0→3, 9 goes 1→4, 27 goes 3→2.",
+        "c": "Correct — 8: 0→3, 9: 1→4, 20: 0→0, 27: 3→2, so three of the four move, showing the notes' point that mod N remaps most keys.",
+        "d": "Key 20 gives remainder 0 for both 4 and 5, so it stays."
       },
       "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "consistent-hashing"
       ]
     },
     {
       "id": "M6-L06-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Replication factor on ring (successor nodes hold replicas) affects:",
+      "question": "The network is healthy. A system answers each read from the nearest copy straight away, without checking that the copy has the very latest write. Which PACELC choice is this?",
       "options": [
         {
           "id": "a",
-          "text": "Fault tolerance vs write/read coordination cost"
+          "text": "PA — choosing availability during a partition"
         },
         {
           "id": "b",
-          "text": "Only UI theme"
+          "text": "EC — choosing consistency in normal operation"
         },
         {
           "id": "c",
-          "text": "Eliminates PACELC"
+          "text": "PC — choosing consistency during a partition"
         },
         {
           "id": "d",
-          "text": "Shard key cardinality"
+          "text": "EL — choosing low latency in normal operation"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Key design separate."
+        "a": "There is no partition here, so the P branch does not apply.",
+        "b": "Choosing consistency would mean making sure the read sees the latest write, even if slower.",
+        "c": "There is no partition, and this system is not waiting for consistency.",
+        "d": "Correct — With no partition the Else branch applies, and answering quickly without confirming the latest write trades consistency for latency (EL)."
       },
       "tags": [
-        "consistent-hashing",
         "pacelc"
       ]
     },
@@ -531,29 +516,14 @@
       "id": "M6-L06-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Why is consistent hashing preferred over mod N for elastic caches?",
-      "modelAnswer": "When N changes, mod N remaps most keys causing miss storm; consistent hashing moves only keys near changed node on ring.",
+      "question": "State what PACELC says, and explain what it adds to CAP.",
+      "modelAnswer": "PACELC says that if there is a network partition, a system must choose between availability and consistency, which is the same trade-off as CAP. Else, when the network is healthy, it must still choose between low latency and strong consistency. It adds the point that the trade-off exists in normal operation too, not only during failures.",
       "rubric": [
-        "mod N remap problem",
-        "localized movement"
+        "States the partition branch: choose availability or consistency",
+        "States the else branch: choose latency or consistency",
+        "Explains that PACELC adds the normal-operation trade-off to CAP"
       ],
       "tags": [
-        "consistent-hashing",
-        "pacelc"
-      ]
-    },
-    {
-      "id": "M6-L06-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Expand PACELC acronym.",
-      "modelAnswer": "If Partition then Availability or Consistency; Else Latency or Consistency.",
-      "rubric": [
-        "P A C",
-        "E L C"
-      ],
-      "tags": [
-        "consistent-hashing",
         "pacelc"
       ]
     },
@@ -561,63 +531,17 @@
       "id": "M6-L06-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Sketch consistent hash lookup in 3 steps.",
-      "modelAnswer": "Hash nodes and keys to ring; sort ring; assign key to first node clockwise from key hash; replicas on successors.",
+      "question": "Explain why consistent hashing moves fewer keys than hash(key) % N when a node is added, and what virtual nodes add.",
+      "modelAnswer": "With hash(key) % N, changing N changes the remainder for almost every key, so most keys move to a new shard. In consistent hashing, nodes and keys sit on a ring and each key belongs to the first node clockwise. When a node joins, only the keys between it and the previous node move to it, which is about 1/N of the keys. Virtual nodes give each machine many points on the ring, which spreads load more smoothly and lets bigger machines take more keys.",
       "rubric": [
-        "Ring hash",
-        "Clockwise owner",
-        "Optional replicas"
+        "Explains that changing N in mod N remaps most keys",
+        "Describes the ring and the first-node-clockwise rule",
+        "States that only the neighbouring slice (about 1/N of keys) moves",
+        "Explains vnodes: many ring points per machine for smoother or capacity-weighted load"
       ],
       "tags": [
         "consistent-hashing",
-        "pacelc"
-      ]
-    },
-    {
-      "id": "M6-L06-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Give PACELC classification for single-region Postgres primary-replica.",
-      "modelAnswer": "P: tolerate AZ network issues; during partition likely CP on writes. E: EC/EL usually consistency on LAN with moderate latency—not AP Dynamo profile.",
-      "rubric": [
-        "Partition behavior",
-        "Else branch latency/consistency"
-      ],
-      "tags": [
-        "consistent-hashing",
-        "pacelc"
-      ]
-    },
-    {
-      "id": "M6-L06-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Plan adding 4 nodes to 16-node Redis ring serving 1M RPS.",
-      "modelAnswer": "Add with vnodes; background key migration; client dual-read validation; monitor miss ratio and per-node memory; throttle move rate; rollback membership if error budget burns.",
-      "rubric": [
-        "Minimal user impact",
-        "Monitoring",
-        "Rollback"
-      ],
-      "tags": [
-        "consistent-hashing",
-        "pacelc"
-      ]
-    },
-    {
-      "id": "M6-L06-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Two read APIs same service: EL feed vs EC wallet balance—justify.",
-      "modelAnswer": "Feed: LOCAL_ONE/ONE for speed, stale OK. Wallet: QUORUM/leader read after write, higher latency, rejects stale money view.",
-      "rubric": [
-        "Different LC per API",
-        "User impact",
-        "Concrete levels"
-      ],
-      "tags": [
-        "consistent-hashing",
-        "pacelc"
+        "vnodes"
       ]
     }
   ]

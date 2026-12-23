@@ -6,603 +6,531 @@
       "id": "M6-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A distributed database primarily spreads data and work across:",
+      "question": "According to the video, why does a growing system eventually need more than one database, whether it starts with 100 GB or 100 TB of data?",
       "options": [
         {
           "id": "a",
-          "text": "Multiple networked nodes"
+          "text": "Databases slow down once they pass 100 GB, so the data must be split exactly at that size"
         },
         {
           "id": "b",
-          "text": "Multiple tabs in a browser"
+          "text": "Data keeps growing until storage fills, and one database can't be scaled vertically forever"
         },
         {
           "id": "c",
-          "text": "Multiple columns in one table"
+          "text": "A single database cannot sit behind a load balancer, so a second database is always required"
         },
         {
           "id": "d",
-          "text": "Multiple programming languages"
+          "text": "Every database must be paired with a second one as soon as it is created, for safety"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — nodes over a network.",
-        "b": "UI concern.",
-        "c": "Schema layout, not distribution.",
-        "d": "Implementation detail."
+        "a": "The video says the exact size does not matter; 100 GB is just an example, not a limit.",
+        "b": "Correct — The instructor says the data will eventually fill up and there comes a stage where you can't expand the database vertically, so you must add more databases.",
+        "c": "The video does not say databases cannot sit behind a load balancer; it moves to databases because they are the next thing to scale.",
+        "d": "The video does not claim databases must always come in pairs; it adds databases when size and traffic require it."
       },
       "tags": [
-        "distributed-databases"
+        "scaling"
       ]
     },
     {
       "id": "M6-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which two techniques are the main axes for scaling databases horizontally?",
+      "question": "In the video, what is the name for copying data from one database to another so that if database 1 fails, the data can still be read from database 2?",
       "options": [
         {
           "id": "a",
-          "text": "Replication and partitioning"
+          "text": "Partitioning"
         },
         {
           "id": "b",
-          "text": "Indexing and caching only"
+          "text": "Load balancing"
         },
         {
           "id": "c",
-          "text": "DNS and TLS"
+          "text": "Replication"
         },
         {
           "id": "d",
-          "text": "GC and thread pools"
+          "text": "Indexing"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — copy data vs split key space.",
-        "b": "Helpful but not the core axes.",
-        "c": "Networking stack.",
-        "d": "Runtime concerns."
+        "a": "Partitioning divides the data so each database holds a different part, not a copy of the same data.",
+        "b": "Load balancing spreads requests across servers; it does not copy data between databases.",
+        "c": "Correct — The video defines replication as copying data from one database to another so you can still retrieve it from database 2 if database 1 has a problem.",
+        "d": "An index speeds up searches inside one database; it is not a copy of the data on another database."
       },
       "tags": [
-        "distributed-databases"
+        "replication"
       ]
     },
     {
       "id": "M6-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Partial failure in distributed systems means:",
+      "question": "In the video's example, the India server uses an India database and the US server uses a US database, and the two databases hold different data. What is this an example of?",
       "options": [
         {
           "id": "a",
-          "text": "Some components can fail while others keep running"
+          "text": "Partitioning — the data is divided by region"
         },
         {
           "id": "b",
-          "text": "The entire system always fails together"
+          "text": "Replication — the same data is copied to both regions"
         },
         {
           "id": "c",
-          "text": "Only clients fail"
+          "text": "Vertical scaling — one database is made bigger"
         },
         {
           "id": "d",
-          "text": "Failures never happen with replication"
+          "text": "Caching — a small copy of hot data is kept near users"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — independent failure domains.",
-        "b": "Opposite of partial failure.",
-        "c": "Too narrow.",
-        "d": "Replication reduces impact but does not eliminate failure."
+        "a": "Correct — The video splits data by region so each database holds a different part; the instructor names this kind of division partitioning.",
+        "b": "Replication keeps the same data in several databases, but here the instructor says the two databases hold different data.",
+        "c": "Vertical scaling makes one machine bigger, while this example adds a second database.",
+        "d": "A cache holds a temporary copy of popular data; the region split stores each region's real data in its own database."
       },
       "tags": [
-        "distributed-databases"
+        "partitioning"
       ]
     },
     {
       "id": "M6-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Shared-nothing architecture implies:",
+      "question": "The notes describe large systems as \"shared-nothing\". What does that mean?",
       "options": [
         {
           "id": "a",
-          "text": "Each node owns its memory/disk; coordination is over the network"
+          "text": "All nodes share one common disk, but each node has its own CPU for running queries"
         },
         {
           "id": "b",
-          "text": "All nodes share one giant RAM bus"
+          "text": "Nodes never send messages to each other, so each one works completely alone"
         },
         {
           "id": "c",
-          "text": "No network between nodes"
+          "text": "Every node stores a full copy of all the data and shares it with others on request"
         },
         {
           "id": "d",
-          "text": "Single-threaded access only"
+          "text": "Each node owns its own slice of data and CPU, and nodes coordinate over the network"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — scale-out default.",
-        "b": "Shared-memory SMP, not shared-nothing.",
-        "c": "Still networked.",
-        "d": "Unrelated."
+        "a": "In a shared-nothing design the nodes do not share a disk; each one owns its own data.",
+        "b": "Shared-nothing nodes still coordinate, and the notes say they do it over the network.",
+        "c": "Shared-nothing means each node owns a slice, not that every node holds everything.",
+        "d": "Correct — The notes say each node in a shared-nothing architecture owns its slice of data and CPU, and coordination happens over the network."
       },
       "tags": [
-        "distributed-databases"
+        "architecture"
       ]
     },
     {
       "id": "M6-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video, what eventually forces a team to add more databases rather than just a bigger one?",
+      "question": "The notes say \"distributed is not the same as NoSQL\". Which statement matches that point?",
       "options": [
         {
           "id": "a",
-          "text": "Databases cannot store more than 100 GB"
+          "text": "Only NoSQL databases can be spread across several machines, so distributed means NoSQL"
         },
         {
           "id": "b",
-          "text": "Load balancers require one database per server"
+          "text": "It means several machines acting as one logical store, which SQL databases can also do"
         },
         {
           "id": "c",
-          "text": "Data keeps growing until the database can no longer be expanded vertically"
+          "text": "A distributed database is one very large server with extra memory and extra disks"
         },
         {
           "id": "d",
-          "text": "SQL forbids tables larger than one disk"
+          "text": "A distributed database must keep its machines in at least two different countries"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanations": {
-        "a": "No such limit — the video says 100 GB, 1 TB or 100 TB doesn't matter; growth is the issue.",
-        "b": "Load balancers don't impose a one-to-one database mapping.",
-        "c": "Correct — storage eventually fills and vertical scaling hits a ceiling, so you must scale out.",
-        "d": "There is no such SQL rule."
+        "a": "The notes give SQL examples, such as replicated MySQL and split-up Postgres, so distribution is not limited to NoSQL.",
+        "b": "Correct — The notes describe the pattern as multiple machines acting as one logical store, not a brand, and mention SQL databases set up this way.",
+        "c": "One big server is vertical scaling; a distributed database uses multiple machines.",
+        "d": "The machines can be in the same region; the video even shows several databases serving servers in India only."
       },
       "tags": [
-        "distributed-databases",
-        "video"
+        "distributed-db"
       ]
     },
     {
       "id": "M6-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Read-heavy global product with 50ms p99 SLA. First scaling step before sharding?",
+      "question": "In the video, the instructor keeps several databases with the same data even when all the servers are in the India region. Why?",
       "options": [
         {
           "id": "a",
-          "text": "Read replicas plus caching hot keys"
+          "text": "Because each database can only store one table, so the tables must be spread out"
         },
         {
           "id": "b",
-          "text": "Immediate 100-way hash shard"
+          "text": "Because partitioning only works when every database holds exactly the same data"
         },
         {
           "id": "c",
-          "text": "Turn off all indexes"
+          "text": "Because one failed database would leave nowhere to recover the data from"
         },
         {
           "id": "d",
-          "text": "Single larger disk only"
+          "text": "Because servers in the same region are not allowed to share a single database"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — replication/caching before split complexity.",
-        "b": "Heavy ops before necessary.",
-        "c": "Hurts performance.",
-        "d": "May help briefly but not traffic scale."
+        "a": "The video says nothing about one table per database; the copies hold the same data.",
+        "b": "Partitioning puts different data on each database, so it does not need identical copies.",
+        "c": "Correct — The instructor says that with a single database, a failure leaves nowhere to recover the data from, and multiple databases also improve efficiency by reducing latency.",
+        "d": "The video shows several servers using databases freely; the reason given is failure and latency, not a rule against sharing."
       },
       "tags": [
-        "distributed-databases"
+        "replication"
       ]
     },
     {
       "id": "M6-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Cross-shard ACID transactions are often avoided because:",
+      "question": "A quiz app's data fits easily on one machine, but the single database cannot keep up with the number of read requests. Using the notes' table of drivers, which change helps most directly?",
       "options": [
         {
           "id": "a",
-          "text": "They are costly, slow, and operationally fragile"
+          "text": "Add copies of the database so reads can be spread across them"
         },
         {
           "id": "b",
-          "text": "SQL cannot express joins"
+          "text": "Split the data across several machines because the disk is full"
         },
         {
           "id": "c",
-          "text": "Networks are always faster than disk"
+          "text": "Move the database to another country closer to the developers"
         },
         {
           "id": "d",
-          "text": "Shards cannot replicate"
+          "text": "Keep one database and remove all of its indexes"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 2PC/sagas trade-offs.",
-        "b": "SQL works per shard.",
-        "c": "Network is slower.",
-        "d": "Shards typically replicate."
+        "a": "Correct — The notes' table pairs the read-throughput limit with read replicas: extra copies of the same data that share the read traffic.",
+        "b": "Splitting data is the table's answer to running out of disk, but here the data fits fine.",
+        "c": "Moving the database does not add any capacity; the notes link location to user latency, not developer location.",
+        "d": "Removing indexes makes reads slower, not faster, as taught in the databases module."
       },
       "tags": [
-        "distributed-databases"
+        "scaling"
       ]
     },
     {
       "id": "M6-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A team stays on one primary Postgres. Valid senior reason?",
+      "question": "A video app has two servers, one in the US and one in India, both writing into one shared database. According to the video, when does this setup start to struggle?",
       "options": [
         {
           "id": "a",
-          "text": "Data fits one node and cross-row transactions dominate workload"
+          "text": "As soon as there are two servers, because a database can only accept one server"
         },
         {
           "id": "b",
-          "text": "Distributed databases are impossible"
+          "text": "When users, traffic and data grow, so one database can't serve both servers well"
         },
         {
           "id": "c",
-          "text": "Postgres cannot replicate"
+          "text": "Only when the two servers use different programming languages to talk to it"
         },
         {
           "id": "d",
-          "text": "Sharding is free operationally"
+          "text": "Never, because a single database is always faster than several smaller ones"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — defer complexity until needed.",
-        "b": "False.",
-        "c": "Postgres has replication.",
-        "d": "Sharding is expensive."
+        "a": "The video says the shared database works fine while user count and requests are small.",
+        "b": "Correct — The instructor says one database is fine for few users, but as users, traffic and data increase it becomes hard to cater both servers from a single database.",
+        "c": "Programming language is not mentioned; the problem is growth in traffic and data.",
+        "d": "The video's whole point is that one database eventually cannot keep up as the system grows."
       },
       "tags": [
-        "distributed-databases"
+        "scaling"
       ]
     },
     {
       "id": "M6-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "In the video's example, a US server and an India server each get their own database, and the two databases hold different data. This is an example of:",
+      "question": "Which statement best matches the notes' \"important mindset\" about moving from one database to a distributed one?",
       "options": [
         {
           "id": "a",
-          "text": "Replication"
+          "text": "It removes complexity, so every new app should start out distributed from day one"
         },
         {
           "id": "b",
-          "text": "Partitioning (segregating data by region)"
+          "text": "It makes transactions simpler, because each machine holds less data to lock"
         },
         {
           "id": "c",
-          "text": "Caching"
+          "text": "It is only needed for NoSQL databases and never makes sense for SQL ones"
         },
         {
           "id": "d",
-          "text": "Load balancing"
+          "text": "It shifts complexity into coordination and operations, so wait until metrics demand it"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Replication would keep the same data on both databases.",
-        "b": "Correct — splitting data so each database owns a different part (here, by region) is partitioning.",
-        "c": "A cache is a disposable copy, not a separate authoritative store per region.",
-        "d": "Load balancing distributes requests across servers; it doesn't split stored data."
+        "a": "The notes say distribution does not remove complexity, and that staying on one database until needed is good engineering.",
+        "b": "The notes list single-node databases as the ones with simpler transactions.",
+        "c": "The notes explicitly say distributed is not the same as NoSQL.",
+        "d": "Correct — The notes say distribution moves complexity to coordination, consistency and operations, and that staying on one database until metrics force a change is good engineering."
       },
       "tags": [
-        "distributed-databases",
-        "partitioning",
-        "video"
+        "trade-offs"
       ]
     },
     {
       "id": "M6-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Monitoring a newly sharded service should include per shard:",
+      "question": "The notes say that in a distributed database, \"partial failures are normal\". What does this mean?",
       "options": [
         {
           "id": "a",
-          "text": "QPS, disk, error rate, and replication lag"
+          "text": "Some nodes or the links between them can fail or slow down while the rest of the system keeps running"
         },
         {
           "id": "b",
-          "text": "Only aggregate CPU cluster-wide"
+          "text": "Every failure takes down all nodes together, so the whole system is either fully up or fully down"
         },
         {
           "id": "c",
-          "text": "Git commit frequency"
+          "text": "Failures only happen during planned upgrades"
         },
         {
           "id": "d",
-          "text": "CSS bundle size"
+          "text": "Each record is only partly written to disk, so data is always incomplete"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — detect hot/unhealthy shards.",
-        "b": "Misses skew.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — The notes contrast a single node with a distributed database where partial failures, such as a slow node or a broken network link, are normal while other nodes keep working.",
+        "b": "That describes a single machine; with many nodes, one can fail while others stay up.",
+        "c": "The notes say failures are a normal case, not something limited to planned work.",
+        "d": "Partial failure is about parts of the system failing, not records being half-written."
       },
       "tags": [
-        "distributed-databases"
+        "failures"
       ]
     },
     {
       "id": "M6-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "During AZ failure, shard leader lost with async replicas. Riskiest assumption?",
+      "question": "A music app follows the video's region split: the US server uses only a US database and the India server uses only an India database, and the two hold different data. One day the US database crashes. What happens to US users' data?",
       "options": [
         {
           "id": "a",
-          "text": "All committed writes are definitely on a surviving replica"
+          "text": "It is served from the India database, because the split keeps a full copy in each region"
         },
         {
           "id": "b",
-          "text": "Clients must retry idempotently"
+          "text": "Nothing is affected, because splitting by region removes the single point of failure"
         },
         {
           "id": "c",
-          "text": "Failover needs fencing of old leader"
+          "text": "It is unavailable until the US database is fixed, since the split keeps no second copy"
         },
         {
           "id": "d",
-          "text": "RPO may be > zero"
+          "text": "The India database automatically takes over half of the US data until repairs finish"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — async window may lose last commits.",
-        "b": "Good practice.",
-        "c": "Needed for split-brain.",
-        "d": "Realistic for async."
+        "a": "In the region split, the India database holds different data, so it has no copy of US users' data.",
+        "b": "Splitting divides the data; without copies each region's database is still a single point of failure for that region.",
+        "c": "Correct — The region split is partitioning (different data per database); the video gets recovery from replication, so without copies the US data has nowhere else to come from.",
+        "d": "Nothing in the split moves data automatically; the India database never held US data."
       },
       "tags": [
-        "distributed-databases"
+        "partitioning",
+        "replication"
       ]
     },
     {
       "id": "M6-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest justification for immediate sharding at 10GB data?",
+      "question": "A team copies its whole database to a second and then a third machine. Later the total data grows larger than any one machine's disk. Will adding a fourth full copy solve the storage problem?",
       "options": [
         {
           "id": "a",
-          "text": "Interviewers always expect 1000 shards"
+          "text": "Yes, because four machines together have four times the disk space to use"
         },
         {
           "id": "b",
-          "text": "Projected 10x growth in 18 months with write QPS near single-node ceiling"
+          "text": "No, because each copy must still hold the whole dataset; the data must be divided"
         },
         {
           "id": "c",
-          "text": "Regulatory residency requires regional partitions"
+          "text": "Yes, because each new copy automatically compresses the data it receives"
         },
         {
           "id": "d",
-          "text": "Hot key on one tenant risks noisy neighbor on shared primary"
+          "text": "No, because copies can only be added in pairs, so a fifth one is needed too"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — not a production driver.",
-        "b": "Valid planning signal.",
-        "c": "Valid legal driver.",
-        "d": "Valid skew concern."
+        "a": "The disks add up, but each copy must still fit the whole dataset, so the extra space is not usable for more data.",
+        "b": "Correct — Replication copies the same data everywhere, so each copy hits the same disk limit; the lesson pairs running out of space with partitioning, which puts a different part on each machine.",
+        "c": "Copying data does not compress it; each copy is the same size as the original.",
+        "d": "There is no rule about adding copies in pairs; the real issue is that each copy holds everything."
       },
       "tags": [
-        "distributed-databases"
+        "replication",
+        "partitioning"
       ]
     },
     {
       "id": "M6-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Design principle for distributed correctness?",
+      "question": "Which of these problems is solved by replication but NOT by partitioning alone?",
       "options": [
         {
           "id": "a",
-          "text": "Assume independent node and network failures; define authoritative writer per record"
+          "text": "The data has grown too large for one machine's disk"
         },
         {
           "id": "b",
-          "text": "Assume failures are correlated and rare"
+          "text": "Each region's users should have their data stored in their own region's database"
         },
         {
           "id": "c",
-          "text": "Hide all errors from clients"
+          "text": "Different users' records should live on different machines"
         },
         {
           "id": "d",
-          "text": "Use one global lock in application memory"
+          "text": "A database crashes, and all of the data it held must still be readable"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — failure-first with clear ownership.",
-        "b": "Understates risk.",
-        "c": "Errors must surface when safety requires.",
-        "d": "Does not survive restarts/scale."
+        "a": "Running out of disk is solved by dividing the data, which is partitioning.",
+        "b": "Storing each region's data in its own database is the video's region split, which is partitioning.",
+        "c": "Putting different records on different machines is the definition of partitioning.",
+        "d": "Correct — The video says replication keeps a copy so that if database 1 fails you can still get the data from database 2; partitioning alone keeps only one copy of each part."
       },
       "tags": [
-        "distributed-databases"
+        "replication",
+        "partitioning"
       ]
     },
     {
       "id": "M6-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Blast-radius control when sharding by tenant_id?",
+      "question": "A photo app divides its users across three databases by region (A, B and C) and also keeps a copy of each region's database, as in the notes' diagram. The database for region B fails. What should happen?",
       "options": [
         {
           "id": "a",
-          "text": "Bad tenant load isolates to their shard subset if evenly hashed within tenant bucket"
+          "text": "Region B's data is served from its copy, and regions A and C keep working normally"
         },
         {
           "id": "b",
-          "text": "One tenant can never cause issues"
+          "text": "All three regions go down, because the databases are linked"
         },
         {
           "id": "c",
-          "text": "All tenants share one CPU always"
+          "text": "Region B's data is lost, because data that is divided cannot also be copied"
         },
         {
           "id": "d",
-          "text": "Sharding removes need for rate limits"
+          "text": "Region B's requests go to region A's database, which holds the same data as B"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — depends on key design; large tenant may need dedicated shard.",
-        "b": "Mega-tenants exist.",
-        "c": "Opposite of sharding goal.",
-        "d": "Rate limits still help."
+        "a": "Correct — The notes say most large systems use both: each part (partition) has its own copy, so B fails over to its copy while A and C are unaffected.",
+        "b": "Each region's database holds its own part, so one failing does not take the others down.",
+        "c": "The notes show partitions each having a replica, so divided data can be copied.",
+        "d": "Region A holds different data from region B, so it cannot answer B's requests."
       },
       "tags": [
-        "distributed-databases"
+        "partitioning",
+        "replication"
       ]
     },
     {
       "id": "M6-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Moving complexity to distributed DB without app changes often fails because:",
+      "question": "A new recipe app has 5 GB of data, modest traffic, and no uptime problems so far. A developer wants to split it across four database machines right away \"to be ready\". Based on the lesson, what is the best response?",
       "options": [
         {
           "id": "a",
-          "text": "Routing, consistency, and cross-shard queries still surface in the app/API"
+          "text": "Do it now, because distribution makes the system simpler to run and maintain"
         },
         {
           "id": "b",
-          "text": "Networks become unnecessary"
+          "text": "Do it now, because a database stops working well once it reaches 5 GB"
         },
         {
           "id": "c",
-          "text": "Lag disappears"
+          "text": "Stay on one database until size, traffic or failure limits actually appear"
         },
         {
           "id": "d",
-          "text": "Ops headcount goes to zero"
+          "text": "Never distribute, because distributed databases cannot run SQL queries"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — boundaries move, not vanish.",
-        "b": "False.",
-        "c": "Lag often increases.",
-        "d": "Ops increases."
+        "a": "The notes say distribution moves complexity into coordination and operations; it does not simplify things.",
+        "b": "The video says the exact size does not matter; 5 GB fits easily on one machine.",
+        "c": "Correct — The lesson says distributed databases exist to beat size, traffic and failure limits, and the notes call staying on one database until metrics force a change good engineering.",
+        "d": "The notes say distributed is not the same as NoSQL; SQL databases can be distributed too."
       },
       "tags": [
-        "distributed-databases"
+        "trade-offs"
       ]
     },
     {
       "id": "M6-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–4 sentences, define a distributed database and one reason teams adopt it.",
-      "modelAnswer": "A distributed database stores data on multiple networked machines acting as one logical system. Teams adopt it when a single node cannot meet storage, read/write throughput, availability, or geographic latency requirements.",
+      "question": "Using the video's examples, explain the difference between replication and partitioning, and give one reason for using each.",
+      "modelAnswer": "Replication copies the same data onto more than one database, like several India databases holding identical data. It is used so that if one database fails the data can still be read from another, and so busy databases can hand requests to a copy. Partitioning divides the data so each database holds a different part, like the video's India database for the India server and US database for the US server. It is used when one database can no longer hold or serve all the data, so each request goes to the database that owns its data.",
       "rubric": [
-        "Mentions multiple nodes/network",
-        "Logical unified data store",
-        "Gives a concrete scaling or HA driver"
+        "States that replication keeps copies of the same data on multiple databases",
+        "States that partitioning splits the data so each database holds a different part",
+        "Gives a valid reason for replication (recovering from a failed database or sharing load)",
+        "Gives a valid reason for partitioning (too much data or traffic for one database, e.g. the US/India split)"
       ],
       "tags": [
-        "distributed-databases"
-      ]
-    },
-    {
-      "id": "M6-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "How do replication and partitioning differ?",
-      "modelAnswer": "Replication copies the same data to multiple nodes for availability and read scale. Partitioning splits the key space so each shard holds different records to scale data size and write throughput.",
-      "rubric": [
-        "Replication = copies",
-        "Partitioning = split key space",
-        "Different primary goals"
-      ],
-      "tags": [
-        "distributed-databases"
-      ]
-    },
-    {
-      "id": "M6-L01-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "A fintech ledger is 200GB, 8k write TPS approaching single-node ceiling. Outline a phased scale plan.",
-      "modelAnswer": "Phase 1: vertical scale + durable sync replica for HA. Phase 2: shard by account_id hash with single leader per shard; avoid cross-shard transactions via account affinity. Phase 3: DR replica in second region with explicit RPO/RTO and failover drills.",
-      "rubric": [
-        "Does not shard immediately without justification",
-        "Names shard key aligned to access",
-        "Mentions HA/DR"
-      ],
-      "tags": [
-        "distributed-databases"
-      ]
-    },
-    {
-      "id": "M6-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "List two failure modes a distributed DB must handle that a single-node DB hides.",
-      "modelAnswer": "Network partition between replicas; slow or zombie leader after failover; partial quorum loss blocking writes; replica lag causing stale reads; split-brain if fencing missing.",
-      "rubric": [
-        "At least two distinct failure modes",
-        "Network or partial failure included",
-        "Tied to distributed topology"
-      ],
-      "tags": [
-        "distributed-databases"
-      ]
-    },
-    {
-      "id": "M6-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design shard boundaries for a multi-tenant SaaS with heavy cross-tenant analytics. What shard key and what pain do you expect?",
-      "modelAnswer": "Shard OLTP by tenant_id (or tenant bucket) for isolation; replicate to warehouse for analytics instead of cross-shard joins. Pain: mega-tenant hot shard, migrations when tenant moves tiers, global reports need async pipeline not OLTP fan-out.",
-      "rubric": [
-        "Shard key matches tenant isolation",
-        "Analytics path separated",
-        "Names hot-tenant or migration pain"
-      ],
-      "tags": [
-        "distributed-databases"
-      ]
-    },
-    {
-      "id": "M6-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When would you deliberately NOT distribute yet despite investor pressure to 'scale out'?",
-      "modelAnswer": "When data and QPS fit one node with headroom, domain needs frequent cross-row transactions, team lacks failover/runbooks, or measured pain is absent—premature sharding increases outages and slows feature work.",
-      "rubric": [
-        "Technical fit on one node or transaction need",
-        "Operational readiness",
-        "Avoids vague 'never scale'"
-      ],
-      "tags": [
-        "distributed-databases"
+        "replication",
+        "partitioning"
       ]
     }
   ]

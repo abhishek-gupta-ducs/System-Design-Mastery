@@ -6,31 +6,31 @@
       "id": "M6-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Partitioning (sharding) splits:",
+      "question": "What does partitioning do to a dataset?",
       "options": [
         {
           "id": "a",
-          "text": "Key space across nodes"
+          "text": "Copies the whole dataset onto every node in the system"
         },
         {
           "id": "b",
-          "text": "One row into columns only"
+          "text": "Splits it so each node holds a different part of the data"
         },
         {
           "id": "c",
-          "text": "CPU threads only"
+          "text": "Compresses the dataset so that it fits on a single node"
         },
         {
           "id": "d",
-          "text": "Logs into JSON"
+          "text": "Deletes old records so that the dataset stays small"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Vertical split not sharding definition.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Copying the whole dataset to every node is replication.",
+        "b": "Correct — The video describes partitioning as breaking the data by some logic and placing some of it on one node and the rest on other nodes.",
+        "c": "Partitioning does not compress data; it divides it across nodes.",
+        "d": "Partitioning keeps all the data; its first rule is that nothing is lost."
       },
       "tags": [
         "partitioning"
@@ -40,31 +40,31 @@
       "id": "M6-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Hash partitioning helps:",
+      "question": "What is the first condition the video gives for a correct partitioning?",
       "options": [
         {
           "id": "a",
-          "text": "Spread keys evenly when hash input is high-cardinality"
+          "text": "Every partition must hold exactly 10,000 records"
         },
         {
           "id": "b",
-          "text": "Range scans on timestamps without design"
+          "text": "Every partition must be stored in a different country"
         },
         {
           "id": "c",
-          "text": "Eliminate hot keys always"
+          "text": "Combining all the partitions must give back the entire dataset"
         },
         {
           "id": "d",
-          "text": "Remove replication"
+          "text": "Every partition must keep a full copy of every other partition"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Range strategy better for scans.",
-        "c": "Hot keys still possible.",
-        "d": "Replication separate."
+        "a": "10,000 records was only an example of a node's limit, not a rule.",
+        "b": "Partitions do not have to be in different countries.",
+        "c": "Correct — The video says the only required rule is that combining the partitions gives the entire dataset, so no data is lost.",
+        "d": "Keeping full copies of each other would be replication, not partitioning."
       },
       "tags": [
         "partitioning"
@@ -74,134 +74,133 @@
       "id": "M6-L04-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Range partitioning is natural for:",
+      "question": "How does the video define a hotspot?",
       "options": [
         {
           "id": "a",
-          "text": "Time-series or ordered key ranges"
+          "text": "A partition getting far more requests than the others"
         },
         {
           "id": "b",
-          "text": "Random UUID primary keys only with no ordering need"
+          "text": "A partition that always stores the newest data written"
         },
         {
           "id": "c",
-          "text": "Eliminating hotspots automatically"
+          "text": "A server that has become physically too warm to run"
         },
         {
           "id": "d",
-          "text": "Global secondary indexes free"
+          "text": "A partition that has no secondary indexes on its data"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Hash often better.",
-        "c": "Latest range can be hot.",
-        "d": "GSIs cost extra."
+        "a": "Correct — The video defines a hotspot as a partition that is getting more requests compared to the other ones.",
+        "b": "New data can cause a hotspot, but the definition is about the number of requests.",
+        "c": "The term is about request load, not physical temperature.",
+        "d": "Indexes are a separate topic; a hotspot is about uneven traffic."
       },
       "tags": [
-        "partitioning"
+        "hotspots"
       ]
     },
     {
       "id": "M6-L04-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Shard key should match:",
+      "question": "Using the video's key-range example, users user1 to user50000 are on partition 1 and user50001 to user100000 are on partition 2. Where is user 72000?",
       "options": [
         {
           "id": "a",
-          "text": "Dominant query access pattern"
+          "text": "Partition 1"
         },
         {
           "id": "b",
-          "text": "Engineer's favorite column"
+          "text": "Partition 2"
         },
         {
           "id": "c",
-          "text": "Alphabetical table names"
+          "text": "Both partitions"
         },
         {
           "id": "d",
-          "text": "Random choice yearly"
+          "text": "Neither partition"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad practice.",
-        "c": "Silly.",
-        "d": "Bad practice."
+        "a": "Partition 1 only holds users up to 50,000.",
+        "b": "Correct — 72,000 falls in the range 50,001 to 100,000, which the video assigns to partition 2.",
+        "c": "In partitioning each record lives in one partition, not both.",
+        "d": "The two ranges together cover users 1 to 100,000, so 72,000 has a place."
       },
       "tags": [
-        "partitioning"
+        "key-range"
       ]
     },
     {
       "id": "M6-L04-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "According to the video, which two conditions must a partitioning scheme satisfy?",
+      "question": "With the video's local (per-partition) secondary indexes, what does each partition's index cover?",
       "options": [
         {
           "id": "a",
-          "text": "Every partition must be replicated three times and use SQL"
+          "text": "Every row stored in every partition"
         },
         {
           "id": "b",
-          "text": "All partitions combined give the entire dataset, and data/load is evenly distributed"
+          "text": "Only the rows in that same partition"
         },
         {
           "id": "c",
-          "text": "Each partition must live in a different country and hold exactly 10,000 rows"
+          "text": "Only rows that have never been updated"
         },
         {
           "id": "d",
-          "text": "Partitions must be ordered by timestamp and never resized"
+          "text": "Only the rows in the busiest partition"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Replication count and SQL aren't partitioning conditions.",
-        "b": "Correct — no data loss (union = whole dataset) and no 90%/10% skew.",
-        "c": "Region and the 10,000-row cap were examples, not rules.",
-        "d": "Ordering and fixed size aren't required; resizing/splitting is normal."
+        "a": "An index covering every partition is the global index approach.",
+        "b": "Correct — The video and notes say each partition keeps its own secondary indexes over just its own data, like P1 indexing only cars 200–400.",
+        "c": "Updates have nothing to do with which rows an index covers.",
+        "d": "Each partition indexes its own rows, not another partition's rows."
       },
       "tags": [
-        "partitioning",
-        "video"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Celebrity user hot partition mitigation?",
+      "question": "The video asks why we can't just keep replicating. Which two problems lead to partitioning?",
       "options": [
         {
           "id": "a",
-          "text": "Salt key, cache, dedicated shard, or rate limit"
+          "text": "Copies are too expensive to buy, and users dislike waiting for them to sync"
         },
         {
           "id": "b",
-          "text": "Ignore skew"
+          "text": "Data may not fit on one node, and big datasets search slowly even with indexes"
         },
         {
           "id": "c",
-          "text": "Delete celebrity account"
+          "text": "Replication cannot work across regions, and indexes cannot be copied at all"
         },
         {
           "id": "d",
-          "text": "Turn off hashing"
+          "text": "Replication makes writes so fast that reads start to suffer on every copy"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct toolkit.",
-        "b": "Fails at scale.",
-        "c": "Not a strategy.",
-        "d": "Worse spread."
+        "a": "The video does not argue about price or user opinion.",
+        "b": "Correct — The instructor gives two concerns: data so huge it can't fit on one node, and search time getting worse even with secondary indexes.",
+        "c": "The earlier lessons placed copies in different regions, so that is not the problem.",
+        "d": "Replication does not speed up writes, and that is not the video's reason."
       },
       "tags": [
         "partitioning"
@@ -211,31 +210,31 @@
       "id": "M6-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Cross-shard transfer between account A and B requires:",
+      "question": "Why does the video say it is bad for one partition to hold 90% of the data while another holds 10%?",
       "options": [
         {
           "id": "a",
-          "text": "Distributed transaction/saga or colocation design"
+          "text": "It breaks the rule that all partitions must combine into the whole dataset"
         },
         {
           "id": "b",
-          "text": "Single SQL join always"
+          "text": "It means the data has accidentally been replicated twice on the bigger node"
         },
         {
           "id": "c",
-          "text": "Nothing special"
+          "text": "One node is overloaded while the other is barely used, defeating the purpose"
         },
         {
           "id": "d",
-          "text": "Disabling replication"
+          "text": "It forces every query to go through the global index instead of local ones"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Shards may not co-locate.",
-        "c": "Risky.",
-        "d": "Unrelated."
+        "a": "90% plus 10% is still the whole dataset, so completeness is fine.",
+        "b": "Uneven sizes have nothing to do with how many copies exist.",
+        "c": "Correct — The video's second condition is even distribution; a 90/10 split beats the reason for partitioning because every node should share the work.",
+        "d": "Uneven data does not change which index approach a query uses."
       },
       "tags": [
         "partitioning"
@@ -245,301 +244,285 @@
       "id": "M6-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Adding shards to hash mod N cluster pain point:",
+      "question": "How does partitioning by the hash of a key differ from partitioning by key range, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Most keys remap causing large data movement"
+          "text": "IDs are hashed to numbers, so nearby IDs can split up, but hotspots can still form"
         },
         {
           "id": "b",
-          "text": "Zero movement"
+          "text": "Hashing keeps IDs in order, so user1 to user50000 always stay together on one node"
         },
         {
           "id": "c",
-          "text": "Impossible online"
+          "text": "Hashing removes hotspots completely, so the data never needs to be rearranged"
         },
         {
           "id": "d",
-          "text": "Removes hot keys automatically"
+          "text": "Hashing copies every key onto all partitions so any partition can answer"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — why consistent hashing helps.",
-        "b": "False for mod N.",
-        "c": "Possible with effort.",
-        "d": "No."
+        "a": "Correct — The video says a hash function turns each ID into a number used for routing, yet if requests still bombard one partition you have to rearrange as before.",
+        "b": "Keeping IDs in order describes key-range partitioning, not hashing.",
+        "c": "The video says the hotspot challenge is still the same with hashing.",
+        "d": "Hashing picks one partition per key; it does not copy keys everywhere."
       },
       "tags": [
-        "partitioning"
+        "hash-partitioning",
+        "hotspots"
       ]
     },
     {
       "id": "M6-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Global secondary index on non-shard-key attribute often:",
+      "question": "What drawback of local (per-partition) secondary indexes does the video point out?",
       "options": [
         {
           "id": "a",
-          "text": "Creates separate index partitions; writes fan out"
+          "text": "Writes become very slow because every partition's index must be updated"
         },
         {
           "id": "b",
-          "text": "Is free"
+          "text": "Each partition is only allowed to have a single secondary index"
         },
         {
           "id": "c",
-          "text": "Removes need for shard key"
+          "text": "The indexes are lost whenever a partition is copied to a follower"
         },
         {
           "id": "d",
-          "text": "Forbids queries"
+          "text": "Queries still go to every partition, even ones with no matches"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Extra storage/write cost.",
-        "c": "Shard key still primary route.",
-        "d": "Enables different queries."
+        "a": "With local indexes a write only touches its own partition's index; costly writes are the global index's drawback.",
+        "b": "The video's example shows indexes on more than one attribute.",
+        "c": "Nothing in the lesson says replication loses indexes.",
+        "d": "Correct — The video says that because indexes live in each partition, the request is still sent to partitions that have no matching value, which makes the system heavy."
       },
       "tags": [
-        "partitioning"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Users 1–50,000 are on P1 and 50,001–100,000 on P2. P1's users are mostly in India, P2's mostly in the US, and the app is far more popular in the US. What happens?",
+      "question": "What trade-off does the video describe for the global secondary index?",
       "options": [
         {
           "id": "a",
-          "text": "Both partitions stay balanced because the ID ranges are equal"
+          "text": "Reads get slower because of the extra lookup, but writes get faster"
         },
         {
           "id": "b",
-          "text": "P1 becomes the hotspot"
+          "text": "Targeted reads improve, but every write must also update the index"
         },
         {
           "id": "c",
-          "text": "P2 becomes a hotspot (e.g. ~10,000 req/s vs ~100 req/s on P1)"
+          "text": "Both reads and writes get faster, with no real downside at all"
         },
         {
           "id": "d",
-          "text": "Range partitioning automatically rebalances by traffic"
+          "text": "It only works when all the data sits in a single partition"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanations": {
-        "a": "Equal key counts don't mean equal traffic.",
-        "b": "P1 holds the less-active India users.",
-        "c": "Correct — this is the video's hotspot example: equal ranges, very unequal load.",
-        "d": "Range partitioning doesn't rebalance on its own; you must split or move data."
+        "a": "It is the other way round: reads improve and writes get harder.",
+        "b": "Correct — The video says the global index improves reading, but writing becomes a challenge since adding a row also means updating the global index.",
+        "c": "The video names a clear downside: harder writes.",
+        "d": "The whole point of the global index is to work across many partitions."
       },
       "tags": [
-        "partitioning",
-        "hotspots",
-        "video"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest shard key for messaging app listing all chats per user?",
+      "question": "In the video's example, partition 1 holds mostly India users and gets about 100 requests per second, while partition 2 holds mostly US users and gets about 10,000. Both hold the same number of records. Which partitioning condition is broken?",
       "options": [
         {
           "id": "a",
-          "text": "message_id only"
+          "text": "Completeness, because some records must be missing from partition 1"
         },
         {
           "id": "b",
-          "text": "user_id"
+          "text": "Neither, because both partitions hold exactly the same number of records"
         },
         {
           "id": "c",
-          "text": "user_id hash"
+          "text": "Even distribution, because partition 2 has become a hotspot"
         },
         {
           "id": "d",
-          "text": "(user_id, conversation_id)"
+          "text": "Completeness, because US and India data must never be in separate partitions"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — queries fan out to all shards.",
-        "b": "Good for per-user.",
-        "c": "Good.",
-        "d": "Good for convo locality."
+        "a": "Nothing says records are missing; the two partitions together still hold all users.",
+        "b": "Equal record counts are not enough; the video's problem is the uneven request load.",
+        "c": "Correct — The video calls partition 2 a hotspot: the app is far more popular in the US, so load is uneven even though the data was split equally.",
+        "d": "Splitting by region is allowed; completeness is only about not losing data."
       },
       "tags": [
-        "partitioning"
+        "hotspots"
       ]
     },
     {
       "id": "M6-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Rebalance strategy with minimal user impact?",
+      "question": "Use the video's cars example: P1 has red cars 350 and 359, P2 has red cars 610 and 690, and add P3 holding cars 800–900 with no red cars. A query asks for red cars. How many partitions receive the query with local indexes, and how many with a global index?",
       "options": [
         {
           "id": "a",
-          "text": "Background copy + dual-write/dual-read validation + cutover"
+          "text": "Local: 2, global: 3"
         },
         {
           "id": "b",
-          "text": "Delete all data"
+          "text": "Local: 1, global: 1"
         },
         {
           "id": "c",
-          "text": "Stop traffic for weeks unplanned"
+          "text": "Local: 3, global: 3"
         },
         {
           "id": "d",
-          "text": "Change shard key daily"
+          "text": "Local: 3, global: 2"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Destructive.",
-        "c": "Bad RTO.",
-        "d": "Chaos."
+        "a": "This is reversed; the global index is the one that skips partitions.",
+        "b": "Red cars exist in two partitions, so at least two must be asked.",
+        "c": "The global index knows P3 has no red cars, so it does not send the query there.",
+        "d": "Correct — With local indexes every partition must be asked (3); the global index sends it only to P1 and P2, which hold red cars (2)."
       },
       "tags": [
-        "partitioning"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mega-tenant on shared hash shard:",
+      "question": "With a global secondary index on color, a new blue car with ID 1011 is added to partition 79, as in the video. What has to be updated?",
       "options": [
         {
           "id": "a",
-          "text": "Move tenant to dedicated shard or sub-partition"
+          "text": "Only partition 79, because the index will notice the new car by itself"
         },
         {
           "id": "b",
-          "text": "Assume hash always fixes"
+          "text": "Partition 79 and the global index entry for blue"
         },
         {
           "id": "c",
-          "text": "Disable monitoring"
+          "text": "The local index inside every partition in the system"
         },
         {
           "id": "d",
-          "text": "Use only range on date"
+          "text": "Nothing else, because a global index is only built once at the start"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Skew breaks uniform hash assumption.",
-        "c": "Bad ops.",
-        "d": "May worsen if not query-aligned."
+        "a": "The global index does not update itself; that extra write is the cost the video describes.",
+        "b": "Correct — The video says that when adding car 1011 to partition 79, you also have to update the global index that blue now includes 1011.",
+        "c": "With a global index there is one shared index, not one per partition.",
+        "d": "The index must change when data changes, or blue-car queries would miss car 1011."
       },
       "tags": [
-        "partitioning"
+        "secondary-index"
       ]
     },
     {
       "id": "M6-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Local secondary index vs global in Dynamo-style systems:",
+      "question": "In an online shop, almost every query is \"show all orders for one user\". The notes say the partition key should match access patterns. Which key is the better choice?",
       "options": [
         {
           "id": "a",
-          "text": "Local cheaper but query scoped to partition key"
+          "text": "User ID, so all of one user's orders are on the same partition"
         },
         {
           "id": "b",
-          "text": "Identical cost"
+          "text": "Order date, so each day's orders are together"
         },
         {
           "id": "c",
-          "text": "Global is always free"
+          "text": "Product color, so similar products are together"
         },
         {
           "id": "d",
-          "text": "Neither supported"
+          "text": "A random number per order, so the user's orders are spread everywhere"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct trade-off.",
-        "b": "Different.",
-        "c": "Global fans out.",
-        "d": "Both exist."
+        "a": "Correct — The notes say to partition by user ID if almost all queries are per-user, so each query goes to one partition.",
+        "b": "The notes warn against partitioning only by creation time when queries need per-user history; one user's orders would be spread across many partitions.",
+        "c": "Product color does not match a per-user query.",
+        "d": "Spreading one user's orders everywhere means every query must ask every partition."
       },
       "tags": [
-        "partitioning"
+        "partition-key"
       ]
     },
     {
       "id": "M6-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Cars are partitioned by ID, and each partition keeps a local secondary index on color (the Cassandra/Elasticsearch approach). What is the main cost of a 'color = blue' query compared with a global index?",
+      "question": "Following the video's \"ranges of hash values\" idea, a hash function spreads IDs evenly over the numbers 1 to 15. Hash values 1–10 go to P1 and 11–15 go to P2. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Writes must update an index on another node"
+          "text": "Each partition gets about half the keys, because a hash function is used"
         },
         {
           "id": "b",
-          "text": "The query must be sent to every partition, even ones with no blue cars"
+          "text": "P2 gets about two-thirds of the keys, because it holds the higher values"
         },
         {
           "id": "c",
-          "text": "Local indexes cannot answer equality queries"
+          "text": "All keys go to P1, because it covers the lower numbers of the range"
         },
         {
           "id": "d",
-          "text": "Each partition must scan all its rows"
+          "text": "P1 gets about two-thirds of the keys, so the split is uneven"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "That is the cost of a global index; local indexes are updated on the same partition as the row.",
-        "b": "Correct — each partition only indexes its own rows, so reads are scatter-gather; a global index routes only to P1 and P2.",
-        "c": "Local indexes handle equality fine within each partition.",
-        "d": "The index avoids full scans inside each partition; the cost is fan-out, not scanning."
+        "a": "Hashing only helps if the ranges are equal; these ranges are 10 values and 5 values.",
+        "b": "P2 covers only 5 of the 15 values, so it gets about one-third.",
+        "c": "Keys with hash values 11–15 go to P2, so not everything lands on P1.",
+        "d": "Correct — P1 covers 10 of 15 values (about two-thirds), so load is uneven; the video's second condition requires even distribution."
       },
       "tags": [
-        "partitioning",
-        "secondary-index",
-        "video"
+        "hash-partitioning"
       ]
     },
     {
       "id": "M6-L04-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Difference between partitioning and replication?",
-      "modelAnswer": "Partitioning splits different keys across shards; replication copies same data to multiple nodes.",
+      "question": "State the two conditions the video gives for good partitioning, and explain why each matters.",
+      "modelAnswer": "First, combining all the partitions must give back the entire dataset, because we don't want to lose any data. Second, the data should be evenly distributed between partitions. If one node holds or serves 90% and another 10%, the busy node is overloaded and the other is underused, which defeats the purpose of partitioning.",
       "rubric": [
-        "Split vs copy",
-        "Both stated clearly"
-      ],
-      "tags": [
-        "partitioning"
-      ]
-    },
-    {
-      "id": "M6-L04-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name hash vs range partitioning each in one line.",
-      "modelAnswer": "Hash: hash(key) to shard for even spread. Range: contiguous key ranges per shard for ordered scans.",
-      "rubric": [
-        "Both named",
-        "Primary benefit each"
+        "States completeness: all partitions together equal the whole dataset",
+        "Explains completeness matters so no data is lost",
+        "States even distribution and explains that an uneven split overloads one node and defeats the purpose"
       ],
       "tags": [
         "partitioning"
@@ -549,58 +532,16 @@
       "id": "M6-L04-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Choose shard key for URL shortener (redirect by short_code).",
-      "modelAnswer": "short_code hash — all redirects single-shard; avoid sharding only by user_id if lookups are by code.",
+      "question": "Using the video's US and India example, explain what a hotspot is, why it is a problem, and what the video suggests doing about it.",
+      "modelAnswer": "If partition 1 holds mostly India users and partition 2 mostly US users, and the app is much more popular in the US, partition 2 may get around 10,000 requests per second while partition 1 gets 100. A hotspot is a partition that receives far more requests than the others. It is a problem because the overloaded node can fail, and then its data must be moved and the system reconfigured. The video suggests tracking requests (for example with timestamps) to see if most go to one node, and rearranging the data, for instance by hashing keys, when the distribution is bad.",
       "rubric": [
-        "Key matches lookup path",
-        "Reasoning"
+        "Defines a hotspot as a partition receiving far more requests than others",
+        "Uses the US/India example (uneven popularity causes uneven load)",
+        "Explains the risk: the overloaded node can fail and force data to be moved",
+        "Mentions detecting uneven traffic and rearranging the data"
       ],
       "tags": [
-        "partitioning"
-      ]
-    },
-    {
-      "id": "M6-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Hot partition symptoms and two fixes.",
-      "modelAnswer": "Symptoms: one shard high CPU/disk/lag vs peers. Fixes: salt hot key, dedicated shard, aggressive cache, rate limit source.",
-      "rubric": [
-        "Symptoms per-shard",
-        "Two fixes"
-      ],
-      "tags": [
-        "partitioning"
-      ]
-    },
-    {
-      "id": "M6-L04-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design sharding for orders: query by user history and by order_id.",
-      "modelAnswer": "Shard base table by order_id; GSI on user_id with awareness of fan-out cost; or shard by user_id if history dominates and order_id lookup via index; state trade-offs.",
-      "rubric": [
-        "Addresses both access paths",
-        "Mentions GSI/fan-out or alternative",
-        "Trade-off explicit"
-      ],
-      "tags": [
-        "partitioning"
-      ]
-    },
-    {
-      "id": "M6-L04-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Plan online migration from mod 32 to mod 64 hash sharding.",
-      "modelAnswer": "Dual-write both mappings, backfill new shards, verify checksums, read shadow compare, gradual cutover per key range, rollback path, monitor per-shard lag.",
-      "rubric": [
-        "Backfill + verification",
-        "Cutover",
-        "Rollback/monitoring"
-      ],
-      "tags": [
-        "partitioning"
+        "hotspots"
       ]
     }
   ]

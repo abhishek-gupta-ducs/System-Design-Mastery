@@ -6,599 +6,527 @@
       "id": "M6-L05-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "CAP stands for:",
+      "question": "In the video, what does the C in CAP (consistency) mean?",
       "options": [
         {
           "id": "a",
-          "text": "Consistency, Availability, Partition tolerance"
+          "text": "Every request gets some response, even if it is old"
         },
         {
           "id": "b",
-          "text": "Cache, API, Proxy"
+          "text": "Every user gets the latest information"
         },
         {
           "id": "c",
-          "text": "CPU, AGPU, PCIe"
+          "text": "The database can hold more data"
         },
         {
           "id": "d",
-          "text": "Commit, Abort, Persist"
+          "text": "Data is divided across several nodes"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong expansion.",
-        "c": "Hardware.",
-        "d": "Wrong."
+        "a": "Always responding, even with old data, is the video's definition of availability.",
+        "b": "Correct — The video says consistency stands for providing the latest information to every user.",
+        "c": "Holding more data is about capacity, which is not what C stands for.",
+        "d": "Dividing data across nodes is partitioning, not consistency."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Partition tolerance means:",
+      "question": "In the video, what does the A in CAP (availability) mean?",
       "options": [
         {
           "id": "a",
-          "text": "System continues despite network splits between nodes"
+          "text": "The system answers every request, even if the data may be stale"
         },
         {
           "id": "b",
-          "text": "Disk partitions formatting"
+          "text": "Every user always sees the newest data, no matter which node they use"
         },
         {
           "id": "c",
-          "text": "UI panels"
+          "text": "The system shows a loading screen until the data has been updated"
         },
         {
           "id": "d",
-          "text": "Sharding keys only"
+          "text": "All of the data is stored in only one database to avoid copies"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Disk sense.",
-        "c": "UI.",
-        "d": "Different."
+        "a": "Correct — The video says availability means always responding to every request; instead of a loading icon, the user may see stale data.",
+        "b": "Always seeing the newest data is consistency.",
+        "c": "Showing a loading screen until data is fresh is the video's consistency behaviour.",
+        "d": "One database is the CA case, not the meaning of availability."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "During a network partition, CAP says you cannot have both:",
+      "question": "Which CAP choice does the video give for Instagram?",
       "options": [
         {
           "id": "a",
-          "text": "Linearizable consistency and full availability on non-failing nodes"
+          "text": "CA"
         },
         {
           "id": "b",
-          "text": "TLS and HTTP"
+          "text": "CP"
         },
         {
           "id": "c",
-          "text": "Indexes and tables"
+          "text": "AP"
         },
         {
           "id": "d",
-          "text": "CPU and RAM"
+          "text": "None of them"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct tension.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video says CA only works with a single database, not a large app like Instagram.",
+        "b": "CP is the video's choice for banking, where every transaction matters.",
+        "c": "Correct — The video says Instagram follows AP: followers seeing a new photo a second or two late is fine.",
+        "d": "The video clearly places Instagram under AP."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video, which product is used as an example where availability matters more than consistency (AP)?",
+      "question": "In the video's banking example, you send ₹100 to another account. Which CAP choice fits, and why?",
       "options": [
         {
           "id": "a",
-          "text": "A banking transfer system"
+          "text": "AP, because the receiver should see something immediately even if it is wrong"
         },
         {
           "id": "b",
-          "text": "A single-node to-do app"
+          "text": "CA, because banks always use one database"
         },
         {
           "id": "c",
-          "text": "A leader-election service"
+          "text": "AP, because banks care most about speed"
         },
         {
           "id": "d",
-          "text": "Instagram photo posts"
+          "text": "CP, because each transaction matters, so the receiver waits until it is processed"
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "Banking is the video's CP example — the recipient waits for the transaction to process.",
-        "b": "A single node is the CA case.",
-        "c": "Leader election needs consistency (CP).",
-        "d": "Correct — followers seeing a new photo a second or two late is acceptable."
+        "a": "Showing wrong money data is exactly what the video says banking cannot accept.",
+        "b": "The video says CA only works for small single-database systems.",
+        "c": "The video's point is that correctness matters more than speed for transactions.",
+        "d": "Correct — The video says banking needs CP: each change matters, so the receiver waits for the transaction to process before seeing it."
       },
       "tags": [
-        "cap",
-        "video"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "CP-leaning systems during partition may:",
+      "question": "According to the video, when is the CA combination possible?",
       "options": [
         {
           "id": "a",
-          "text": "Block or error requests lacking quorum"
+          "text": "When there is a single database or node"
         },
         {
           "id": "b",
-          "text": "Guarantee zero latency"
+          "text": "When there are exactly two data centers"
         },
         {
           "id": "c",
-          "text": "Ignore consistency"
+          "text": "Whenever the network is fast"
         },
         {
           "id": "d",
-          "text": "Remove replicas"
+          "text": "Only for banking applications"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not goal.",
-        "c": "Opposite.",
-        "d": "Replicas needed."
+        "a": "Correct — The video says CA is only possible with a single database or node, because with two nodes any update takes time to reach the other.",
+        "b": "With two data centers the video says you must choose between showing stale data and waiting.",
+        "c": "Even a fast network takes some time to copy an update, which forces the choice.",
+        "d": "The video puts banking under CP, not CA."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Common CAP mistake?",
+      "question": "The video introduces P as \"partitioning, dividing our data into multiple nodes\". How do the notes correct this?",
       "options": [
         {
           "id": "a",
-          "text": "'Pick two forever' ignoring that P is mandatory in distributed systems"
+          "text": "P means splitting a table by user ID, exactly as in the partitioning lesson"
         },
         {
           "id": "b",
-          "text": "Mentioning quorum"
+          "text": "P means the number of copies of the data that the system keeps"
         },
         {
           "id": "c",
-          "text": "Discussing failover"
+          "text": "P means a network partition: nodes cannot talk to each other"
         },
         {
           "id": "d",
-          "text": "Naming staleness"
+          "text": "P means the database is protected by a password from outside access"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Valid.",
-        "c": "Valid.",
-        "d": "Valid."
+        "a": "The notes say P is not data partitioning from the previous lesson.",
+        "b": "The number of copies is a replication setting, not what P means.",
+        "c": "Correct — The notes explicitly correct the video: in CAP, P means a network partition (nodes cannot communicate), not sharding.",
+        "d": "Passwords are unrelated to CAP."
       },
       "tags": [
-        "cap-theorem"
+        "cap",
+        "partition-tolerance"
       ]
     },
     {
       "id": "M6-L05-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ZooKeeper/etcd during lost quorum typically:",
+      "question": "Why does the video say a system with two nodes cannot be both consistent and available?",
       "options": [
         {
           "id": "a",
-          "text": "Prefers not serving writes (CP lean)"
+          "text": "Because two nodes can never hold the same data at the same time"
         },
         {
           "id": "b",
-          "text": "Accept all writes on any single node"
+          "text": "Updates take time to copy, so a read meanwhile must wait or get stale data"
         },
         {
           "id": "c",
-          "text": "Deletes all data"
+          "text": "Because availability requires at least ten nodes to share the requests"
         },
         {
           "id": "d",
-          "text": "Becomes AP cache"
+          "text": "Because consistency only works when the data has been partitioned first"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unsafe.",
-        "c": "No.",
-        "d": "Not primary role."
+        "a": "Two nodes can hold the same data; the issue is the time it takes to copy updates.",
+        "b": "Correct — The video says an update takes at least some time to reach the other node; showing the data then compromises consistency, and waiting compromises availability.",
+        "c": "No minimum number of nodes is mentioned for availability.",
+        "d": "Consistency is about fresh data, not whether data is partitioned."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Social like counter vs wire transfer during partition?",
+      "question": "In the video's CP case, the link between two nodes breaks and node 2 does not have the latest data. What does node 2 do?",
       "options": [
         {
           "id": "a",
-          "text": "Likes AP approximate OK; transfers CP block without quorum"
+          "text": "It answers every request with whatever data it currently has"
         },
         {
           "id": "b",
-          "text": "Both must AP"
+          "text": "It deletes its own data and starts over from an empty database"
         },
         {
           "id": "c",
-          "text": "Both must CP always everywhere"
+          "text": "It accepts writes from users and merges them with node 1 later"
         },
         {
           "id": "d",
-          "text": "CAP irrelevant"
+          "text": "It stops serving them; they are sent to nodes with the latest data"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct per-operation.",
-        "b": "Money differs.",
-        "c": "Overkill for likes.",
-        "d": "Relevant."
+        "a": "Answering with whatever it has is the AP behaviour.",
+        "b": "Nothing in the lesson says a node deletes its data.",
+        "c": "Accepting writes on both sides and merging later is closer to AP behaviour.",
+        "d": "Correct — The video says no request is processed by that node until it gets the latest data, and requests are redirected to nodes that have consistent data."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "'SQL is CA' is wrong because:",
+      "question": "A friend says, \"CAP means you pick any two of the three letters forever.\" What does the lesson say?",
       "options": [
         {
           "id": "a",
-          "text": "Replicated SQL across AZs faces partition trade-offs"
+          "text": "That is right; any pair of letters works equally well at any size"
         },
         {
           "id": "b",
-          "text": "SQL cannot replicate"
+          "text": "Partitions will happen, so the real choice is consistency or availability"
         },
         {
           "id": "c",
-          "text": "SQL is only one machine by definition"
+          "text": "You must always pick all three letters for a system to be correct"
         },
         {
           "id": "d",
-          "text": "CAP applies only to NoSQL"
+          "text": "CAP only applies to systems that run on a single database node"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "Can be distributed.",
-        "d": "Applies to any distributed store."
+        "a": "The notes list \"pick two of three forever\" as a myth.",
+        "b": "Correct — The notes say P is mandatory in distributed systems, and the video concludes that once a system scales you choose between consistency and availability.",
+        "c": "CAP says you cannot have all three during a partition.",
+        "d": "A single node is the one case where CAP's trade-off does not bite."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Availability in CAP means:",
+      "question": "Someone claims, \"SQL databases are CA and NoSQL databases are AP.\" According to the notes, what is wrong with this?",
       "options": [
         {
           "id": "a",
-          "text": "Non-failing node returns non-error response in reasonable time"
+          "text": "Nothing; the type of database alone decides the CAP choice for it"
         },
         {
           "id": "b",
-          "text": "Always succeeds even if node dead"
+          "text": "It is reversed: SQL databases are always AP and NoSQL always CP"
         },
         {
           "id": "c",
-          "text": "100% uptime forever"
+          "text": "SQL is CA only on one node, and many NoSQL systems offer strong options"
         },
         {
           "id": "d",
-          "text": "No timeouts allowed"
+          "text": "CAP does not apply to either SQL or NoSQL databases at all"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct formal sense.",
-        "b": "Failed nodes excluded.",
-        "c": "Marketing SLA ≠ formal A.",
-        "d": "Timeouts exist."
+        "a": "The notes list both statements as myths.",
+        "b": "Swapping the labels is just as wrong; the database type does not fix the choice.",
+        "c": "Correct — The notes' myths table says SQL on one node is CA until you replicate it, and many NoSQL systems offer strong options.",
+        "d": "CAP applies to any database spread across nodes, SQL or NoSQL."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "App reads stale balance from replica while core ledger is CP. This shows:",
+      "question": "A food delivery app has two database nodes, and the link between them breaks. A user changes their delivery address on node 1. Another request reads the address from node 2. If the system is AP, what does that request get?",
       "options": [
         {
           "id": "a",
-          "text": "Different layers choose different guarantees"
+          "text": "A loading screen until the network link is fixed"
         },
         {
           "id": "b",
-          "text": "CAP is false"
+          "text": "The old address, because node 2 keeps answering"
         },
         {
           "id": "c",
-          "text": "Replicas are caches only"
+          "text": "An error message and a redirect to node 1"
         },
         {
           "id": "d",
-          "text": "No consistency exists anywhere"
+          "text": "The new address, because AP copies updates instantly"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — composite system.",
-        "b": "CAP still applies per subsystem.",
-        "c": "Replica is DB copy.",
-        "d": "Ledger may be strong."
+        "a": "Waiting with a loading screen is the consistency choice.",
+        "b": "Correct — The video says in AP the system keeps answering requests by showing stale data, compromising consistency.",
+        "c": "Refusing and redirecting is the CP behaviour.",
+        "d": "The link is broken, so node 2 cannot have received the new address."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "During partition, returning HTTP 503 for writes without majority is:",
+      "question": "A shopping app shows a \"likes\" count on each product and also a wallet balance after payment. Using the video's reasoning, which choice fits each feature?",
       "options": [
         {
           "id": "a",
-          "text": "CP-leaning choice preserving safety"
+          "text": "Likes: CP, wallet: AP"
         },
         {
           "id": "b",
-          "text": "Always wrong"
+          "text": "Both AP, because speed matters most"
         },
         {
           "id": "c",
-          "text": "AP choice"
+          "text": "Both CA, because the app is large"
         },
         {
           "id": "d",
-          "text": "Cache stampede"
+          "text": "Likes: AP, wallet: CP"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Often right for money.",
-        "c": "AP would accept writes.",
-        "d": "Unrelated."
+        "a": "This is reversed: a slightly old like count is harmless, but money must be correct.",
+        "b": "A stale wallet balance is the kind of problem the video's banking example avoids.",
+        "c": "The video says CA is not an option once a system scales across nodes.",
+        "d": "Correct — Like Instagram, a like count can be a second or two stale (AP), while money changes need the latest data like the banking example (CP)."
       },
       "tags": [
-        "cap-theorem"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "PACELC adds because:",
+      "question": "Two databases hold identical full copies of all data; the data is not split up at all. Does the CAP trade-off apply to them?",
       "options": [
         {
           "id": "a",
-          "text": "Latency vs consistency trade-off exists even without partition"
+          "text": "No, because CAP is only about data that has been split into partitions"
         },
         {
           "id": "b",
-          "text": "CAP is wrong"
+          "text": "Yes, because if the link breaks they must pick stale data or waiting"
         },
         {
           "id": "c",
-          "text": "Partitions never happen"
+          "text": "No, because identical copies are always consistent with each other"
         },
         {
           "id": "d",
-          "text": "Only for DNS"
+          "text": "Yes, but only if the two databases are in the same building"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "CAP is limited not false.",
-        "c": "Partitions happen.",
-        "d": "Broader than DNS."
+        "a": "The notes say even a fully replicated, unsplit system faces CAP, because P is about the network.",
+        "b": "Correct — The notes say P means a network partition, so even a fully replicated, unsharded system faces CAP when nodes cannot talk.",
+        "c": "Copies are only identical until an update arrives on one side and the link breaks.",
+        "d": "Location doesn't matter; any broken link between nodes creates the choice."
       },
       "tags": [
-        "cap-theorem"
+        "cap",
+        "partition-tolerance"
       ]
     },
     {
       "id": "M6-L05-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video introduces CAP's P as 'dividing our data into multiple nodes'. Why is that misleading?",
+      "question": "A blogging app starts on one database. Later it grows to three database nodes in different cities that copy data to each other. How does its CAP situation change?",
       "options": [
         {
           "id": "a",
-          "text": "P stands for performance, not partition"
+          "text": "Nothing changes; it can stay CA because the nodes copy data to each other"
         },
         {
           "id": "b",
-          "text": "CAP only applies to sharded databases"
+          "text": "It can now have consistency, availability and partition tolerance all at once"
         },
         {
           "id": "c",
-          "text": "In CAP, P is a network partition — nodes can't communicate — and it applies even to unsharded, fully replicated systems"
+          "text": "It can no longer be CA; when links fail it must pick C or A"
         },
         {
           "id": "d",
-          "text": "Partition tolerance means the database can be resized online"
+          "text": "It must become AP for every single feature, including payments"
         }
       ],
       "answer": "c",
       "explanations": {
-        "a": "P does stand for partition (tolerance).",
-        "b": "Any replicated system across a network faces CAP, sharded or not.",
-        "c": "Correct — CAP is about behavior when messages between nodes are lost, not about sharding.",
-        "d": "Online resizing is unrelated to CAP."
+        "a": "The video says CA only works with a single database.",
+        "b": "CAP says you cannot have all three when a partition happens.",
+        "c": "Correct — The video says CA works for a single database, but once a system scales out the choice is between consistency and availability.",
+        "d": "Each feature can choose; the video picks CP for banking and AP for Instagram."
       },
       "tags": [
-        "cap",
-        "video",
-        "misconceptions"
+        "cap"
       ]
     },
     {
       "id": "M6-L05-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Dynamo-style tunable R/W during healthy network is mainly:",
+      "question": "Which of these situations is NOT a partition in the CAP sense?",
       "options": [
         {
           "id": "a",
-          "text": "PACELC latency/consistency tuning"
+          "text": "The cable between two data centers is cut, so they cannot exchange updates"
         },
         {
           "id": "b",
-          "text": "Proof CAP false"
+          "text": "Messages between two database nodes are being dropped by the network"
         },
         {
           "id": "c",
-          "text": "Elimination of replication"
+          "text": "Node 2 cannot reach node 1 because a network switch between them failed"
         },
         {
           "id": "d",
-          "text": "Single-node CA"
+          "text": "Users are split by ID range across two databases that talk normally"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct EL dimension.",
-        "b": "No.",
-        "c": "Still replicated.",
-        "d": "Distributed."
+        "a": "A cut cable stops the nodes communicating, which is exactly a network partition.",
+        "b": "Dropped messages between nodes are what CAP's P is about.",
+        "c": "A failed switch that separates nodes is a network partition.",
+        "d": "Correct — Splitting users by range is data partitioning; the notes stress CAP's P means nodes cannot talk to each other, which is not happening here."
       },
       "tags": [
-        "cap-theorem"
-      ]
-    },
-    {
-      "id": "M6-L05-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Define partition tolerance in one sentence.",
-      "modelAnswer": "The system continues operating when messages between nodes are lost or delayed due to network partition.",
-      "rubric": [
-        "Network split",
-        "System still operates"
-      ],
-      "tags": [
-        "cap-theorem"
-      ]
-    },
-    {
-      "id": "M6-L05-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What trade-off does CAP highlight during a partition?",
-      "modelAnswer": "Cannot simultaneously provide strong consistency (linearizability) and availability on every non-failing node; must choose behavior.",
-      "rubric": [
-        "Names C and A tension",
-        "During partition"
-      ],
-      "tags": [
-        "cap-theorem"
+        "partition-tolerance"
       ]
     },
     {
       "id": "M6-L05-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Classify config service vs payment ledger on CP/AP during partition.",
-      "modelAnswer": "Config: AP OK with version numbers/rollback. Payments: CP — refuse writes without quorum/leader.",
+      "question": "Using the video's Instagram and banking examples, explain the difference between choosing AP and choosing CP when the link between two nodes breaks.",
+      "modelAnswer": "When the link breaks, one node may not have the latest update. In AP the system keeps answering every request, even though some users may see stale data; Instagram fits because followers seeing a new photo a second or two late is fine. In CP the node without the latest data stops serving those requests, so users wait or are redirected until data is up to date. Banking fits CP, because when you send ₹100 the receiver should wait for the transaction to process rather than see a wrong balance.",
       "rubric": [
-        "Different classification",
-        "User impact"
+        "Explains AP: always respond, possibly with stale data",
+        "Explains CP: refuse/wait/redirect until data is consistent",
+        "Links Instagram to AP and banking to CP with a reason"
       ],
       "tags": [
-        "cap-theorem"
-      ]
-    },
-    {
-      "id": "M6-L05-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why is 'pick two of three' misleading?",
-      "modelAnswer": "Partition tolerance is required in real distributed deployments; real choice is how to behave during partition, not whether P exists.",
-      "rubric": [
-        "P mandatory",
-        "Behavior during partition"
-      ],
-      "tags": [
-        "cap-theorem"
-      ]
-    },
-    {
-      "id": "M6-L05-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Region partition: AP cart service + CP inventory. Describe user-visible outcome.",
-      "modelAnswer": "Cart may accept items on both sides; inventory service rejects oversell via quorum/locks; at merge, cart reconciles unavailable SKUs—explicit conflict UX.",
-      "rubric": [
-        "Both subsystems addressed",
-        "Oversell prevention",
-        "Merge UX"
-      ],
-      "tags": [
-        "cap-theorem"
-      ]
-    },
-    {
-      "id": "M6-L05-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Give CAP-style answer for read API backed by Cassandra LOCAL_ONE vs QUORUM.",
-      "modelAnswer": "LOCAL_ONE: lower latency, staleness risk (EL). QUORUM: stricter consistency within DC at higher latency; during partition behavior follows configured levels and fail policies.",
-      "rubric": [
-        "Mentions consistency level",
-        "Latency trade",
-        "Partition behavior reference"
-      ],
-      "tags": [
-        "cap-theorem"
+        "cap"
       ]
     }
   ]

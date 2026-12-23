@@ -6,603 +6,546 @@
       "id": "M6-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Synchronous replication waits for:",
+      "question": "In single-leader replication, as shown in the video's profile-picture example, where does the server send a write request?",
       "options": [
         {
           "id": "a",
-          "text": "Follower acknowledgment before (or as) client commit completes"
+          "text": "To every follower at the same time, so they all update together"
         },
         {
           "id": "b",
-          "text": "DNS propagation"
+          "text": "Only to the leader, which then passes it on to the followers"
         },
         {
           "id": "c",
-          "text": "CDN purge"
+          "text": "To whichever follower is closest to the user, to save time"
         },
         {
           "id": "d",
-          "text": "Weekly backup job"
+          "text": "To a random database, which then forwards it to the others"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video says the server does not communicate with the followers directly.",
+        "b": "Correct — The instructor says every write request goes to the leader, and it is the leader that replicates the data to the followers.",
+        "c": "Followers do not accept writes from the server in single-leader replication.",
+        "d": "Writes always go to the leader, not to a random node."
       },
       "tags": [
-        "replication-algorithms"
+        "single-leader"
       ]
     },
     {
       "id": "M6-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Single-leader replication avoids:",
+      "question": "What does the video call it when the leader updates its own data and tells the user \"done\" without waiting for the followers to confirm?",
       "options": [
         {
           "id": "a",
-          "text": "Most write-write conflicts"
+          "text": "Synchronous replication"
         },
         {
           "id": "b",
-          "text": "All network failures"
+          "text": "Partitioning by key range"
         },
         {
           "id": "c",
-          "text": "Disk usage"
+          "text": "Asynchronous replication"
         },
         {
           "id": "d",
-          "text": "Need for any replication log"
+          "text": "A majority quorum"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — one serialization point.",
-        "b": "Failures still happen.",
-        "c": "Still stores data.",
-        "d": "Log still used."
+        "a": "In synchronous replication the leader waits for OK from every follower before confirming.",
+        "b": "Partitioning is about splitting data, not about when the user gets a confirmation.",
+        "c": "Correct — The video calls it async when the leader confirms to the user right after updating, while the followers update in the background.",
+        "d": "A quorum waits for more than half of the nodes in leaderless replication."
       },
       "tags": [
-        "replication-algorithms"
+        "sync-async"
       ]
     },
     {
       "id": "M6-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Multi-leader replication is common when:",
+      "question": "In the video's conflict, User 1 renames file A to B and, a moment later, User 2 renames file A to C through a different leader. Using \"last write wins\", what is the final name?",
       "options": [
         {
           "id": "a",
-          "text": "Multiple sites need local writes"
+          "text": "A"
         },
         {
           "id": "b",
-          "text": "Zero conflicts are mandatory without design"
+          "text": "B"
         },
         {
           "id": "c",
-          "text": "No network exists"
+          "text": "Both B and C"
         },
         {
           "id": "d",
-          "text": "Only one region ever"
+          "text": "C"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Conflicts arise.",
-        "c": "Still networked.",
-        "d": "Defeats multi-leader purpose."
+        "a": "Both users renamed the file, so it does not stay A.",
+        "b": "B was the earlier write, so last write wins discards it.",
+        "c": "A file ends up with one name; last write wins picks a single value.",
+        "d": "Correct — The video says the rename to C happened later, so under last write wins the file ends up named C."
       },
       "tags": [
-        "replication-algorithms"
+        "multi-leader",
+        "conflicts"
       ]
     },
     {
       "id": "M6-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In quorum notation, N means:",
+      "question": "Which databases does the video name as using leaderless replication?",
       "options": [
         {
           "id": "a",
-          "text": "Number of replicas in the set"
+          "text": "Amazon Dynamo, Riak, Cassandra, Voldemort"
         },
         {
           "id": "b",
-          "text": "Network latency ms"
+          "text": "MySQL and PostgreSQL running with one primary"
         },
         {
           "id": "c",
-          "text": "Number of clients"
+          "text": "Google Sheets and Google Docs editing tools"
         },
         {
           "id": "d",
-          "text": "Nodes in Kubernetes only"
+          "text": "Every database that uses a secondary index"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong N.",
-        "c": "Clients separate.",
-        "d": "Not K8s-specific."
+        "a": "Correct — The video lists Amazon Dynamo, Riak, Cassandra and Voldemort (the notes fix the transcript's \"React\" and \"VM\").",
+        "b": "These are examples of databases usually run with a single primary, not the video's leaderless list.",
+        "c": "Google Docs and Sheets come up as an example of collaborative editing in multi-leader, not leaderless databases.",
+        "d": "Using an index has nothing to do with which replication algorithm a database uses."
       },
       "tags": [
-        "replication-algorithms"
+        "leaderless"
       ]
     },
     {
       "id": "M6-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video's multi-leader conflict example, Leader 1 has ID 10 and Leader 2 has ID 11. Under the 'higher replica ID wins' rule, whose rename survives?",
+      "question": "The video mentions FsImage and edit logs. What does each hold?",
       "options": [
         {
           "id": "a",
-          "text": "Whichever write happened last"
+          "text": "FsImage holds the list of leaders; edit logs hold the list of followers"
         },
         {
           "id": "b",
-          "text": "Leader 1's, because it has the lower ID"
+          "text": "FsImage is a full metadata snapshot; edit logs record changes since"
         },
         {
           "id": "c",
-          "text": "Leader 2's, regardless of which write happened later"
+          "text": "FsImage holds user profile photos; edit logs hold error messages"
         },
         {
           "id": "d",
-          "text": "Neither — both writes are rejected"
+          "text": "Both hold the same full copy of the data, kept on different disks"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanations": {
-        "a": "That is last-write-wins, a different strategy.",
-        "b": "The rule favors the higher ID.",
-        "c": "Correct — ID priority ignores timing; the higher-ID replica always wins.",
-        "d": "The rule picks a winner; it doesn't reject both."
+        "a": "Neither one is a list of nodes; they are a snapshot and a change record.",
+        "b": "Correct — The video says FsImage contains the full metadata snapshot and edit logs are used to record the current changes.",
+        "c": "They are not about photos or errors; they are a snapshot and a log of changes.",
+        "d": "One is a full snapshot and the other is only the changes, so they are not the same."
       },
       "tags": [
-        "replication-algorithms",
-        "conflicts",
-        "video"
+        "snapshots"
       ]
     },
     {
       "id": "M6-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "N=3, W=2, R=2 ensures:",
+      "question": "Why does the video call fully synchronous replication impractical?",
       "options": [
         {
           "id": "a",
-          "text": "Read and write quorums overlap (W+R>N)"
+          "text": "Because followers cannot store any data until the leader fails"
         },
         {
           "id": "b",
-          "text": "No failures tolerated"
+          "text": "Because the user gets a confirmation before any follower is updated"
         },
         {
           "id": "c",
-          "text": "Writes need all three nodes"
+          "text": "Because it causes conflicting writes between two different leaders"
         },
         {
           "id": "d",
-          "text": "Reads always linearizable globally without caveats"
+          "text": "Because waiting for every follower is slow and blocks the record"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — classic quorum rule.",
-        "b": "Tolerates one failure typically.",
-        "c": "W=2 not 3.",
-        "d": "Context-dependent anomalies still possible with timing."
+        "a": "In sync mode followers store every change; that is why they are always up to date.",
+        "b": "That describes asynchronous replication.",
+        "c": "Conflicts come from multiple leaders, not from waiting on followers.",
+        "d": "Correct — The video says sync takes a long time because the leader waits for every follower, and the resource stays blocked so other operations on it wait too."
       },
       "tags": [
-        "replication-algorithms"
+        "sync-async"
       ]
     },
     {
       "id": "M6-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Two regions concurrently update same row in multi-leader. You need:",
+      "question": "According to the video, what is an advantage of synchronous replication when the leader fails?",
       "options": [
         {
           "id": "a",
-          "text": "Conflict detection/resolution (LWW, merge, CRDT)"
+          "text": "Any follower can be promoted easily, since all have the latest data"
         },
         {
           "id": "b",
-          "text": "Nothing; SQL prevents it"
+          "text": "The failed leader restarts itself instantly with no data loss"
         },
         {
           "id": "c",
-          "text": "Delete one region"
+          "text": "Users never need to send their writes again after a failure"
         },
         {
           "id": "d",
-          "text": "Disable reads"
+          "text": "The followers merge their different values together automatically"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Both can write.",
-        "c": "Not operational.",
-        "d": "Hides problem."
+        "a": "Correct — The video says that with sync, every node has the current data, so it is easy to move the leader role to any follower.",
+        "b": "Sync replication does not restart failed machines.",
+        "c": "Users keep sending writes; they just go to the new leader.",
+        "d": "In sync mode followers do not hold different values, so there is nothing to merge."
       },
       "tags": [
-        "replication-algorithms"
+        "sync-async",
+        "failover"
       ]
     },
     {
       "id": "M6-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Leaderless read repair helps:",
+      "question": "When adding a new follower F3, the video takes a snapshot at 12:55 pm and loads it, which can take hours. Why does it then take a second capture?",
       "options": [
         {
           "id": "a",
-          "text": "Reconcile stale values during reads after failures"
+          "text": "To check that the first snapshot was not corrupted while being copied"
         },
         {
           "id": "b",
-          "text": "Remove need for N"
+          "text": "To copy only the changes made since 12:55 so F3 can catch up"
         },
         {
           "id": "c",
-          "text": "Eliminate writes"
+          "text": "To make F3 the new leader once it holds both captures of the data"
         },
         {
           "id": "d",
-          "text": "Replace backups"
+          "text": "To delete the old data on the leader that F3 has already received"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still need replica set.",
-        "c": "Writes still occur.",
-        "d": "Backups separate."
+        "a": "The video says the second capture is for changes, not for checking the first one.",
+        "b": "Correct — The video says the second capture only holds the difference between the snapshot and the current time, which is then loaded into F3.",
+        "c": "F3 joins as a follower; becoming leader is a separate process.",
+        "d": "Nothing is deleted from the leader when a follower is added."
       },
       "tags": [
-        "replication-algorithms"
+        "new-follower"
       ]
     },
     {
       "id": "M6-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Lowering W and R in leaderless design usually:",
+      "question": "In the video, the leader fails and a new leader must be chosen from F1 and F2. What two steps does the instructor describe?",
       "options": [
         {
           "id": "a",
-          "text": "Improves availability/latency but increases stale read risk"
+          "text": "Pick the follower that joined the system first, then delete the other one"
         },
         {
           "id": "b",
-          "text": "Guarantees stronger consistency"
+          "text": "Pick a follower at random, then copy the old leader's disk onto it"
         },
         {
           "id": "c",
-          "text": "Removes need for versioning"
+          "text": "Pick the follower with the latest update, promote it, repoint the other"
         },
         {
           "id": "d",
-          "text": "Forces sync replication"
+          "text": "Ask the user which follower to trust, then restart both followers"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Versions help conflicts.",
-        "d": "Different model."
+        "a": "Join order is not the rule; the video picks by most recent data.",
+        "b": "A random choice could pick a follower that is behind; the video checks timestamps.",
+        "c": "Correct — The video says to check which follower has the latest update by its timestamp, then make it the leader and have the other follower see it as leader.",
+        "d": "Asking the user is one of the conflict strategies for multi-leader, not how a leader is elected."
       },
       "tags": [
-        "replication-algorithms"
+        "failover"
       ]
     },
     {
       "id": "M6-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "You need to add follower F3 to a busy leader-follower cluster without stopping writes. Which process matches the video?",
+      "question": "In the video's multi-leader setup, a user's write lands in data center DS1. How does it reach the followers in DS2?",
       "options": [
         {
           "id": "a",
-          "text": "Stop all writes, copy the leader's disk, restart"
+          "text": "DS1's leader sends it directly to every follower in both data centers"
         },
         {
           "id": "b",
-          "text": "Load a snapshot taken at time T, then apply the changes made since T, then connect F3 to the leader's replication stream"
+          "text": "The user's app writes it to DS2 separately, as a second request"
         },
         {
           "id": "c",
-          "text": "Start F3 empty and let it fill only from new writes"
+          "text": "DS2's followers notice the missing data and ask the user for it"
         },
         {
           "id": "d",
-          "text": "Make F3 a second leader immediately"
+          "text": "DS1's leader updates its followers and sends it to DS2's leader"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Works but causes downtime; the point is to avoid stopping writes.",
-        "b": "Correct — snapshot, catch up the delta (in practice, replay the log from the snapshot position), then join as a normal follower.",
-        "c": "F3 would be missing all historical data.",
-        "d": "That turns the system multi-leader and doesn't give F3 the existing data."
+        "a": "The video says a leader does not talk to every node; it talks to the other leader.",
+        "b": "The user writes once to their own data center; leaders pass it on.",
+        "c": "Followers receive changes from their leader, not from users.",
+        "d": "Correct — The video shows L1 updating its followers and sending the change to L2, which then updates its own followers."
       },
       "tags": [
-        "replication-algorithms",
-        "followers",
-        "video"
+        "multi-leader"
       ]
     },
     {
       "id": "M6-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "W+R>N but sloppy quorum during outage may:",
+      "question": "Two leaders use the video's IDs: L1 has ID 10 and L2 has ID 11. Through L1, a user renames file A to B at 10:05. Through L2, another user renamed A to C at 10:01. What is the final name under \"higher replica ID wins\", and what would it be under \"last write wins\"?",
       "options": [
         {
           "id": "a",
-          "text": "Write to temporary substitute nodes needing later repair"
+          "text": "Higher ID wins gives C; last write wins gives B"
         },
         {
           "id": "b",
-          "text": "Guarantee linearizability in all cases"
+          "text": "Higher ID wins gives B; last write wins gives C"
         },
         {
           "id": "c",
-          "text": "Remove partition tolerance"
+          "text": "Both rules give B"
         },
         {
           "id": "d",
-          "text": "Eliminate hinted handoff"
+          "text": "Both rules give C"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — availability trade.",
-        "b": "Not all cases.",
-        "c": "Still partition tolerant.",
-        "d": "Hinted handoff may apply."
+        "a": "Correct — L2 has the higher ID, so its rename to C wins no matter when it happened; under last write wins, L1's 10:05 rename to B is later, so B wins.",
+        "b": "This swaps the two results: L2's higher ID picks C, while the later time picks B.",
+        "c": "Higher ID wins ignores time, so L2's C beats L1's B.",
+        "d": "Last write wins looks at time, and B at 10:05 is later than C at 10:01."
       },
       "tags": [
-        "replication-algorithms"
+        "multi-leader",
+        "conflicts"
       ]
     },
     {
       "id": "M6-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Weakest choice for global inventory count invariant?",
+      "question": "A leaderless system has N = 5 nodes and uses the video's majority quorum for both reads and writes. How many write confirmations are needed, and how many nodes must a read ask?",
       "options": [
         {
           "id": "a",
-          "text": "Multi-leader async with LWW per region"
+          "text": "2 confirmations and 2 nodes"
         },
         {
           "id": "b",
-          "text": "Single-leader with sync minority"
+          "text": "5 confirmations and 1 node"
         },
         {
           "id": "c",
-          "text": "Per-SKU shard leader"
+          "text": "3 confirmations and 3 nodes"
         },
         {
           "id": "d",
-          "text": "Pessimistic locking on leader"
+          "text": "3 confirmations and 2 nodes"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — conflicts corrupt counts.",
-        "b": "Reasonable.",
-        "c": "Reasonable sharding.",
-        "d": "Can work on leader."
+        "a": "2 is not more than half of 5 (2.5).",
+        "b": "This is a valid trade-off in the general rule, but it is not the video's majority-for-both quorum.",
+        "c": "Correct — The video says both reads and writes need more than N/2; for N = 5 that is more than 2.5, so 3 and 3.",
+        "d": "Reading 2 nodes is not more than half of 5, so it does not follow the video's rule."
       },
       "tags": [
-        "replication-algorithms"
+        "quorum"
       ]
     },
     {
       "id": "M6-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Semi-sync: one follower sync, others async. Leader AZ loss with only async survivors:",
+      "question": "With N = 3, a profile-picture write was confirmed after nodes 1 and 2 said OK; node 3 is still stale. A reader asks nodes 2 and 3 and gets two different answers. Following the video, what happens next?",
       "options": [
         {
           "id": "a",
-          "text": "May need promotion with possible loss if sync peer lost"
+          "text": "The reader always trusts whichever of the two answers arrived first"
         },
         {
           "id": "b",
-          "text": "Guaranteed zero loss always"
+          "text": "It also asks node 1; two say updated, one stale, so it returns updated"
         },
         {
           "id": "c",
-          "text": "No failover possible"
+          "text": "The reader returns an error, because leaderless systems can't handle disagreement"
         },
         {
           "id": "d",
-          "text": "Clients auto-merge conflicts"
+          "text": "The reader returns the stale picture, because node 3 is the newest node"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — depends which nodes held sync commit.",
-        "b": "Not if sync replica lost.",
-        "c": "Failover still possible.",
-        "d": "App-level concern."
+        "a": "The video does not trust arrival order; it breaks the tie with another response.",
+        "b": "Correct — The video says that when responses disagree it considers a third response; with two updated and one stale it goes with the updated value.",
+        "c": "The video shows the reader resolving the disagreement, not failing.",
+        "d": "Node 3 is the stale one; the video goes with the majority, which is updated."
       },
       "tags": [
-        "replication-algorithms"
+        "quorum",
+        "leaderless"
       ]
     },
     {
       "id": "M6-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hinted handoff primarily addresses:",
+      "question": "The notes say the video's majority rule is one case of the general rule W + R > N, where W is write confirmations and R is nodes read. With N = 3, which setting guarantees that a read overlaps the latest write?",
       "options": [
         {
           "id": "a",
-          "text": "Temporary unavailability of intended replica"
+          "text": "W = 1, R = 1"
         },
         {
           "id": "b",
-          "text": "Schema migrations"
+          "text": "W = 2, R = 1"
         },
         {
           "id": "c",
-          "text": "SQL join optimization"
+          "text": "W = 1, R = 2"
         },
         {
           "id": "d",
-          "text": "TLS certificate rotation"
+          "text": "W = 3, R = 1"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Different.",
-        "c": "Different.",
-        "d": "Different."
+        "a": "1 + 1 = 2, which is not greater than 3, so a read can miss the write.",
+        "b": "2 + 1 = 3, which is not greater than 3, so the one node read might be the one that missed the write.",
+        "c": "1 + 2 = 3, which is not greater than 3, so the two nodes read might both have missed the write.",
+        "d": "Correct — 3 + 1 = 4 is greater than 3; the notes give W = 3, R = 1 as a valid read-heavy trade-off, since every node has the write."
       },
       "tags": [
-        "replication-algorithms"
+        "quorum"
       ]
     },
     {
       "id": "M6-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video says that in leaderless quorums, a tie between 'updated' and 'stale' responses becomes rare once a system has 10–12 servers. What is the flaw in that reasoning?",
+      "question": "Follower F2 is down for ten minutes while a user updates their profile picture. The system uses asynchronous replication. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Quorums only work with exactly 3 servers"
+          "text": "The user waits until F2 recovers before seeing \"done\""
         },
         {
           "id": "b",
-          "text": "Leaderless systems never return stale data"
+          "text": "The update is rejected because one follower is down"
         },
         {
           "id": "c",
-          "text": "More servers make every read go to all of them"
+          "text": "The user gets \"done\"; F2 applies the change on recovery"
         },
         {
           "id": "d",
-          "text": "N is the per-key replication factor (often 3), not cluster size; disagreements are resolved by versions/timestamps, not vote counts"
+          "text": "The change is lost on F2 forever, so F2 must be replaced"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanations": {
-        "a": "Quorums work for any N.",
-        "b": "Stale replicas are exactly why quorums and read repair exist.",
-        "c": "Reads go to R replicas of the key, not to every server.",
-        "d": "Correct — a 12-node Cassandra cluster still stores each key on ~3 replicas, so the client picks the newest version rather than counting votes."
+        "a": "Waiting for every follower is synchronous replication.",
+        "b": "Async does not need followers to be up before confirming.",
+        "c": "Correct — The video says in async the leader has already confirmed to the user, and when failed followers recover the operations are performed again to keep them in sync.",
+        "d": "The video says the change is re-applied when the follower recovers, not lost."
       },
       "tags": [
-        "replication-algorithms",
-        "quorum",
-        "video"
+        "sync-async"
       ]
     },
     {
       "id": "M6-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Contrast sync vs async replication in one sentence each.",
-      "modelAnswer": "Sync: leader waits for replica ack before treating commit durable to client. Async: leader acks after local commit; replicas catch up later.",
+      "question": "Describe the video's steps for adding a new follower F3 to a running single-leader system.",
+      "modelAnswer": "First, take a snapshot of the leader or of an existing follower such as F2 at a point in time, for example 12:55 pm, and load it into F3. Because loading can take hours, take a second capture of only the changes made since 12:55, using the same source, and apply it to F3. Once F3 is in sync, connect it to the leader so it receives future changes like any other follower.",
       "rubric": [
-        "Both defined",
-        "Durability/latency difference"
+        "Takes a snapshot of the leader or an existing follower and loads it into F3",
+        "Captures only the changes made since the snapshot and applies them",
+        "Connects F3 to the leader once it has caught up"
       ],
       "tags": [
-        "replication-algorithms"
-      ]
-    },
-    {
-      "id": "M6-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What does W + R > N aim to guarantee?",
-      "modelAnswer": "Read and write replica sets overlap so reads likely see latest written version in fault-free quorum model.",
-      "rubric": [
-        "States overlap goal",
-        "Mentions N,W,R"
-      ],
-      "tags": [
-        "replication-algorithms"
+        "new-follower"
       ]
     },
     {
       "id": "M6-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Pick replication style for offline note app vs wire transfer API.",
-      "modelAnswer": "Notes: multi-leader or CRDT with merge. Transfers: single-leader per account shard, strong consistency, no LWW on balance.",
+      "question": "Using the video's file-rename example, explain why multi-leader replication can cause conflicts, and describe the three ways the video resolves them.",
+      "modelAnswer": "Two users rename the same file A at the same time, one to B through leader 1 and one to C through leader 2. With async replication both leaders say OK, so the users see different names, and when the leaders exchange updates they disagree. Last write wins keeps the change with the later timestamp. Higher replica ID wins gives each leader an ID and always follows the higher one, whatever the timing. The third way passes the conflict to the user, like a Git merge conflict, and lets them choose which name to keep.",
       "rubric": [
-        "Different topology per data",
-        "Conflict handling mentioned"
+        "Explains that two leaders accept different writes to the same data, which then clash",
+        "Describes last write wins (later timestamp wins)",
+        "Describes higher replica ID wins (fixed priority regardless of timing)",
+        "Describes asking the user to resolve it, as with Git merge conflicts"
       ],
       "tags": [
-        "replication-algorithms"
-      ]
-    },
-    {
-      "id": "M6-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "N=5 and writes must still succeed with 2 replicas down. What is the largest W you can use, and what R keeps W + R > N?",
-      "modelAnswer": "With 2 of 5 down only 3 replicas respond, so W can be at most 3 (a majority). To keep read and write sets overlapping, R must satisfy 3 + R > 5, so R ≥ 3 — e.g. W=3, R=3, which also tolerates 2 failures for reads.",
-      "rubric": [
-        "W ≤ 3 because only 3 replicas remain",
-        "R ≥ 3 from W + R > N",
-        "Notes majority quorums tolerate 2 of 5 failures"
-      ],
-      "tags": [
-        "replication-algorithms",
-        "quorum"
-      ]
-    },
-    {
-      "id": "M6-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Explain read repair and when it fixes inconsistency.",
-      "modelAnswer": "During read, coordinator detects mismatched versions across replicas and writes back latest to stale nodes; fixes divergence after temporary failures once read occurs.",
-      "rubric": [
-        "Coordinator compares versions",
-        "Writes back to stale",
-        "After failure context"
-      ],
-      "tags": [
-        "replication-algorithms"
-      ]
-    },
-    {
-      "id": "M6-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design replication for shopping cart (merge OK) vs payment idempotency record (not merge OK).",
-      "modelAnswer": "Cart: leaderless/AP with versioned merge or CRDT. Payment idempotency: single-leader row or conditional write with strong consistency; never LWW two successful charge ids.",
-      "rubric": [
-        "Contrasting models",
-        "Explicit non-merge for payments"
-      ],
-      "tags": [
-        "replication-algorithms"
+        "multi-leader",
+        "conflicts"
       ]
     }
   ]
