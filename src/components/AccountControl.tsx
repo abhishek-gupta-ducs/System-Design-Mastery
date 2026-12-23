@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import { useProgress } from "../hooks/useProgress";
+import { writeAllReviews } from "../lib/aiReview";
+import { clearAllExamAttempts } from "../lib/examAttempt";
 import { signIn, signOut, type SyncStatus } from "../lib/cloudSync";
 
 export function GoogleIcon() {
@@ -41,6 +44,7 @@ export async function startSignIn() {
 
 export function AccountControl({ placement }: { placement: "topbar" | "sidebar" }) {
   const auth = useAuth();
+  const { resetAllProgress } = useProgress();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -76,6 +80,18 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
   }
 
   const { user, sync } = auth;
+
+  const handleReset = () => {
+    if (
+      window.confirm(
+        "Reset all course progress? Quiz scores, video positions, and exam results will be cleared from your account on every device. This cannot be undone."
+      )
+    ) {
+      resetAllProgress();
+      writeAllReviews({});
+      clearAllExamAttempts();
+    }
+  };
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
   const avatar = user.photoURL ? (
     <img className="account-avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
@@ -114,6 +130,16 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
             <span className="account-popover-sync-dot" aria-hidden="true" />
             {SYNC_LABEL[sync]}
           </p>
+          <button
+            type="button"
+            className="btn-secondary account-reset"
+            onClick={() => {
+              setOpen(false);
+              handleReset();
+            }}
+          >
+            Reset progress
+          </button>
           <button
             type="button"
             className="btn-secondary account-signout"

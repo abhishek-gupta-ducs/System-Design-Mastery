@@ -2,11 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllModules, getModuleBySlug, totalLessonCount } from "../lib/content";
 import { useProgress } from "../hooks/useProgress";
-import { useAuth } from "../hooks/useAuth";
 import { isFinalExamUnlocked, isModuleExamUnlocked, weakAreas } from "../lib/stats";
 import { getLessonProgress } from "../lib/progress";
-import { writeAllReviews } from "../lib/aiReview";
-import { clearAllExamAttempts } from "../lib/examAttempt";
 import {
   COURSE_INSTRUCTOR,
   clipTitle,
@@ -30,8 +27,7 @@ function moduleDone(progress: CourseProgress, mod: ModuleMeta): number {
 }
 
 export function Dashboard() {
-  const { progress, setUnlockOverride, resetAllProgress } = useProgress();
-  const auth = useAuth();
+  const { progress, setUnlockOverride } = useProgress();
   const modules = getAllModules();
   const totalLessons = totalLessonCount();
   const doneLessons = modules.reduce((n, m) => n + moduleDone(progress, m), 0);
@@ -51,20 +47,6 @@ export function Dashboard() {
   const selected = modules.find((m) => m.slug === selectedSlug) ?? modules[0];
   const selectedLessons = selected ? sortedLessons(selected) : [];
   const selectedMinutes = selectedLessons.reduce((s, l) => s + lessonVideoSec(l), 0);
-
-  const handleReset = () => {
-    const where =
-      auth.status === "signedIn" ? " This clears it from your account on every device too." : "";
-    if (
-      window.confirm(
-        `Reset all course progress? Quiz scores, video positions, and exam results will be cleared.${where} This cannot be undone.`
-      )
-    ) {
-      resetAllProgress();
-      writeAllReviews({});
-      clearAllExamAttempts();
-    }
-  };
 
   return (
     <div className="page dashboard">
@@ -272,28 +254,23 @@ export function Dashboard() {
         </p>
       </section>
 
-      <details className="panel settings-panel">
-        <summary>Settings</summary>
-        {import.meta.env.DEV && (
-          <>
-            <p className="muted settings-hint">
-              The unlock override is for local testing. It opens every module exam
-              and the final exam without completing lessons.
-            </p>
-            <label className="unlock-override">
-              <input
-                type="checkbox"
-                checked={!!progress.unlockOverride}
-                onChange={(e) => setUnlockOverride(e.target.checked)}
-              />
-              Unlock all exams
-            </label>
-          </>
-        )}
-        <button type="button" className="btn-secondary" onClick={handleReset}>
-          Reset progress
-        </button>
-      </details>
+      {import.meta.env.DEV && (
+        <details className="panel settings-panel">
+          <summary>Testing</summary>
+          <p className="muted settings-hint">
+            The unlock override is for local testing. It opens every module exam
+            and the final exam without completing lessons.
+          </p>
+          <label className="unlock-override">
+            <input
+              type="checkbox"
+              checked={!!progress.unlockOverride}
+              onChange={(e) => setUnlockOverride(e.target.checked)}
+            />
+            Unlock all exams
+          </label>
+        </details>
+      )}
     </div>
   );
 }

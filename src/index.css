@@ -748,10 +748,18 @@ kbd {
   background: var(--warning);
 }
 
+.account-reset,
 .account-signout {
   width: 100%;
   min-height: 36px;
+}
+
+.account-reset {
   margin-top: 0.85rem;
+}
+
+.account-signout {
+  margin-top: 0.5rem;
 }
 
 .topbar-account {
