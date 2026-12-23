@@ -6,374 +6,371 @@
       "id": "M1-L05-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "'User can reset password' is primarily a:",
+      "question": "How does the video define functional requirements?",
       "options": [
         {
           "id": "a",
-          "text": "Functional requirement"
+          "text": "How fast and how reliably the system must perform"
         },
         {
           "id": "b",
-          "text": "Non-functional requirement"
+          "text": "All the features the system has, meaning what it will do"
         },
         {
           "id": "c",
-          "text": "Load balancing algorithm"
+          "text": "The servers and databases the system will be running on"
         },
         {
           "id": "d",
-          "text": "Cache eviction policy"
+          "text": "The budget and the deadline for building the whole system"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 describes behavior.",
-        "b": "NFR is how well, not what.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "That describes non-functional requirements.",
+        "b": "Correct \u2014 the video says functional requirements are all the features in your application, describing what the system is going to do.",
+        "c": "Servers and databases are components, not functional requirements.",
+        "d": "Budget and deadline are not what the video calls functional requirements."
       },
       "tags": [
-        "requirements"
+        "functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "p99 latency under 200ms is a:",
+      "question": "Which of these is a non-functional requirement from the video's Amazon example?",
       "options": [
         {
           "id": "a",
-          "text": "Non-functional requirement"
+          "text": "A user can apply a coupon code to get a discount on an order."
         },
         {
           "id": "b",
-          "text": "Functional requirement"
+          "text": "A user can track an order after it has been placed and paid for."
         },
         {
           "id": "c",
-          "text": "SQL join type"
+          "text": "Each request should get a response in under 200 milliseconds."
         },
         {
           "id": "d",
-          "text": "Git branch name"
+          "text": "A user can filter products after searching."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 quality attribute.",
-        "b": "FR is feature behavior.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Applying a coupon is a feature, so it is functional.",
+        "b": "Tracking an order is a feature, so it is functional.",
+        "c": "Correct \u2014 the video lists response time under 200 ms as a non-functional requirement for Amazon.",
+        "d": "Filtering is a feature, so it is functional."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Functional requirements should be:",
+      "question": "In the video's Amazon example, what availability target is given?",
       "options": [
         {
           "id": "a",
-          "text": "Testable behaviors the system must support"
+          "text": "The system should be up 99.9% of the time."
         },
         {
           "id": "b",
-          "text": "Only about server color"
+          "text": "The system should be up 90% of the time."
         },
         {
           "id": "c",
-          "text": "Secret NFRs"
+          "text": "The system should be up 50% of the time."
         },
         {
           "id": "d",
-          "text": "Implementation mandates like 'must use Kafka' unless constraint"
+          "text": "The system should never have any downtime at all."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 observable behavior.",
-        "b": "Trivial.",
-        "c": "NFRs should be explicit not secret.",
-        "d": "Tech choice is constraint if stated."
+        "a": "Correct \u2014 the video says the system should be up 99.9% of the time, defined in SLAs and SLOs.",
+        "b": "90% is not the figure used in the video.",
+        "c": "50% is not the figure used in the video.",
+        "d": "The video says failures are unavoidable, so it sets a target instead of promising zero downtime."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "99.9% monthly availability is an example of:",
+      "question": "On sale days like Black Friday or Diwali, how much more traffic does the video say Amazon should be able to handle?",
       "options": [
         {
           "id": "a",
-          "text": "Availability NFR"
+          "text": "2 times normal traffic"
         },
         {
           "id": "b",
-          "text": "Functional feature"
+          "text": "5 times normal traffic"
         },
         {
           "id": "c",
-          "text": "UI font"
+          "text": "100 times normal traffic"
         },
         {
           "id": "d",
-          "text": "Unit test"
+          "text": "10 times normal traffic"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 uptime quality.",
-        "b": "Not a feature bullet.",
-        "c": "Unrelated.",
-        "d": "Tests verify, not define."
+        "a": "The video uses a bigger multiplier for sale days.",
+        "b": "The video uses a bigger multiplier for sale days.",
+        "c": "The video's figure is much smaller than this.",
+        "d": "Correct \u2014 the video says on sale days normal users can go up to 10x, and the system should handle that."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video's Amazon example, which of these is a functional requirement?",
+      "question": "Under which non-functional requirement does the video place figures like p90, p95, and p99?",
       "options": [
         {
           "id": "a",
-          "text": "Response time under 200 ms"
+          "text": "Security"
         },
         {
           "id": "b",
-          "text": "User can apply coupon codes to get a discount"
+          "text": "Performance"
         },
         {
           "id": "c",
-          "text": "99.9% availability"
+          "text": "Observability"
         },
         {
           "id": "d",
-          "text": "Handle 10x traffic on sale days"
+          "text": "Availability"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Latency target \u2014 non-functional.",
-        "b": "Correct \u2014 a user-facing feature (what the system does).",
-        "c": "Availability target \u2014 non-functional.",
-        "d": "Peak-load capacity \u2014 non-functional."
+        "a": "Security covers authentication, authorization, and encryption.",
+        "b": "Correct \u2014 the video says under performance we define how much latency the system has, such as p90, p95, and p99.",
+        "c": "Observability covers monitoring and logging.",
+        "d": "Availability is about uptime, written in SLAs and SLOs."
       },
       "tags": [
-        "requirements",
-        "video"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Read-heavy 100:1 ratio most directly influences:",
+      "question": "Why does the video say \"the response time should be low\" is not a good enough non-functional requirement?",
       "options": [
         {
           "id": "a",
-          "text": "Caching and read replicas"
+          "text": "Because response time is a functional requirement, not a non-functional one"
         },
         {
           "id": "b",
-          "text": "Only write sharding first"
+          "text": "Because response time does not matter if the features work"
         },
         {
           "id": "c",
-          "text": "Removing all reads"
+          "text": "Because you have to state how low, for example under 200 milliseconds"
         },
         {
           "id": "d",
-          "text": "Disabling monitoring"
+          "text": "Because only availability can be measured with numbers"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 optimize read path.",
-        "b": "Writes matter less first.",
-        "c": "Reads required.",
-        "d": "Monitoring still needed."
+        "a": "Response time describes how the system performs, so it is non-functional.",
+        "b": "The video treats response time as important for user experience.",
+        "c": "Correct \u2014 the video says in non-functional requirements we have to define how low, such as less than 200 ms per request.",
+        "d": "The video also gives numbers for users, latency, and peak traffic."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Conflicting NFRs (global low latency + strong consistency) typically force:",
+      "question": "Which three features does the video list under the security requirement?",
       "options": [
         {
           "id": "a",
-          "text": "Trade-offs like single leader or careful replication"
+          "text": "Monitoring, logging, and user tracking"
         },
         {
           "id": "b",
-          "text": "Free unlimited perfection"
+          "text": "Caching, load balancing, and message queues"
         },
         {
           "id": "c",
-          "text": "No architecture changes"
+          "text": "Uptime, downtime, and written SLAs"
         },
         {
           "id": "d",
-          "text": "Only UI tweaks"
+          "text": "Authentication, authorization, and encryption"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 CAP/latency trade-offs.",
-        "b": "Impossible.",
-        "c": "Architecture must change.",
-        "d": "Insufficient."
+        "a": "Monitoring and logging belong to observability.",
+        "b": "These are components, not the security features the video lists.",
+        "c": "These belong to availability.",
+        "d": "Correct \u2014 the video lists authentication, authorization, and encryption under security."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Durability 'no committed write loss' maps to:",
+      "question": "Why does the video include observability (monitoring and logging) as a requirement?",
       "options": [
         {
           "id": "a",
-          "text": "Replication, fsync, backups/restore testing"
+          "text": "Because real user behaviour and bugs only appear after release"
         },
         {
           "id": "b",
-          "text": "Faster CSS animations"
+          "text": "Because monitoring by itself makes every request faster"
         },
         {
           "id": "c",
-          "text": "More emojis"
+          "text": "Because logs can replace the need for a separate database"
         },
         {
           "id": "d",
-          "text": "Deleting logs"
+          "text": "Because observability decides which features users can see"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 data safety mechanisms.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Opposite."
+        "a": "Correct \u2014 the video says we don't know exactly how users will behave, so we track them after release to improve the system and catch bugs.",
+        "b": "Monitoring shows what is happening; it does not speed up requests by itself.",
+        "c": "Logs record events; they do not replace the database.",
+        "d": "Which features exist is a functional question, not what observability is for."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "'The system must handle 10x normal traffic during Diwali or Black Friday sales' is primarily a:",
+      "question": "The video's scalability requirement asks a question when a server can no longer handle its traffic. Which question is it?",
       "options": [
         {
           "id": "a",
-          "text": "Functional requirement about sales"
+          "text": "Should we remove features to reduce traffic?"
         },
         {
           "id": "b",
-          "text": "Non-functional scalability / peak-load requirement"
+          "text": "Will we scale vertically or horizontally?"
         },
         {
           "id": "c",
-          "text": "Security requirement"
+          "text": "Should we encrypt the data on that server?"
         },
         {
           "id": "d",
-          "text": "Observability requirement"
+          "text": "Should we ask users to come back later?"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "It describes how much load the system must handle, not a feature.",
-        "b": "Correct \u2014 it sets a capacity target that shapes scaling design.",
-        "c": "No authentication, authorization, or encryption is involved.",
-        "d": "Monitoring helps you see the spike but isn't the requirement itself."
+        "a": "The video does not frame scalability as removing features.",
+        "b": "Correct \u2014 the video says scalability asks whether you will scale horizontally or vertically, the two ideas from the Alien Bank lesson.",
+        "c": "Encryption is part of security.",
+        "d": "The video does not suggest turning users away as a scaling plan."
       },
       "tags": [
-        "requirements",
-        "video",
-        "scalability"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Security NFR 'encrypt PII at rest' often implies:",
+      "question": "What does the video mean by making the system fault tolerant?",
       "options": [
         {
           "id": "a",
-          "text": "KMS-managed keys and access controls"
+          "text": "Designing the system so that faults can never happen"
         },
         {
           "id": "b",
-          "text": "Plaintext passwords in logs"
+          "text": "Ignoring small faults as long as most of the users still seem happy"
         },
         {
           "id": "c",
-          "text": "Public S3 ACLs"
+          "text": "Accepting that faults will happen, and tracking and fixing them fast"
         },
         {
           "id": "d",
-          "text": "Shared root passwords"
+          "text": "Moving every fault into a separate backup system to handle later"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 encryption + key mgmt.",
-        "b": "Violates security.",
-        "c": "Insecure.",
-        "d": "Bad practice."
+        "a": "The video says no application is perfect and faults are going to happen.",
+        "b": "The video says we need to track faults and fix them, not ignore them.",
+        "c": "Correct \u2014 the video says every system has faults, so we must track them and fix them as fast as possible.",
+        "d": "The video does not describe fault tolerance this way."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Promising five-nines on a single-region MVP without DR is weak because:",
+      "question": "A ride-sharing app team writes down requirements. Which list contains only non-functional requirements?",
       "options": [
         {
           "id": "a",
-          "text": "Math of downtime vs architecture capability"
+          "text": "Riders can book a ride; drivers can accept rides; riders can pay in the app"
         },
         {
           "id": "b",
-          "text": "Five nines is too low"
+          "text": "Handle 2 million daily users; respond in under 200 ms; stay up 99.9% of the time"
         },
         {
           "id": "c",
-          "text": "NFRs never matter"
+          "text": "Riders can rate drivers; respond in under 200 ms; encrypt all payment data in the app"
         },
         {
           "id": "d",
-          "text": "FRs block HA"
+          "text": "Riders can track the car; handle 10x traffic on holidays; drivers can log in"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 ~5 min/month downtime budget needs redundancy.",
-        "b": "Five nines is high.",
-        "c": "NFRs matter.",
-        "d": "FRs compatible with HA."
+        "a": "These are all features, so they are functional requirements.",
+        "b": "Correct \u2014 scale, response time, and availability describe how the system performs, which the video calls non-functional.",
+        "c": "Rating drivers is a feature, so this list mixes functional and non-functional.",
+        "d": "Tracking and logging in are features, so this list is mixed."
       },
       "tags": [
         "requirements"
@@ -383,228 +380,167 @@
       "id": "M1-L05-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Product omits NFRs; engineering should:",
+      "question": "In the Amazon example, the instructor writes \"search products\" and \"filter products\" as two separate functional requirements instead of one. What idea does this show?",
       "options": [
         {
           "id": "a",
-          "text": "Propose measurable NFRs in RFC for agreement"
+          "text": "Search and filter are non-functional, so they are listed separately"
         },
         {
           "id": "b",
-          "text": "Guess nothing and deploy"
+          "text": "Only one of them is a real requirement; the other is optional"
         },
         {
           "id": "c",
-          "text": "Only discuss fonts"
+          "text": "Similar features should be combined into one to keep the list short"
         },
         {
           "id": "d",
-          "text": "Hide trade-offs"
+          "text": "Each separate action a user can take is listed as its own requirement"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 make implicit explicit.",
-        "b": "Guessing without alignment risky.",
-        "c": "Unrelated.",
-        "d": "Transparency needed."
+        "a": "Both are user actions, so they are functional.",
+        "b": "The video lists both as requirements.",
+        "c": "The instructor does the opposite and splits them.",
+        "d": "Correct \u2014 the video defines functional requirements as every action a user can take, so search and filter each get their own line."
       },
       "tags": [
-        "requirements"
+        "functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "'Must be GDPR-compliant' primarily affects:",
+      "question": "A system must be up 99.9% of the time over one year (365 days). Using the idea that the remaining 0.1% is allowed downtime, about how much downtime is that per year?",
       "options": [
         {
           "id": "a",
-          "text": "Data retention, deletion, residency, audit"
+          "text": "About 8.8 hours"
         },
         {
           "id": "b",
-          "text": "Choice of loop unrolling"
+          "text": "About 88 hours"
         },
         {
           "id": "c",
-          "text": "TCP window size only"
+          "text": "About 53 minutes"
         },
         {
           "id": "d",
-          "text": "IDE theme"
+          "text": "About 36 days"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 compliance architecture.",
-        "b": "Micro-optimization.",
-        "c": "Partial at best.",
-        "d": "Irrelevant."
+        "a": "Correct \u2014 365 x 24 = 8,760 hours, and 0.1% of 8,760 is about 8.76 hours of allowed downtime.",
+        "b": "88 hours would be 1% downtime, which matches 99% availability.",
+        "c": "53 minutes is roughly 0.01% of a year, which matches 99.99% availability.",
+        "d": "36 days is far too much; that would be about 10% downtime."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "SRE error budgets connect to NFRs by:",
+      "question": "A cloud provider gives a company a written promise that its servers will be down for at most 5 minutes a day. In the video's terms, what is this promise?",
       "options": [
         {
           "id": "a",
-          "text": "Translating availability SLO into allowed unreliability for release pace"
+          "text": "A functional requirement of the company's own app and its features"
         },
         {
           "id": "b",
-          "text": "Eliminating all incidents"
+          "text": "An observability log"
         },
         {
           "id": "c",
-          "text": "Banning deploys"
+          "text": "An SLA (service level agreement) about availability"
         },
         {
           "id": "d",
-          "text": "Removing metrics"
+          "text": "A security rule about encryption"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 SLO/error budget framework.",
-        "b": "Incidents still happen.",
-        "c": "Deploys continue with budget.",
-        "d": "Metrics required."
+        "a": "The promise is about uptime, not a feature of the app.",
+        "b": "Logs record what happened; they are not a written uptime promise.",
+        "c": "Correct \u2014 the video says uptime promises like a cloud provider's maximum downtime are written in SLAs, under availability.",
+        "d": "The promise is about uptime, not about encryption."
       },
       "tags": [
-        "requirements"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video says 'reliability means no data loss' and that companies 'can sue' a cloud provider for missing its SLA. Which refinement is most accurate?",
+      "question": "A photo backup app says: \"Once a photo is uploaded, it must never be lost.\" Which non-functional requirement from the video does this match?",
       "options": [
         {
           "id": "a",
-          "text": "Both statements are exactly right"
+          "text": "Performance"
         },
         {
           "id": "b",
-          "text": "'No data loss' is durability (reliability is broader correct operation); SLA breaches usually earn service credits, and an SLO is the internal target behind the SLA"
+          "text": "Scalability"
         },
         {
           "id": "c",
-          "text": "Reliability means low latency; SLAs are internal targets only"
+          "text": "Observability"
         },
         {
           "id": "d",
-          "text": "SLAs and SLOs are the same thing"
+          "text": "Reliability"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Both are loose: durability \u2260 reliability, and cloud SLAs typically pay credits.",
-        "b": "Correct \u2014 keep the terms precise in interviews: SLO = target, SLA = contract, durability = no data loss.",
-        "c": "Latency is performance; SLAs are external contracts.",
-        "d": "An SLO is a target; an SLA is a contract that usually carries consequences."
+        "a": "Performance is about how fast the system responds.",
+        "b": "Scalability is about handling more traffic by scaling up or out.",
+        "c": "Observability is about monitoring and logging.",
+        "d": "Correct \u2014 the video defines reliability as no data loss. The lesson notes add that \"no data loss\" is strictly called durability, while reliability is broader."
       },
       "tags": [
-        "requirements",
-        "video",
-        "sla"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-L05-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain functional vs non-functional requirements with one example of each.",
-      "modelAnswer": "Functional: system shortens a URL (behavior). Non-functional: redirects p99 <50ms (quality). Both guide design.",
+      "question": "Explain the difference between functional and non-functional requirements, and give two examples of each from the video's Amazon example.",
+      "modelAnswer": "Functional requirements describe what the system is going to do: every feature and action a user can take. Amazon examples include registering, logging in, searching and filtering products, adding to cart, applying coupons, placing an order, paying, and tracking the order. Non-functional requirements describe how the system is going to perform. Amazon examples include handling 1 million daily active users, responding in under 200 ms, being up 99.9% of the time, encrypting data, and handling 10x traffic on sale days.",
       "rubric": [
-        "Defines both categories",
-        "One example each",
-        "Examples differ FR vs NFR"
+        "Functional = what the system does (features/user actions).",
+        "Non-functional = how the system performs.",
+        "Two correct Amazon functional examples.",
+        "Two correct Amazon non-functional examples."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L05-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why state assumptions in an interview (e.g., mobile-first, single region)?",
-      "modelAnswer": "Sets shared scope, avoids debating unstated facts, lets reviewer follow reasoning; assumptions can be challenged.",
-      "rubric": [
-        "Purpose of assumptions",
-        "Interview context",
-        "Allows challenge/alignment"
-      ],
-      "tags": [
-        "foundations"
+        "requirements"
       ]
     },
     {
       "id": "M1-L05-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "For Alien Bank, list three NFRs with numeric or measurable targets.",
-      "modelAnswer": "Examples: transfer durability zero loss; p99 read 200ms; 99.9% availability; audit retention 7 years; fraud path <500ms or async SLA.",
+      "question": "Pick an app you use (for example WhatsApp, YouTube, or Instagram) and write three functional and three non-functional requirements for it, as the video asks. Make at least two of the non-functional ones measurable.",
+      "modelAnswer": "For WhatsApp, functional requirements could be: a user can send a text message, a user can create a group, and a user can see when a message has been delivered. Non-functional requirements could be: messages are delivered in under 1 second, the system is up 99.9% of the time, and messages are encrypted. These follow the video's split between features (what it does) and qualities (how well it performs), with numbers where possible.",
       "rubric": [
-        "Three NFRs",
-        "Measurable or numeric where possible",
-        "Banking relevance"
+        "Three functional requirements that are user features or actions.",
+        "Three non-functional requirements about performance, availability, security, scale, or similar.",
+        "At least two non-functional requirements have numbers (e.g. time, %, users)."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L05-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Two FRs conflict: unlimited custom aliases vs guaranteed unique short codes. How do you resolve?",
-      "modelAnswer": "Prioritize uniqueness for system codes; custom aliases optional with namespace reservation/conflict checks; scope v1 to auto-generated only; document collision handling.",
-      "rubric": [
-        "Identifies conflict",
-        "Resolution policy",
-        "Scope or UX implication"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L05-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "NFRs: 99.99% reads, strong consistency on writes globally. Outline architecture consequences.",
-      "modelAnswer": "Likely multi-region with careful write routing (single leader or consensus), read replicas with consistency model stated; higher latency on writes; conflict handling; DR; avoid naive multi-master for money without rules.",
-      "rubric": [
-        "Mentions multi-region or replication",
-        "Consistency/latency trade-off",
-        "Not hand-wavy buzzwords only"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L05-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Write acceptance criteria for an RFC NFR 'support 10x user growth in 12 months without rewrite.'",
-      "modelAnswer": "Define baseline DAU/QPS/storage; load test plan to 10x; scaling plan (stateless tier, DB partition path); cost ceiling; review checkpoint at 3x metrics.",
-      "rubric": [
-        "Baseline metrics",
-        "Load/scale plan",
-        "Checkpoint or cost guardrail"
-      ],
-      "tags": [
-        "foundations"
+        "requirements"
       ]
     }
   ]

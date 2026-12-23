@@ -6,145 +6,42 @@
       "id": "M1-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "For money transfers, the source of truth should usually be:",
+      "question": "At the start of the Alien Bank story, the cashier takes 10 minutes per customer. How many customers can the single counter serve in one hour?",
       "options": [
         {
           "id": "a",
-          "text": "Browser localStorage"
+          "text": "10 customers"
         },
         {
           "id": "b",
-          "text": "An append-only ledger with transactional updates"
+          "text": "12 customers"
         },
         {
           "id": "c",
-          "text": "Email receipts"
+          "text": "6 customers"
         },
         {
           "id": "d",
-          "text": "CDN edge cache"
+          "text": "20 customers"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Client storage is untrusted.",
-        "b": "Correct \u2014 durable ledger with ACID boundaries.",
-        "c": "Emails are not authoritative.",
-        "d": "CDN is for static/read caching."
+        "a": "That would need 6 minutes per customer, not 10.",
+        "b": "12 per hour is the rate after training, at 5 minutes per customer.",
+        "c": "Correct \u2014 the video says 10 minutes per customer means only 6 customers in one hour (60 / 10 = 6).",
+        "d": "20 per hour is the rate after the counter upgrade, at 3 minutes per customer."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Idempotency keys on transfer POST primarily prevent:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Slow networks"
-        },
-        {
-          "id": "b",
-          "text": "Duplicate debits when clients retry"
-        },
-        {
-          "id": "c",
-          "text": "CSS bugs"
-        },
-        {
-          "id": "d",
-          "text": "DNS propagation delay"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Latency is separate.",
-        "b": "Correct \u2014 retries must not double-charge.",
-        "c": "Unrelated.",
-        "d": "DNS is unrelated."
-      },
-      "tags": [
-        "alien-bank"
-      ]
-    },
-    {
-      "id": "M1-L02-mcq-e3",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "In the Alien Bank story, the 'middleman' who directs customers to counters represents:",
-      "options": [
-        {
-          "id": "a",
-          "text": "The database"
-        },
-        {
-          "id": "b",
-          "text": "The load balancer"
-        },
-        {
-          "id": "c",
-          "text": "The application code"
-        },
-        {
-          "id": "d",
-          "text": "The cache"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "The database is the centralized record both counters share.",
-        "b": "Correct \u2014 the middleman checks counter health/load and distributes customers.",
-        "c": "The cashier doing the work represents application code.",
-        "d": "No cache appears in the Alien Bank story."
-      },
-      "tags": [
-        "alien-bank",
-        "video",
-        "load-balancer"
-      ]
-    },
-    {
-      "id": "M1-L02-mcq-e4",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Load balancers in front of the Alien Bank API help with:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Spreading requests across stateless instances"
-        },
-        {
-          "id": "b",
-          "text": "Storing account balances"
-        },
-        {
-          "id": "c",
-          "text": "Replacing the database"
-        },
-        {
-          "id": "d",
-          "text": "Encrypting ledgers automatically"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct \u2014 horizontal scale and HA for stateless tier.",
-        "b": "Balances live in ledger/DB.",
-        "c": "LB does not replace DB.",
-        "d": "Encryption is a separate concern."
-      },
-      "tags": [
-        "alien-bank"
-      ]
-    },
-    {
-      "id": "M1-L02-mcq-e5",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Giving the cashier a bigger desk and a cash-counting machine (same single counter) is an example of:",
+      "question": "In the story, the bank gives the counter a bigger desk, a cash counting machine, and pre-filled forms. Which system design term does the video give this step?",
       "options": [
         {
           "id": "a",
@@ -156,460 +53,512 @@
         },
         {
           "id": "c",
-          "text": "Sharding"
+          "text": "Load balancing"
+        },
+        {
+          "id": "d",
+          "text": "Centralized database"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Horizontal scaling is adding more counters (servers), which comes later in the story.",
+        "b": "Correct \u2014 the video says upgrading the same counter is upgrading the same server, which is called vertical scaling.",
+        "c": "Load balancing is the middleman's job of directing customers, not upgrading a counter.",
+        "d": "The centralized database fixes unsynced records between counters, not counter speed."
+      },
+      "tags": [
+        "alien-bank",
+        "scaling"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "When the bank opens cash counter 2 next to counter 1, which system design concept does this represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Horizontal scaling"
+        },
+        {
+          "id": "b",
+          "text": "Vertical scaling"
+        },
+        {
+          "id": "c",
+          "text": "Improving code quality"
         },
         {
           "id": "d",
           "text": "Load balancing"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Horizontal scaling adds counters (servers); here we upgraded the existing one.",
-        "b": "Correct \u2014 upgrading the same server is vertical scaling, which has a hard upper limit.",
-        "c": "Sharding splits data across nodes; no data is split here.",
-        "d": "Load balancing needs more than one counter to distribute between."
+        "a": "Correct \u2014 the video says adding more servers is called horizontal scaling, and each counter is a server.",
+        "b": "Vertical scaling upgrades the existing counter instead of adding a new one.",
+        "c": "Improving code quality matches training the cashier, not adding a counter.",
+        "d": "The middleman (load balancer) is added later to spread customers across the counters."
       },
       "tags": [
         "alien-bank",
-        "video",
         "scaling"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's mapping from the bank to software, what does the cashier doing the work represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The server"
+        },
+        {
+          "id": "b",
+          "text": "The request"
+        },
+        {
+          "id": "c",
+          "text": "The load balancer"
+        },
+        {
+          "id": "d",
+          "text": "The application code"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The cash counter is the server; the person working at it is something else.",
+        "b": "Customers are the requests, not the cashier.",
+        "c": "The middleman is the load balancer, not the cashier.",
+        "d": "Correct \u2014 the video says the person sitting at the counter doing the work is our application code."
+      },
+      "tags": [
+        "alien-bank",
+        "mapping"
+      ]
+    },
+    {
+      "id": "M1-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does the middleman in the Alien Bank story represent in a software system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A centralized database"
+        },
+        {
+          "id": "b",
+          "text": "A load balancer"
+        },
+        {
+          "id": "c",
+          "text": "A faster cashier"
+        },
+        {
+          "id": "d",
+          "text": "A second server"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The shared records are the centralized database; the middleman directs customers.",
+        "b": "Correct \u2014 the video says the middleman is nothing but our load balancer.",
+        "c": "A faster cashier stands for better code, not the middleman.",
+        "d": "A second counter is a second server; the middleman stands in front of the counters."
+      },
+      "tags": [
+        "alien-bank",
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A hot corporate treasury account receives thousands of debits/minute. The main risk is:",
+      "question": "The video compares training the cashier to improving code quality (better algorithms and cleaner low-level design). Why is training a good match for that step rather than for vertical scaling?",
       "options": [
         {
           "id": "a",
-          "text": "Row lock contention on that account"
+          "text": "Because training adds a second cashier who shares the work at the counter."
         },
         {
           "id": "b",
-          "text": "Too many DNS records"
+          "text": "Because training gives the counter new machines and a bigger desk."
         },
         {
           "id": "c",
-          "text": "HTTP/2 not enabled"
+          "text": "Because the same cashier works faster with no new resources added."
         },
         {
           "id": "d",
-          "text": "Missing favicon"
+          "text": "Because training connects both counters to one shared set of records."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 serialization/contention on one account.",
-        "b": "DNS unrelated.",
-        "c": "Protocol minor vs locking.",
-        "d": "Trivial."
+        "a": "Adding another worker or counter is horizontal scaling, not training.",
+        "b": "New equipment is the counter upgrade, which the video calls vertical scaling.",
+        "c": "Correct \u2014 the video stresses that training adds no resources and simply makes the cashier faster, like making code more efficient.",
+        "d": "Shared records are the centralized database fix, not training."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Caching account balances with a 10-minute TTL without invalidation on write causes:",
+      "question": "Why did the bank have to add a second counter in issue 3 instead of upgrading the first counter again?",
       "options": [
         {
           "id": "a",
-          "text": "Strong consistency for reads"
+          "text": "The cashier and the counter were already upgraded to their maximum."
         },
         {
           "id": "b",
-          "text": "Stale balances after transfers"
+          "text": "A second counter is always cheaper than any kind of upgrade to the first."
         },
         {
           "id": "c",
-          "text": "Higher ledger durability"
+          "text": "The first counter's records were not synced with any other system."
         },
         {
           "id": "d",
-          "text": "Automatic fraud detection"
+          "text": "Customers preferred to use the counter closest to the gate."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Long TTL breaks read-your-writes.",
-        "b": "Correct \u2014 users may see old balance.",
-        "c": "Durability is DB concern.",
-        "d": "Fraud is separate pipeline."
+        "a": "Correct \u2014 the video says the cashier and the counter were upgraded to their limit, and vertical scaling has an upper limit.",
+        "b": "The video does not compare costs this way; it adds a counter because upgrades hit a limit.",
+        "c": "Unsynced records became a problem only after the second counter was added.",
+        "d": "The gate problem is issue 5, which appears after two counters exist."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fraud scoring that calls a slow external API synchronously before commit mainly risks:",
+      "question": "After the second counter opens, each counter keeps its own records and they are not synced. What problem does the video say this causes?",
       "options": [
         {
           "id": "a",
-          "text": "Faster transfers"
+          "text": "Customers queue only at counter 1 because it is near the gate."
         },
         {
           "id": "b",
-          "text": "High transfer latency and availability coupling to vendor"
+          "text": "A customer could withdraw money at counter 1 and again at counter 2."
         },
         {
           "id": "c",
-          "text": "Cheaper storage"
+          "text": "The cashier at counter 2 becomes slower than the cashier at counter 1."
         },
         {
           "id": "d",
-          "text": "Eliminating idempotency"
+          "text": "The bank can no longer print receipts for deposits made at either counter."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Sync vendor calls add latency.",
-        "b": "Correct \u2014 coupling and timeouts on money path.",
-        "c": "Unrelated.",
-        "d": "Idempotency still needed."
+        "a": "That is issue 5, about uneven load, not about records.",
+        "b": "Correct \u2014 the video says unsynced counters cause data discrepancy, so the same money could be withdrawn twice.",
+        "c": "Cashier speed is not the problem caused by unsynced records.",
+        "d": "Receipts are not affected; the problem is data that does not match."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "centralized-database"
       ]
     },
     {
       "id": "M1-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Double-entry bookkeeping in the ledger means:",
+      "question": "In issue 5, counter 2 sits mostly idle while counter 1 has a long queue. What caused this, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Every debit has a matching credit in the same transaction"
+          "text": "Counter 2's cashier had not been trained to work fast like counter 1's."
         },
         {
           "id": "b",
-          "text": "Two databases without sync"
+          "text": "Counter 2 could not see the central records, so customers avoided it."
         },
         {
           "id": "c",
-          "text": "Users can spend twice"
+          "text": "Counter 2 was broken and waiting for repair for most of the day."
         },
         {
           "id": "d",
-          "text": "Only credits, no debits"
+          "text": "The bank's gate was next to counter 1, so most people went there."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 balanced entries per transfer.",
-        "b": "Not the accounting meaning.",
-        "c": "Opposite of goal.",
-        "d": "Both sides required."
+        "a": "The video does not say counter 2's cashier was untrained.",
+        "b": "By issue 5, both counters already use the centralized database.",
+        "c": "A broken counter is a separate scenario the middleman handles later.",
+        "d": "Correct \u2014 the video says the gate was near counter 1, so most customers went there and counter 2 was underutilized."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "With two counters keeping their own unsynced records, a customer withdraws at counter 1 and then withdraws the same money again at counter 2. What fix does the video apply?",
+      "question": "The video says a load balancer does two jobs. Which pair is it?",
       "options": [
         {
           "id": "a",
-          "text": "Train the cashiers to type faster"
+          "text": "It stores all the data and prints a receipt for every request."
         },
         {
           "id": "b",
-          "text": "Add a third counter"
+          "text": "It checks if servers are healthy and spreads requests across them."
         },
         {
           "id": "c",
-          "text": "Have both counters read and write a centralized database"
+          "text": "It makes each server faster by upgrading its hardware when needed."
         },
         {
           "id": "d",
-          "text": "Close counter 2"
+          "text": "It trains the application code and removes slow loops from it."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanations": {
-        "a": "Faster cashiers don't fix inconsistent data.",
-        "b": "More unsynced counters make the discrepancy worse.",
-        "c": "Correct \u2014 one shared source of truth removes the data discrepancy.",
-        "d": "Closing counter 2 undoes the horizontal scaling instead of fixing the data problem."
+        "a": "Storing data is the database's job, and receipts are part of the bank's flow, not the load balancer's.",
+        "b": "Correct \u2014 the video says the load balancer checks server health and distributes the requests among the servers.",
+        "c": "Upgrading a server is vertical scaling, not a load balancer job.",
+        "d": "Improving code is the first fix in the story, not the load balancer's job."
       },
       "tags": [
         "alien-bank",
-        "video",
-        "consistency"
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region active-active for the ledger is hard mainly because:",
+      "question": "Suppose one counter serves each customer in 5 minutes and 8 customers are standing in line. How long does the 8th customer wait before their own turn starts?",
       "options": [
         {
           "id": "a",
-          "text": "JSON is not supported"
+          "text": "40 minutes"
         },
         {
           "id": "b",
-          "text": "Strong consistency and conflict-free debits across regions"
+          "text": "35 minutes"
         },
         {
           "id": "c",
-          "text": "Mobile apps dislike REST"
+          "text": "30 minutes"
         },
         {
           "id": "d",
-          "text": "PDF statements"
+          "text": "5 minutes"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Format not core issue.",
-        "b": "Correct \u2014 distributed consensus/latency trade-offs.",
-        "c": "REST fine.",
-        "d": "Statements async."
+        "a": "40 minutes is when the 8th customer finishes (8 x 5); the wait is only for the 7 people ahead.",
+        "b": "Correct \u2014 the video's method (the 10th customer waits 9 x 3 = 27 minutes) gives 7 people ahead x 5 minutes = 35 minutes.",
+        "c": "30 minutes would mean only 6 people ahead of them.",
+        "d": "5 minutes is the time for one customer, not the wait behind seven others."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You committed a transfer but the client timed out before reading the response. The safest server behavior is:",
+      "question": "Training cuts the cashier's time from 10 to 5 minutes per customer, and the counter upgrade cuts it from 5 to 3 minutes. How many customers per hour can the counter serve after both fixes, compared with the start?",
       "options": [
         {
           "id": "a",
-          "text": "Retry transfer without idempotency"
+          "text": "12 per hour, which is double the original 6"
         },
         {
           "id": "b",
-          "text": "Honor idempotency key; client can safely retry GET/POST with same key"
+          "text": "15 per hour, which is two and a half times the original 6"
         },
         {
           "id": "c",
-          "text": "Always refund automatically"
+          "text": "20 per hour, over three times the original 6"
         },
         {
           "id": "d",
-          "text": "Delete the ledger row"
+          "text": "30 per hour, which is five times the original 6"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Creates double spend.",
-        "b": "Correct \u2014 idempotent outcomes.",
-        "c": "Refund policy is business-specific.",
-        "d": "Breaks audit trail."
+        "a": "12 per hour is the rate after training only (5 minutes each).",
+        "b": "15 per hour would need 4 minutes per customer.",
+        "c": "Correct \u2014 at 3 minutes each the counter serves 60 / 3 = 20 customers per hour, versus 6 at the start.",
+        "d": "30 per hour would need 2 minutes per customer."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Adding a second counter (horizontal scaling) created which two new problems in the Alien Bank story?",
+      "question": "An app runs on two servers behind a load balancer. One day server 1 stops responding. Based on the middleman in the story, what should happen?",
       "options": [
         {
           "id": "a",
-          "text": "Slow cashier and small desk"
+          "text": "The load balancer sends all requests to server 2 until server 1 is fixed."
         },
         {
           "id": "b",
-          "text": "Unsynced data between counters, and one counter overloaded while the other sits idle"
+          "text": "The load balancer keeps splitting requests equally between both servers."
         },
         {
           "id": "c",
-          "text": "Too many receipts and expensive printers"
+          "text": "Clients must now choose for themselves which server to contact."
         },
         {
           "id": "d",
-          "text": "Customers forgetting their account numbers and long forms"
+          "text": "The whole app stops until server 1 is repaired."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Those were issues 1 and 2, solved before scaling out.",
-        "b": "Correct \u2014 scaling out requires shared state (central DB) and load distribution (middleman/LB).",
-        "c": "Receipts were part of the cashier's work in issue 1, not a consequence of scaling out.",
-        "d": "Forms were introduced in issue 2 to *reduce* interaction time."
+        "a": "Correct \u2014 the video says if counter 1 is not working, the middleman sends all customers to counter 2 until counter 1 is fixed, which matches the health-check job.",
+        "b": "Splitting equally would send half the requests to a server that is down; the health check exists to prevent this.",
+        "c": "Taking that choice away from clients is the reason the load balancer exists.",
+        "d": "Server 2 is still healthy, so the load balancer can keep serving requests through it."
       },
       "tags": [
         "alien-bank",
-        "video",
-        "scaling"
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Peak 2k transfer TPS with strict per-account ordering implies:",
+      "question": "A food delivery app runs on one server. Its code is already efficient and the server is already the biggest machine available, but the app is still slow at lunchtime. Following the Alien Bank story, what is the next step?",
       "options": [
         {
           "id": "a",
-          "text": "Unlimited parallel debits on same account without design"
+          "text": "Upgrade the same server to an even bigger machine."
         },
         {
           "id": "b",
-          "text": "Per-account serialization or sharding strategy"
+          "text": "Spend more time tuning the already efficient code on the server."
         },
         {
           "id": "c",
-          "text": "Only one server globally"
+          "text": "Put a load balancer in front of the single existing server."
         },
         {
           "id": "d",
-          "text": "No database"
+          "text": "Add more servers so they share the work (horizontal scaling)."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Violates ordering/invariants.",
-        "b": "Correct \u2014 hot account paths need design.",
-        "c": "Many servers possible with sharding.",
-        "d": "Need durable store."
+        "a": "The server is already the biggest available; vertical scaling has hit its limit.",
+        "b": "The code is already efficient, just as the trained cashier was already at peak skill.",
+        "c": "A load balancer spreads load across several servers; with one server it cannot add capacity.",
+        "d": "Correct \u2014 in the story, once the cashier and counter are maxed out, the next step is adding more counters, which is horizontal scaling."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Compliance 7-year retention with growing daily volume pushes you toward:",
+      "question": "In the video's middleman example, counter 1 has 10 customers and counter 2 has 5. Four new customers arrive one after another. Where does the middleman send them?",
       "options": [
         {
           "id": "a",
-          "text": "Deleting data weekly"
+          "text": "Two to counter 1 and two to counter 2, to be fair"
         },
         {
           "id": "b",
-          "text": "Tiered storage and archival to cheaper systems"
+          "text": "All four to counter 2, since it stays the shorter line"
         },
         {
           "id": "c",
-          "text": "RAM-only ledger"
+          "text": "All four to counter 1, because it is closest to the gate"
         },
         {
           "id": "d",
-          "text": "Single unindexed table forever on primary"
+          "text": "Alternating between the counters, starting with counter 1"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Violates retention.",
-        "b": "Correct \u2014 hot/cold tiers and warehouse.",
-        "c": "Not durable.",
-        "d": "Primary would choke."
+        "a": "The middleman balances by current load, and counter 2 is still much shorter.",
+        "b": "Correct \u2014 the video sends new arrivals to counter 2 (5 to 6 and so on) until both counters are even, so all four go there and counter 2 reaches 9.",
+        "c": "Sending people to the counter nearest the gate is the problem the middleman was added to fix.",
+        "d": "Alternating ignores how many people each counter already has."
       },
       "tags": [
-        "alien-bank"
+        "alien-bank",
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L02-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Name two functional and two non-functional requirements for Alien Bank transfers.",
-      "modelAnswer": "FR: move funds between accounts; show updated balance/history. NFR: strong consistency/durability on commits; low latency p99; high availability for reads; auditability.",
+      "question": "Using the video's mapping, explain what each of these parts of Alien Bank stands for in a software system: customers, the queue of customers, the cash counter, the cashier, the shared records, and the middleman.",
+      "modelAnswer": "Customers are requests, and a queue of customers is the traffic the system must handle. Each cash counter is a server, and the cashier doing the work is the application code. The shared records that both counters use are the centralized database. The middleman who directs customers to counters is the load balancer.",
       "rubric": [
-        "Two functional items",
-        "Two non-functional items",
-        "Banking-relevant wording"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "List the five Alien Bank issues from the video and map each fix to its system design concept.",
-      "modelAnswer": "1) Slow cashier (10 min/customer) \u2192 train cashier \u2192 optimize code (DSA/LLD). 2) Growing customers, cashier at peak \u2192 bigger desk, cash-counting machine, pre-filled forms \u2192 vertical scaling. 3) Long waits with one counter (10th customer waits 27 min) \u2192 add counters \u2192 horizontal scaling. 4) Counters' records unsynced (double withdrawal) \u2192 centralized database. 5) One counter overloaded, the other idle \u2192 middleman \u2192 load balancer (health checks + even distribution).",
-      "rubric": [
-        "Names all five issues in order",
-        "Maps fixes to code optimization, vertical scaling, horizontal scaling",
-        "Maps data discrepancy to a centralized database",
-        "Maps the middleman to a load balancer with health checks and distribution"
+        "Customers = requests and queue = traffic.",
+        "Counter = server and cashier = application code.",
+        "Shared records = centralized database.",
+        "Middleman = load balancer."
       ],
       "tags": [
         "alien-bank",
-        "video"
+        "mapping"
       ]
     },
     {
       "id": "M1-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Why should fraud checks often run after ledger commit? When would you block before commit?",
-      "modelAnswer": "After commit: fast user ACK, vendor latency isolated, money truth preserved; retroactive holds/reversals per policy. Before commit: regulatory mandate or unacceptable fraud loss; mitigate with timeouts, fallbacks, and circuit breakers.",
+      "question": "Adding a second counter in Alien Bank solved the waiting problem but created two new problems. Describe both problems and the fix the video gives for each.",
+      "modelAnswer": "First, each counter kept its own records, so counter 2 might not know a customer and money withdrawn at counter 1 could be withdrawn again at counter 2; this data discrepancy was fixed by having both counters use one centralized database. Second, because the gate was next to counter 1, most customers queued there while counter 2 sat idle; this underutilized counter was fixed by adding a middleman, the load balancer, who checks each counter's load and health and directs customers evenly.",
       "rubric": [
-        "Explains async benefit",
-        "Mentions case to block synchronously",
-        "Notes timeout/fallback or policy"
+        "Names the unsynced-records problem (data discrepancy / withdraw twice).",
+        "Gives the centralized database as its fix.",
+        "Names the uneven-queue problem (counter 2 underutilized because of the gate).",
+        "Gives the middleman / load balancer as its fix."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "How would you scale read-heavy account history without overloading the primary DB?",
-      "modelAnswer": "Cache recent pages with invalidation/TTL on write; read replicas; precomputed summaries; pagination; optional CQRS projection updated from change stream.",
-      "rubric": [
-        "At least two mechanisms",
-        "Mentions cache or replica",
-        "Connects to read-heavy pattern"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design how you would handle a partial outage of the notification worker while transfers succeed.",
-      "modelAnswer": "Transfers remain source of truth in ledger; queue retains events with DLQ/retry; monitor backlog; users still see in-app history; replay notifications when worker recovers; alert if backlog age exceeds SLO.",
-      "rubric": [
-        "Ledger unaffected",
-        "Queue/retry/DLQ mentioned",
-        "Monitoring or user-visible state"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Argue for single-region strong consistency v1 vs multi-region for Alien Bank.",
-      "modelAnswer": "Single-region: simpler ACID, easier audits, meets early NFRs; outages contained to region DR plan. Multi-region: lower global latency/active DR but needs conflict handling/cost. Trigger multi-region when user geography or RTO/RPO demands it.",
-      "rubric": [
-        "States v1 single-region rationale",
-        "Names multi-region trade-off",
-        "Mentions trigger or RTO/RPO"
-      ],
-      "tags": [
-        "foundations"
+        "alien-bank",
+        "scaling"
       ]
     }
   ]

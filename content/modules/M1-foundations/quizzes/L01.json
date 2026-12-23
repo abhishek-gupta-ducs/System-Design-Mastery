@@ -6,603 +6,541 @@
       "id": "M1-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the primary goal of system design?",
+      "question": "The course opens with the line \"Anyone can write code that works.\" How does the rest of that line describe system design?",
       "options": [
         {
           "id": "a",
-          "text": "Pick the coolest framework"
+          "text": "System design is what makes the code run without any bugs."
         },
         {
           "id": "b",
-          "text": "Define how components interact to meet requirements at scale"
+          "text": "System design is what makes it work for a million people at once."
         },
         {
           "id": "c",
-          "text": "Minimize lines of code"
+          "text": "System design is what makes the code shorter and easier to read."
         },
         {
           "id": "d",
-          "text": "Replace all meetings"
+          "text": "System design is what makes the app look good on every screen."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Frameworks are means, not goals.",
-        "b": "Correct \u2014 architecture for functional and non-functional needs.",
-        "c": "Code size does not define architecture.",
-        "d": "Communication supports design but is not the goal."
+        "a": "The quote is about scale, not about removing bugs.",
+        "b": "Correct \u2014 the video's opening statement says system design is what makes working code work for a million people at once.",
+        "c": "Shorter, readable code is a coding concern; the quote is about serving many people at once.",
+        "d": "Visual layout is not what the quote is about; it is about serving millions of users."
       },
       "tags": [
-        "foundations"
+        "why-system-design"
       ]
     },
     {
       "id": "M1-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "According to the course's definition, a system is:",
+      "question": "Which short formula does the video use to define a system?",
       "options": [
         {
           "id": "a",
-          "text": "A single program running on one server"
+          "text": "System = code + servers"
         },
         {
           "id": "b",
-          "text": "Components plus a common goal"
+          "text": "System = users + data"
         },
         {
           "id": "c",
-          "text": "Any database with an API"
+          "text": "System = requirements + diagrams"
         },
         {
           "id": "d",
-          "text": "A diagram drawn before coding"
+          "text": "System = components + common goal"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "A system can have one or many components; one program is not the definition.",
-        "b": "Correct \u2014 the video writes 'system = components + common goal'.",
-        "c": "A database and API are components, not the definition of a system.",
-        "d": "A diagram describes a system; it is not the system."
+        "a": "The video does not define a system in terms of code and servers.",
+        "b": "Users and data matter, but they are not the video's definition.",
+        "c": "Requirements guide design, but the definition of a system is different.",
+        "d": "Correct \u2014 the video writes \"system is equal to components plus common goal\"."
       },
       "tags": [
-        "foundations",
-        "video"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In a design interview, clarifying requirements first helps you:",
+      "question": "Which of these does the video give as an example of a natural (pre-built) system?",
       "options": [
         {
           "id": "a",
-          "text": "Avoid drawing any diagram"
+          "text": "The respiratory system of the human body"
         },
         {
           "id": "b",
-          "text": "Scope the problem and avoid solving the wrong system"
+          "text": "A shopping app used by millions of people"
         },
         {
           "id": "c",
-          "text": "Skip non-functional concerns"
+          "text": "A video streaming website like YouTube"
         },
         {
           "id": "d",
-          "text": "Memorize more buzzwords"
+          "text": "A messaging app like WhatsApp"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Diagrams still matter after scoping.",
-        "b": "Correct \u2014 scope prevents wasted deep dives.",
-        "c": "NFRs remain important.",
-        "d": "Buzzwords without requirements fail interviews."
+        "a": "Correct \u2014 the video names the digestive and respiratory systems as systems we discovered rather than built.",
+        "b": "A shopping app is built by engineers, so it is an engineered system.",
+        "c": "YouTube is built by engineers, so it is an engineered system.",
+        "d": "WhatsApp is built by engineers, so it is an engineered system."
       },
       "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The course opens with 'Anyone can write code that works.' What does it say system design adds?",
+      "question": "According to the video, a project you build after learning a language and a framework will usually work for 10 users. What is the real question system design asks?",
       "options": [
         {
           "id": "a",
-          "text": "Code that compiles faster"
+          "text": "Will the code compile on every operating system?"
         },
         {
           "id": "b",
-          "text": "Making it work for millions of people at once"
+          "text": "Will it still work for 10 million users at the same time?"
         },
         {
           "id": "c",
-          "text": "A nicer user interface"
+          "text": "Will the first 10 users enjoy the look and design of the app?"
         },
         {
           "id": "d",
-          "text": "Fewer lines of code"
+          "text": "Will it work if the 10 users switch to new phones?"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Compile speed is a developer-tooling concern.",
-        "b": "Correct \u2014 code that works for 10 users must still work for 10 million concurrent users.",
-        "c": "UI design is separate from system design.",
-        "d": "Code size is unrelated to the system's ability to scale."
+        "a": "Compiling is a coding question, not the scale question the video raises.",
+        "b": "Correct \u2014 the video asks whether the app still works when 10 million users access it at the same time.",
+        "c": "User taste is not the question the video raises.",
+        "d": "The video's question is about many more users, not about changing devices."
       },
       "tags": [
-        "foundations",
-        "video"
+        "why-system-design"
       ]
     },
     {
       "id": "M1-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Trade-offs in system design mean:",
+      "question": "In the lesson, what does the \"design\" part of system design mean?",
       "options": [
         {
           "id": "a",
-          "text": "Every choice has benefits and costs"
+          "text": "Drawing a neat diagram of the app after it has already been built"
         },
         {
           "id": "b",
-          "text": "You must always pick microservices"
+          "text": "Choosing the colours and layout of the user interface"
         },
         {
           "id": "c",
-          "text": "You can maximize all qualities at once"
+          "text": "Choosing the components and how they fit the requirements"
         },
         {
           "id": "d",
-          "text": "Only databases matter"
+          "text": "Writing the code for each feature as quickly as possible"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 e.g., consistency vs latency.",
-        "b": "Microservices are one option, not a rule.",
-        "c": "Qualities often conflict.",
-        "d": "Many components beyond DB matter."
+        "a": "The lesson says design happens by choosing components to fit requirements, not by drawing after the fact.",
+        "b": "That is visual design; the lesson means choosing system components.",
+        "c": "Correct \u2014 the lesson says design is choosing components and how they fit, based on requirement analysis of the application.",
+        "d": "Writing code fast is not what the lesson calls design."
       },
       "tags": [
-        "foundations"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A PM asks for 'Instagram-scale on day one' with a team of four. The best response is:",
+      "question": "Why can engineers change and improve IT systems much more freely than natural systems like the digestive system?",
       "options": [
         {
           "id": "a",
-          "text": "Clone Instagram's entire stack immediately"
+          "text": "Because IT systems have fewer components than natural systems."
         },
         {
           "id": "b",
-          "text": "Clarify near-term DAU, core features, and NFRs; propose phased architecture"
+          "text": "Because natural systems never have to deal with any load or pressure."
         },
         {
           "id": "c",
-          "text": "Refuse to design anything"
+          "text": "Because engineers build IT systems and choose their components."
         },
         {
           "id": "d",
-          "text": "Start with sharding before any users"
+          "text": "Because IT systems do not need a common goal to work."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Blind copying ignores constraints.",
-        "b": "Correct \u2014 scope and phase to team and risk.",
-        "c": "Refusal without framing is weak.",
-        "d": "Premature sharding adds complexity."
+        "a": "The video does not say IT systems have fewer components.",
+        "b": "The video does not make this claim; the difference is who built the system.",
+        "c": "Correct \u2014 the video explains we only discovered natural systems, but IT systems are built by us, so we can pick and change their components.",
+        "d": "The video says every system, including IT systems, has components working toward a common goal."
       },
       "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why does the instructor contrast the human digestive system with IT systems?",
+      "question": "What does the introduction video say about system design in job interviews?",
       "options": [
         {
           "id": "a",
-          "text": "Both are built by engineers"
+          "text": "Interviewers always announce a separate system design round in advance."
         },
         {
           "id": "b",
-          "text": "IT systems are built by us, so we can choose and improve components based on requirements and load"
+          "text": "They may not announce it, but they expect you to apply system design ideas."
         },
         {
           "id": "c",
-          "text": "Natural systems scale better than software"
+          "text": "They only ask about system design when hiring for very senior roles."
         },
         {
           "id": "d",
-          "text": "IT systems cannot be changed after launch"
+          "text": "They mostly test how quickly you can type out working code by hand."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Natural systems were discovered, not built.",
-        "b": "Correct \u2014 engineered systems let us pick components and evolve them with traffic.",
-        "c": "The comparison is about who builds the system and whether we can change it, not about scale.",
-        "d": "The opposite \u2014 engineered systems can be redesigned as load grows."
+        "a": "The video says the opposite: they will not say \"this is a system design round\".",
+        "b": "Correct \u2014 the video says companies will not call it a system design round but will expect you to understand these concepts.",
+        "c": "The video does not limit system design questions to senior roles.",
+        "d": "The video does not mention typing speed; it says system design knowledge is expected."
       },
       "tags": [
-        "foundations",
-        "video"
+        "why-system-design"
       ]
     },
     {
       "id": "M1-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Structured interview flow usually places back-of-envelope estimates:",
+      "question": "The lesson's working definition says a product must meet functional needs and non-functional needs. Which pair describes them correctly?",
       "options": [
         {
           "id": "a",
-          "text": "After the deep dive only"
+          "text": "Functional = how well it works; non-functional = what it does"
         },
         {
           "id": "b",
-          "text": "After requirements clarification and before or with HLD"
+          "text": "Functional = the code; non-functional = the servers"
         },
         {
           "id": "c",
-          "text": "Never \u2014 math is forbidden"
+          "text": "Functional = what it does; non-functional = how well it does it"
         },
         {
           "id": "d",
-          "text": "Only when designing compilers"
+          "text": "Functional = the features users pay for; non-functional = free features"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Estimates inform HLD early.",
-        "b": "Correct \u2014 math guides component sizing.",
-        "c": "Estimates are expected.",
-        "d": "Estimates apply broadly."
+        "a": "This swaps the two meanings.",
+        "b": "The split is about behaviour versus quality, not code versus servers.",
+        "c": "Correct \u2014 the lesson defines functional needs as what the product does and non-functional needs as how well it does it.",
+        "d": "Payment is not part of the lesson's definition."
       },
       "tags": [
-        "foundations"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Saying 'it depends' in an interview is strong when you:",
+      "question": "Which activity does the lesson say is NOT system design on its own?",
       "options": [
         {
           "id": "a",
-          "text": "Use it to avoid all decisions"
+          "text": "Turning user and business goals into an architecture others can build"
         },
         {
           "id": "b",
-          "text": "Name the axes it depends on (read ratio, consistency needs, etc.)"
+          "text": "Speeding up one loop without asking who calls it or why"
         },
         {
           "id": "c",
-          "text": "Never follow up"
+          "text": "Thinking about growth: more users, more data, more regions"
         },
         {
           "id": "d",
-          "text": "Only discuss hobbies"
+          "text": "Making trade-offs explicit, such as simplicity versus flexibility"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Avoidance hurts.",
-        "b": "Correct \u2014 dependency axes show judgment.",
-        "c": "Follow-up is required.",
-        "d": "Off-topic."
+        "a": "The lesson lists this as something system design is.",
+        "b": "Correct \u2014 the lesson lists optimizing one hot loop without asking who calls it as something system design is not.",
+        "c": "The lesson lists reasoning about growth as part of system design.",
+        "d": "The lesson lists making trade-offs explicit as part of system design."
       },
       "tags": [
-        "foundations"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "At work, an RFC primarily exists to:",
+      "question": "According to the video, what should an engineered system be improved based on?",
       "options": [
         {
           "id": "a",
-          "text": "Replace code review"
+          "text": "The requests, load, and traffic it receives"
         },
         {
           "id": "b",
-          "text": "Align stakeholders on problem, approach, and risks before build"
+          "text": "Only the bugs reported in the first week after launch"
         },
         {
           "id": "c",
-          "text": "Hide decisions from the team"
+          "text": "Whichever new tool or framework is most popular"
         },
         {
           "id": "d",
-          "text": "Satisfy lint rules"
+          "text": "Nothing, because components cannot change after the first build"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Code review is separate.",
-        "b": "Correct \u2014 alignment and risk visibility.",
-        "c": "RFCs should increase transparency.",
-        "d": "Lint is unrelated."
+        "a": "Correct \u2014 the video says we can improve our system based on the requests, load, and traffic it is getting.",
+        "b": "The video ties improvement to load and traffic, not just early bugs.",
+        "c": "The video says components are picked based on requirements, not popularity.",
+        "d": "That describes natural systems; engineered systems can keep improving."
       },
       "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You inherit a monolith hitting scale limits. The FIRST system-design step should be:",
+      "question": "A student's chat app works perfectly when 10 friends test it. After launch, 2 million people use it at the same time and it becomes slow and keeps failing, even though the code has no bugs. Which idea from the lesson best explains what is missing?",
       "options": [
         {
           "id": "a",
-          "text": "Split into 50 microservices overnight"
+          "text": "The student needs to learn a newer programming language first."
         },
         {
           "id": "b",
-          "text": "Measure bottlenecks, clarify NFRs, then choose decomposition boundaries"
+          "text": "The app needs more features to keep the new users happy."
         },
         {
           "id": "c",
-          "text": "Rewrite in a new language"
+          "text": "The app works but was never designed to handle millions of users at once."
         },
         {
           "id": "d",
-          "text": "Delete all documentation"
+          "text": "The app should only be tested again by the same 10 friends before relaunch."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Big-bang splits often fail.",
-        "b": "Correct \u2014 evidence and requirements drive boundaries.",
-        "c": "Language rarely fixes architecture alone.",
-        "d": "Docs help migrations."
+        "a": "The lesson says code that works is not enough; changing language does not address the scale gap.",
+        "b": "More features do not help an app that cannot handle the load it already has.",
+        "c": "Correct \u2014 the lesson says code that works for 10 users is not the same as a system that works for millions at once, and that gap is system design.",
+        "d": "Testing with 10 people would hide the problem, which only appears at large scale."
       },
       "tags": [
-        "foundations"
+        "why-system-design"
       ]
     },
     {
       "id": "M1-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "An interviewer penalizes a candidate who jumps straight to Kafka. The likely reason is:",
+      "question": "Which statement about the lesson's definition of a system is correct?",
       "options": [
         {
           "id": "a",
-          "text": "Kafka is always wrong"
+          "text": "A system must have exactly one component that does all the work."
         },
         {
           "id": "b",
-          "text": "They did not tie the choice to requirements or async volume"
+          "text": "A system can serve several use cases that share one common purpose."
         },
         {
           "id": "c",
-          "text": "Kafka cannot scale"
+          "text": "A system can only ever be built to solve one single use case."
         },
         {
           "id": "d",
-          "text": "Kafka is only for batch jobs"
+          "text": "A system's components do not need to work toward the same goal."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Kafka is fine when justified.",
-        "b": "Correct \u2014 resume-driven architecture.",
-        "c": "Kafka scales well.",
-        "d": "Kafka handles streaming and queues."
+        "a": "The video says a system can have more than one component.",
+        "b": "Correct \u2014 the video says the components may solve one or multiple use cases, but the common purpose of the application stays the same.",
+        "c": "The video explicitly allows multiple use cases.",
+        "d": "A common goal is half of the definition: components + common goal."
       },
       "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Which scenario BEST demonstrates senior system design judgment?",
+      "question": "A photo sharing app grows from 1,000 users to 1 million users in a year. Using the lesson's idea of engineered systems, what can its team do?",
       "options": [
         {
           "id": "a",
-          "text": "Naming every AWS service in one minute"
+          "text": "Nothing, because a system's components are fixed once it is built."
         },
         {
           "id": "b",
-          "text": "Explaining why a simpler v1 can meet stated NFRs and what would trigger redesign"
+          "text": "Limit the app to 1,000 users, since systems cannot grow."
         },
         {
           "id": "c",
-          "text": "Refusing to discuss failures"
+          "text": "Wait for the system to discover new components on its own."
         },
         {
           "id": "d",
-          "text": "Optimizing emoji picker latency only"
+          "text": "Choose and change components to handle the new load and traffic."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Name-dropping is shallow.",
-        "b": "Correct \u2014 phased design with triggers.",
-        "c": "Failures must be discussed.",
-        "d": "Too narrow."
+        "a": "That describes natural systems; engineered systems can be changed.",
+        "b": "The lesson says engineered systems can be improved as load grows, so this is unnecessary.",
+        "c": "Discovering components is how we learned about natural systems, not how engineered ones grow.",
+        "d": "Correct \u2014 the video says in engineered systems we pick components based on requirements and improve the system based on load and traffic."
       },
       "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Design docs and interview answers both fail when they:",
+      "question": "Two students build the same to-do app. Student A spends the week choosing between two front-end frameworks. Student B asks how many people will use the app and which parts are needed to serve them. Who is doing system design in the lesson's sense?",
       "options": [
         {
           "id": "a",
-          "text": "Include diagrams"
+          "text": "Student A, because picking a framework is the core of system design."
         },
         {
           "id": "b",
-          "text": "List components without linking them to requirements or failure behavior"
+          "text": "Student B, because they link users and scale to the parts needed."
         },
         {
           "id": "c",
-          "text": "Mention monitoring"
+          "text": "Both equally, because any technical choice counts as system design."
         },
         {
           "id": "d",
-          "text": "Discuss cost"
+          "text": "Neither, because system design only matters for apps like WhatsApp."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Diagrams help.",
-        "b": "Correct \u2014 orphan boxes show weak thinking.",
-        "c": "Monitoring is good.",
-        "d": "Cost matters."
+        "a": "The lesson says picking a framework in isolation is not system design.",
+        "b": "Correct \u2014 the lesson says system design connects requirements, scale, and the choice of components.",
+        "c": "The lesson draws a clear line: framework choice in isolation is not system design.",
+        "d": "The lesson's ideas apply to any app that must work as it grows, not only famous ones."
       },
       "tags": [
-        "foundations"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Your team's architects debate 'perfect' vs 'shippable' for months. The productive framing is:",
+      "question": "A food delivery app and a video streaming app are both being designed from scratch. Why might the two teams pick different components?",
       "options": [
         {
           "id": "a",
-          "text": "Perfect is always free"
+          "text": "Because each app has different requirements, and components must fit them."
         },
         {
           "id": "b",
-          "text": "Define MVP NFRs, explicit trade-offs, and decision review dates"
+          "text": "Because every system must use a completely random set of components."
         },
         {
           "id": "c",
-          "text": "Ship without any design"
+          "text": "Because only one of the two apps counts as an engineered system at all."
         },
         {
           "id": "d",
-          "text": "Let only infra decide"
+          "text": "Because components should be chosen before the requirements are known."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Perfect has cost.",
-        "b": "Correct \u2014 time-bound decisions with stated NFRs.",
-        "c": "No design risks incidents.",
-        "d": "Product and eng share design."
+        "a": "Correct \u2014 the lesson says design is choosing components based on requirement analysis, so different requirements lead to different components.",
+        "b": "Components are chosen to match requirements, not at random.",
+        "c": "Both are built by engineers, so both are engineered systems.",
+        "d": "The lesson says requirement analysis comes first and drives the choice of components."
       },
       "tags": [
-        "foundations"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 3\u20135 sentences, what is system design and how does it differ from implementing a single feature?",
-      "modelAnswer": "System design defines how multiple components (services, data stores, networks) work together to meet functional and non-functional requirements at expected scale. Implementation focuses on code within a boundary; design chooses boundaries, data flows, and quality targets. Design artifacts guide teams and reveal trade-offs before build.",
+      "question": "Explain what a \"system\" means in this course and how an engineered (IT) system differs from a natural system such as the digestive system.",
+      "modelAnswer": "A system is one or more components working together toward a common goal, so system = components + common goal. Natural systems like the digestive or respiratory system were not built by us; we discovered their components over time and can change very little about them. Engineered systems are built by engineers, so we choose the components based on requirements and keep improving the system as its load and traffic grow.",
       "rubric": [
-        "Defines system design as multi-component architecture",
-        "Mentions functional and/or non-functional requirements or scale",
-        "Contrasts with narrower implementation work"
+        "States system = components + common goal (one or more components, shared purpose).",
+        "Says natural systems were discovered, not built, and can hardly be changed.",
+        "Says engineered systems are built by us, so components are chosen to fit requirements.",
+        "Mentions improving engineered systems based on load, requests, or traffic."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "List three questions you would ask in the first five minutes of a system design interview.",
-      "modelAnswer": "Examples: Who are the users and what is the core action? What scale (DAU, QPS, data size)? What latency/availability/consistency targets? What is in scope for v1? Are there regulatory or multi-region constraints?",
-      "rubric": [
-        "At least three distinct clarifying questions",
-        "Mix of functional scope and non-functional or scale",
-        "Questions are open-ended and design-relevant"
-      ],
-      "tags": [
-        "foundations"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Describe a reasonable 35-minute timeline for a system design interview and what you accomplish in each segment.",
-      "modelAnswer": "~5\u20138 min: clarify FR/NFR and assumptions. ~5 min: back-of-envelope QPS/storage. ~10\u201312 min: HLD diagram and walkthrough. ~10 min: deep dive on bottlenecks (e.g., DB, cache, hot keys). ~3 min: trade-offs and extensions.",
+      "question": "The course says \"Anyone can write code that works.\" Explain why code that works for 10 users is not the same as a system that works for 10 million users, using the lesson's examples.",
+      "modelAnswer": "A project built with a language and a framework can work fine for 10 users, but the real test is whether it still works when 10 million users use it at the same time. Apps like WhatsApp, YouTube, Instagram, and Amazon serve millions of users at once and keep working. That does not happen by writing correct code alone; it comes from system design, which means choosing the right components and improving them as load grows.",
       "rubric": [
-        "Includes requirements and estimation segments",
-        "Includes HLD and at least one deep dive",
-        "Time adds up to roughly 35\u201345 minutes"
+        "Contrasts working for 10 users with millions of users at the same time.",
+        "Mentions at least one example app from the video (WhatsApp, YouTube, Instagram, Amazon).",
+        "Says system design (choosing and improving components) is what closes the gap."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Give an example trade-off you might discuss for a new mobile banking app and both sides of the decision.",
-      "modelAnswer": "Example: Strong consistency on transfers vs faster async acknowledgment. Strong consistency prevents double-spend and simplifies user trust but increases latency and complicates multi-region. Async feels faster but needs idempotency and reconciliation if downstream fails.",
-      "rubric": [
-        "Names a concrete trade-off",
-        "Explains benefit of each side",
-        "Links to banking or similar domain"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A junior engineer proposes microservices because 'that's what big companies do.' How do you respond as a tech lead without shutting them down?",
-      "modelAnswer": "Acknowledge the goal (independent deploy, scale teams). Ask what NFRs and team topology require splitting now vs later. Propose modular monolith with clear module boundaries and metrics; define triggers for extraction (deploy coupling, scale hotspot). Document trade-offs: ops overhead, distributed debugging cost.",
-      "rubric": [
-        "Validates intent",
-        "Ties decision to requirements or team size",
-        "Offers phased approach with extraction triggers"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "How would you connect system design work to on-call pain? Give two concrete practices.",
-      "modelAnswer": "Design reviews should list dependency failure modes and SLOs so on-call knows degradation paths. Run game days on partial outages assumed in the doc. Postmortems update the architecture narrative when incidents reveal missing caches, backoff, or capacity.",
-      "rubric": [
-        "Links design to reliability or incidents",
-        "Two distinct practices",
-        "Mentions SLOs, game days, or postmortems"
-      ],
-      "tags": [
-        "foundations"
+        "why-system-design"
       ]
     }
   ]

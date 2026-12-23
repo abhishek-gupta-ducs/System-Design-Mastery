@@ -6,31 +6,31 @@
       "id": "M1-L06-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Approximate seconds per day for mental math is often taken as:",
+      "question": "A day has 86,400 seconds. What round number does the lesson use for it to make mental maths easy?",
       "options": [
         {
           "id": "a",
-          "text": "~100,000"
+          "text": "About 1,000 seconds"
         },
         {
           "id": "b",
-          "text": "~1,000"
+          "text": "About 10,000 seconds"
         },
         {
           "id": "c",
-          "text": "~1,000,000"
+          "text": "About 100,000 seconds"
         },
         {
           "id": "d",
-          "text": "~10"
+          "text": "About 1,000,000 seconds"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 86,400 rounded.",
-        "b": "Too small.",
-        "c": "Too large.",
-        "d": "Absurd."
+        "a": "This is far too small; a day has tens of thousands of seconds.",
+        "b": "This is too small by roughly ten times.",
+        "c": "Correct \u2014 the lesson rounds 86,400 seconds to about 100k seconds for easy mental maths.",
+        "d": "This is too large by roughly ten times."
       },
       "tags": [
         "estimation"
@@ -40,31 +40,31 @@
       "id": "M1-L06-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Average QPS from 10M operations per day is about:",
+      "question": "Which three estimations does the lesson say come up most often?",
       "options": [
         {
           "id": "a",
-          "text": "100"
+          "text": "Traffic (QPS), storage, and bandwidth"
         },
         {
           "id": "b",
-          "text": "10,000"
+          "text": "Number of developers, number of meetings, and budget"
         },
         {
           "id": "c",
-          "text": "1"
+          "text": "Number of features, number of screens, and number of tests"
         },
         {
           "id": "d",
-          "text": "1,000,000"
+          "text": "Code size, number of files, and build time"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 10M/100k=100.",
-        "b": "Too high.",
-        "c": "Too low.",
-        "d": "Too high."
+        "a": "Correct \u2014 the lesson lists traffic (queries per second), storage, and bandwidth as the three estimations.",
+        "b": "These are planning numbers, not the three estimations the lesson names.",
+        "c": "These do not describe the load on a system.",
+        "d": "These describe the codebase, not the system's load."
       },
       "tags": [
         "estimation"
@@ -74,31 +74,31 @@
       "id": "M1-L06-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Back-of-envelope estimates aim for:",
+      "question": "What kind of answer is back-of-envelope estimation meant to give?",
       "options": [
         {
           "id": "a",
-          "text": "Order-of-magnitude correctness"
+          "text": "An exact figure, correct to the last request"
         },
         {
           "id": "b",
-          "text": "Exact penny cost for 5 years"
+          "text": "A rough order-of-magnitude figure that guides design"
         },
         {
           "id": "c",
-          "text": "Replacing load tests forever"
+          "text": "A final number that never needs to be checked again"
         },
         {
           "id": "d",
-          "text": "No stated assumptions"
+          "text": "A guess made without any assumptions or maths"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 ballpark in minutes.",
-        "b": "Too precise for BOE.",
-        "c": "Load tests still valuable.",
-        "d": "Assumptions required."
+        "a": "The lesson says it is not precision engineering.",
+        "b": "Correct \u2014 the lesson describes back-of-envelope maths as order-of-magnitude reasoning, not precision engineering.",
+        "c": "The lesson stresses stating assumptions so the numbers can be checked.",
+        "d": "The lesson asks for clear assumptions and simple maths, not silent guessing."
       },
       "tags": [
         "estimation"
@@ -108,65 +108,66 @@
       "id": "M1-L06-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "1 GB is approximately:",
+      "question": "Using the lesson's handy constants, about how many bytes are in 1 GB?",
       "options": [
         {
           "id": "a",
-          "text": "10^9 bytes"
+          "text": "About 10^3 bytes"
         },
         {
           "id": "b",
-          "text": "10^3 bytes"
+          "text": "About 10^6 bytes"
         },
         {
           "id": "c",
-          "text": "10^15 bytes"
+          "text": "About 10^12 bytes"
         },
         {
           "id": "d",
-          "text": "10 bytes"
+          "text": "About 10^9 bytes"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 metric approx.",
-        "b": "KB scale.",
-        "c": "PB scale.",
-        "d": "Tiny."
+        "a": "10^3 bytes is about 1 KB.",
+        "b": "10^6 bytes is about 1 MB.",
+        "c": "10^12 bytes is about 1 TB.",
+        "d": "Correct \u2014 the lesson's table gives 1 GB as about 10^9 bytes."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "storage"
       ]
     },
     {
       "id": "M1-L06-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Peak QPS is often higher than average because:",
+      "question": "Why does the lesson say you should always state your assumptions when estimating?",
       "options": [
         {
           "id": "a",
-          "text": "Traffic clusters in peak hours/events"
+          "text": "Because clear maths on stated assumptions beats silent guessing"
         },
         {
           "id": "b",
-          "text": "Physics bans peaks"
+          "text": "Because assumptions make the final number exact"
         },
         {
           "id": "c",
-          "text": "DAU equals peak users always"
+          "text": "Because stating assumptions means no maths is needed"
         },
         {
           "id": "d",
-          "text": "Storage shrinks at peak"
+          "text": "Because assumptions are only needed for storage estimates, not for traffic"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 use peak multipliers.",
-        "b": "False.",
-        "c": "Not always.",
-        "d": "Unrelated."
+        "a": "Correct \u2014 the lesson says wrong assumptions with clear maths beat silent guessing, because others can see and fix them.",
+        "b": "Assumptions do not make an estimate exact; it stays approximate.",
+        "c": "The lesson pairs assumptions with simple maths.",
+        "d": "The lesson asks for stated assumptions for every estimate."
       },
       "tags": [
         "estimation"
@@ -176,167 +177,171 @@
       "id": "M1-L06-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "5M DAU \u00d7 10 reads/day gives reads/day:",
+      "question": "Why does the lesson tell you to plan for peak traffic instead of only the average?",
       "options": [
         {
           "id": "a",
-          "text": "50M"
+          "text": "Because the average is always higher than the peak"
         },
         {
           "id": "b",
-          "text": "5M"
+          "text": "Because peak traffic is easier to calculate than the average traffic over a day"
         },
         {
           "id": "c",
-          "text": "500M"
+          "text": "Because traffic is uneven, and the busiest moments can be several times the average"
         },
         {
           "id": "d",
-          "text": "50k"
+          "text": "Because average traffic only matters for storage, not for the number of servers"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 5M*10.",
-        "b": "Missing factor 10.",
-        "c": "10x too high.",
-        "d": "Too low."
+        "a": "The peak is higher than the average, not lower.",
+        "b": "The peak is usually worked out from the average, so it is not easier.",
+        "c": "Correct \u2014 the lesson gives peak QPS as the average times a peak multiplier, often 2-5x, so the system must handle more than the average.",
+        "d": "Average traffic is the starting point for the peak estimate."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-L06-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "When estimating storage, forgetting replication factor tends to:",
+      "question": "Which formula does the lesson give for estimating peak QPS (queries per second)?",
       "options": [
         {
           "id": "a",
-          "text": "Underestimate disk need"
+          "text": "Peak QPS = daily operations x 100,000"
         },
         {
           "id": "b",
-          "text": "Overestimate bandwidth only"
+          "text": "Peak QPS = daily operations / 100,000 x multiplier"
         },
         {
           "id": "c",
-          "text": "Eliminate indexes"
+          "text": "Peak QPS = number of daily active users / 24 hours"
         },
         {
           "id": "d",
-          "text": "Increase QPS"
+          "text": "Peak QPS = storage per day / bandwidth per second"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 3x replicas mean 3x raw bytes.",
-        "b": "Replication affects storage.",
-        "c": "Indexes separate.",
-        "d": "Unrelated."
+        "a": "You divide by about 100k seconds, not multiply.",
+        "b": "Correct \u2014 the lesson's formula is daily operations / 100k seconds x a peak multiplier.",
+        "c": "Dividing users by hours does not give requests per second.",
+        "d": "Storage and bandwidth are separate estimates, not inputs to QPS."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-L06-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Read/write ratio 100:1 with 200 writes/s implies ~read/s:",
+      "question": "The lesson says a storage estimate should include the replication factor, meaning how many copies of the data are kept. If you keep 3 copies of everything, what happens to the storage you need?",
       "options": [
         {
           "id": "a",
-          "text": "~20,000 reads/s (before peak multiplier)"
+          "text": "It stays the same, because copies do not take space"
         },
         {
           "id": "b",
-          "text": "~200 reads/s"
+          "text": "It grows by about one third"
         },
         {
           "id": "c",
-          "text": "Zero reads"
+          "text": "It halves, because copies are compressed"
         },
         {
           "id": "d",
-          "text": "~2 reads/s"
+          "text": "It roughly triples"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 200*100.",
-        "b": "Inverted ratio.",
-        "c": "Reads exist.",
-        "d": "Too low."
+        "a": "Each copy uses the same space as the original.",
+        "b": "Three full copies need three times the space, not one third more.",
+        "c": "Nothing in the lesson says copies shrink the data.",
+        "d": "Correct \u2014 storing 3 copies of each byte needs about 3 times the raw storage, which is why the lesson says to include the replication factor."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "storage"
       ]
     },
     {
       "id": "M1-L06-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Bandwidth estimate needs:",
+      "question": "How does the lesson say to estimate bandwidth?",
       "options": [
         {
           "id": "a",
-          "text": "Response size \u00d7 request rate"
+          "text": "Response size x QPS"
         },
         {
           "id": "b",
-          "text": "Only CPU cores"
+          "text": "Storage per day / number of users"
         },
         {
           "id": "c",
-          "text": "Git commit count"
+          "text": "Number of servers x number of users"
         },
         {
           "id": "d",
-          "text": "Number of tabs open"
+          "text": "Daily operations / 100,000"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 bytes per second egress.",
-        "b": "CPU insufficient.",
-        "c": "Unrelated.",
-        "d": "Joke."
+        "a": "Correct \u2014 the lesson estimates bandwidth as the size of each response times the number of requests per second.",
+        "b": "That does not measure data sent per second.",
+        "c": "That does not measure data sent per second.",
+        "d": "That gives average QPS, not bandwidth."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "bandwidth"
       ]
     },
     {
       "id": "M1-L06-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Using registered users instead of DAU for daily actions usually:",
+      "question": "The lesson rounds one year to about 3 x 10^7 seconds. Which calculation shows this is reasonable?",
       "options": [
         {
           "id": "a",
-          "text": "Overestimates traffic"
+          "text": "365 x 24 = 8,760, which is about 3 x 10^7"
         },
         {
           "id": "b",
-          "text": "Always underestimates"
+          "text": "12 x 30 x 60 = 21,600, which is about 3 x 10^7"
         },
         {
           "id": "c",
-          "text": "Has no effect"
+          "text": "365 x 86,400 = 31,536,000, which is about 3 x 10^7"
         },
         {
           "id": "d",
-          "text": "Fixes consistency"
+          "text": "365 x 100 = 36,500, which is about 3 x 10^7"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 many registered users inactive.",
-        "b": "Typically over not under.",
-        "c": "Effect large.",
-        "d": "Unrelated."
+        "a": "8,760 is the number of hours in a year, not seconds.",
+        "b": "This leaves out hours and seconds, so it is far too small.",
+        "c": "Correct \u2014 a year is 365 days of 86,400 seconds each, about 31.5 million seconds, so 3 x 10^7 is a good round figure.",
+        "d": "This is far too small; a day has about 100k seconds, not 100."
       },
       "tags": [
         "estimation"
@@ -346,260 +351,207 @@
       "id": "M1-L06-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "10M transfers/day, 2 ledger lines, 200 bytes each \u2248 raw bytes/day:",
+      "question": "A photo app has 2 million daily active users, and each user uploads 5 photos per day. Using 100,000 seconds per day, what is the average upload QPS?",
       "options": [
         {
           "id": "a",
-          "text": "~4 GB/day"
+          "text": "10 per second"
         },
         {
           "id": "b",
-          "text": "~4 TB/day"
+          "text": "100 per second"
         },
         {
           "id": "c",
-          "text": "~4 KB/day"
+          "text": "1,000 per second"
         },
         {
           "id": "d",
-          "text": "~4 PB/day"
+          "text": "10,000 per second"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 10M*2*200=4e9 B.",
-        "b": "1000x high.",
-        "c": "Too low.",
-        "d": "Absurd."
+        "a": "This divides by 1 million seconds instead of 100,000.",
+        "b": "Correct \u2014 2M x 5 = 10M uploads per day, and 10M / 100,000 = 100 per second.",
+        "c": "This divides by 10,000 seconds instead of 100,000.",
+        "d": "This is 100 times too high; check the division by 100,000."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-L06-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "After BOE shows 8k peak read RPS with heavy cache, you should:",
+      "question": "A shopping app handles 20 million product views per day, and the peak multiplier is 3x. Using the lesson's formula, what is the peak QPS for product views?",
       "options": [
         {
           "id": "a",
-          "text": "Plan cache hit ratio and origin load, not 8k DB QPS"
+          "text": "200 per second"
         },
         {
           "id": "b",
-          "text": "Assume all hits DB"
+          "text": "2,000 per second"
         },
         {
           "id": "c",
-          "text": "Skip load balancers"
+          "text": "67 per second"
         },
         {
           "id": "d",
-          "text": "Use one core only"
+          "text": "600 per second"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 effective DB load lower.",
-        "b": "Cache reduces origin.",
-        "c": "LB still useful.",
-        "d": "Likely more cores."
+        "a": "200 is the average (20M / 100,000); the peak multiplier still has to be applied.",
+        "b": "This multiplies the average by 10 instead of 3.",
+        "c": "This divides the average by 3 instead of multiplying.",
+        "d": "Correct \u2014 20M / 100,000 = 200 average, and 200 x 3 = 600 at peak."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-L06-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "7-year retention on growing daily volume implies:",
+      "question": "Users upload 1 million new photos per day, and each photo is about 2 MB. Roughly how much new storage is needed per year (365 days), before counting extra copies?",
       "options": [
         {
           "id": "a",
-          "text": "Tiered/archival storage planning"
+          "text": "About 730 TB"
         },
         {
           "id": "b",
-          "text": "RAM-only store"
+          "text": "About 73 TB"
         },
         {
           "id": "c",
-          "text": "No indexes ever"
+          "text": "About 2 TB"
         },
         {
           "id": "d",
-          "text": "Zero backup cost"
+          "text": "About 7,300 TB"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 cold tiers cheap.",
-        "b": "Not durable.",
-        "c": "Indexes needed.",
-        "d": "Backups cost."
+        "a": "Correct \u2014 1M x 2 MB = 2 TB per day, and 2 TB x 365 = 730 TB per year.",
+        "b": "This is ten times too small; the daily total is 2 TB, not 0.2 TB.",
+        "c": "2 TB is the amount for a single day, not a year.",
+        "d": "This is ten times too large; check the daily total of 2 TB."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "storage"
       ]
     },
     {
       "id": "M1-L06-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "500M URLs/month \u2248 creates per second average:",
+      "question": "An API serves 500 requests per second, and each response is about 20 KB. Roughly what bandwidth does it need?",
       "options": [
         {
           "id": "a",
-          "text": "~200/s"
+          "text": "About 25 KB per second"
         },
         {
           "id": "b",
-          "text": "~200k/s"
+          "text": "About 1 MB per second"
         },
         {
           "id": "c",
-          "text": "~2/s"
+          "text": "About 10 MB per second"
         },
         {
           "id": "d",
-          "text": "~20M/s"
+          "text": "About 100 MB per second"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 500M/(30*100k)\u2248167.",
-        "b": "Too high.",
-        "c": "Too low.",
-        "d": "Absurd."
+        "a": "This divides instead of multiplying response size by QPS.",
+        "b": "500 x 20 KB is 10,000 KB, not 1,000 KB.",
+        "c": "Correct \u2014 500 x 20 KB = 10,000 KB per second, which is about 10 MB per second.",
+        "d": "This is ten times too high; 500 x 20 KB is 10,000 KB."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "bandwidth"
       ]
     },
     {
       "id": "M1-L06-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Best sanity check after BOE:",
+      "question": "A system writes 4 GB of new data per day and keeps 3 copies of everything. How much storage does it need for 100 days of data?",
       "options": [
         {
           "id": "a",
-          "text": "Compare to known similar systems and team constraints"
+          "text": "400 GB"
         },
         {
           "id": "b",
-          "text": "Ignore peak"
+          "text": "1.2 TB"
         },
         {
           "id": "c",
-          "text": "Never revise assumptions"
+          "text": "12 GB"
         },
         {
           "id": "d",
-          "text": "Only check spelling"
+          "text": "120 TB"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 reality check.",
-        "b": "Peak matters.",
-        "c": "Revise as needed.",
-        "d": "Insufficient."
+        "a": "400 GB is 100 days of one copy; the 3 copies have not been counted.",
+        "b": "Correct \u2014 4 GB x 3 copies = 12 GB per day, and 12 GB x 100 days = 1,200 GB, which is about 1.2 TB.",
+        "c": "12 GB is the amount for a single day with 3 copies.",
+        "d": "This is 100 times too large; 1,200 GB is 1.2 TB."
       },
       "tags": [
-        "estimation"
+        "estimation",
+        "storage"
       ]
     },
     {
       "id": "M1-L06-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Write the formula you use to go from daily operations to average QPS.",
-      "modelAnswer": "avg QPS \u2248 operations_per_day / 100,000 (seconds per day, rounded).",
+      "question": "Name the three estimations the lesson focuses on and say in one sentence what each one tells you.",
+      "modelAnswer": "Traffic (QPS) tells you how many requests or transactions per second the system must handle, ideally split into reads and writes and estimated for the peak. Storage tells you how many bytes you must keep over the retention period, including extra copies. Bandwidth tells you how much data the system sends out per second, worked out as response size times QPS.",
       "rubric": [
-        "Formula present",
-        "Uses ~100k or 86400",
-        "Daily to per-second"
+        "Traffic / QPS = requests per second (reads vs writes, peak).",
+        "Storage = bytes kept over the retention period (include copies).",
+        "Bandwidth = data sent per second (response size x QPS)."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L06-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why separate read and write QPS in estimates?",
-      "modelAnswer": "Different paths, caching, and DB roles; read-heavy systems optimize replicas/cache while writes hit primary and need consistency.",
-      "rubric": [
-        "Different treatment",
-        "Mentions cache/replica vs primary",
-        "Read vs write distinction"
-      ],
-      "tags": [
-        "foundations"
+        "estimation"
       ]
     },
     {
       "id": "M1-L06-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Given 5M DAU, 10 reads and 2 writes/day, compute average read/write QPS (show work).",
-      "modelAnswer": "Reads: 50M/day \u2192 500 avg QPS. Writes: 10M/day \u2192 100 avg QPS.",
+      "question": "An app has 1 million daily active users, each making 20 requests per day, with a peak multiplier of 3x. Estimate the average and peak QPS step by step, and say why you would design for the peak.",
+      "modelAnswer": "Requests per day = 1M x 20 = 20M. Using about 100,000 seconds per day, average QPS = 20M / 100,000 = 200 requests per second. Peak QPS = 200 x 3 = 600 requests per second. We design for the peak because traffic is not spread evenly, and a system sized only for the average would fail at the busiest times.",
       "rubric": [
-        "Correct read QPS ~500",
-        "Correct write QPS ~100",
-        "Shows division by ~100k"
+        "Computes 20M requests per day.",
+        "Computes average of about 200 QPS using ~100,000 seconds per day.",
+        "Computes peak of about 600 QPS.",
+        "Explains that the system must survive the busiest moments, not just the average."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L06-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Estimate daily egress if 20M API reads/day return 20 KB each (no cache).",
-      "modelAnswer": "20M * 20 KB = 400 GB/day \u2248 400e9/100k \u2248 4 MB/s average.",
-      "rubric": [
-        "Multiplies count \u00d7 size",
-        "GB/day or MB/s result",
-        "Reasonable arithmetic"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L06-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Alien Bank: 4 GB ledger/day raw, 7 years, 3x replication, 2x index overhead\u2014ballpark total.",
-      "modelAnswer": "Raw 7yr \u2248 4*365*7 \u2248 10 TB; with index ~20 TB hot; replication 3x \u2248 60 TB plan before archival tiering reduces hot set.",
-      "rubric": [
-        "Starts from daily growth",
-        "Includes retention",
-        "Mentions replication or indexes"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L06-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "BOE shows 20k peak read RPS for URL shortener. Outline scaling sketch (cache, DB, instances).",
-      "modelAnswer": "CDN/edge cache for hot codes; KV cluster sharded; 90% cache hit \u2192 2k origin RPS; stateless redirect pods; replica reads; monitor hot keys.",
-      "rubric": [
-        "Cache/CDN role",
-        "Shard or KV",
-        "Connects hit ratio to origin load"
-      ],
-      "tags": [
-        "foundations"
+        "estimation",
+        "qps"
       ]
     }
   ]

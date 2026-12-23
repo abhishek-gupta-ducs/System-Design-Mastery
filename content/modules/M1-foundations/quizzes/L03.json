@@ -6,344 +6,341 @@
       "id": "M1-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Why does the video say we need application code (APIs) between users and the database?",
+      "question": "The video says every app we use shows us data in four broad forms. Which list matches?",
       "options": [
         {
           "id": "a",
-          "text": "Databases cannot store text"
+          "text": "Images, videos, audio, and text"
         },
         {
           "id": "b",
-          "text": "It hides database complexity (tables, queries) and exposes simple endpoints"
+          "text": "Tables, files, folders, and links"
         },
         {
           "id": "c",
-          "text": "It makes the database faster"
+          "text": "Requests, responses, errors, and logs"
         },
         {
           "id": "d",
-          "text": "It replaces the need for a database"
+          "text": "Numbers, dates, emails, and passwords"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Databases store text fine.",
-        "b": "Correct \u2014 end users can't write queries across many tables, so app code exposes endpoints.",
-        "c": "App code adds a layer; speed comes from caches and good queries.",
-        "d": "App code still reads and writes the database."
+        "a": "Correct \u2014 the video says apps like WhatsApp, Instagram, and YouTube show data as images, videos, audio, or text.",
+        "b": "These are ways of organising data, not the four forms the video names.",
+        "c": "These are things systems produce, not the four forms of data the video names.",
+        "d": "These are kinds of fields, not the four broad forms the video names."
       },
       "tags": [
-        "components",
-        "video",
-        "api"
+        "data",
+        "database"
       ]
     },
     {
       "id": "M1-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Stateless API servers behind a load balancer allow:",
+      "question": "Into which two broad families does the video divide databases?",
       "options": [
         {
           "id": "a",
-          "text": "Storing user sessions only in one pod's RAM forever"
+          "text": "Fast and slow databases"
         },
         {
           "id": "b",
-          "text": "Horizontal scaling by adding instances"
+          "text": "Client and server databases"
         },
         {
           "id": "c",
-          "text": "Eliminating databases"
+          "text": "SQL and NoSQL databases"
         },
         {
           "id": "d",
-          "text": "Removing TLS"
+          "text": "Cache and queue databases"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Sticky sessions or shared session store needed.",
-        "b": "Correct \u2014 scale out compute.",
-        "c": "Data still needed.",
-        "d": "TLS still needed."
+        "a": "The video does not classify databases by speed.",
+        "b": "Client and server are other layers of the system, not database families.",
+        "c": "Correct \u2014 the video says databases can be categorized into SQL and NoSQL, each with many products.",
+        "d": "Cache and message queue are separate components, not database families."
       },
       "tags": [
-        "components"
+        "database"
       ]
     },
     {
       "id": "M1-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A message queue is mainly used to:",
+      "question": "Which component sits in front of the database, hides its tables and queries, and exposes endpoints (APIs) for actions like insert, update, read, and delete?",
       "options": [
         {
           "id": "a",
-          "text": "Decouple producers and consumers in time"
+          "text": "The cache"
         },
         {
           "id": "b",
-          "text": "Replace SQL transactions"
+          "text": "The load balancer"
         },
         {
           "id": "c",
-          "text": "Serve HTTP redirects"
+          "text": "The message queue"
         },
         {
           "id": "d",
-          "text": "Resolve DNS"
+          "text": "The application code"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 async buffering/decoupling.",
-        "b": "Queues don't replace ACID ledger.",
-        "c": "HTTP is API/LB.",
-        "d": "DNS separate."
+        "a": "The cache keeps frequently used data close; it does not expose endpoints for every action.",
+        "b": "The load balancer spreads requests across servers; it does not hide the database.",
+        "c": "The message queue stores and delivers requests between services.",
+        "d": "Correct \u2014 the video says application code hides the complexity of the database and gives endpoints (APIs) to the world."
       },
       "tags": [
-        "components"
+        "application-code",
+        "apis"
       ]
     },
     {
       "id": "M1-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The video says the data shown by apps like Instagram or YouTube broadly takes which four forms?",
+      "question": "Which of these does the video give as an example of a client application?",
       "options": [
         {
           "id": "a",
-          "text": "Rows, columns, keys, indexes"
+          "text": "A cache that stores popular data"
         },
         {
           "id": "b",
-          "text": "Image, video, audio, text"
+          "text": "An ATM machine"
         },
         {
           "id": "c",
-          "text": "JSON, XML, CSV, YAML"
+          "text": "A SQL database"
         },
         {
           "id": "d",
-          "text": "Requests, responses, headers, cookies"
+          "text": "A message queue"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "These are database structures, not the forms of data users see.",
-        "b": "Correct \u2014 data at the core of every system is image, video, audio, or text.",
-        "c": "These are serialization formats.",
-        "d": "These are HTTP concepts."
+        "a": "A cache is a separate component, not a client.",
+        "b": "Correct \u2014 the video says a client can be a mobile app, a web app, or even an ATM machine.",
+        "c": "A database stores data; it is not a client.",
+        "d": "A message queue is a broker between services, not a client."
       },
       "tags": [
-        "components",
-        "video"
+        "client"
       ]
     },
     {
       "id": "M1-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Metrics and tracing belong to:",
+      "question": "According to the video, what is monitoring and logging used for?",
       "options": [
         {
           "id": "a",
-          "text": "Operability / observability"
+          "text": "Checking component health, finding errors, and spotting broken features"
         },
         {
           "id": "b",
-          "text": "DNS only"
+          "text": "Storing a copy of the most frequently used data so the database is called less"
         },
         {
           "id": "c",
-          "text": "UI color scheme"
+          "text": "Holding requests and delivering them to another service later, with retries"
         },
         {
           "id": "d",
-          "text": "Git hooks only"
+          "text": "Deciding which of several servers should receive each new request"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 run and debug production.",
-        "b": "DNS routing.",
-        "c": "Unrelated.",
-        "d": "Partial overlap only."
+        "a": "Correct \u2014 the video says we monitor whether the load balancer works, whether app code has errors (with stack traces), and whether a new feature broke another.",
+        "b": "That describes a cache.",
+        "c": "That describes a message queue.",
+        "d": "That describes a load balancer."
       },
       "tags": [
-        "components"
+        "monitoring"
       ]
     },
     {
       "id": "M1-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Putting all business logic in the API gateway tends to:",
+      "question": "Why does the video add a cache to the system?",
       "options": [
         {
           "id": "a",
-          "text": "Improve long-term modularity"
+          "text": "Because normal users cannot write database queries across many tables themselves"
         },
         {
           "id": "b",
-          "text": "Create a bottleneck and deployment coupling"
+          "text": "Because database calls are heavy, so frequently used data is kept closer"
         },
         {
           "id": "c",
-          "text": "Eliminate need for services"
+          "text": "Because one operation triggers many tasks that should not be waited on"
         },
         {
           "id": "d",
-          "text": "Guarantee infinite scale"
+          "text": "Because the client should not decide which server to call"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Gateway should stay thin.",
-        "b": "Correct \u2014 fat gateway anti-pattern.",
-        "c": "Services still needed.",
-        "d": "No guarantee."
+        "a": "That is the reason for application code, not for a cache.",
+        "b": "Correct \u2014 the video says database calls can be heavy (for example, a query across 12 tables), so frequently used data goes in a cache.",
+        "c": "That is the reason for a message queue.",
+        "d": "That is the reason for a load balancer."
       },
       "tags": [
-        "components"
+        "cache"
       ]
     },
     {
       "id": "M1-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Cache-aside pattern on reads means:",
+      "question": "In the video's example, the order service asks the SMS service to send a message and waits until it hears back \"message sent\" before continuing. What kind of call is this?",
       "options": [
         {
           "id": "a",
-          "text": "App checks cache then DB on miss"
+          "text": "An asynchronous call"
         },
         {
           "id": "b",
-          "text": "DB pushes all writes to clients directly"
+          "text": "A cached call"
         },
         {
           "id": "c",
-          "text": "Cache replaces ledger for money"
+          "text": "A synchronous call"
         },
         {
           "id": "d",
-          "text": "No TTL ever"
+          "text": "A load-balanced call"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 classic read path.",
-        "b": "Not cache-aside.",
-        "c": "Dangerous for money.",
-        "d": "TTL/invalidation matter."
+        "a": "In an asynchronous call the order service would move on without waiting.",
+        "b": "Caching is about reusing stored data, not about waiting for a reply.",
+        "c": "Correct \u2014 the video says calls where we wait for a response from the other service are synchronous.",
+        "d": "Load balancing is about choosing a server, not about waiting for a reply."
       },
       "tags": [
-        "components"
+        "sync-async"
       ]
     },
     {
       "id": "M1-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Search index (Elasticsearch-like) should usually be:",
+      "question": "When an app has several servers, why does the video say we need a load balancer?",
       "options": [
         {
           "id": "a",
-          "text": "System of record"
+          "text": "Because the database can only connect to one server at a time"
         },
         {
           "id": "b",
-          "text": "Derived from source of truth via async indexing"
+          "text": "Because each server needs its own separate copy of all the app's data"
         },
         {
           "id": "c",
-          "text": "Only storage layer"
+          "text": "Because the cache must be refreshed every time a new server starts"
         },
         {
           "id": "d",
-          "text": "Used for double-entry ledger"
+          "text": "Because otherwise the client would have to decide which server to go to"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Index can rebuild from source.",
-        "b": "Correct \u2014 derived secondary index.",
-        "c": "Primary store differs.",
-        "d": "Ledger needs transactional DB."
+        "a": "The video does not say this; several servers can use the database.",
+        "b": "The lesson does not say servers need separate copies of the data.",
+        "c": "The video does not link load balancers to refreshing the cache.",
+        "d": "Correct \u2014 the video says with multiple servers the client would have to decide where to go, so a load balancer takes that control, checks health, and divides requests."
       },
       "tags": [
-        "components"
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Health checks on load balancers exist to:",
+      "question": "If the application code already exposes APIs, why does the video still add a client application such as a mobile or web app?",
       "options": [
         {
           "id": "a",
-          "text": "Route traffic only to healthy backends"
+          "text": "Because normal users can't be expected to call endpoints with JSON"
         },
         {
           "id": "b",
-          "text": "Encrypt passwords"
+          "text": "Because APIs cannot read data from the database without a client"
         },
         {
           "id": "c",
-          "text": "Compile code"
+          "text": "Because the client stores all the data so the database is not needed"
         },
         {
           "id": "d",
-          "text": "Replace metrics"
+          "text": "Because the client is the part that checks whether each server is healthy"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 avoid sick instances.",
-        "b": "Auth separate.",
-        "c": "Unrelated.",
-        "d": "Metrics complement."
+        "a": "Correct \u2014 the video says knowing JSON and hitting endpoints is still too tedious for normal users, so a client app sits in front.",
+        "b": "The application code reads from the database; the client is for the user.",
+        "c": "The data stays in the database; the client is just the user's way in.",
+        "d": "Health checks are the load balancer's job."
       },
       "tags": [
-        "components"
+        "client"
       ]
     },
     {
       "id": "M1-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "An order service tells the SMS service 'send this message to this number' and moves on without waiting for confirmation. This is:",
+      "question": "According to the video, what two main jobs does a message queue (message broker) do?",
       "options": [
         {
           "id": "a",
-          "text": "A synchronous call, best done without any middle component"
+          "text": "It checks server health and divides requests equally"
         },
         {
           "id": "b",
-          "text": "An asynchronous call, typically routed through a message queue"
+          "text": "It stores requests and delivers them onward, retrying on failure"
         },
         {
           "id": "c",
-          "text": "A cache write"
+          "text": "It hides the database tables and exposes endpoints for each action"
         },
         {
           "id": "d",
-          "text": "A load balancer health check"
+          "text": "It keeps frequently used data so that database calls are skipped"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Synchronous means waiting for the response; here the caller does not wait.",
-        "b": "Correct \u2014 fire-and-continue is asynchronous; the queue stores the request and handles delivery and retries.",
-        "c": "No cached data is involved.",
-        "d": "Health checks probe servers; they don't carry business requests."
+        "a": "Those are the load balancer's two jobs.",
+        "b": "Correct \u2014 the video says the queue stores requests from one service and takes care of sending them to the other, handling retries and failures.",
+        "c": "That is what application code does.",
+        "d": "That is what a cache does."
       },
       "tags": [
-        "components",
-        "video",
         "message-queue"
       ]
     },
@@ -351,260 +348,204 @@
       "id": "M1-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Redis dies in a cache-aside read path. Immediate user impact is likely:",
+      "question": "A photo app's home page runs the same heavy query across many tables for every visitor, and most visitors see the same popular posts. Which component from the video would help most?",
       "options": [
         {
           "id": "a",
-          "text": "Nothing if DB healthy\u2014higher latency and DB load"
+          "text": "A message queue"
         },
         {
           "id": "b",
-          "text": "Permanent money loss"
+          "text": "A second client application"
         },
         {
           "id": "c",
-          "text": "DNS stops working"
+          "text": "A cache"
         },
         {
           "id": "d",
-          "text": "All data erased"
+          "text": "More monitoring and logs"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 degrade to DB, watch load.",
-        "b": "Ledger intact if separate.",
-        "c": "DNS separate.",
-        "d": "Cache not source of truth."
+        "a": "A queue helps with tasks that do not need an immediate answer; the visitor is waiting for this data.",
+        "b": "Another client does not reduce the heavy database work.",
+        "c": "Correct \u2014 the video says heavy database calls for frequently used data are the reason for a cache, and these popular posts are exactly that.",
+        "d": "Monitoring helps you see the slowness but does not remove the repeated heavy query."
       },
       "tags": [
-        "components"
+        "cache"
       ]
     },
     {
       "id": "M1-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You add Kafka before defining consumers or retention. Risk is:",
+      "question": "After a user signs up, an app sends a welcome email. The email service is slow, so every new user waits several seconds before seeing their home page. Using the video's ideas, what is the best fix?",
       "options": [
         {
           "id": "a",
-          "text": "Lower operational burden"
+          "text": "Hand the email to a message queue so sign-up continues without waiting"
         },
         {
           "id": "b",
-          "text": "Operational cost and orphaned topics without clear processing guarantees"
+          "text": "Put the email in a cache so it can be read faster next time"
         },
         {
           "id": "c",
-          "text": "Automatic schema design"
+          "text": "Make the sign-up call wait longer so the email always finishes first"
         },
         {
           "id": "d",
-          "text": "Free cross-region ACID"
+          "text": "Add a second client application that only new users will sign up through"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Kafka adds ops.",
-        "b": "Correct \u2014 premature messaging layer.",
-        "c": "Schemas still designed.",
-        "d": "Kafka not ACID ledger."
+        "a": "Correct \u2014 the video's order-and-SMS example shows that a task that need not be waited on can go to a message queue, making the call asynchronous.",
+        "b": "Caching helps repeated reads; the delay here comes from waiting on the email service.",
+        "c": "That keeps the user waiting, which is the problem to solve.",
+        "d": "Another client does not remove the wait on the email service."
       },
       "tags": [
-        "components"
+        "message-queue",
+        "sync-async"
       ]
     },
     {
       "id": "M1-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "API gateway rate limiting primarily supports NFR:",
+      "question": "A new \"stories\" feature goes live, and the next day the old \"comments\" feature starts failing for some users. Which component from the video helps the team find out what went wrong and reproduce the error?",
       "options": [
         {
           "id": "a",
-          "text": "Throughput protection and fairness"
+          "text": "The load balancer"
         },
         {
           "id": "b",
-          "text": "SQL join performance"
+          "text": "The cache"
         },
         {
           "id": "c",
-          "text": "GPU scheduling"
+          "text": "The message queue"
         },
         {
           "id": "d",
-          "text": "Cold storage tiering"
+          "text": "Monitoring and logs"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 abuse/control plane.",
-        "b": "DB internal.",
-        "c": "Compute cluster.",
-        "d": "Storage tier."
+        "a": "The load balancer checks whether servers respond; it does not explain errors inside a feature.",
+        "b": "A cache speeds up reads; it does not record errors.",
+        "c": "A queue delivers requests between services; it is not the tool for finding errors.",
+        "d": "Correct \u2014 the video says monitoring and logs tell us if app code has errors, give the stack trace to reproduce it, and show if a new feature broke an old one."
       },
       "tags": [
-        "components"
+        "monitoring"
       ]
     },
     {
       "id": "M1-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Splitting microservices too early for 3 engineers often increases:",
+      "question": "An app has two servers but no load balancer, so each client picks a server itself. One day server 1 crashes. What is most likely to happen?",
       "options": [
         {
           "id": "a",
-          "text": "Deploy coordination and distributed debugging cost"
+          "text": "Every request still succeeds, because the database sends them to server 2"
         },
         {
           "id": "b",
-          "text": "Database durability"
+          "text": "Clients that pick server 1 fail, since nothing checks health and redirects"
         },
         {
           "id": "c",
-          "text": "User trust automatically"
+          "text": "The cache answers every request for server 1 until it comes back"
         },
         {
           "id": "d",
-          "text": "CDN hit ratio"
+          "text": "The message queue automatically turns server 2 into a copy of server 1"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 ops overhead.",
-        "b": "Unrelated.",
-        "c": "Trust from reliability not count.",
-        "d": "CDN separate."
+        "a": "The database does not route client requests; that is the load balancer's job.",
+        "b": "Correct \u2014 the video says the load balancer checks whether servers are healthy and divides requests; without it, nothing steers clients away from the crashed server.",
+        "c": "A cache stores frequently used data; it does not take over a crashed server's work.",
+        "d": "A message queue delivers requests between services; it does not replace servers."
       },
       "tags": [
-        "components"
+        "load-balancer"
       ]
     },
     {
       "id": "M1-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Poison messages in a queue without DLQ can cause:",
+      "question": "Which statement correctly describes the difference between the cache and the database in the video?",
       "options": [
         {
           "id": "a",
-          "text": "Infinite retry loops blocking processing"
+          "text": "The cache stores all the data permanently, and the database keeps only popular data."
         },
         {
           "id": "b",
-          "text": "Faster consumers"
+          "text": "The cache replaces the database once it is added, so the database can be removed."
         },
         {
           "id": "c",
-          "text": "Stronger ACID"
+          "text": "The database stores and retrieves the data; the cache keeps frequently used data close."
         },
         {
           "id": "d",
-          "text": "DNS failover"
+          "text": "The database handles asynchronous tasks, while the cache handles synchronous tasks."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 need DLQ/alerts.",
-        "b": "Opposite.",
-        "c": "Queue \u2260 ACID.",
-        "d": "Unrelated."
+        "a": "This reverses the roles: the database holds the data and the cache holds the frequently used part.",
+        "b": "The video keeps the database; the cache only saves trips to it.",
+        "c": "Correct \u2014 the video makes the database the place to store and retrieve data, and the cache a faster layer for frequently used data.",
+        "d": "Synchronous and asynchronous calls are about waiting for replies, not about the cache or database."
       },
       "tags": [
-        "components"
+        "cache",
+        "database"
       ]
     },
     {
       "id": "M1-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List four common components between a mobile client and a database in a typical web API.",
-      "modelAnswer": "DNS, CDN (static), load balancer, API gateway or service, cache, database; messaging optional async.",
+      "question": "Name the seven components the video describes and give one sentence on why each one exists.",
+      "modelAnswer": "The database stores large amounts of data and lets us retrieve it. Application code (APIs) hides the database's complexity and exposes endpoints. The client application (mobile app, web app, ATM) lets normal users use the system without calling APIs directly. The cache keeps frequently used data so we avoid heavy database calls, the load balancer checks server health and divides requests across servers, the message queue stores requests and delivers them to other services with retries, and monitoring and logs tell us whether components are healthy and where errors happen.",
       "rubric": [
-        "At least four real components",
-        "Ordered roughly in request path",
-        "Not only databases"
+        "Names all seven: database, application code/APIs, client, cache, load balancer, message queue, monitoring and logs.",
+        "Gives a correct reason for at least five of them.",
+        "Reasons match the video (e.g. cache because database calls are heavy; load balancer for health checks and dividing requests)."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "When would you NOT add a CDN?",
-      "modelAnswer": "When responses are personalized, authenticated, non-cacheable, or highly dynamic (e.g., account-specific JSON, transfer POST). Also tiny static footprint may not justify complexity.",
-      "rubric": [
-        "Mentions personalization or auth",
-        "Gives example",
-        "Acknowledges cost/complexity trade-off"
-      ],
-      "tags": [
-        "foundations"
+        "components"
       ]
     },
     {
       "id": "M1-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Describe sync vs async paths for posting a bank transfer and which components touch each.",
-      "modelAnswer": "Sync: LB \u2192 API \u2192 auth \u2192 primary DB transaction \u2192 response. Async: API publishes to queue \u2192 notification/fraud/analytics workers \u2192 secondary stores/email.",
+      "question": "Using the video's order and SMS example, explain the difference between synchronous and asynchronous calls and where a message queue fits.",
+      "modelAnswer": "When an order is placed, the order service must also get an SMS sent to the user. In a synchronous call, the order service asks the SMS service to send it and waits for a reply such as \"message sent\" before continuing. In an asynchronous call, the order service just says \"send this message to this number\" and moves on without waiting. A message queue sits in the middle for the asynchronous style: it stores the request, delivers it to the SMS service, and handles retries if it fails.",
       "rubric": [
-        "Separates sync and async",
-        "Primary DB on sync path",
-        "Queue/workers on async"
+        "Synchronous = the caller waits for the other service's response.",
+        "Asynchronous = the caller hands off the request and moves on.",
+        "Message queue stores the request and delivers it (with retries) in the asynchronous style.",
+        "Uses the order/SMS example."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "What failure mode does observability (logs, metrics, traces) help you detect for a new service?",
-      "modelAnswer": "Elevated 5xx/latency, dependency timeouts, error budget burn, saturation (CPU/connections), tracing shows slow DB queries or downstream fan-out.",
-      "rubric": [
-        "Names at least one signal type",
-        "Concrete failure (latency/errors)",
-        "Links to actionability"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A read-heavy product adds Elasticsearch for search. How do you keep it consistent enough with the DB?",
-      "modelAnswer": "Async indexer/CDC from DB changes, idempotent updates, version fields, periodic backfill/rebuild job, monitor lag; searches may be eventually consistent\u2014state that in product.",
-      "rubric": [
-        "Async indexing or CDC",
-        "Mentions lag/eventual consistency",
-        "Recovery/rebuild plan"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Choose load balancer layer (L4 vs L7) for TLS termination and path-based routing to microservices. Justify briefly.",
-      "modelAnswer": "L7 (application) when path/host routing, TLS termination, HTTP headers for auth/rate limits; L4 when raw TCP scale/simple pass-through. Many stacks terminate TLS at L7 gateway or LB with L4 behind for throughput.",
-      "rubric": [
-        "Mentions L7 for path/TLS",
-        "Trade-off or when L4 fits",
-        "Microservices routing context"
-      ],
-      "tags": [
-        "foundations"
+        "sync-async",
+        "message-queue"
       ]
     }
   ]

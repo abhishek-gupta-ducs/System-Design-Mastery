@@ -6,605 +6,540 @@
       "id": "M1-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A data-intensive application is mainly constrained by:",
+      "question": "According to the video, what is the first question to ask about an application before jumping to tools like databases and caches?",
       "options": [
         {
           "id": "a",
-          "text": "CPU per request only"
+          "text": "Which programming language should we write the whole app in?"
         },
         {
           "id": "b",
-          "text": "Storage, I/O, and query patterns"
+          "text": "Is it a data-intensive or a compute-intensive application?"
         },
         {
           "id": "c",
-          "text": "Font rendering"
+          "text": "How many boxes and arrows should the diagram have?"
         },
         {
           "id": "d",
-          "text": "IDE plugins"
+          "text": "Which cloud company should host the application?"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "That's compute-heavy focus.",
-        "b": "Correct \u2014 data volume and access paths.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video does not start with the language; it starts with the type of application.",
+        "b": "Correct \u2014 the video says the first question before diving into solutions is whether the app is data-intensive or compute-intensive.",
+        "c": "The video warns against jumping straight into drawing diagrams.",
+        "d": "Hosting is not the first question the video asks."
       },
       "tags": [
-        "data-compute"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Video transcoding at scale is primarily:",
+      "question": "Which of these does the video list as an example of a compute-intensive application?",
       "options": [
         {
           "id": "a",
-          "text": "Compute-intensive"
+          "text": "Instagram feed"
         },
         {
           "id": "b",
-          "text": "Purely data-intensive with no CPU"
+          "text": "WhatsApp messages"
         },
         {
           "id": "c",
-          "text": "DNS configuration"
+          "text": "Video rendering"
         },
         {
           "id": "d",
-          "text": "Static file only"
+          "text": "Bank transactions"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 heavy CPU/GPU work.",
-        "b": "Also stores data but CPU dominates.",
-        "c": "Unrelated.",
-        "d": "Transcode is compute."
+        "a": "The video uses the Instagram feed as its main data-intensive example.",
+        "b": "The video lists WhatsApp messages as data-intensive.",
+        "c": "Correct \u2014 the video lists image processing, video rendering, ML model training, simulation, and cryptography as compute-intensive.",
+        "d": "The video lists bank transactions as data-intensive."
       },
       "tags": [
-        "data-compute"
+        "compute-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Social news feed at billions of reads is typically:",
+      "question": "Which of these does the video list as an example of a data-intensive application?",
       "options": [
         {
           "id": "a",
-          "text": "Read-heavy data-intensive"
+          "text": "A log processing system"
         },
         {
           "id": "b",
-          "text": "Compute-only with no storage"
+          "text": "Machine learning model training"
         },
         {
           "id": "c",
-          "text": "Batch-only offline"
+          "text": "Cryptography"
         },
         {
           "id": "d",
-          "text": "Single-machine only"
+          "text": "Image processing"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 fan-out reads and storage.",
-        "b": "Needs storage.",
-        "c": "Online feeds are realtime.",
-        "d": "Distributed at scale."
+        "a": "Correct \u2014 the video lists Instagram feed, WhatsApp messages, bank transactions, analytics dashboards, and log processing systems as data-intensive.",
+        "b": "The video lists ML model training as compute-intensive.",
+        "c": "The video lists cryptography as compute-intensive.",
+        "d": "The video lists image processing as compute-intensive."
       },
       "tags": [
-        "data-compute"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The video's rule of thumb: if most of the time is lost in data movement, the feature is probably:",
+      "question": "What rule of thumb does the video give for telling the two types apart?",
       "options": [
         {
           "id": "a",
-          "text": "Compute-intensive"
+          "text": "If the app has a very large number of users, it is compute-intensive."
         },
         {
           "id": "b",
-          "text": "Data-intensive"
+          "text": "If the app shows a lot of images and videos, it is compute-intensive."
         },
         {
           "id": "c",
-          "text": "GPU-bound"
+          "text": "If the app stores all of its information in a database, it is data-intensive."
         },
         {
           "id": "d",
-          "text": "Neither"
+          "text": "If time is lost moving data, data-intensive; if lost computing, compute-intensive."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Compute-intensive means time is lost in calculation.",
-        "b": "Correct \u2014 time in DB, network, and data movement signals data-intensive.",
-        "c": "GPU-bound is a compute-intensive symptom.",
-        "d": "The rule is meant to classify it as one or the other."
+        "a": "The video's opening scenario has the same number of users for both types, so user count does not decide it.",
+        "b": "Instagram shows many images but is the video's main data-intensive example.",
+        "c": "Most apps use a database; the rule is about where the time goes.",
+        "d": "Correct \u2014 the video says if time is lost in data movement it is data-intensive, and if lost in computation it is compute-intensive."
       },
       "tags": [
-        "app-types",
-        "video"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "OLTP ledger for a bank is best labeled:",
+      "question": "How does the video say Instagram handles its images and videos?",
       "options": [
         {
           "id": "a",
-          "text": "Data-intensive with strict consistency needs"
+          "text": "It stores the full images and videos directly inside its databases."
         },
         {
           "id": "b",
-          "text": "Compute-intensive only"
+          "text": "It serves media from a CDN and stores only file locations in the database."
         },
         {
           "id": "c",
-          "text": "Neither"
+          "text": "It asks users' phones to store all images and videos for everyone else."
         },
         {
           "id": "d",
-          "text": "Static site"
+          "text": "It recomputes each image with a powerful GPU every time someone views it."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 data + transactional integrity.",
-        "b": "CPU not dominant vs I/O/TX.",
-        "c": "It is data-centric.",
-        "d": "Not static."
+        "a": "The video says media is not stored directly in the databases.",
+        "b": "Correct \u2014 the video says Instagram uses a CDN to serve images and videos, and the database stores only the location of each file.",
+        "c": "The video does not say media is kept on users' phones.",
+        "d": "The video says Instagram hardly touches the CPU or GPU."
       },
       "tags": [
-        "data-compute"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Adding 50 more API pods while the database is disk-saturated likely:",
+      "question": "Two apps have the same number of users on the same network, and both are slow. Why does the video say you should find out the app type before adding fixes like more databases, caches, or GPUs?",
       "options": [
         {
           "id": "a",
-          "text": "Fixes DB bottleneck"
+          "text": "Because components cost money, and the wrong one won't fix the problem"
         },
         {
           "id": "b",
-          "text": "Increases load on the DB without fixing root cause"
+          "text": "Because only compute-intensive apps can ever become slow for their users"
         },
         {
           "id": "c",
-          "text": "Eliminates need for indexes"
+          "text": "Because data-intensive apps never need more than one database"
         },
         {
           "id": "d",
-          "text": "Removes need for caching"
+          "text": "Because the type decides which programming language to use"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "DB still bottleneck.",
-        "b": "Correct \u2014 wrong dimension optimized.",
-        "c": "Indexes still matter.",
-        "d": "Cache may help reads."
+        "a": "Correct \u2014 the video says components cost money, and putting effort into the wrong components is bad system design.",
+        "b": "Both types can face latency; the video's scenario has both apps slow.",
+        "c": "The video says Instagram adds multiple databases, so this is false.",
+        "d": "The video links the type to which components to improve, not to the language."
       },
       "tags": [
-        "data-compute"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "How does the video describe Instagram handling images and videos at scale?",
+      "question": "When a data-intensive application is slow, what does the video say we should look at?",
       "options": [
         {
           "id": "a",
-          "text": "Store media blobs directly in the relational DB and add GPUs"
+          "text": "The users' phones and laptops, which may need faster CPUs"
         },
         {
           "id": "b",
-          "text": "Serve media via a CDN and store only the file location in the database"
+          "text": "The maths in each request, which may need better algorithms"
         },
         {
           "id": "c",
-          "text": "Render every image on the client CPU"
+          "text": "The database calls, network calls, and server configuration"
         },
         {
           "id": "d",
-          "text": "Compress everything into one large file per user"
+          "text": "The number of features, which should be reduced"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Media is not stored directly in the DB, and the video says Instagram hardly touches CPU/GPU to scale.",
-        "b": "Correct \u2014 CDN for media, DB holds the pointer; plus multiple databases and aggressive caching.",
-        "c": "Client rendering is not the scaling strategy discussed.",
-        "d": "Not a real or discussed approach."
+        "a": "The video says in data-intensive apps we do not blame the client to upgrade their CPU.",
+        "b": "Data-intensive apps have simple calculation, so maths is rarely the problem.",
+        "c": "Correct \u2014 the video says we blame our database calls, network calls, and server configuration, not the client's CPU.",
+        "d": "The video does not suggest removing features to fix data-intensive slowness."
       },
       "tags": [
-        "app-types",
-        "video",
-        "instagram"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ML inference with 30ms CPU per request should be scaled by:",
+      "question": "Why would buying faster GPUs do little to speed up the Instagram feed?",
       "options": [
         {
           "id": "a",
-          "text": "Horizontal inference replicas and queue depth/CPU"
+          "text": "Because GPUs cannot be installed in the servers that run the feed"
         },
         {
           "id": "b",
-          "text": "Only adding read replicas to Postgres"
+          "text": "Because Instagram has too few users to make GPUs worth the money"
         },
         {
           "id": "c",
-          "text": "CDN caching POST bodies"
+          "text": "Because the feed needs complex maths that GPUs cannot do"
         },
         {
           "id": "d",
-          "text": "Disabling GPUs always"
+          "text": "Because the feed's time is lost moving data, not doing calculation"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 compute scaling pattern.",
-        "b": "Replicas help DB not model CPU.",
-        "c": "POST not CDN.",
-        "d": "GPUs may help."
+        "a": "This is not a reason the video gives.",
+        "b": "Instagram has millions of users; the issue is what kind of work they create.",
+        "c": "The video says the feed has no complex maths.",
+        "d": "Correct \u2014 the video says for Instagram we hardly touch the CPU or GPU, since the issue is data movement between components."
       },
       "tags": [
-        "data-compute"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A logging pipeline ingesting 1M events/sec is chiefly:",
+      "question": "Which of these is one of the worries the video lists for compute-intensive applications?",
       "options": [
         {
           "id": "a",
-          "text": "Data-intensive ingestion and storage"
+          "text": "How many users can use the same data at the same time?"
         },
         {
           "id": "b",
-          "text": "Compute-intensive rendering"
+          "text": "Can we use a GPU instead of a CPU?"
         },
         {
           "id": "c",
-          "text": "Manual spreadsheet"
+          "text": "How safely are we going to store the data?"
         },
         {
           "id": "d",
-          "text": "Single UDP packet"
+          "text": "What if a database machine breaks down?"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 volume and write throughput.",
-        "b": "Rendering unrelated.",
-        "c": "Not manual.",
-        "d": "Many events."
+        "a": "The video lists this as a data-intensive worry.",
+        "b": "Correct \u2014 the video lists \"can we use GPU instead of CPU?\" among the compute-intensive worries, with speed, parallel work, and compute cost.",
+        "c": "The video lists this as a data-intensive worry.",
+        "d": "The video lists this as a data-intensive worry."
       },
       "tags": [
-        "data-compute"
+        "compute-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Mixed workloads should:",
+      "question": "How does the video classify YouTube?",
       "options": [
         {
           "id": "a",
-          "text": "Use one generic autoscaler metric for everything"
+          "text": "Data-intensive for serving videos and compute-intensive for recommendations"
         },
         {
           "id": "b",
-          "text": "Separate pipelines with metrics matched to each bottleneck"
+          "text": "Compute-intensive for serving videos and data-intensive for recommendations"
         },
         {
           "id": "c",
-          "text": "Avoid queues"
+          "text": "Purely data-intensive, because it stores so many videos"
         },
         {
           "id": "d",
-          "text": "Store everything in L1 cache"
+          "text": "Purely compute-intensive, because videos need processing"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Different bottlenecks.",
-        "b": "Correct \u2014 tailored scaling.",
-        "c": "Queues help decouple.",
-        "d": "L1 tiny."
+        "a": "Correct \u2014 the video says YouTube is data-intensive for serving videos and compute-intensive for recommendations.",
+        "b": "This swaps the two features.",
+        "c": "The video says the type can depend on the feature, and YouTube has a compute-intensive part.",
+        "d": "The video says serving videos is data-intensive."
       },
       "tags": [
-        "data-compute"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "YouTube-like design splits blob storage/CDN (data) from transcode farm (compute) because:",
+      "question": "A photo editing app loads a photo quickly, but applying an artistic filter takes 20 seconds of heavy calculation on the server. Which change from the video is most likely to help?",
       "options": [
         {
           "id": "a",
-          "text": "Each path has different dominant costs and scaling knobs"
+          "text": "Add another caching layer in front of the database"
         },
         {
           "id": "b",
-          "text": "One monolith always cheaper at infinite scale"
+          "text": "Serve the edited photos to users through a CDN"
         },
         {
           "id": "c",
-          "text": "Video cannot be stored"
+          "text": "Use a GPU and run the filter in the background"
         },
         {
           "id": "d",
-          "text": "Compute never needs queues"
+          "text": "Add more databases to store the photos in"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct \u2014 specialize scaling.",
-        "b": "False at scale.",
-        "c": "Videos stored in object store.",
-        "d": "Transcode uses job queues."
+        "a": "The photo already loads quickly, so caching does not touch the slow part.",
+        "b": "A CDN speeds up delivering files, but the time here is lost in calculation.",
+        "c": "Correct \u2014 the time is lost in computation, and the video's compute-intensive levers include using a GPU and doing work in parallel.",
+        "d": "More databases help data movement, not a slow calculation."
       },
       "tags": [
-        "data-compute"
+        "compute-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Running heavy OLAP queries on the production OLTP primary risks:",
+      "question": "A news feed app is slow. Measurements show most of each request's time is spent waiting on database queries and network calls, while the server's CPU is mostly idle. What should the team improve first?",
       "options": [
         {
           "id": "a",
-          "text": "Noisy neighbor latency on user transactions"
+          "text": "Buy a more powerful GPU for each of the servers"
         },
         {
           "id": "b",
-          "text": "Free infinite CPU"
+          "text": "Improve the data path, such as caching and database setup"
         },
         {
           "id": "c",
-          "text": "Automatic sharding"
+          "text": "Ask users to upgrade the processors in their phones and laptops"
         },
         {
           "id": "d",
-          "text": "Eliminating backups"
+          "text": "Rewrite the feed's maths with a faster algorithm"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 separate analytics tier.",
-        "b": "CPU not free.",
-        "c": "Sharding planned.",
-        "d": "Backups needed."
+        "a": "The CPU is mostly idle, so more computing power will not remove the wait.",
+        "b": "Correct \u2014 time lost in data movement means a data-intensive problem, so the video's levers are databases, caching, and network calls.",
+        "c": "The video says for data-intensive apps we do not blame the client's CPU.",
+        "d": "A feed has little maths, so faster maths will not help much."
       },
       "tags": [
-        "data-compute"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Feature precomputation in Redis for fraud shifts work from:",
+      "question": "A chat app has slow message delivery because of heavy database and network traffic. The team spends its budget on extra GPUs. What does the video predict?",
       "options": [
         {
           "id": "a",
-          "text": "Online inference path to offline/batch compute"
+          "text": "Delivery becomes much faster, because GPUs speed up every kind of app"
         },
         {
           "id": "b",
-          "text": "Database to DNS"
+          "text": "Delivery becomes faster, but only for the users who have new phones with GPUs"
         },
         {
           "id": "c",
-          "text": "Users to CDN"
+          "text": "The chat app turns into a compute-intensive app, so it now runs faster"
         },
         {
           "id": "d",
-          "text": "TLS to HTTP"
+          "text": "Little improves and the money is wasted, since data movement is the bottleneck"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 amortize compute.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video says GPUs help computation, not data movement.",
+        "b": "Users' phones are not what the team changed.",
+        "c": "Buying hardware does not change where the app's time is lost.",
+        "d": "Correct \u2014 the video says focusing on GPU and CPU in a data-intensive app brings no big change and wastes money, which is bad system design."
       },
       "tags": [
-        "data-compute"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Two apps have the same users and network and both show high latency: a flight simulator and a social feed. The team doubles GPU capacity for both. The likely result is:",
+      "question": "A food delivery app has two features: (1) showing restaurant lists and menus to many users at once, and (2) working out the best route for each driver by trying many possible routes with heavy calculation. How should each feature be classified?",
       "options": [
         {
           "id": "a",
-          "text": "Both get much faster"
+          "text": "Both are data-intensive, since the app has many users"
         },
         {
           "id": "b",
-          "text": "The simulator may improve; the feed barely changes and the money is wasted"
+          "text": "Both are compute-intensive, since routes need maths"
         },
         {
           "id": "c",
-          "text": "The feed improves; the simulator gets slower"
+          "text": "Feature 1 is data-intensive and feature 2 is compute-intensive"
         },
         {
           "id": "d",
-          "text": "Neither changes because latency is always network-bound"
+          "text": "Feature 1 is compute-intensive and feature 2 is data-intensive"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "The feed's bottleneck is data movement (DB, network, cache), not GPU.",
-        "b": "Correct \u2014 the simulator is compute-bound; the feed is data-intensive, so GPU spend misses the bottleneck.",
-        "c": "Extra GPUs don't hurt a compute-bound simulator, and they don't fix the feed's data bottleneck.",
-        "d": "Compute-bound workloads like simulators are limited by computation, not the network."
+        "a": "Many users does not make every feature data-intensive; feature 2's time goes into calculation.",
+        "b": "Feature 1 mostly moves data from the database to users, with little maths.",
+        "c": "Correct \u2014 like the video's YouTube example, the type depends on the feature: feature 1 loses time moving data and feature 2 in computation.",
+        "d": "This swaps the two; menus are mostly data movement and routing is mostly calculation."
       },
       "tags": [
-        "app-types",
-        "video",
-        "cost"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "First question to classify an unknown 'design Dropbox' prompt:",
+      "question": "A company builds a flight simulator to train pilots, and it must behave exactly like a real plane. Which set of improvements matches what the video says this kind of system needs?",
       "options": [
         {
           "id": "a",
-          "text": "What unit of work and is bottleneck bytes, IOPS, or CPU?"
+          "text": "Parallel processing, GPUs, lower compute cost, and better algorithms"
         },
         {
           "id": "b",
-          "text": "Which color is the logo?"
+          "text": "More databases, aggressive caching, and a CDN for media"
         },
         {
           "id": "c",
-          "text": "Preferred IDE theme?"
+          "text": "Storing only file locations in the database and serving files from a CDN"
         },
         {
           "id": "d",
-          "text": "Number of engineers' shoes?"
+          "text": "Asking pilots to use faster laptops at home"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 resource framing.",
-        "b": "Irrelevant.",
-        "c": "Irrelevant.",
-        "d": "Joke."
+        "a": "Correct \u2014 the video's flight simulator example lists parallelism, GPU versus CPU, reducing cost, and good algorithms.",
+        "b": "These are the levers the video gives for Instagram, a data-intensive app.",
+        "c": "This is Instagram's approach to media, not a simulator's need.",
+        "d": "The video does not suggest moving the simulation work to users' devices."
       },
       "tags": [
-        "data-compute"
+        "compute-intensive"
       ]
     },
     {
       "id": "M1-L04-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Define data-intensive vs compute-intensive in one sentence each.",
-      "modelAnswer": "Data-intensive: growth and access to data (storage, bandwidth, queries) dominate. Compute-intensive: CPU/GPU work per unit dominates (encoding, simulation, inference).",
+      "question": "Explain the difference between a data-intensive and a compute-intensive application, and give two examples of each from the video.",
+      "modelAnswer": "A data-intensive application spends most of its effort storing, gathering, moving, and updating data, while the calculation itself is simple. Examples are the Instagram feed, WhatsApp messages, bank transactions, analytics dashboards, and log processing systems. A compute-intensive application fetches little data but does heavy calculation, so it is CPU or GPU bound. Examples are image processing, video rendering, ML model training, simulation, and cryptography.",
       "rubric": [
-        "Both definitions present",
-        "Mentions dominant resource",
-        "Clear contrast"
+        "Data-intensive = focus on storing and moving data, simple calculation.",
+        "Compute-intensive = little data, heavy calculation (CPU/GPU bound).",
+        "Gives two correct video examples for each type."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L04-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Give one example product of each type.",
-      "modelAnswer": "Data-intensive: banking ledger/history. Compute-intensive: video transcoding or ML training.",
-      "rubric": [
-        "One data example",
-        "One compute example",
-        "Recognizable products"
-      ],
-      "tags": [
-        "foundations"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-L04-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Alien Bank compliance export is data-heavy. What architecture pieces do you add?",
-      "modelAnswer": "ETL/CDC to warehouse or object archive; tiered storage; async jobs; keep OLTP lean; indexes for auditor queries on cold store not primary.",
+      "question": "State the video's rule of thumb for deciding whether a feature is data-intensive or compute-intensive, and explain why making this decision early saves money.",
+      "modelAnswer": "The rule is: if time is lost in data movement, the feature is data-intensive; if time is lost in computation, it is compute-intensive. Data-intensive problems are fixed with things like databases, caching, and better network calls, while compute-intensive problems are fixed with parallel work, GPUs, and better algorithms. Components are not free, so if you put money into the wrong ones, for example GPUs for a slow feed, you pay more without solving the problem. Deciding the type first saves money, time, and complexity.",
       "rubric": [
-        "Separates OLTP from analytics/archive",
-        "Async/batch mentioned",
-        "Storage tier or warehouse"
+        "States the rule: data movement means data-intensive, computation means compute-intensive.",
+        "Links each type to its own kind of fixes.",
+        "Explains that components cost money, so fixing the wrong area wastes it."
       ],
       "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Real-time fraud scoring is compute-heavy. How do you protect transfer latency?",
-      "modelAnswer": "Separate inference service, timeouts, circuit breaker to rules fallback, optional async review, autoscale on CPU/queue, precomputed features.",
-      "rubric": [
-        "Isolation from ledger path",
-        "Timeout/fallback or circuit breaker",
-        "Scaling inference"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L04-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A startup runs OCR on uploaded check images. Diagram the phases and label data vs compute bottlenecks.",
-      "modelAnswer": "Upload\u2192object store (data ingress/storage); queue\u2192OCR workers (compute); results DB (data writes). Bottleneck shifts: upload bandwidth, then GPU/CPU pool, then DB write rate.",
-      "rubric": [
-        "At least three phases",
-        "Labels data vs compute",
-        "Mentions shifting bottleneck"
-      ],
-      "tags": [
-        "foundations"
-      ]
-    },
-    {
-      "id": "M1-L04-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When would you refuse to colocate analytics on OLTP even if it saves money short term?",
-      "modelAnswer": "When p99 transaction SLO or regulatory isolation requires it; risk of analytics starving IOPS; need blast-radius separation; compliance mandates separate stores.",
-      "rubric": [
-        "SLO or risk cited",
-        "Mentions IOPS/noisy neighbor or compliance",
-        "Clear refusal rationale"
-      ],
-      "tags": [
-        "foundations"
+        "data-vs-compute"
       ]
     }
   ]

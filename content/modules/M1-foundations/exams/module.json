@@ -1,922 +1,919 @@
 {
   "id": "M1-exam",
   "title": "Module 1 Exam \u2014 Foundations",
-  "description": "Covers system design foundations, Alien Bank patterns, components, data vs compute intensity, requirements, and back-of-envelope estimation.",
+  "description": "Covers why system design matters, the Alien Bank scaling story, the core components of a system, data- vs compute-intensive applications, functional and non-functional requirements, and back-of-envelope estimation.",
   "scope": "M1",
   "questions": [
     {
       "id": "M1-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "System design focuses on",
+      "question": "According to the course introduction, what turns code that works into something that works for a million people at once?",
       "options": [
         {
           "id": "a",
-          "text": "Syntax"
+          "text": "Learning a second programming framework"
         },
         {
           "id": "b",
-          "text": "Component interactions at scale"
+          "text": "Writing more automated tests"
         },
         {
           "id": "c",
-          "text": "Logos"
+          "text": "System design"
         },
         {
           "id": "d",
-          "text": "One function"
+          "text": "Adding more features to the app"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Narrow.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "Too local."
+        "a": "Frameworks help you build an app, but the course says scale comes from system design.",
+        "b": "Tests help correctness, but the course credits system design for working at scale.",
+        "c": "Correct \u2014 the introduction says anyone can write code that works, and system design is what makes it work for a million people at once.",
+        "d": "More features do not help an app serve more people at once."
       },
       "tags": [
-        "M1"
+        "why-system-design"
       ]
     },
     {
       "id": "M1-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Functional requirements describe",
+      "question": "Which statement about natural systems, such as the digestive system, matches the course?",
       "options": [
         {
           "id": "a",
-          "text": "What the system does"
+          "text": "We built them ourselves, so we can redesign them freely."
         },
         {
           "id": "b",
-          "text": "Only latency"
+          "text": "We discovered their parts over time and can change very little."
         },
         {
           "id": "c",
-          "text": "Server color"
+          "text": "They have no components at all, only a shared goal."
         },
         {
           "id": "d",
-          "text": "Git blame"
+          "text": "They are improved over time based on the traffic they receive."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "NFR.",
-        "c": "No.",
-        "d": "No."
+        "a": "The course says we did not build natural systems.",
+        "b": "Correct \u2014 the video says natural systems are pre-built; we discovered their components and can hardly change them.",
+        "c": "The course says natural systems do have components, which we discovered.",
+        "d": "Improving based on load and traffic describes engineered systems."
       },
       "tags": [
-        "M1"
+        "what-is-a-system"
       ]
     },
     {
       "id": "M1-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In Alien Bank, the middleman who sends customers to the less-busy counter is a:",
+      "question": "In the Alien Bank story, what does a queue of customers waiting at the counters represent in a software system?",
       "options": [
         {
           "id": "a",
-          "text": "Load balancer"
+          "text": "Traffic"
         },
         {
           "id": "b",
-          "text": "Database"
+          "text": "The database"
         },
         {
           "id": "c",
-          "text": "Cache"
+          "text": "The application code"
         },
         {
           "id": "d",
-          "text": "Message queue"
+          "text": "The load balancer"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 it checks health/load and distributes requests.",
-        "b": "The centralized database stores the shared records.",
-        "c": "There is no cache in the story.",
-        "d": "Queues decouple async work; the middleman routes live traffic."
+        "a": "Correct \u2014 the video says customers are requests, and customers standing in a queue are the traffic the system handles.",
+        "b": "The shared records stand for the centralized database, not the queue.",
+        "c": "The cashier doing the work stands for the application code.",
+        "d": "The middleman stands for the load balancer."
       },
       "tags": [
         "alien-bank",
-        "video"
+        "mapping"
       ]
     },
     {
       "id": "M1-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Load balancer helps",
+      "question": "What does vertical scaling mean in the Alien Bank lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Distribute traffic to stateless servers"
+          "text": "Adding more servers that share the work between them"
         },
         {
           "id": "b",
-          "text": "Store ledger"
+          "text": "Sending requests evenly to several servers"
         },
         {
           "id": "c",
-          "text": "Replace DNS"
+          "text": "Keeping all records in one shared place for every server"
         },
         {
           "id": "d",
-          "text": "Compile TypeScript"
+          "text": "Upgrading the same server instead of adding more"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "DB role.",
-        "c": "No.",
-        "d": "No."
+        "a": "That is horizontal scaling.",
+        "b": "That is what a load balancer does.",
+        "c": "That is a centralized database.",
+        "d": "Correct \u2014 the video says in vertical scaling we don't add servers; we upgrade the current one, like upgrading the cash counter."
       },
       "tags": [
-        "M1"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Idempotency prevents",
+      "question": "Which component does the video describe as storing large amounts of data and retrieving it, and draws as a cylinder?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate transfers on retry"
+          "text": "The cache"
         },
         {
           "id": "b",
-          "text": "CSS bugs"
+          "text": "The database"
         },
         {
           "id": "c",
-          "text": "TLS"
+          "text": "The message queue"
         },
         {
           "id": "d",
-          "text": "Caching"
+          "text": "The client application"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The cache holds frequently used data for speed; the main store is something else.",
+        "b": "Correct \u2014 the video says databases store and retrieve our data and are drawn as a cylinder.",
+        "c": "The message queue stores requests to deliver later, not the app's main data.",
+        "d": "The client is the user's app, such as a mobile app or ATM."
       },
       "tags": [
-        "M1"
+        "components",
+        "database"
       ]
     },
     {
       "id": "M1-exam-mcq-e6",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Data-intensive apps worry most about",
+      "question": "The video lists bank transactions and analytics dashboards as examples of which type of application?",
       "options": [
         {
           "id": "a",
-          "text": "Storage and I/O"
+          "text": "Compute-intensive"
         },
         {
           "id": "b",
-          "text": "Only fonts"
+          "text": "Neither type, because they are too small"
         },
         {
           "id": "c",
-          "text": "No data"
+          "text": "Data-intensive"
         },
         {
           "id": "d",
-          "text": "IDE"
+          "text": "Both types equally"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The compute-intensive examples are things like image processing, video rendering, and simulation.",
+        "b": "The video uses them as clear examples of one type.",
+        "c": "Correct \u2014 the video lists bank transactions, analytics dashboards, Instagram feed, WhatsApp messages, and log processing as data-intensive.",
+        "d": "The video places them in one type, unlike its mixed YouTube example."
       },
       "tags": [
-        "M1"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "~100k seconds/day is used for",
+      "question": "In an online shopping app, \"A user can track their order\" is an example of which kind of requirement?",
       "options": [
         {
           "id": "a",
-          "text": "QPS mental math"
+          "text": "A functional requirement"
         },
         {
           "id": "b",
-          "text": "Encryption"
+          "text": "A non-functional requirement"
         },
         {
           "id": "c",
-          "text": "GPU drivers"
+          "text": "An availability requirement"
         },
         {
           "id": "d",
-          "text": "Markdown"
+          "text": "A security requirement"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct \u2014 the video lists tracking the order among Amazon's functional requirements, because it is a feature.",
+        "b": "Non-functional requirements describe how well the system performs, not a feature.",
+        "c": "Availability is about uptime, which is non-functional.",
+        "d": "Security covers authentication, authorization, and encryption."
       },
       "tags": [
-        "M1"
+        "functional-requirements"
       ]
     },
     {
       "id": "M1-exam-mcq-e8",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "CDN caches mostly",
+      "question": "Using the lesson's handy constants, about how many bytes are in 1 TB?",
       "options": [
         {
           "id": "a",
-          "text": "Static/cacheable content"
+          "text": "About 10^6 bytes"
         },
         {
           "id": "b",
-          "text": "All POST bodies"
+          "text": "About 10^9 bytes"
         },
         {
           "id": "c",
-          "text": "DB primary"
+          "text": "About 10^15 bytes"
         },
         {
           "id": "d",
-          "text": "Private keys"
+          "text": "About 10^12 bytes"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Dangerous."
+        "a": "10^6 bytes is about 1 MB.",
+        "b": "10^9 bytes is about 1 GB.",
+        "c": "10^15 bytes is a thousand times more than 1 TB.",
+        "d": "Correct \u2014 the estimation lesson's table gives 1 TB as about 10^12 bytes."
       },
       "tags": [
-        "M1"
+        "estimation"
       ]
     },
     {
       "id": "M1-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Read-heavy feed implies prioritize",
+      "question": "A chat app and a video streaming app are both being designed. According to the course's meaning of \"design\", why might they end up with different components?",
       "options": [
         {
           "id": "a",
-          "text": "Cache/replicas"
+          "text": "Because design means choosing components that fit each app's requirements"
         },
         {
           "id": "b",
-          "text": "Only write sharding first"
+          "text": "Because one of them is a natural system and the other is an engineered one"
         },
         {
           "id": "c",
-          "text": "No reads"
+          "text": "Because each team must use components no other team has used"
         },
         {
           "id": "d",
-          "text": "Remove API"
+          "text": "Because components are picked first and requirements are added later"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Reads dominate.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct \u2014 the first lesson says design is choosing components based on requirement analysis of the application.",
+        "b": "Both are built by engineers, so both are engineered systems.",
+        "c": "Nothing in the course says components must be unique to a team.",
+        "d": "The course says requirements come first and drive the choice of components."
       },
       "tags": [
-        "M1"
+        "system-design-definition"
       ]
     },
     {
       "id": "M1-exam-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Ledger source of truth should be",
+      "question": "Why does vertical scaling eventually stop being enough, according to the Alien Bank lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Transactional DB with history"
+          "text": "Because upgrading a server makes its data go out of sync"
         },
         {
           "id": "b",
-          "text": "Email"
+          "text": "Because a load balancer cannot work with an upgraded server"
         },
         {
           "id": "c",
-          "text": "CDN"
+          "text": "Because a single server can only be upgraded up to a limit"
         },
         {
           "id": "d",
-          "text": "Browser only"
+          "text": "Because upgraded servers can no longer run application code"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Out-of-sync data came from adding a second counter, not from upgrading one.",
+        "b": "The video does not say this.",
+        "c": "Correct \u2014 the video says upgrading the current server has a vertical limit, after which you can't upgrade it further.",
+        "d": "Upgraded servers still run the application code, just faster."
       },
       "tags": [
-        "M1"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-exam-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Async notification after commit",
+      "question": "In Alien Bank, which problem was the centralized database added to fix?",
       "options": [
         {
           "id": "a",
-          "text": "Decouples side effects"
+          "text": "Customers queuing mostly at the counter nearest the gate"
         },
         {
           "id": "b",
-          "text": "Must happen before DB"
+          "text": "The cashier taking 10 minutes to serve every single customer"
         },
         {
           "id": "c",
-          "text": "Eliminates queue"
+          "text": "The counter's desk and tools being too small for the cashier's work"
         },
         {
           "id": "d",
-          "text": "Removes audit"
+          "text": "Two counters kept separate records, so money could be withdrawn twice"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong order.",
-        "c": "Uses queue.",
-        "d": "No."
+        "a": "That was fixed by the middleman (load balancer).",
+        "b": "That was fixed by training the cashier.",
+        "c": "That was fixed by upgrading the counter (vertical scaling).",
+        "d": "Correct \u2014 the video says the counters' unsynced records caused data discrepancy, fixed by a centralized database both counters use."
       },
       "tags": [
-        "M1"
+        "alien-bank",
+        "centralized-database"
       ]
     },
     {
       "id": "M1-exam-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Compute-intensive workloads scale with",
+      "question": "When an order is placed, the video says several tasks follow: updating inventory, processing the order, arranging delivery, and sending an SMS. Why does it suggest a message queue here?",
       "options": [
         {
           "id": "a",
-          "text": "Worker/GPU pools"
+          "text": "So the order service can hand off tasks and move on without waiting"
         },
         {
           "id": "b",
-          "text": "Only DNS TTL"
+          "text": "So the order data is stored in a faster place than the database"
         },
         {
           "id": "c",
-          "text": "Markdown"
+          "text": "So the client can choose for itself which server handles the order"
         },
         {
           "id": "d",
-          "text": "One mutex globally"
+          "text": "So that errors in the order service are logged with stack traces"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct \u2014 the video says we can't wait for every service to respond, so the order service drops requests in a queue and moves on.",
+        "b": "Storing frequently used data for speed is the cache's job.",
+        "c": "The course says the load balancer, not the client, picks the server.",
+        "d": "Logging errors is the job of monitoring and logs."
       },
       "tags": [
-        "M1"
+        "message-queue",
+        "sync-async"
       ]
     },
     {
       "id": "M1-exam-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "BOE 50M ops/day \u2248 avg QPS",
+      "question": "Which statement correctly describes an asynchronous call in the video's order-and-SMS example?",
       "options": [
         {
           "id": "a",
-          "text": "500"
+          "text": "The order service waits until the SMS service replies \"message sent\"."
         },
         {
           "id": "b",
-          "text": "50k"
+          "text": "The SMS service sends the order to the database and waits for a reply."
         },
         {
           "id": "c",
-          "text": "5"
+          "text": "The order service says \"send this to this number\" and moves on."
         },
         {
           "id": "d",
-          "text": "5M"
+          "text": "The order service calls the SMS service twice to be sure it worked."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "High.",
-        "c": "Low.",
-        "d": "Confused."
+        "a": "Waiting for the reply is a synchronous call.",
+        "b": "The example is about the order service and SMS service, and waiting is synchronous.",
+        "c": "Correct \u2014 the video says in an asynchronous call we hand off the request and move on without waiting for a response.",
+        "d": "Calling twice is not how the video defines an asynchronous call."
       },
       "tags": [
-        "M1"
+        "sync-async"
       ]
     },
     {
       "id": "M1-exam-mcq-m6",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Stale balance risk from",
+      "question": "Why does the video say Instagram hardly touches the CPU or GPU when it needs to scale?",
       "options": [
         {
           "id": "a",
-          "text": "Long cache TTL without invalidation"
+          "text": "Because Instagram has few users compared with most other popular apps"
         },
         {
           "id": "b",
-          "text": "Idempotency"
+          "text": "Because its time is lost moving data between components, not calculating"
         },
         {
           "id": "c",
-          "text": "TLS"
+          "text": "Because its images are processed on users' phones instead"
         },
         {
           "id": "d",
-          "text": "Tracing"
+          "text": "Because GPUs are not able to help with showing images or videos to users"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Good.",
-        "c": "No.",
-        "d": "No."
+        "a": "Instagram has millions of users reading and writing at once.",
+        "b": "Correct \u2014 the video says Instagram's issue is data movement between components, so it scales with databases, caching, and a CDN.",
+        "c": "The video does not say this.",
+        "d": "The point is about where time is lost, not about what GPUs can display."
       },
       "tags": [
-        "M1"
+        "data-intensive"
       ]
     },
     {
       "id": "M1-exam-mcq-m7",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Search index should be",
+      "question": "Which of these is the best-written non-functional requirement, according to the video's advice?",
       "options": [
         {
           "id": "a",
-          "text": "Derived from source DB"
+          "text": "The app should feel fast for users."
         },
         {
           "id": "b",
-          "text": "Only source of truth"
+          "text": "The app should be secure, reliable, and nice to use."
         },
         {
           "id": "c",
-          "text": "Never updated"
+          "text": "Users can search for products by their name."
         },
         {
           "id": "d",
-          "text": "Ledger for cash"
+          "text": "Search results should load in under 200 ms."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Risky.",
-        "c": "Wrong.",
-        "d": "No."
+        "a": "The video says you must state how fast, not just say it should be fast.",
+        "b": "This is vague and has no measurable target.",
+        "c": "This is a feature, so it is a functional requirement.",
+        "d": "Correct \u2014 the video says non-functional requirements must say how much, like a response time of under 200 ms."
       },
       "tags": [
-        "M1"
+        "non-functional-requirements"
       ]
     },
     {
       "id": "M1-exam-mcq-m8",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Alien Bank's cashier is at peak skill, so the bank adds a cash-counting machine and bigger desk to the same counter (5 \u2192 3 min/customer). This is:",
+      "question": "Which steps does the lesson's formula use to estimate peak QPS from daily operations?",
       "options": [
         {
           "id": "a",
-          "text": "Vertical scaling, which has an upper limit"
+          "text": "Multiply daily operations by 100,000, then divide by the peak multiplier"
         },
         {
           "id": "b",
-          "text": "Horizontal scaling"
+          "text": "Divide daily operations by about 100,000 seconds, then apply a peak multiplier"
         },
         {
           "id": "c",
-          "text": "Code optimization"
+          "text": "Divide daily operations by 24 hours, then add the number of daily active users"
         },
         {
           "id": "d",
-          "text": "Load balancing"
+          "text": "Multiply the number of daily users by the size of each response in bytes"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 upgrading the same server is scaling up, bounded by hardware limits.",
-        "b": "Horizontal scaling adds a second counter (issue 3).",
-        "c": "Code optimization was training the cashier (issue 1).",
-        "d": "Load balancing came with the middleman (issue 5)."
+        "a": "Both steps are reversed.",
+        "b": "Correct \u2014 the lesson gives peak QPS as daily operations / 100k seconds x the peak multiplier.",
+        "c": "Dividing by hours does not give a per-second rate, and users are not added.",
+        "d": "That mixes users with response size; it is not a QPS formula."
       },
       "tags": [
-        "alien-bank",
-        "video",
-        "scaling"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-exam-mcq-m9",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Replication factor in storage estimates",
+      "question": "Why is back-of-envelope estimation still useful even though its numbers are rough?",
       "options": [
         {
           "id": "a",
-          "text": "Multiplies bytes"
+          "text": "Because rough numbers are always exactly right in the end"
         },
         {
           "id": "b",
-          "text": "Halves QPS"
+          "text": "Because it replaces the need to write down requirements"
         },
         {
           "id": "c",
-          "text": "Removes peaks"
+          "text": "Because the order of magnitude is enough to pick a fitting design"
         },
         {
           "id": "d",
-          "text": "Fixes CAP"
+          "text": "Because it tells you exactly which database product you should buy"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Rough numbers are approximate; that is the point.",
+        "b": "Estimates are built from stated assumptions and requirements, not instead of them.",
+        "c": "Correct \u2014 the lesson says it is order-of-magnitude reasoning so you do not pick a design that is far too small for the load.",
+        "d": "The lesson uses estimates to guide design decisions, not to name exact products."
       },
       "tags": [
-        "M1"
+        "estimation"
       ]
     },
     {
       "id": "M1-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hot account many debits risks",
+      "question": "A student says: \"My app has a client, application code, and a database, so it is ready for millions of users.\" Using Module 1 ideas, what is wrong with this claim?",
       "options": [
         {
           "id": "a",
-          "text": "Lock contention"
+          "text": "Nothing; any app built from those three parts can already handle millions of users."
         },
         {
           "id": "b",
-          "text": "DNS only"
+          "text": "Components alone are not enough; they must be chosen to fit the requirements and load."
         },
         {
           "id": "c",
-          "text": "No issue"
+          "text": "The app must first be rewritten in a different and faster programming language."
         },
         {
           "id": "d",
-          "text": "Free money"
+          "text": "The database should be removed so the client talks to the application code only."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "False.",
-        "d": "No."
+        "a": "The course says this simple setup is what college projects look like; more components are added as pain appears.",
+        "b": "Correct \u2014 the course says design means choosing components based on requirements, and that working for 10 users is not the same as working for millions.",
+        "c": "The course does not tie scale to the programming language.",
+        "d": "The database is where the data lives; removing it breaks the app."
       },
       "tags": [
-        "M1"
+        "system-design-definition",
+        "components"
       ]
     },
     {
       "id": "M1-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region active-active ledger hard due to",
+      "question": "One bank counter serves a customer every 6 minutes. The bank wants to serve 30 customers per hour, and every counter works at the same speed. How many counters does it need?",
       "options": [
         {
           "id": "a",
-          "text": "Consistency conflicts"
+          "text": "2 counters"
         },
         {
           "id": "b",
-          "text": "JSON"
+          "text": "5 counters"
         },
         {
           "id": "c",
-          "text": "REST"
+          "text": "6 counters"
         },
         {
           "id": "d",
-          "text": "PDFs"
+          "text": "3 counters"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "2 counters at 10 customers per hour each serve only 20 per hour.",
+        "b": "5 counters would serve 50 per hour, more than needed.",
+        "c": "6 counters would serve 60 per hour; this confuses minutes per customer with the number of counters.",
+        "d": "Correct \u2014 one counter serves 60 / 6 = 10 customers per hour, so 30 per hour needs 3 counters, which is horizontal scaling."
       },
       "tags": [
-        "M1"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A data-intensive feed is slow. The team buys bigger CPUs/GPUs for the app servers. According to the video's lens, why is this likely a bad design decision?",
+      "question": "An app runs on three servers behind a load balancer. Server 2 fails its health check. What should happen to new requests?",
       "options": [
         {
           "id": "a",
-          "text": "CPUs can't run feed code"
+          "text": "They are sent to servers 1 and 3 until server 2 is healthy again"
         },
         {
           "id": "b",
-          "text": "Time is lost in DB/network/data movement, so compute spend misses the bottleneck and wastes money"
+          "text": "One third of them still go to server 2 so the split stays equal"
         },
         {
           "id": "c",
-          "text": "GPUs make feeds less consistent"
+          "text": "The client must now pick for itself which of the three servers to call"
         },
         {
           "id": "d",
-          "text": "Feeds must be compute-intensive"
+          "text": "All requests stop until server 2 is repaired"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "CPUs run the code fine; it's just not the bottleneck.",
-        "b": "Correct \u2014 fix caching, DB, replication, sharding, or CDN instead; components cost money.",
-        "c": "GPUs don't affect consistency.",
-        "d": "Feeds are the video's classic data-intensive example."
+        "a": "Correct \u2014 the load balancer checks server health and distributes requests, just as the middleman sent customers away from a broken counter.",
+        "b": "Sending requests to a failed server is what health checks prevent.",
+        "c": "Taking that choice away from the client is the load balancer's purpose.",
+        "d": "Servers 1 and 3 are healthy, so the system keeps working."
       },
       "tags": [
-        "app-types",
-        "video",
-        "cost"
+        "load-balancer"
       ]
     },
     {
       "id": "M1-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "OLAP on OLTP primary causes",
+      "question": "A movie ticket app has two slow spots: (1) the list of shows, loaded with a heavy query across many tables, is the same for most users; (2) after booking, users wait for a confirmation SMS to be sent before seeing their ticket. Which components from the video best fix each?",
       "options": [
         {
           "id": "a",
-          "text": "Noisy neighbor latency"
+          "text": "(1) a message queue, (2) a cache"
         },
         {
           "id": "b",
-          "text": "Infinite scale"
+          "text": "(1) a load balancer, (2) monitoring and logs"
         },
         {
           "id": "c",
-          "text": "No backups needed"
+          "text": "(1) a cache, (2) a message queue"
         },
         {
           "id": "d",
-          "text": "Removes NFRs"
+          "text": "(1) a second database, (2) a second client app"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "This swaps them: the repeated data suits a cache, and the SMS hand-off suits a queue.",
+        "b": "Neither removes the heavy query or the wait for the SMS.",
+        "c": "Correct \u2014 frequently used data from heavy queries belongs in a cache, and a task that need not be waited on goes to a message queue.",
+        "d": "These do not address repeated identical queries or the waiting on the SMS."
       },
       "tags": [
-        "M1"
+        "cache",
+        "message-queue"
       ]
     },
     {
       "id": "M1-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "5 nines on single AZ without DR",
+      "question": "A team trains machine learning models, and each training run is slow because of heavy calculation on little data. They add an extra caching layer. What does the course predict?",
       "options": [
         {
           "id": "a",
-          "text": "Usually inconsistent with math/ops"
+          "text": "Training becomes much faster, because caching speeds up any slow app"
         },
         {
           "id": "b",
-          "text": "Always trivial"
+          "text": "Little changes, because the time is lost in computation, not data movement"
         },
         {
           "id": "c",
-          "text": "Required for MVP"
+          "text": "Training becomes data-intensive, so the cache now helps"
         },
         {
           "id": "d",
-          "text": "Ignores FRs"
+          "text": "Training stops working, because a cache cannot be used together with ML models"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Hard.",
-        "c": "Overkill.",
-        "d": "No."
+        "a": "Caching helps data movement; here time is lost in calculation.",
+        "b": "Correct \u2014 the video says compute-intensive work needs CPU/GPU, parallelism, and better algorithms; data-side fixes bring no big change.",
+        "c": "Adding a component does not change where the work's time goes.",
+        "d": "The course does not say caches break ML; they just don't fix this bottleneck."
       },
       "tags": [
-        "M1"
+        "compute-intensive"
       ]
     },
     {
       "id": "M1-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Client timeout after successful transfer needs",
+      "question": "A video app is slow in two places: starting playback of popular videos, and generating each user's recommendations. Following the course, which pairing of fixes makes sense?",
       "options": [
         {
           "id": "a",
-          "text": "Idempotent retry semantics"
+          "text": "Faster GPUs for video playback; more caching for recommendations"
         },
         {
           "id": "b",
-          "text": "Duplicate POST"
+          "text": "Faster GPUs for both features, since both of them are slow"
         },
         {
           "id": "c",
-          "text": "Delete ledger"
+          "text": "More databases for both, since the app stores many videos"
         },
         {
           "id": "d",
-          "text": "Disable auth"
+          "text": "Caching and a CDN for playback; more compute for recommendations"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Bad.",
-        "d": "Bad."
+        "a": "This swaps the two: playback is data movement and recommendations are computation.",
+        "b": "Playback is data-intensive, so GPUs would not help it much.",
+        "c": "Recommendations lose time in calculation, so more databases would not help much.",
+        "d": "Correct \u2014 like the video's YouTube example, serving videos is data-intensive and recommendations are compute-intensive."
       },
       "tags": [
-        "M1"
+        "data-vs-compute"
       ]
     },
     {
       "id": "M1-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mixed data+compute pipeline should",
+      "question": "A service promises 99.9% availability over a 30-day month. Treating the remaining 0.1% as allowed downtime, about how much downtime is allowed in that month?",
       "options": [
         {
           "id": "a",
-          "text": "Separate scaling per phase"
+          "text": "About 43 minutes"
         },
         {
           "id": "b",
-          "text": "One metric for all"
+          "text": "About 4 minutes"
         },
         {
           "id": "c",
-          "text": "Avoid queues"
+          "text": "About 7 hours"
         },
         {
           "id": "d",
-          "text": "No object store"
+          "text": "About 3 days"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Queues help.",
-        "d": "Often needed."
+        "a": "Correct \u2014 30 x 24 x 60 = 43,200 minutes, and 0.1% of that is about 43 minutes.",
+        "b": "4 minutes would be about 0.01%, which matches 99.99% availability.",
+        "c": "7 hours is about 1% of a month, which matches 99% availability.",
+        "d": "3 days is about 10% of a month, far more than 0.1%."
       },
       "tags": [
-        "M1"
+        "non-functional-requirements",
+        "availability"
       ]
     },
     {
       "id": "M1-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Poison messages need",
+      "question": "A messaging app has 4 million daily active users who each send 5 messages per day. During a festival, the peak multiplier is 5x. What is the peak message QPS?",
       "options": [
         {
           "id": "a",
-          "text": "DLQ and alerting"
+          "text": "200 per second"
         },
         {
           "id": "b",
-          "text": "Infinite retry only"
+          "text": "40 per second"
         },
         {
           "id": "c",
-          "text": "No consumers"
+          "text": "1,000 per second"
         },
         {
           "id": "d",
-          "text": "Ignore"
+          "text": "10,000 per second"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad loop.",
-        "c": "Bad.",
-        "d": "Bad."
+        "a": "200 is the average (20M / 100,000); the 5x multiplier has not been applied.",
+        "b": "This divides the average by 5 instead of multiplying.",
+        "c": "Correct \u2014 4M x 5 = 20M messages per day, 20M / 100,000 = 200 average, and 200 x 5 = 1,000 at peak.",
+        "d": "This is ten times too high; check the division by 100,000."
       },
       "tags": [
-        "M1"
+        "estimation",
+        "qps"
       ]
     },
     {
       "id": "M1-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 4\u20136 sentences, describe the standard flow you use to open a system design interview.",
-      "modelAnswer": "Clarify users and core actions; gather FR/NFR with numbers; state assumptions and scope; rough QPS/storage; draw HLD; deep dive bottlenecks; summarize trade-offs.",
+      "question": "For a food delivery app, explain the difference between functional and non-functional requirements and give two examples of each.",
+      "modelAnswer": "Functional requirements describe what the system does: the features and actions a user can take. For a food delivery app, examples are \"a user can search restaurants\" and \"a user can place and track an order\". Non-functional requirements describe how well the system performs, ideally with numbers. Examples are \"pages load in under 200 ms\" and \"the app is up 99.9% of the time\".",
       "rubric": [
-        "Includes requirements",
-        "Includes estimate or HLD",
-        "Mentions trade-offs or deep dive"
+        "Functional = what the system does (features / user actions).",
+        "Non-functional = how well it performs.",
+        "Two valid functional examples for a food delivery app.",
+        "Two valid non-functional examples, at least one with a number."
       ],
       "tags": [
-        "M1"
+        "requirements"
       ]
     },
     {
       "id": "M1-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Alien Bank: list three components in the sync transfer path and two in the async path.",
-      "modelAnswer": "Sync: LB, API, auth, primary ledger DB. Async: message queue, notification worker, fraud/analytics consumers.",
+      "question": "Using the Alien Bank story, explain the difference between vertical and horizontal scaling, and explain why horizontal scaling also required a centralized database and a load balancer.",
+      "modelAnswer": "Vertical scaling means upgrading the same server, like giving the cash counter a bigger desk, a cash counting machine, and pre-filled forms; it has an upper limit. Horizontal scaling means adding more servers, like opening counter 2. Once there were two counters, each kept its own records, so money could be withdrawn twice; a centralized database gave both counters one shared set of data. Customers also crowded at the counter near the gate, so a middleman, the load balancer, was added to check counter health and spread customers evenly.",
       "rubric": [
-        "Three sync components",
-        "Two async components",
-        "Correct ordering commit before async"
+        "Vertical = upgrade the same server, with a limit.",
+        "Horizontal = add more servers.",
+        "Explains unsynced data (withdraw twice) solved by a centralized database.",
+        "Explains uneven load / failed counter solved by a load balancer."
       ],
       "tags": [
-        "M1"
+        "alien-bank",
+        "scaling"
       ]
     },
     {
       "id": "M1-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Design a high-level architecture for a read-heavy URL shortener (assumptions: 100:1 read/write, global users). Include BOE snapshot and key components.",
-      "modelAnswer": "Assumptions: 100M creates/day \u2192 ~1k write/s avg; 100k read/s avg, higher peak. KV store keyed by short code, cache/CDN for hot codes, async analytics DB, idempotent create API, 301/302 policy stated.",
+      "question": "A photo sharing app has 1 million daily active users, and each user views 50 photos per day. (a) Estimate the average and peak photo-view QPS using a 3x peak multiplier. (b) Say whether photo viewing is data-intensive or compute-intensive and why. (c) Name two components from Module 1 you would add for this load and explain why.",
+      "modelAnswer": "(a) Views per day = 1M x 50 = 50M; average QPS = 50M / 100,000 = 500; peak = 500 x 3 = 1,500 views per second. (b) Photo viewing is data-intensive, because time is spent moving photos and data from storage to users, not on heavy calculation. (c) A cache keeps popular photos' data so the database is not hit for every view, and several servers behind a load balancer share the peak traffic and keep serving if one server fails; like Instagram, a CDN can deliver the photo files while the database stores only their locations.",
       "rubric": [
-        "BOE with read/write QPS",
-        "KV/cache/CDN components",
-        "Addresses uniqueness and read-heavy path"
+        "Correct maths: 50M per day, about 500 average QPS, about 1,500 peak QPS.",
+        "Classifies viewing as data-intensive with the data-movement reason.",
+        "Names two fitting components (e.g. cache, load balancer with multiple servers, CDN) with a correct reason for each."
       ],
       "tags": [
-        "M1"
-      ]
-    },
-    {
-      "id": "M1-exam-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Given 5M DAU, 10 reads and 2 writes/day, peak 3\u00d7 on 20% daily traffic, estimate peak read/write QPS and name two architectural consequences.",
-      "modelAnswer": "Avg read 500, write 100. Peak multiplier ~15\u00d7 on average \u2192 ~7.5k read, ~1.5k write (round). Consequences: aggressive caching/replicas for reads; transactional primary + idempotency for writes; monitor hot keys.",
-      "rubric": [
-        "Shows peak math",
-        "Two architecture consequences",
-        "Separates read vs write"
-      ],
-      "tags": [
-        "M1"
+        "estimation",
+        "data-intensive",
+        "components"
       ]
     }
   ]
