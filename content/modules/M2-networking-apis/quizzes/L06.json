@@ -6,143 +6,41 @@
       "id": "M2-L06-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "HTTP 201 Created usually implies:",
+      "question": "What does status code 201 mean, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "A resource was created, often with Location header"
+          "text": "Everything worked, but there is nothing to return"
         },
         {
           "id": "b",
-          "text": "Client sent invalid JSON always"
+          "text": "The resource has moved permanently"
         },
         {
           "id": "c",
-          "text": "Server is shutting down"
+          "text": "A new entity was created"
         },
         {
           "id": "d",
-          "text": "DNS failure"
+          "text": "The request had missing or invalid data"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — creation success.",
-        "b": "That is often 400.",
-        "c": "Not standard.",
-        "d": "Unrelated."
+        "a": "That is 204 No Content.",
+        "b": "That is 301.",
+        "c": "Correct — the video says 201 Created is used when a new entity is created in the database.",
+        "d": "That is 400 Bad Request."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "401 Unauthorized typically means:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Authentication failed or missing"
-        },
-        {
-          "id": "b",
-          "text": "Server bug always"
-        },
-        {
-          "id": "c",
-          "text": "Resource permanently deleted"
-        },
-        {
-          "id": "d",
-          "text": "Pagination complete"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — authn issue.",
-        "b": "5xx for server bugs.",
-        "c": "410/404 contexts.",
-        "d": "Unrelated."
-      },
-      "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-mcq-e3",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "403 Forbidden usually means:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Authenticated but not allowed to perform action"
-        },
-        {
-          "id": "b",
-          "text": "Network cable unplugged"
-        },
-        {
-          "id": "c",
-          "text": "Invalid TLS cipher only"
-        },
-        {
-          "id": "d",
-          "text": "Successful cache hit"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — authz failure.",
-        "b": "Transport issue.",
-        "c": "TLS handshake.",
-        "d": "Not 403."
-      },
-      "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-mcq-e4",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Structured error JSON should include:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Stable machine code and request id for support"
-        },
-        {
-          "id": "b",
-          "text": "Stack traces to all mobile clients"
-        },
-        {
-          "id": "c",
-          "text": "Database root password"
-        },
-        {
-          "id": "d",
-          "text": "Random HTML"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — actionable errors.",
-        "b": "Leak risk.",
-        "c": "Never.",
-        "d": "Not JSON API."
-      },
-      "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-mcq-e5",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "A DELETE /users/1 succeeds and the API returns no response body. Which status code fits best?",
+      "question": "A user is deleted successfully and the API has no body to send back. Which status code does the video suggest?",
       "options": [
         {
           "id": "a",
@@ -154,7 +52,7 @@
         },
         {
           "id": "c",
-          "text": "302 Found"
+          "text": "404 Not Found"
         },
         {
           "id": "d",
@@ -163,447 +61,486 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 204 means success with nothing to return, the video's delete example.",
-        "b": "201 signals that a new resource was created.",
-        "c": "302 is a temporary redirect.",
-        "d": "500 signals a backend failure, not success."
+        "a": "Correct — the video says 204 means the request worked but there is no content to give, for example after a successful delete.",
+        "b": "201 is for creating a new entity, not deleting one.",
+        "c": "404 means the resource is not there; here the delete succeeded.",
+        "d": "500 means something broke in the backend; here the delete succeeded."
       },
       "tags": [
-        "http-status",
-        "video"
+        "status-codes"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which status code does the video use for a permanent redirect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "302"
+        },
+        {
+          "id": "b",
+          "text": "204"
+        },
+        {
+          "id": "c",
+          "text": "200"
+        },
+        {
+          "id": "d",
+          "text": "301"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The video says 302 is for a temporary redirect.",
+        "b": "204 means success with no content.",
+        "c": "200 means everything worked; it is not a redirect.",
+        "d": "Correct — the video says 301 indicates a permanent redirect."
+      },
+      "tags": [
+        "status-codes"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "When does the video say an API returns 404?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When something breaks inside the backend"
+        },
+        {
+          "id": "b",
+          "text": "When the URL is wrong or the resource doesn't exist"
+        },
+        {
+          "id": "c",
+          "text": "When a new record has been created"
+        },
+        {
+          "id": "d",
+          "text": "When the request worked and returned the requested data"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Backend problems are 500 Internal Server Error.",
+        "b": "Correct — the video says 404 is used when the URL is incorrect or the resource is not in the system.",
+        "c": "That is 201 Created.",
+        "d": "That is 200 OK."
+      },
+      "tags": [
+        "status-codes"
+      ]
+    },
+    {
+      "id": "M2-L06-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's LMS example, a student who has not enrolled in a course tries to open one of its private lessons. Which status code do they receive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "403 Forbidden"
+        },
+        {
+          "id": "b",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "c",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "id": "d",
+          "text": "201 Created"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video says you receive 403 Forbidden because you are not allowed to see that resource.",
+        "b": "The lesson exists; the student is just not allowed to see it.",
+        "c": "Nothing broke in the backend; access was refused.",
+        "d": "Nothing was created."
+      },
+      "tags": [
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Returning 404 vs 403 for hidden resources:",
+      "question": "A client sends POST /users, but the JSON body is missing a required field. Which status code fits, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "404 hides existence; 403 admits resource may exist"
+          "text": "200 OK"
         },
         {
           "id": "b",
-          "text": "They are identical in security"
+          "text": "301 Moved Permanently"
         },
         {
           "id": "c",
-          "text": "403 always means unauthenticated"
+          "text": "204 No Content"
         },
         {
           "id": "d",
-          "text": "404 means rate limited"
+          "text": "400 Bad Request"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — information disclosure trade-off.",
-        "b": "Different semantics.",
-        "c": "403 is authz.",
-        "d": "429 is rate limit."
+        "a": "The request did not succeed, so 200 is wrong.",
+        "b": "Nothing has moved; the problem is the body.",
+        "c": "204 means success with nothing to return.",
+        "d": "Correct — the video says 400 is used when the body doesn't have correct information, such as a missing required field or validation issue."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ETag with If-None-Match enables:",
+      "question": "Why does the video say backend failures are reported to users as a general 500 error instead of showing the detailed problem?",
       "options": [
         {
           "id": "a",
-          "text": "Conditional GET returning 304 when unchanged"
+          "text": "Because 500 errors are faster to send than other codes"
         },
         {
           "id": "b",
-          "text": "POST idempotency without keys"
+          "text": "Users shouldn't see internal issues; details go to logs for fixing"
         },
         {
           "id": "c",
-          "text": "DNSSEC"
+          "text": "Because the backend never knows what went wrong"
         },
         {
           "id": "d",
-          "text": "SOAP translation"
+          "text": "Because 500 tells the user to fix their request"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — HTTP caching.",
-        "b": "Uses Idempotency-Key.",
-        "c": "DNS security.",
-        "d": "Unrelated."
+        "a": "Speed is not the reason given.",
+        "b": "Correct — the video says we don't want users to understand our internal issues, so we create logs and resolve 500 errors from them.",
+        "c": "The backend often knows; it records the details in logs rather than showing users.",
+        "d": "Fixing the request is what 4xx codes suggest; 500 means the backend is at fault."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "503 Service Unavailable with Retry-After suggests clients:",
+      "question": "Why does the video recommend returning {\"users\": [...]} instead of a bare JSON array from GET /users?",
       "options": [
         {
           "id": "a",
-          "text": "Backoff and retry later"
+          "text": "Because a bare array is not valid JSON"
         },
         {
           "id": "b",
-          "text": "Immediately double send rate"
+          "text": "Because wrapping in an object makes the response smaller"
         },
         {
           "id": "c",
-          "text": "Never retry"
+          "text": "An object lets you add fields later, like a count, without a reshape"
         },
         {
           "id": "d",
-          "text": "Disable TLS"
+          "text": "Because browsers cannot display arrays"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — transient outage.",
-        "b": "Harmful.",
-        "c": "503 often retryable.",
-        "d": "No."
+        "a": "Arrays are valid JSON; the problem is future flexibility.",
+        "b": "Wrapping adds a few characters; the benefit is flexibility, not size.",
+        "c": "Correct — the video says wrapping in an object means you can add fields such as userCount later, while a bare array would force a change to the whole structure.",
+        "d": "Browsers and apps handle arrays fine; the issue is future changes."
       },
       "tags": [
-        "rest-response"
+        "response-body"
       ]
     },
     {
       "id": "M2-L06-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Monitoring should separate 4xx from 5xx because:",
+      "question": "A client calls GET /users/99, but no user with ID 99 exists in the database. Which response does the video suggest?",
       "options": [
         {
           "id": "a",
-          "text": "4xx often client/config issues; 5xx signal server/dependency health"
+          "text": "404 Not Found"
         },
         {
           "id": "b",
-          "text": "They are the same SLO"
+          "text": "200 OK with an empty object"
         },
         {
           "id": "c",
-          "text": "4xx always pages on-call"
+          "text": "201 Created"
         },
         {
           "id": "d",
-          "text": "5xx mean auth failure only"
+          "text": "302 Found"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — different remediation.",
-        "b": "Different meaning.",
-        "c": "4xx usually not paged.",
-        "d": "5xx are server-side."
+        "a": "Correct — the video says if the ID is not in the database, the API can give a 404 response.",
+        "b": "The video specifically mentions 404 for a missing ID.",
+        "c": "Nothing is created by a GET request.",
+        "d": "302 is a temporary redirect, not a missing record."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why does the video recommend returning {\"users\": [...]} instead of a bare JSON array from GET /users?",
+      "question": "According to the video, what does a 201 response to POST /users normally include in its body?",
       "options": [
         {
           "id": "a",
-          "text": "You can later add fields like userCount or pagination info without breaking existing clients"
+          "text": "Nothing at all, since a 201 response never has a body"
         },
         {
           "id": "b",
-          "text": "JSON does not allow top-level arrays"
+          "text": "The full list of every user in the system"
         },
         {
           "id": "c",
-          "text": "Arrays cannot be compressed over HTTP"
+          "text": "Only an error message"
         },
         {
           "id": "d",
-          "text": "Wrapping makes the response smaller"
+          "text": "The new user's ID or the newly created object"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — a wrapping object is extensible; changing a bare array into an object later is a breaking change.",
-        "b": "Top-level arrays are valid JSON; the recommendation is about evolvability.",
-        "c": "Compression works on any payload.",
-        "d": "Wrapping adds a few bytes; the benefit is flexibility, not size."
+        "a": "Having no body is what 204 means.",
+        "b": "The video does not suggest returning all users after a create.",
+        "c": "201 is a success code, so it does not carry an error.",
+        "d": "Correct — the video says with 201 we normally give back the ID or the new object."
       },
       "tags": [
-        "response-design",
-        "video"
+        "status-codes",
+        "response-body"
       ]
     },
     {
       "id": "M2-L06-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Always HTTP 200 with {success:false} in body hurts because:",
+      "question": "API A returns a bare array of users from GET /users. API B returns {\"users\": [...]}. Both now need to also send the total number of users. What happens, based on the video?",
       "options": [
         {
           "id": "a",
-          "text": "Proxies/caches and client libraries expect semantic status codes"
+          "text": "Both can add the count without any change to their structure"
         },
         {
           "id": "b",
-          "text": "It improves CDN caching always"
+          "text": "API B just adds a \"userCount\" key; API A must reshape its response"
         },
         {
           "id": "c",
-          "text": "It makes retries safer automatically"
+          "text": "API A just adds the count at the end of the array; API B must start over"
         },
         {
           "id": "d",
-          "text": "It replaces need for logs"
+          "text": "Neither can add the count without creating a new endpoint"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — breaks HTTP contract.",
-        "b": "Caches may cache errors wrongly.",
-        "c": "Retries need status semantics.",
-        "d": "Logs still needed."
+        "a": "A bare array has no place to put an extra named field, so API A must change its shape.",
+        "b": "Correct — the video says an object lets you add fields like userCount, while a bare array means changing the entire response architecture.",
+        "c": "Mixing a number into an array of users would confuse clients; the object form is what makes adding fields easy.",
+        "d": "API B can add it simply by adding a new key."
       },
       "tags": [
-        "rest-response"
+        "response-body"
       ]
     },
     {
       "id": "M2-L06-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Duplicate idempotency key: returning 200 with original body vs 409 depends on:",
+      "question": "A client sends POST /users where age is the text \"abc\" instead of a number. The video loosely says a badly formatted body can lead to 500. What do the lesson notes say is the correct code, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Documented policy—both work if consistent and clients handle conflicts"
+          "text": "500, because the backend failed while saving the new user"
         },
         {
           "id": "b",
-          "text": "Random choice per request"
+          "text": "404, because a user with age 'abc' does not exist"
         },
         {
           "id": "c",
-          "text": "DNS TTL"
+          "text": "400, because badly formatted input is a client error"
         },
         {
           "id": "d",
-          "text": "GraphQL only"
+          "text": "201, because the request still reached the server"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — contract choice.",
-        "b": "Must be consistent.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The notes say invalid input is the client's mistake, so 500 should be reserved for genuine server faults.",
+        "b": "404 is for a missing resource or wrong URL, not invalid input.",
+        "c": "Correct — the notes correct the video: malformed or invalid input should get 400, and 500 is only for real backend faults.",
+        "d": "201 means a user was created, which should not happen with invalid data."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Verbose 500 messages to public API consumers risk:",
+      "question": "Match each DELETE /users/5 situation to the code the video gives: (i) the user is deleted and no body is returned; (ii) no user with ID 5 exists; (iii) the backend hits an error it was not written to handle because other records depend on the user.",
       "options": [
         {
           "id": "a",
-          "text": "Leaking implementation details aiding attackers"
+          "text": "(i) 201, (ii) 400, (iii) 404"
         },
         {
           "id": "b",
-          "text": "Improving security"
+          "text": "(i) 200, (ii) 500, (iii) 404"
         },
         {
           "id": "c",
-          "text": "Eliminating need for request IDs"
+          "text": "(i) 204, (ii) 404, (iii) 500"
         },
         {
           "id": "d",
-          "text": "Making TLS faster"
+          "text": "(i) 204, (ii) 403, (iii) 400"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — error hygiene.",
-        "b": "Worse security.",
-        "c": "Request IDs still needed.",
-        "d": "No."
+        "a": "201 is for creating, 400 for a bad request body, and 404 for a missing record, so these don't fit.",
+        "b": "A missing record is 404, and an unhandled backend error is 500, so (ii) and (iii) are swapped.",
+        "c": "Correct — the video gives 204 for a delete with no body, 404 when the record isn't there, and 500 when unhandled dependencies cause a backend error.",
+        "d": "403 means not allowed, not missing, and the unhandled backend error is a 500."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "DELETE /users/1 fails because other records still reference the user. Which response is most appropriate?",
+      "question": "Which pair correctly places one situation in the 4xx family and one in the 5xx family, as the video describes them?",
       "options": [
         {
           "id": "a",
-          "text": "409 Conflict with a stable error code explaining the dependency"
+          "text": "4xx: the server's own code has a bug while saving data. 5xx: the client typed the wrong URL."
         },
         {
           "id": "b",
-          "text": "500 Internal Server Error, since the database rejected it"
+          "text": "4xx: the request succeeded with no content. 5xx: a new record was created."
         },
         {
           "id": "c",
-          "text": "200 OK with {\"success\": false}"
+          "text": "4xx: a permanent redirect. 5xx: a temporary redirect."
         },
         {
           "id": "d",
-          "text": "301 Moved Permanently"
+          "text": "4xx: a body is missing a required field. 5xx: the backend loses its database connection."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — the request conflicts with the current resource state. (The video mentions 500 for unhandled dependencies; that signals a backend bug. Handle the case and return 409.)",
-        "b": "500 means an unexpected server fault; a known business rule should not surface as 500.",
-        "c": "Hiding failures behind 200 breaks HTTP semantics, monitoring and retries.",
-        "d": "301 is a permanent redirect and unrelated."
+        "a": "These are swapped: a wrong URL is the client's problem, and a server bug is a backend problem.",
+        "b": "Both of these are successes, which belong to the 2xx family.",
+        "c": "Redirects belong to the 3xx family.",
+        "d": "Correct — the video says the 400 series means a problem with the request, while 500 means something is wrong in the backend, such as a database connection issue."
       },
       "tags": [
-        "http-status",
-        "video",
-        "errors"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "SLO burn from latency vs error rate: spike in 502/504 implicates:",
+      "question": "A shop sends visitors from /sale to /festival-offers only during a weekend festival, and will send /sale back to normal afterwards. Which status code fits this redirect?",
       "options": [
         {
           "id": "a",
-          "text": "Gateway/upstream timeouts or overload more than JSON schema"
+          "text": "301, because the visitor is being sent to a new page"
         },
         {
           "id": "b",
-          "text": "Wrong CSS"
+          "text": "302, because the redirect is only temporary"
         },
         {
           "id": "c",
-          "text": "Invalid favicon"
+          "text": "404, because /sale is not the page being shown"
         },
         {
           "id": "d",
-          "text": "DNS MX records"
+          "text": "204, because the /sale page has no content"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — dependency/gateway path.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Mail records."
+        "a": "301 is for a permanent move; this one is only for the weekend.",
+        "b": "Correct — the video says 301 is for permanent redirects and 302 is used when the redirect is temporary.",
+        "c": "/sale still works; it just redirects for now.",
+        "d": "204 means success with no body, not a redirect."
       },
       "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Give one example each of 2xx, 4xx, and 5xx you expect on a REST API.",
-      "modelAnswer": "200 OK read, 201 create; 400 validation or 401 auth; 500 unexpected server error or 503 dependency down.",
+      "question": "Give the meaning of these status codes as taught in the video: 200, 201, 204, 400, 404 and 500.",
+      "modelAnswer": "200 OK means everything worked as expected. 201 Created means a new entity was created. 204 No Content means the request worked but there is nothing to return, such as after a delete. 400 Bad Request means the request data is wrong, for example a missing required field. 404 Not Found means the URL is wrong or the resource does not exist. 500 Internal Server Error means something went wrong in the backend.",
       "rubric": [
-        "Three distinct families",
-        "Concrete examples",
-        "API context"
+        "Correctly explains 200, 201 and 204",
+        "Correctly explains 400 and 404 as request or client problems",
+        "Correctly explains 500 as a backend problem"
       ],
       "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why include requestId in error responses?",
-      "modelAnswer": "Support and engineers correlate client reports to server logs/traces across hops without guessing timestamps or user accounts alone.",
-      "rubric": [
-        "Log/trace correlation",
-        "Support workflow",
-        "Not just 'for debugging' vague"
-      ],
-      "tags": [
-        "rest-response"
+        "status-codes"
       ]
     },
     {
       "id": "M2-L06-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Design error envelope fields for public mobile API.",
-      "modelAnswer": "error.code stable enum, message user-safe, requestId, optional details[] with field-level issues; never internal stack traces; optional retryable flag for 503/429.",
+      "question": "Why does the video recommend always wrapping a response body in an object, even when returning a list or a single user?",
+      "modelAnswer": "If you return a bare array, there is no place to add extra information later, so adding something like a user count means changing the whole response shape and breaking the receiving side. If the list is wrapped, as in {\"users\": [...]}, you can simply add a new key such as \"userCount\" and existing clients keep working. The same applies to a single user returned as {\"user\": {...}}, which leaves room for more fields later.",
       "rubric": [
-        "Stable code + requestId",
-        "User-safe messaging",
-        "No stack leaks"
+        "Explains that a bare array leaves no room for extra fields",
+        "Explains that a wrapping object lets new keys be added without breaking clients",
+        "Gives an example such as users plus userCount or a wrapped single user"
       ],
       "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When should GET /resource support ETag caching?",
-      "modelAnswer": "When reads are frequent, data changes slowly, payload is non-trivial, and personalization allows private caching; use If-None-Match to save bandwidth on mobile.",
-      "rubric": [
-        "Read-heavy/slow-changing",
-        "304/If-None-Match",
-        "Private vs public cache awareness"
-      ],
-      "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Client retry strategy: classify 400, 401, 429, 503, 504.",
-      "modelAnswer": "400 fix request no retry; 401 refresh credentials; 429 backoff honoring Retry-After; 503/504 limited exponential retry with jitter if operation idempotent or read-only.",
-      "rubric": [
-        "400 no blind retry",
-        "429/503 backoff",
-        "Idempotency caveat for writes"
-      ],
-      "tags": [
-        "rest-response"
-      ]
-    },
-    {
-      "id": "M2-L06-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Product asks to hide account existence on transfer API errors. Recommend status/body policy.",
-      "modelAnswer": "Use 404 for unknown account on sender path or generic error code without revealing which account failed if policy requires; document internally; ensure fraud metrics still log specifics server-side.",
-      "rubric": [
-        "Information hiding trade-off",
-        "404/403/generic strategy",
-        "Server-side observability preserved"
-      ],
-      "tags": [
-        "rest-response"
+        "response-body"
       ]
     }
   ]

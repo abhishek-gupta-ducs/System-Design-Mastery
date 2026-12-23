@@ -1,921 +1,907 @@
 {
   "id": "M2-exam",
   "title": "Module 2 Exam — Networking and APIs",
-  "description": "Covers DNS, API styles, REST request/response, and production patterns: versioning, idempotency, pagination.",
+  "description": "Covers DNS and its architecture, what APIs are and the main API types, RESTful requests and responses, and API versioning, idempotency and pagination.",
   "scope": "M2",
   "questions": [
     {
-      "id": "M2-exam-mcq-1",
+      "id": "M2-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "DNS maps names to:",
+      "question": "You type telescope.com into your browser. What must your computer find out before it can connect to the site?",
       "options": [
         {
           "id": "a",
-          "text": "Routable targets like IPs"
+          "text": "The password of the website's owner"
         },
         {
           "id": "b",
-          "text": "Only CSS files"
+          "text": "The site's IP address"
         },
         {
           "id": "c",
-          "text": "Git branches"
+          "text": "The list of all 350 million domains"
         },
         {
           "id": "d",
-          "text": "CPU registers"
+          "text": "The programming language the site is written in"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "No password is needed to visit a public site; the computer needs an address.",
+        "b": "Correct — the DNS lesson explains that computers communicate through IP addresses, so the name must be turned into an IP first.",
+        "c": "No full list is downloaded; only this one name is looked up.",
+        "d": "The language of the site doesn't matter for connecting."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-2",
+      "id": "M2-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Recursive resolver role:",
+      "question": "In the DNS walk taught in the course, which server finally returns the IP address of telescope.com?",
       "options": [
         {
           "id": "a",
-          "text": "Queries on behalf of clients"
+          "text": "The root server"
         },
         {
           "id": "b",
-          "text": "Stores user sessions in Redis only"
+          "text": "The .com top-level domain server"
         },
         {
           "id": "c",
-          "text": "Runs unit tests"
+          "text": "The authoritative name server"
         },
         {
           "id": "d",
-          "text": "Formats SSD"
+          "text": "The browser's own DNS cache"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "The root server only points to the TLD server.",
+        "b": "The TLD server only points to the authoritative server.",
+        "c": "Correct — the third and final call goes to the authoritative name server, which holds telescope.com's IP.",
+        "d": "A cache can reuse an earlier answer, but on a cold lookup the IP comes from the authoritative server."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Short TTL before cutover helps:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Faster cache expiry"
-        },
-        {
-          "id": "b",
-          "text": "Guarantee zero packet loss"
-        },
-        {
-          "id": "c",
-          "text": "Remove TLS"
-        },
-        {
-          "id": "d",
-          "text": "Disable APIs"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-4",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Public API contract includes:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Schemas, errors, and limits"
-        },
-        {
-          "id": "b",
-          "text": "Only internal SQL"
-        },
-        {
-          "id": "c",
-          "text": "Kernel source"
-        },
-        {
-          "id": "d",
-          "text": "Office floor plan"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-5",
+      "id": "M2-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "gRPC commonly uses:",
+      "question": "What are the 13 DNS root server identities named?",
       "options": [
         {
           "id": "a",
-          "text": "Protobuf"
+          "text": "With the letters A to M"
         },
         {
           "id": "b",
-          "text": "Fax"
+          "text": "With the numbers 1 to 13"
         },
         {
           "id": "c",
-          "text": "RDP"
+          "text": "After the 13 largest countries"
         },
         {
           "id": "d",
-          "text": "SMTP only"
+          "text": "After the companies that run them"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "Correct — the lesson says the 13 root servers are named A to M.",
+        "b": "They are named with letters, not numbers.",
+        "c": "They are named A to M, not after countries.",
+        "d": "They are run by different organisations but are named with the letters A to M."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-6",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "GraphQL risk without limits:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Expensive queries"
-        },
-        {
-          "id": "b",
-          "text": "Free infinite scaling"
-        },
-        {
-          "id": "c",
-          "text": "Automatic DNSSEC"
-        },
-        {
-          "id": "d",
-          "text": "No auth possible"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-7",
+      "id": "M2-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "GET should be:",
+      "question": "Which example does the course use to show an app reusing another company's capability through APIs?",
       "options": [
         {
           "id": "a",
-          "text": "Safe"
+          "text": "Swiggy building its own map engine entirely from scratch"
         },
         {
           "id": "b",
-          "text": "Always non-idempotent"
+          "text": "Uber copying the whole Google Maps database"
         },
         {
           "id": "c",
-          "text": "Used for file upload"
+          "text": "A movie app deleting another app's reviews"
         },
         {
           "id": "d",
-          "text": "Always 201"
+          "text": "Uber and Zomato showing maps via Google Maps APIs"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "The point of the example is that they did not build their own map.",
+        "b": "The maps come through APIs, not by copying a database.",
+        "c": "Deleting others' data is the danger of direct database access, not API reuse.",
+        "d": "Correct — the APIs lesson opens with apps like Uber and Zomato using Google Maps APIs instead of building their own maps."
       },
       "tags": [
-        "exam"
+        "apis"
       ]
     },
     {
-      "id": "M2-exam-mcq-8",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Idempotency-Key on POST prevents:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Duplicate side effects on retry"
-        },
-        {
-          "id": "b",
-          "text": "DNS lookups"
-        },
-        {
-          "id": "c",
-          "text": "JSON parsing"
-        },
-        {
-          "id": "d",
-          "text": "TLS handshakes"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-9",
+      "id": "M2-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "401 means:",
+      "question": "What do the letters 'QL' in GraphQL stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Authentication problem"
+          "text": "Quick Link"
         },
         {
           "id": "b",
-          "text": "Success"
+          "text": "Query Language"
         },
         {
           "id": "c",
-          "text": "Pagination end"
+          "text": "Queue Length"
         },
         {
           "id": "d",
-          "text": "Created resource"
+          "text": "Quality Language"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "GraphQL stands for Graph Query Language.",
+        "b": "Correct — the video says GraphQL stands for Graph Query Language, with a query language similar to SQL.",
+        "c": "Queues are not part of GraphQL's name.",
+        "d": "This is not what the letters stand for; GraphQL is Graph Query Language."
+      },
+      "tags": [
+        "api-types"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does the endpoint DELETE /users/1 do in the REST lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lists all users except user 1"
+        },
+        {
+          "id": "b",
+          "text": "Creates a user with ID 1"
+        },
+        {
+          "id": "c",
+          "text": "Partially updates user 1"
+        },
+        {
+          "id": "d",
+          "text": "Deletes the user with ID 1"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Listing users is GET /users.",
+        "b": "Creating a user is POST /users.",
+        "c": "Partial updates use PATCH.",
+        "d": "Correct — the video says DELETE with /users/1 deletes the user whose ID is 1."
+      },
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does a 500 status code mean, according to the REST response lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something is wrong in the backend"
+        },
+        {
+          "id": "b",
+          "text": "The request body had a missing field"
+        },
+        {
+          "id": "c",
+          "text": "The page has moved permanently"
+        },
+        {
+          "id": "d",
+          "text": "A new entity was created"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "Correct — the video says 500 Internal Server Error is returned when there is a problem in the backend.",
+        "b": "That is 400 Bad Request.",
+        "c": "That is 301.",
+        "d": "That is 201 Created."
       },
       "tags": [
-        "exam"
+        "status-codes"
       ]
     },
     {
-      "id": "M2-exam-mcq-10",
+      "id": "M2-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Why does the course say APIs should paginate large lists?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So that every list returns exactly one item"
+        },
+        {
+          "id": "b",
+          "text": "So that clients can skip using query parameters for anything at all"
+        },
+        {
+          "id": "c",
+          "text": "So a big collection comes back in pages, not as one unbounded list"
+        },
+        {
+          "id": "d",
+          "text": "So that old API versions can be removed"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Pagination returns pages of items, not one item.",
+        "b": "Pagination usually uses query parameters like limit or cursor.",
+        "c": "Correct — the pagination lesson says never return unbounded lists; return them in pages instead.",
+        "d": "Removing old versions is a versioning topic, not pagination."
+      },
+      "tags": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "403 vs 401:",
+      "question": "Why does the DNS lesson reject putting the whole domain-to-IP table on one central server?",
       "options": [
         {
           "id": "a",
-          "text": "403 is authz after authn"
+          "text": "Because servers cannot store names and numbers in the same table"
         },
         {
           "id": "b",
-          "text": "Identical"
+          "text": "Because browsers are not allowed to contact servers"
         },
         {
           "id": "c",
-          "text": "403 always unauthenticated"
+          "text": "Because the table would only hold a few thousand domains"
         },
         {
           "id": "d",
-          "text": "401 means forbidden action"
+          "text": "It is too much for one machine and a single point of failure"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Storing such a table is easy; the problem is its size and dependence on one machine.",
+        "b": "Browsers contact servers all the time.",
+        "c": "There are more than 350 million domains, which is the problem.",
+        "d": "Correct — the video says one machine can't handle 350 million+ entries, and if it broke nobody could use any website or API."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "During a cold lookup, what does the .com TLD server tell the resolver?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where the domain's authoritative name server is"
+        },
+        {
+          "id": "b",
+          "text": "The final IP address of the website"
+        },
+        {
+          "id": "c",
+          "text": "Where the root servers are"
+        },
+        {
+          "id": "d",
+          "text": "How long the browser should keep the web page open"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "Correct — the TLD server returns the IP of the authoritative name server that holds the domain's IP.",
+        "b": "The TLD server does not know the site's IP.",
+        "c": "The resolver starts at the root, so it already knows that.",
+        "d": "DNS servers don't control how long pages stay open."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-11",
+      "id": "M2-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "How is a lookup for docs.telescope.com answered, according to the DNS architecture lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By a special TLD server that handles only 'docs' subdomains"
+        },
+        {
+          "id": "b",
+          "text": "By the authoritative server, from the telescope.com zone"
+        },
+        {
+          "id": "c",
+          "text": "By the root server, because subdomains skip the TLD step"
+        },
+        {
+          "id": "d",
+          "text": "By the browser guessing that it shares telescope.com's IP"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The TLD is .com; there is no 'docs' TLD.",
+        "b": "Correct — the video says a domain and all its subdomains form one zone on the authoritative server, which answers subdomain lookups.",
+        "c": "Subdomains follow the same root → TLD → authoritative path.",
+        "d": "The browser doesn't guess; the subdomain is looked up like any other name."
+      },
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A partner developer asks for direct write access to your app's database 'to save time' instead of using your APIs. What is the strongest reason from the course to refuse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Databases can only be used by one application at a time"
+        },
+        {
+          "id": "b",
+          "text": "The partner's app would be written in a different programming language"
+        },
+        {
+          "id": "c",
+          "text": "They could change or delete data that other apps depend on"
+        },
+        {
+          "id": "d",
+          "text": "Database access is always slower than calling an API"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Many apps can use a database; the concern is safety.",
+        "b": "APIs are language-agnostic, and language isn't the issue with database access.",
+        "c": "Correct — the APIs lesson warns that direct database access lets another app delete important data, while an API is a controlled gate.",
+        "d": "Speed is not the reason the course gives."
+      },
+      "tags": [
+        "apis"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why does the course say many systems still use SOAP and XML today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because XML is smaller than JSON"
+        },
+        {
+          "id": "b",
+          "text": "Because XML is required for real-time chat"
+        },
+        {
+          "id": "c",
+          "text": "Because Google created SOAP especially for fast calls between microservices"
+        },
+        {
+          "id": "d",
+          "text": "Many legacy systems built before JSON became popular still use XML"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The video says XML is bulkier than JSON.",
+        "b": "Real-time chat uses WebSockets in the course.",
+        "c": "Google created gRPC, which is the course's choice for microservices.",
+        "d": "Correct — the video says legacy applications built before JSON still use XML, so you may need to work with it or convert it."
+      },
+      "tags": [
+        "api-types"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which API type does the course recommend for calls between internal microservices, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "gRPC, because its Protocol Buffer messages are small and fast to transfer"
+        },
+        {
+          "id": "b",
+          "text": "SOAP, because XML gives the most detailed messages"
+        },
+        {
+          "id": "c",
+          "text": "WebSockets, because every microservice needs push notifications"
+        },
+        {
+          "id": "d",
+          "text": "GraphQL, because each microservice exposes many endpoints"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video says gRPC's small Protocol Buffers make internal communication fast and low-latency.",
+        "b": "The course calls XML bulky, which is the opposite of what fast internal calls need.",
+        "c": "WebSockets are for real-time features like chat, not general internal calls.",
+        "d": "GraphQL is about one endpoint with queries, and it isn't the course's internal choice."
+      },
+      "tags": [
+        "api-types"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A shop lists products that users can filter by colour and price range. Which request follows the REST request lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GET /products/color/red/price/500/2000"
+        },
+        {
+          "id": "b",
+          "text": "GET /products?color=red&minPrice=500&maxPrice=2000"
+        },
+        {
+          "id": "c",
+          "text": "POST /products with the colour and price filter in the body"
+        },
+        {
+          "id": "d",
+          "text": "GET /filterProducts?color=red&price=500-2000"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Long nested paths for filters become unmanageable, says the video.",
+        "b": "Correct — the lesson says filtering and complex criteria go in query parameters.",
+        "c": "POST /products is for creating a product, not filtering.",
+        "d": "Paths should name resources with nouns, not actions like 'filterProducts'."
+      },
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "What response body does the REST response lesson recommend for GET /users/1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A bare JSON array that contains just the one requested user"
+        },
+        {
+          "id": "b",
+          "text": "Just the user's ID as plain text, with no other details"
+        },
+        {
+          "id": "c",
+          "text": "The user object wrapped in an object, like {\"user\": {...}}"
+        },
+        {
+          "id": "d",
+          "text": "No body at all, with status 204 No Content instead"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The video advises against bare arrays.",
+        "b": "The video returns the user's details, wrapped in an object.",
+        "c": "Correct — the video wraps even a single record as {\"user\": {...}} so more information can be added later.",
+        "d": "204 means there is nothing to return, but here the client wants the user's data."
+      },
+      "tags": [
+        "response-body"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "An API adds a new optional field, \"nickname\", to its user responses. Does this need a new version, according to the versioning lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, every change of any kind needs a new version"
+        },
+        {
+          "id": "b",
+          "text": "Yes, because clients will crash on any field they don't recognise"
+        },
+        {
+          "id": "c",
+          "text": "No, because versions are only needed for GET requests"
+        },
+        {
+          "id": "d",
+          "text": "No, adding an optional field is an additive change"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The lesson says additive changes can stay in the same version.",
+        "b": "The lesson treats new optional fields as safe additive changes.",
+        "c": "Versioning applies to the whole contract, not just GET.",
+        "d": "Correct — the lesson says to prefer additive changes, such as new optional fields, within the same version."
+      },
+      "tags": [
+        "versioning"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Stale DNS after failover often from:",
+      "question": "A site moves to new hosting and its owner updates the IP on the authoritative server. Some users still reach the old IP for a while. Which explanation combines the two DNS lessons correctly?",
       "options": [
         {
           "id": "a",
-          "text": "TTL and connection reuse"
+          "text": "The root server keeps the old IP until the owner contacts it"
         },
         {
           "id": "b",
-          "text": "HTTP GET safety"
+          "text": "Browsers, OSes or resolvers still cache the old answer until its TTL ends"
         },
         {
           "id": "c",
-          "text": "JSON field count"
+          "text": "Every browser ships with the old IP and needs an app-store update"
         },
         {
           "id": "d",
-          "text": "Git merge"
+          "text": "The TLD server must be told about every IP change, which can take up to a week"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "Root servers don't store site IPs; they only point to TLD servers.",
+        "b": "Correct — answers are cached in the browser, OS and resolver, and the TTL controls how long those cached copies may be used.",
+        "c": "Browsers don't ship a full domain list; that design was rejected.",
+        "d": "The TLD server only points to the authoritative server; it doesn't hold the site's IP."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-12",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Cursor pagination needs:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Stable indexed sort"
-        },
-        {
-          "id": "b",
-          "text": "Random ORDER BY"
-        },
-        {
-          "id": "c",
-          "text": "No limits"
-        },
-        {
-          "id": "d",
-          "text": "SOAP only"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-13",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "CNAME record:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Alias to another name"
-        },
-        {
-          "id": "b",
-          "text": "IPv6 only"
-        },
-        {
-          "id": "c",
-          "text": "HTTP status"
-        },
-        {
-          "id": "d",
-          "text": "API key"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-14",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "REST at edge + gRPC internal because:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Clients vs service efficiency"
-        },
-        {
-          "id": "b",
-          "text": "gRPC banned internally"
-        },
-        {
-          "id": "c",
-          "text": "REST cannot use TLS"
-        },
-        {
-          "id": "d",
-          "text": "DNS requires SOAP"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-15",
+      "id": "M2-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "409 useful for:",
+      "question": "On a cold lookup of telescope.com, how many DNS servers does the resolver contact, and which one gives the final IP?",
       "options": [
         {
           "id": "a",
-          "text": "Conflicts/version/idempotency mismatch"
+          "text": "Three: root, TLD and authoritative; the authoritative gives the IP"
         },
         {
           "id": "b",
-          "text": "Successful cache"
+          "text": "One: the root server already knows the site and gives the final IP directly"
         },
         {
           "id": "c",
-          "text": "DNS root query"
+          "text": "Two: root and TLD; the TLD server gives the IP"
         },
         {
           "id": "d",
-          "text": "TLS 1.3 only"
+          "text": "Thirteen: one for each root server"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "Correct — the video's three calls are root, then TLD, then authoritative, and only the last returns telescope.com's IP.",
+        "b": "The root server only knows TLDs.",
+        "c": "The TLD server only points to the authoritative server.",
+        "d": "The resolver contacts one of the 13 root servers, not all of them."
       },
       "tags": [
-        "exam"
+        "dns"
       ]
     },
     {
-      "id": "M2-exam-mcq-16",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "During a cold DNS lookup for telescope.com, which server tells the resolver where the .com TLD servers are?",
-      "options": [
-        {
-          "id": "a",
-          "text": "A root server"
-        },
-        {
-          "id": "b",
-          "text": "The authoritative name server for telescope.com"
-        },
-        {
-          "id": "c",
-          "text": "The telescope.com web server"
-        },
-        {
-          "id": "d",
-          "text": "The browser cache"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — root servers know the TLDs and refer the resolver to the .com TLD servers.",
-        "b": "The authoritative server is the last step and holds telescope.com's records.",
-        "c": "The web server is contacted only after DNS returns its IP.",
-        "d": "A cache may hold answers, but it does not perform referrals."
-      },
-      "tags": [
-        "dns",
-        "video"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-17",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "ETag enables:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Conditional GET"
-        },
-        {
-          "id": "b",
-          "text": "POST dedupe alone"
-        },
-        {
-          "id": "c",
-          "text": "DNS delegation"
-        },
-        {
-          "id": "d",
-          "text": "Partitioning"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-18",
+      "id": "M2-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hard-coded LB IP in apps:",
+      "question": "A weather company wants to (1) let many outside developers read forecasts and (2) instantly push storm alerts to its own app. Which combination fits the course best?",
       "options": [
         {
           "id": "a",
-          "text": "Slows failover/migrations"
+          "text": "gRPC for developers and SOAP for alerts"
         },
         {
           "id": "b",
-          "text": "Improves TTL"
+          "text": "WebSockets for developers and REST for alerts"
         },
         {
           "id": "c",
-          "text": "Enables gRPC in browser natively"
+          "text": "Direct database access for developers, and polling every few seconds for alerts"
         },
         {
           "id": "d",
-          "text": "Fixes pagination"
+          "text": "REST APIs opened to other apps, plus WebSockets for the alerts"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
+        "a": "gRPC is recommended for internal calls and SOAP for legacy XML, so neither fits these needs.",
+        "b": "This is swapped: the instant push is the real-time part that suits WebSockets.",
+        "c": "Direct database access is dangerous, and polling is what WebSockets avoid.",
+        "d": "Correct — REST is the widely used style that can be opened to other applications, and WebSockets let the backend push real-time messages."
       },
       "tags": [
-        "exam"
+        "apis",
+        "api-types"
       ]
     },
     {
-      "id": "M2-exam-mcq-19",
+      "id": "M2-exam-mcq-h4",
       "type": "mcq",
-      "difficulty": "medium",
-      "question": "You only need to change a user's username. Which request matches REST semantics?",
+      "difficulty": "hard",
+      "question": "User 3 is {\"name\": \"Riya\", \"username\": \"riya\", \"age\": 29}. A client sends PUT /users/3 with only {\"age\": 30}. What will user 3 look like afterwards, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "PATCH /users/1 with {\"username\": \"ak\"}"
+          "text": "{\"name\": \"Riya\", \"username\": \"riya\", \"age\": 30}"
         },
         {
           "id": "b",
-          "text": "PUT /users/1 with {\"username\": \"ak\"}"
+          "text": "{\"name\": \"Riya\", \"username\": \"riya\", \"age\": 29}"
         },
         {
           "id": "c",
-          "text": "POST /users with {\"username\": \"ak\"}"
+          "text": "Age 30, with name and username reset to default or null"
         },
         {
           "id": "d",
-          "text": "GET /users/1?username=ak"
+          "text": "A brand-new user 4 is created with age 30 and other fields empty"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "That would be the result of PATCH, which updates only the sent field.",
+        "b": "PUT does apply the change; it just also resets the missing fields.",
+        "c": "Correct — the video says PUT replaces the whole entity, so fields not sent fall back to default or null values.",
+        "d": "Creating users is done with POST, not PUT."
+      },
+      "tags": [
+        "rest"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Match each request to the status code taught in the course: (i) a valid POST /users creates a user; (ii) GET /users/77 where user 77 doesn't exist; (iii) a student opens a lesson from a course they haven't enrolled in.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(i) 200, (ii) 500, (iii) 404"
+        },
+        {
+          "id": "b",
+          "text": "(i) 201, (ii) 404, (iii) 403"
+        },
+        {
+          "id": "c",
+          "text": "(i) 204, (ii) 400, (iii) 500"
+        },
+        {
+          "id": "d",
+          "text": "(i) 201, (ii) 403, (iii) 404"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "A missing record is 404 and the not-enrolled case is 403 in the video.",
+        "b": "Correct — the video gives 201 for creating an entity, 404 for a missing resource, and 403 Forbidden for the LMS not-enrolled example.",
+        "c": "204 means no content, 400 is for a bad body, and nothing broke in the backend.",
+        "d": "(ii) and (iii) are swapped: missing is 404, not allowed is 403."
+      },
+      "tags": [
+        "status-codes"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "GET /users in v1 returns a bare array. The team now wants to include a total user count. Combining the response and versioning lessons, what is the situation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adding the count is an additive change, so it fits easily in v1 as it is"
+        },
+        {
+          "id": "b",
+          "text": "The count can be added as the first element of the array without affecting any client"
+        },
+        {
+          "id": "c",
+          "text": "Versioning never applies to response bodies"
+        },
+        {
+          "id": "d",
+          "text": "The array-to-object change breaks clients; a wrapped v1 could just add \"userCount\""
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "With a bare array there is no place for a named field, so the shape itself must change.",
+        "b": "Clients expect every array element to be a user, so this would confuse them.",
+        "c": "Changing a response's shape is exactly the kind of breaking change versions handle.",
+        "d": "Correct — a wrapping object lets you add keys without breaking clients, while changing the whole shape is a breaking change needing care such as a new version."
+      },
+      "tags": [
+        "response-body",
+        "versioning"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-h7",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A buggy payment app creates a brand-new Idempotency-Key every time it retries the same payment. What is the likely result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each retry looks like a new payment, so the card may be charged more than once"
+        },
+        {
+          "id": "b",
+          "text": "The server still detects the duplicates, because the amount and card match every time"
+        },
+        {
+          "id": "c",
+          "text": "The server rejects every request because keys must never change"
+        },
+        {
+          "id": "d",
+          "text": "Nothing changes, because POST requests are naturally idempotent"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — PATCH performs a partial update.",
-        "b": "PUT replaces the whole resource; the missing fields would reset to default/null.",
-        "c": "POST /users creates a new user.",
-        "d": "GET must not change state."
+        "a": "Correct — the server only recognises a retry by a repeated key, so new keys on each retry defeat the protection.",
+        "b": "In the lesson's pattern, the server matches on the key, not the amount.",
+        "c": "Each key is valid on its own; the problem is that they don't match each other.",
+        "d": "The lesson says POST is not naturally idempotent, which is why keys are needed."
       },
+      "tags": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "M2-exam-mcq-h8",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Pick the best pagination method for each case: (1) a social feed where new posts arrive constantly; (2) a small internal admin page where staff click numbered pages.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) offset, (2) cursor"
+        },
+        {
+          "id": "b",
+          "text": "Offset for both, since it is simpler"
+        },
+        {
+          "id": "c",
+          "text": "(1) cursor, (2) offset"
+        },
+        {
+          "id": "d",
+          "text": "Cursor for both, since cursors allow jumping to any page"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "This is swapped: offsets shift as new posts arrive, while numbered pages suit offset.",
+        "b": "Offset struggles with constant inserts in a feed.",
+        "c": "Correct — the lesson says cursors stay stable under constant inserts, while offset is simple and fine for page numbers on small lists.",
+        "d": "Cursors don't give cheap jumps to a numbered page."
+      },
+      "tags": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-e1",
+      "type": "descriptive",
+      "difficulty": "easy",
+      "question": "Explain what happens, in terms of DNS, the first time you open telescope.com, and what is different the second time you open it a few minutes later.",
+      "modelAnswer": "The first time, your DNS resolver (at your ISP or router) asks a root server, which points to the .com TLD server; the TLD server points to the authoritative name server; and the authoritative server returns telescope.com's IP. The browser then connects to that IP. The answer is cached in the browser, the operating system and the resolver, so the second time the IP comes from a cache and the three-call walk is skipped.",
+      "rubric": [
+        "Describes root → TLD → authoritative, ending with the IP",
+        "Mentions caching in the browser, OS or resolver",
+        "States that the second visit reuses the cached answer instead of repeating the walk"
+      ],
+      "tags": [
+        "dns"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-m1",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "A movie app wants to (1) let outside developers read its ratings, (2) let its own internal microservices talk to each other quickly, and (3) show live notifications to its users. Choose an API type from the course for each and justify your choice.",
+      "modelAnswer": "For outside developers, REST with JSON is a good fit, because it is the most widely used and easiest style and lets other applications call its endpoints without touching the database. For internal microservices, gRPC fits because its small Protocol Buffer messages are fast to transfer, keeping the final response low-latency. For live notifications, WebSockets fit because once a channel is open the backend can push messages, so the app doesn't have to keep asking.",
+      "rubric": [
+        "REST (JSON) for outside developers, with a reason",
+        "gRPC for internal microservices, mentioning small or fast Protocol Buffers",
+        "WebSockets for notifications, mentioning the backend can push over an open channel"
+      ],
+      "tags": [
+        "api-types"
+      ]
+    },
+    {
+      "id": "M2-exam-desc-h1",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Sketch a small REST API for comments on a blog site. Include endpoints to list a blog's comments, add a comment, edit and delete a comment, the success status code for each, how the list response should be shaped, and how you would paginate and version it.",
+      "modelAnswer": "List: GET /v1/blogs/{blogId}/comments returns 200 with a wrapped body like {\"comments\": [...], \"nextCursor\": \"...\"}, using nesting because comments belong directly to a blog. Add: POST /v1/blogs/{blogId}/comments with the comment in a JSON body returns 201 with the new comment or its ID, or 400 if a required field is missing. Edit: PATCH /v1/comments/{commentId} with only the changed fields returns 200. Delete: DELETE /v1/comments/{commentId} returns 204 with no body, or 404 if it doesn't exist. Pagination uses a limit with a maximum cap and a cursor so new comments don't shift pages, and the version sits in the URL path so v2 can run alongside v1 later.",
+      "rubric": [
+        "Uses nested GET for a blog's comments and direct /comments/{id} paths for edit and delete",
+        "Gives fitting status codes (200, 201, 204, with 400 or 404 for failures)",
+        "Wraps the list in an object rather than a bare array",
+        "Includes pagination with a limit or cursor, and a version in the URL"
+      ],
       "tags": [
         "rest",
-        "video",
-        "put-patch"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-20",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Which API type keeps a persistent two-way channel so the server can push chat messages and notifications?",
-      "options": [
-        {
-          "id": "a",
-          "text": "WebSockets"
-        },
-        {
-          "id": "b",
-          "text": "SOAP"
-        },
-        {
-          "id": "c",
-          "text": "REST"
-        },
-        {
-          "id": "d",
-          "text": "DNS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — WebSockets let either side send messages once the channel is open.",
-        "b": "SOAP is XML request/response.",
-        "c": "REST is client-initiated request/response; the server cannot push.",
-        "d": "DNS resolves names; it is not an application API style."
-      },
-      "tags": [
-        "websockets",
-        "video"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-21",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Split-horizon pitfall:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Different answers per resolver view"
-        },
-        {
-          "id": "b",
-          "text": "Same answer everywhere always"
-        },
-        {
-          "id": "c",
-          "text": "No delegation"
-        },
-        {
-          "id": "d",
-          "text": "HTTP/2 removal"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-22",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "503 with Retry-After:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Client backoff"
-        },
-        {
-          "id": "b",
-          "text": "Instant double-send"
-        },
-        {
-          "id": "c",
-          "text": "Disable logs"
-        },
-        {
-          "id": "d",
-          "text": "Force DELETE"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-23",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Expose verbose 500 to public:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Security leak risk"
-        },
-        {
-          "id": "b",
-          "text": "Best practice always"
-        },
-        {
-          "id": "c",
-          "text": "Fixes DNS"
-        },
-        {
-          "id": "d",
-          "text": "Guarantees idempotency"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-24",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "URL versioning pro:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Obvious routing"
-        },
-        {
-          "id": "b",
-          "text": "Invisible to logs"
-        },
-        {
-          "id": "c",
-          "text": "No gateway rules"
-        },
-        {
-          "id": "d",
-          "text": "Removes docs"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-mcq-25",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Offset page 5000 problem:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Large skip cost"
-        },
-        {
-          "id": "b",
-          "text": "TLS failure"
-        },
-        {
-          "id": "c",
-          "text": "Invalid JWT always"
-        },
-        {
-          "id": "d",
-          "text": "CNAME loop required"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Incorrect for this context.",
-        "c": "Incorrect for this context.",
-        "d": "Incorrect for this context."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-desc-1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Trace a REST call from mobile app to your API through DNS, TLS, gateway, and service. Where do failures surface as 502/504 vs connection errors?",
-      "modelAnswer": "DNS failure/TLS/cert issues surface before HTTP status. Gateway returns 502 bad upstream, 504 on timeout. Mobile sees connection errors on network/DNS; 4xx/5xx once HTTP responds. Trace IDs tie hops.",
-      "rubric": [
-        "DNS/TLS before HTTP",
-        "502/504 gateway/upstream",
-        "Client-visible symptoms"
-      ],
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-desc-2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Choose REST vs gRPC vs GraphQL for: (1) public partner CRUD, (2) internal high-QPS RPC, (3) complex mobile home screen. Justify each.",
-      "modelAnswer": "Partner CRUD: REST+OpenAPI for interoperability. Internal QPS: gRPC+protobuf. Mobile home: BFF with GraphQL or aggregated REST; gate GraphQL complexity.",
-      "rubric": [
-        "Three surfaces addressed",
-        "Style matched to consumer",
-        "Trade-offs named"
-      ],
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-desc-3",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design versioning + idempotency + cursor pagination for a transfers API used by mobile and partners.",
-      "modelAnswer": "Path /v1 /v2; additive fields; POST requires Idempotency-Key with store; list transfers cursor on (posted_at,id) with limit cap; sunset policy with metrics; gateway enforces max limit.",
-      "rubric": [
-        "Versioning approach",
-        "Idempotency design",
-        "Cursor pagination with caps"
-      ],
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M2-exam-desc-4",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "List three DNS operational steps before migrating api.example.com to a new provider.",
-      "modelAnswer": "Lower TTL ahead; replicate records; switch NS/delegation; verify from multiple resolvers; monitor errors; restore TTL after stable.",
-      "rubric": [
-        "TTL lowering",
-        "Record replication/delegation switch",
-        "Verification or monitoring"
-      ],
-      "tags": [
-        "exam"
+        "pagination",
+        "versioning"
       ]
     }
   ]

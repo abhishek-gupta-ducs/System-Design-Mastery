@@ -6,31 +6,31 @@
       "id": "M2-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the primary purpose of DNS?",
+      "question": "What does DNS stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Encrypt traffic between client and server"
+          "text": "Domain Network Service"
         },
         {
           "id": "b",
-          "text": "Map human-readable domain names to routable network targets"
+          "text": "Domain Name System"
         },
         {
           "id": "c",
-          "text": "Compile source code to bytecode"
+          "text": "Data Name Server"
         },
         {
           "id": "d",
-          "text": "Store relational database tables"
+          "text": "Digital Naming Standard"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Encryption is TLS's role.",
-        "b": "Correct — DNS resolves names to IPs or other records.",
-        "c": "Unrelated to naming.",
-        "d": "Databases store application data, not Internet naming."
+        "a": "The video spells it out as Domain Name System, not Network Service.",
+        "b": "Correct — the video explains that DNS stands for Domain Name System.",
+        "c": "DNS is a whole system of servers, and the 'D' stands for Domain, not Data.",
+        "d": "This is not what the letters stand for; the video says Domain Name System."
       },
       "tags": [
         "dns"
@@ -40,31 +40,31 @@
       "id": "M2-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "An A record in DNS typically contains:",
+      "question": "According to the video, why do we need something like DNS between the browser and a website?",
       "options": [
         {
           "id": "a",
-          "text": "An IPv4 address for a hostname"
+          "text": "Websites refuse to open unless the name is typed in capital letters"
         },
         {
           "id": "b",
-          "text": "An email server's priority"
+          "text": "Browsers cannot display a page until DNS has checked its spelling"
         },
         {
           "id": "c",
-          "text": "A TLS certificate"
+          "text": "Humans use names, but computers need IP addresses to talk to each other"
         },
         {
           "id": "d",
-          "text": "A SQL connection string"
+          "text": "Computers can only store short names, so long names must be shortened first"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — A records map names to IPv4.",
-        "b": "That is MX.",
-        "c": "Certs are issued by CAs, not stored in A records.",
-        "d": "Not a DNS record type."
+        "a": "Capitalisation has nothing to do with it; the issue is names versus IP addresses.",
+        "b": "DNS does not check spelling; it finds the IP address for a name.",
+        "c": "Correct — the video says humans communicate through names while systems need IP addresses, so something must map one to the other.",
+        "d": "DNS does not shorten names; it turns names into IP addresses."
       },
       "tags": [
         "dns"
@@ -74,65 +74,66 @@
       "id": "M2-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "TTL in DNS stands for:",
+      "question": "In the video, how are docs.telescope.com and courses.telescope.com related to telescope.com?",
       "options": [
         {
           "id": "a",
-          "text": "Total Transfer Limit"
+          "text": "They are subdomains under the telescope.com domain"
         },
         {
           "id": "b",
-          "text": "Time To Live — how long a record may be cached"
+          "text": "They are top-level domains, just like .com and .net"
         },
         {
           "id": "c",
-          "text": "Transport Type Label"
+          "text": "They are the IP addresses that telescope.com uses"
         },
         {
           "id": "d",
-          "text": "Trusted Token List"
+          "text": "They are separate domains with no link to telescope.com"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Not a DNS term.",
-        "b": "Correct — TTL controls cache freshness.",
-        "c": "Not a DNS term.",
-        "d": "Not a DNS term."
+        "a": "Correct — the video describes telescope.com as an umbrella under which subdomains like docs and courses are created.",
+        "b": "Top-level domains are endings such as .com or .net, not full names like docs.telescope.com.",
+        "c": "They are still names; DNS must turn them into IP addresses.",
+        "d": "The video says they live under telescope.com, which acts as their umbrella."
       },
       "tags": [
-        "dns"
+        "dns",
+        "domains"
       ]
     },
     {
       "id": "M2-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which record type creates an alias from one hostname to another?",
+      "question": "Roughly how many registered domains does the video say exist in the world?",
       "options": [
         {
           "id": "a",
-          "text": "TXT"
+          "text": "Around 3.5 million"
         },
         {
           "id": "b",
-          "text": "CNAME"
+          "text": "Around 35 million"
         },
         {
           "id": "c",
-          "text": "PTR"
+          "text": "Exactly 13, one per root server"
         },
         {
           "id": "d",
-          "text": "SOA"
+          "text": "More than 350 million"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "TXT holds arbitrary text.",
-        "b": "Correct — CNAME aliases names.",
-        "c": "PTR is reverse DNS.",
-        "d": "SOA marks zone authority metadata."
+        "a": "The video's figure is far larger than this.",
+        "b": "The video's figure is about ten times larger than this.",
+        "c": "13 is the number of root server identities taught in the next lesson, not the number of domains.",
+        "d": "Correct — the video says there are more than 350 million domains, far too many to ship inside a browser."
       },
       "tags": [
         "dns"
@@ -142,66 +143,66 @@
       "id": "M2-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video's example, how are docs.telescope.com and courses.telescope.com related to telescope.com?",
+      "question": "According to the lesson notes, what does a DNS A record hold?",
       "options": [
         {
           "id": "a",
-          "text": "They are subdomains under the telescope.com domain"
+          "text": "Another hostname that this name is an alias for"
         },
         {
           "id": "b",
-          "text": "They are top-level domains like .com"
+          "text": "An IPv4 address for a hostname"
         },
         {
           "id": "c",
-          "text": "They are IP addresses"
+          "text": "Free-form text, such as a domain verification string"
         },
         {
           "id": "d",
-          "text": "They are unrelated domains owned by other companies"
+          "text": "An IPv6 address for a hostname"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — telescope.com acts as an umbrella; docs. and courses. are subdomains created under it.",
-        "b": "TLDs are the last label (.com, .net, .in), not full names like docs.telescope.com.",
-        "c": "They are names; DNS still has to resolve them to IP addresses.",
-        "d": "Subdomains belong to the parent domain's owner."
+        "a": "That describes a CNAME record, not an A record.",
+        "b": "Correct — the notes say an A record gives the IPv4 address for a hostname.",
+        "c": "That describes a TXT record.",
+        "d": "IPv6 addresses go in AAAA records; A records hold IPv4 addresses."
       },
       "tags": [
         "dns",
-        "video"
+        "records"
       ]
     },
     {
       "id": "M2-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Operations lowers DNS TTL from 3600s to 60s before a failover. The main benefit is:",
+      "question": "The video rejects the idea of storing the full domain-to-IP list inside every browser. Which pair of reasons does it give?",
       "options": [
         {
           "id": "a",
-          "text": "Faster propagation of new records to resolvers"
+          "text": "The list would be huge and slow, and it would go stale when IPs change"
         },
         {
           "id": "b",
-          "text": "Eliminates the need for load balancers"
+          "text": "Browsers are not allowed to store any data, and IP addresses are secret"
         },
         {
           "id": "c",
-          "text": "Guarantees zero downtime"
+          "text": "The list would be too small to be useful, and names never change"
         },
         {
           "id": "d",
-          "text": "Disables TLS certificate validation"
+          "text": "Browsers can only hold one IP address, and websites block lists"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — shorter TTL reduces stale cache lifetime.",
-        "b": "LBs are still needed for traffic distribution.",
-        "c": "Failover still depends on health and routing.",
-        "d": "TLS is independent of TTL."
+        "a": "Correct — the video names two problems: 350 million+ domains make the browser heavy and slow, and IPs change, so every browser would need updates.",
+        "b": "Browsers do store data, and public site IPs are not secret; the real problems are size and change.",
+        "c": "The list would be huge, and the video stresses that IPs do change.",
+        "d": "Neither of these is a reason given in the video."
       },
       "tags": [
         "dns"
@@ -211,336 +212,325 @@
       "id": "M2-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A mobile user still hits an old API region after DNS was updated. A plausible cause is:",
+      "question": "Why does the video say one giant domain-to-IP table on a single server would be a bad design?",
       "options": [
         {
           "id": "a",
-          "text": "Cached DNS answers within TTL on the resolver path"
+          "text": "A single server cannot understand domain names at all"
         },
         {
           "id": "b",
-          "text": "HTTP GET is never cacheable"
+          "text": "Only one browser at a time could ask the server a question"
         },
         {
           "id": "c",
-          "text": "IPv6 cannot use DNS"
+          "text": "One machine can't hold it all, and if it fails no website works"
         },
         {
           "id": "d",
-          "text": "CNAME records cannot point to CDNs"
+          "text": "A table cannot hold both a name and an IP address in the same row"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — caching delays uniform cutover.",
-        "b": "HTTP caching is separate from DNS caching.",
-        "c": "AAAA records exist for IPv6.",
-        "d": "CNAME to CDNs is common."
+        "a": "Servers can store names easily; the problem is size and dependence on one machine.",
+        "b": "The video's concern is not one-at-a-time access but the server breaking or being overloaded.",
+        "c": "Correct — the video says 350 million+ entries are too much for one machine and its failure would break the entire internet, a single point of failure.",
+        "d": "The video draws exactly such a table; the problem is its size and single point of failure."
       },
       "tags": [
-        "dns"
+        "dns",
+        "availability"
       ]
     },
     {
       "id": "M2-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Pointing api.bank.com CNAME to vendor.cdn.net is attractive because:",
+      "question": "According to the lesson notes, what does the TTL on a DNS answer control?",
       "options": [
         {
           "id": "a",
-          "text": "The vendor can manage edge endpoints without you publishing many A records"
+          "text": "How many subdomains a domain is allowed to have"
         },
         {
           "id": "b",
-          "text": "It removes the need for HTTPS"
+          "text": "How fast the website's page loads after the IP is found"
         },
         {
           "id": "c",
-          "text": "It guarantees strong consistency for database writes"
+          "text": "Which IP version, IPv4 or IPv6, the answer uses"
         },
         {
           "id": "d",
-          "text": "It replaces API authentication"
+          "text": "How long resolvers may cache the answer"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — indirection simplifies CDN operations.",
-        "b": "HTTPS is still required for secure APIs.",
-        "c": "DNS does not affect DB consistency.",
-        "d": "Auth remains your responsibility."
+        "a": "TTL has nothing to do with the number of subdomains.",
+        "b": "TTL is about caching the DNS answer, not page loading.",
+        "c": "The record type (A or AAAA) decides that, not the TTL.",
+        "d": "Correct — the notes define TTL (time-to-live) as how long resolvers may cache an answer."
       },
       "tags": [
-        "dns"
+        "dns",
+        "ttl"
       ]
     },
     {
       "id": "M2-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Compared to a long TTL, a short TTL on a heavily read hostname tends to:",
+      "question": "A shop wants shop.example.com to simply be another name for store.vendorsite.net, so the vendor can change its own IPs freely. Which record type from the lesson fits?",
       "options": [
         {
           "id": "a",
-          "text": "Increase DNS query volume and can add lookup latency for cold clients"
+          "text": "A record"
         },
         {
           "id": "b",
-          "text": "Make all API responses uncacheable at CDN"
+          "text": "TXT record"
         },
         {
           "id": "c",
-          "text": "Prevent any resolver from caching"
+          "text": "CNAME record"
         },
         {
           "id": "d",
-          "text": "Convert A records to MX records"
+          "text": "AAAA record"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — freshness trades off against DNS load and latency.",
-        "b": "HTTP CDN caching uses different headers.",
-        "c": "Resolvers still cache until TTL expires.",
-        "d": "Record types do not convert."
+        "a": "An A record maps a name to a fixed IPv4 address, not to another name.",
+        "b": "A TXT record holds free text, not an alias.",
+        "c": "Correct — the notes describe a CNAME as an alias: 'this name is really that other name'.",
+        "d": "An AAAA record maps a name to an IPv6 address, not to another name."
       },
       "tags": [
-        "dns"
+        "dns",
+        "records"
       ]
     },
     {
       "id": "M2-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why can't a browser simply ship with a built-in list mapping every domain to its IP?",
+      "question": "The video says moving a domain from GoDaddy to Google Domains can change a site's IP. What clarification do the lesson notes add?",
       "options": [
         {
           "id": "a",
-          "text": "There are 350M+ domains and IPs change over time, so the list would be huge and constantly stale"
+          "text": "Switching registrar alone doesn't change the IP; moving to new hosting does"
         },
         {
           "id": "b",
-          "text": "Browsers are not allowed to store any data locally"
+          "text": "Changing where you bought the name always changes the IP, but moving hosting never does"
         },
         {
           "id": "c",
-          "text": "IP addresses are secret and cannot be published"
+          "text": "IP addresses of websites can never change once assigned"
         },
         {
           "id": "d",
-          "text": "Domains cannot be mapped to IP addresses"
+          "text": "Only subdomains can change IP; main domains keep theirs forever"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's two reasons: size/performance (350M+ domains) and staleness when a site's IP changes.",
-        "b": "Browsers do cache data locally (including DNS answers); the problem is scale and freshness.",
-        "c": "Public site IPs are published via DNS; they are not secret.",
-        "d": "Mapping names to IPs is exactly what DNS does."
+        "a": "Correct — the notes say switching registrar alone does not change the IP; the IP changes when you move hosting, though the design point still stands.",
+        "b": "The notes say the opposite: moving hosting is what changes the IP.",
+        "c": "The whole point of the example is that IPs can change, so clients must not hard-code them.",
+        "d": "Nothing in the lesson says main domains are fixed; any name's IP can change when hosting moves."
       },
       "tags": [
-        "dns",
-        "video"
+        "dns"
       ]
     },
     {
       "id": "M2-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "During incident failover you swap A records to a healthy region. Users report mixed success for ~15 minutes. Best explanation?",
+      "question": "A site moves to new hosting and its owner updates the DNS record to the new IP. For a while, some users still reach the old IP while others reach the new one. What best explains this?",
       "options": [
         {
           "id": "a",
-          "text": "Distributed resolver caches and connection reuse cause staggered migration"
+          "text": "Each browser ships with a full domain list that must be updated by the browser maker"
         },
         {
           "id": "b",
-          "text": "DNS updates are synchronous globally within milliseconds"
+          "text": "Some resolvers still hold the old answer in their cache until its TTL runs out"
         },
         {
           "id": "c",
-          "text": "GET requests cannot follow redirects"
+          "text": "The subdomains must each be registered again before the change works"
         },
         {
           "id": "d",
-          "text": "TLS 1.3 forbids multiple A records"
+          "text": "Each device looks a name up only once in its lifetime"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — TTL + persistent connections create staggered behavior.",
-        "b": "DNS has no instant global consistency.",
-        "c": "Redirects are unrelated to DNS propagation.",
-        "d": "Multiple A records are valid."
+        "a": "The video explains browsers do not ship a full list; that design was rejected.",
+        "b": "Correct — the notes explain that cached answers stay in use until the TTL expires, which is why a DNS change does not reach everyone instantly.",
+        "c": "Subdomains do not need re-registering; the delay comes from cached answers.",
+        "d": "Cached answers expire after their TTL, so devices do look names up again."
       },
       "tags": [
-        "dns"
+        "dns",
+        "ttl"
       ]
     },
     {
       "id": "M2-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A proposal: keep the entire domain→IP table on one powerful central server that all browsers query. What is the decisive flaw the video highlights?",
+      "question": "A mobile app has its server's IP address written directly into its code instead of using a domain name. The company then moves the server behind a load balancer with a new IP. What happens, based on the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "It is a single point of failure — if it breaks, no one can reach any website or API"
+          "text": "Nothing changes, because the load balancer automatically tells every phone the new IP"
         },
         {
           "id": "b",
-          "text": "Servers cannot store tabular data"
+          "text": "The app keeps working because IP addresses are only used inside the server"
         },
         {
           "id": "c",
-          "text": "Browsers cannot send network requests to servers"
+          "text": "The domain name is updated automatically, so the app recovers within the TTL"
         },
         {
           "id": "d",
-          "text": "It would make HTTPS impossible"
+          "text": "The app breaks until every user installs an update with the new IP"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — beyond size, one server makes the whole internet depend on one machine; DNS is distributed and replicated instead.",
-        "b": "Storing a table is trivial; the problem is scale, load and availability.",
-        "c": "Browsers query servers all the time; that is how DNS resolvers work.",
-        "d": "TLS is unrelated to where name mappings are stored."
+        "a": "Without DNS, nothing tells the phones; the old IP is baked into the app.",
+        "b": "Clients need the IP to connect, so a wrong IP means the app cannot reach the server.",
+        "c": "The app never uses the domain name, so DNS updates and TTL do not help it.",
+        "d": "Correct — the notes say hard-coded IPs break the moment a service moves behind a load balancer; DNS lets you change the mapping in one place instead."
       },
       "tags": [
-        "dns",
-        "video",
-        "availability"
+        "dns"
       ]
     },
     {
       "id": "M2-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A team hard-codes the load balancer IP in mobile apps to 'skip DNS.' Riskiest outcome in production?",
+      "question": "Two site owners plan to change their site's IP tomorrow. Owner A's record has a TTL of 1 day; owner B's has a TTL of 5 minutes. After both change their records at the same moment, whose users will pick up the new IP sooner, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Failover and migrations require app releases instead of DNS/LB changes"
+          "text": "Owner A's, because a longer TTL makes resolvers check for changes more often"
         },
         {
           "id": "b",
-          "text": "JSON payloads become invalid"
+          "text": "Both at the same moment, because TTL only affects the first lookup"
         },
         {
           "id": "c",
-          "text": "HTTP methods lose idempotency"
+          "text": "Owner B's, because cached old answers expire within 5 minutes"
         },
         {
           "id": "d",
-          "text": "Certificates cannot include hostnames"
+          "text": "Neither, because DNS answers are never cached"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — bypassing DNS couples clients to fragile infrastructure.",
-        "b": "Payload format is independent.",
-        "c": "Idempotency is API design.",
-        "d": "Certs can use IPs but hostname validation matters."
+        "a": "A longer TTL lets resolvers keep the old answer longer, so changes spread more slowly.",
+        "b": "TTL applies to every cached copy, so it changes how long the old answer lingers.",
+        "c": "Correct — TTL is how long resolvers may cache an answer, so a 5-minute TTL means stale copies disappear much sooner than a 1-day TTL.",
+        "d": "The lesson explains that DNS answers are cached; that is exactly what TTL controls."
       },
       "tags": [
-        "dns"
+        "dns",
+        "ttl"
       ]
     },
     {
       "id": "M2-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Enterprise split-horizon DNS returns different answers on VPN vs public internet. Debugging 'works on laptop, fails in prod cell' should include:",
+      "question": "Which option correctly matches each naive design from the video with its main flaw?",
       "options": [
         {
           "id": "a",
-          "text": "Which resolver path and view answered the query"
+          "text": "Browser list: too heavy, and stale when IPs change. One server: overloaded, and a single point of failure."
         },
         {
           "id": "b",
-          "text": "Only checking browser devtools for CSS"
+          "text": "Browser list: a single point of failure for the whole internet. One server: goes stale whenever any IP changes."
         },
         {
           "id": "c",
-          "text": "Assuming NXDOMAIN means TLS failure"
+          "text": "Browser list: fine even for 350 million domains. One server: browsers are unable to reach it."
         },
         {
           "id": "d",
-          "text": "Disabling all TTL values"
+          "text": "Browser list: names cannot be stored in browsers. One server: IP addresses cannot be stored there."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — resolver context changes the answer.",
-        "b": "CSS is unrelated.",
-        "c": "NXDOMAIN is name missing, not TLS.",
-        "d": "TTL cannot be 'disabled'—only set low."
+        "a": "Correct — the video gives size plus changing IPs as the browser-list problems, and overload plus single point of failure as the one-server problems.",
+        "b": "The flaws are swapped: the single point of failure belongs to the one-server design.",
+        "c": "The video says 350 million domains is far too many for a browser, and browsers reach servers all the time.",
+        "d": "Both names and IPs can be stored; the problems are scale, staleness and single point of failure."
       },
       "tags": [
-        "dns"
+        "dns",
+        "availability"
       ]
     },
     {
       "id": "M2-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Lowering TTL to 0 for all records 24/7 is generally a bad ops default because:",
+      "question": "Your computer already knows the IP address of telescope.com. You now open docs.telescope.com for the first time. What does the lesson imply?",
       "options": [
         {
           "id": "a",
-          "text": "It amplifies DNS QPS and tail latency without eliminating connection-level stickiness"
+          "text": "No lookup is needed, because a subdomain always uses its parent's IP"
         },
         {
           "id": "b",
-          "text": "Authoritative servers reject TTL=0"
+          "text": "It is its own name and must also be resolved to an IP before connecting"
         },
         {
           "id": "c",
-          "text": "It prevents HTTPS"
+          "text": "The browser must download the full list of telescope.com subdomains first"
         },
         {
           "id": "d",
-          "text": "It forces SOAP instead of REST"
+          "text": "Subdomains cannot be reached through DNS, only through typing an IP"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — you pay ongoing cost; TCP/TLS sessions may still stick.",
-        "b": "Very low TTL is allowed.",
-        "c": "HTTPS unaffected.",
-        "d": "Unrelated."
+        "a": "The notes say every name, domain or subdomain, must be resolved; you cannot assume the parent's IP.",
+        "b": "Correct — the notes say neither domains nor subdomains are understood by machines directly; both must be resolved to IP addresses.",
+        "c": "No full list is downloaded; the single name is looked up.",
+        "d": "Subdomains are resolved through DNS just like domains."
       },
       "tags": [
-        "dns"
+        "dns",
+        "domains"
       ]
     },
     {
       "id": "M2-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–4 sentences, why do applications use DNS instead of hard-coded IP addresses?",
-      "modelAnswer": "IPs change when services move behind load balancers, scale across regions, or fail over. DNS provides a stable human-readable name that can be updated with TTL-controlled caching. Hard-coded IPs tie releases to infrastructure changes and slow incident response.",
+      "question": "Using the video's reasoning, explain why the list of domain names and their IP addresses cannot simply be stored inside every browser or on one central server.",
+      "modelAnswer": "There are more than 350 million domains, so a full list inside every browser would make it heavy and slow, and a browser does not know which sites you will visit. IP addresses also change, for example when a site moves hosting, so every browser would need constant updates. One central server would have to hold that huge table by itself, and it would be a single point of failure: if it broke, nobody could reach any website or API.",
       "rubric": [
-        "States that infrastructure IPs change over time",
-        "Names DNS as indirection between name and target",
-        "Mentions operational or failover implications"
-      ],
-      "tags": [
-        "dns"
-      ]
-    },
-    {
-      "id": "M2-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Briefly explain the difference between an A record and a CNAME record.",
-      "modelAnswer": "An A record maps a hostname directly to an IPv4 address. A CNAME maps a hostname to another hostname (an alias), which then resolves further. CNAMEs are common for CDNs; apex/root usage has provider-specific constraints.",
-      "rubric": [
-        "A record points to IP (or describes IPv4 mapping)",
-        "CNAME is an alias to another name",
-        "Does not confuse with MX or TXT"
+        "Mentions the huge number of domains (350 million+) making a browser heavy or slow",
+        "Mentions that IP addresses change, so stored lists go stale",
+        "Explains that one central server would be overloaded and a single point of failure"
       ],
       "tags": [
         "dns"
@@ -550,60 +540,16 @@
       "id": "M2-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Your team plans a maintenance window to move api.alienbank.com to a new load balancer. Describe two DNS-related steps that reduce user impact.",
-      "modelAnswer": "Lower TTL on the relevant records 24–48 hours before the change so caches refresh faster. Perform the record swap during low traffic and verify from multiple resolver locations. After stable cutover, optionally restore longer TTL. Communicate that some clients may lag until caches expire.",
+      "question": "What is TTL in DNS, and why does changing a DNS record not take effect for every user at the same instant?",
+      "modelAnswer": "TTL (time-to-live) is how long resolvers may cache a DNS answer. When a record is changed, resolvers that already cached the old answer keep using it until its TTL runs out. Because different resolvers cached the answer at different times, users switch to the new IP at different moments rather than all at once.",
       "rubric": [
-        "Mentions lowering TTL ahead of time",
-        "Describes record change / verification",
-        "Acknowledges cache propagation delay"
+        "Defines TTL as how long an answer may be cached",
+        "Explains that cached old answers keep being used until TTL expires",
+        "Notes that different caches expire at different times"
       ],
       "tags": [
-        "dns"
-      ]
-    },
-    {
-      "id": "M2-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Compare long vs short DNS TTL for a high-traffic public API hostname.",
-      "modelAnswer": "Long TTL reduces DNS queries and repeat lookup latency but slows failover and amplifies stale routing during incidents. Short TTL speeds cutover and experimentation but increases resolver load and can add cold-path latency. Production often uses longer TTL with planned lowering before migrations.",
-      "rubric": [
-        "Benefit of long TTL (cache efficiency)",
-        "Benefit of short TTL (faster change propagation)",
-        "Frames as a trade-off, not one-sided"
-      ],
-      "tags": [
-        "dns"
-      ]
-    },
-    {
-      "id": "M2-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "After a region outage, DNS points to healthy edges but support still sees errors tied to the old region. List three distinct mechanisms that could explain stale routing.",
-      "modelAnswer": "Resolver or OS stub cache still serving old A records within TTL. Clients reusing HTTP keep-alive/TLS connections to old IPs established before the change. Application-level hostname pinning or custom connection pools ignoring refresh. Secondary: CDN edge maps or split-horizon views returning old answers in some geographies.",
-      "rubric": [
-        "Mentions DNS cache/TTL",
-        "Mentions connection reuse or pinning beyond DNS",
-        "Third plausible mechanism (CDN, split-horizon, local hosts file, etc.)"
-      ],
-      "tags": [
-        "dns"
-      ]
-    },
-    {
-      "id": "M2-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "In an interview, sketch how DNS fits into the first hop of a mobile app calling your REST API. What would you mention beyond 'it resolves the name'?",
-      "modelAnswer": "Client stub resolver queries recursive resolver; answers cached per TTL. Result may be multiple A/AAAA records or CNAME chain to CDN/LB. TLS SNI uses the hostname; cert must match. DNS latency and failure are on critical path; geo-DNS or anycast affects which edge is reached. TTL impacts failover speed.",
-      "rubric": [
-        "Mentions resolver/caching/TTL",
-        "Connects to LB/CDN/edge routing",
-        "Links to TLS or latency/failover concerns"
-      ],
-      "tags": [
-        "dns"
+        "dns",
+        "ttl"
       ]
     }
   ]

@@ -6,342 +6,344 @@
       "id": "M2-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Authoritative nameservers are responsible for:",
+      "question": "In the video, which component does the work of finding the IP address for telescope.com on your behalf?",
       "options": [
         {
           "id": "a",
-          "text": "Storing the source-of-truth records for a DNS zone"
+          "text": "The website's own server"
         },
         {
           "id": "b",
-          "text": "Browsing the web on behalf of users"
+          "text": "The root server"
         },
         {
           "id": "c",
-          "text": "Issuing TLS certificates"
+          "text": "The DNS resolver at your ISP or home router"
         },
         {
           "id": "d",
-          "text": "Running Kubernetes pods"
+          "text": "The authoritative name server for the domain"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — authoritative servers publish zone data.",
-        "b": "That is not DNS's role.",
-        "c": "CAs issue certs.",
-        "d": "Unrelated."
+        "a": "You cannot ask the website's server yet, because you do not know its IP.",
+        "b": "The root server only points to the TLD server; it does not do the whole job for you.",
+        "c": "Correct — the video says the DNS resolver, run by your ISP or router, resolves the name for you by calling the other servers.",
+        "d": "The authoritative server answers the final question, but the resolver is what walks the chain for you."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Recursive resolvers primarily:",
+      "question": "On a first-time (cold) lookup, which server does the DNS resolver contact first?",
       "options": [
         {
           "id": "a",
-          "text": "Query other servers on behalf of clients and cache answers"
+          "text": "A root server"
         },
         {
           "id": "b",
-          "text": "Replace all load balancers"
+          "text": "The .com TLD server"
         },
         {
           "id": "c",
-          "text": "Compile GraphQL schemas"
+          "text": "The authoritative name server for telescope.com"
         },
         {
           "id": "d",
-          "text": "Store user passwords"
+          "text": "The telescope.com web server"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — recursion + caching for clients.",
-        "b": "LBs distribute traffic after resolution.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — the video's first call goes to one of the root servers.",
+        "b": "The resolver only learns where the .com TLD server is from the root server.",
+        "c": "That is the third and final call, not the first.",
+        "d": "The web server is contacted only after the IP has been found."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "NS records are used to:",
+      "question": "How does the lesson describe the DNS root servers?",
       "options": [
         {
           "id": "a",
-          "text": "Delegate a subdomain to specific nameservers"
+          "text": "One single root server for the whole world"
         },
         {
           "id": "b",
-          "text": "Map hostnames to IPv4 only"
+          "text": "13 root server identities, named A to M"
         },
         {
           "id": "c",
-          "text": "Encode HTTP status codes"
+          "text": "26 root servers, named A to Z"
         },
         {
           "id": "d",
-          "text": "Sign API requests"
+          "text": "One root server in every country"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — NS is delegation.",
-        "b": "That is A/AAAA.",
-        "c": "HTTP layer.",
-        "d": "Auth layer."
+        "a": "The video describes 13 root server identities, not one.",
+        "b": "Correct — the video and notes say there are 13 root servers, named A to M.",
+        "c": "The letters only go from A to M, giving 13.",
+        "d": "Root servers are not organised per country; there are 13 identities, A to M."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "root-servers"
       ]
     },
     {
       "id": "M2-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the DNS hierarchy, which comes first when walking from a hostname like api.bank.com?",
+      "question": "Which of the following is a top-level domain (TLD) as described in the video?",
       "options": [
         {
           "id": "a",
-          "text": "Root, then TLD, then authoritative zone"
+          "text": "telescope.com"
         },
         {
           "id": "b",
-          "text": "Authoritative, then root, then TLD"
+          "text": "docs.telescope.com"
         },
         {
           "id": "c",
-          "text": "Only the recursive resolver, always"
+          "text": "telescope"
         },
         {
           "id": "d",
-          "text": "TLS handshake before any DNS"
+          "text": ".com"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — root → TLD → zone.",
-        "b": "Wrong order.",
-        "c": "Resolver orchestrates but hierarchy still exists.",
-        "d": "DNS precedes TCP/TLS."
+        "a": "That is a full domain name, not a TLD.",
+        "b": "That is a subdomain.",
+        "c": "That is just the name part of the domain, not the ending.",
+        "d": "Correct — the video lists endings like .com, .net, .gov, .in and .edu as top-level domains."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "How are the DNS root servers organized?",
+      "question": "Which three places does the video name as definite locations for caching DNS answers?",
       "options": [
         {
           "id": "a",
-          "text": "13 root server identities named A to M, each replicated across many machines worldwide"
+          "text": "The root server, the TLD server and the authoritative server"
         },
         {
           "id": "b",
-          "text": "Exactly 13 physical machines in one data center"
+          "text": "The browser, the operating system and the website's server"
         },
         {
           "id": "c",
-          "text": "One root server per country"
+          "text": "The browser, the operating system and the DNS resolver"
         },
         {
           "id": "d",
-          "text": "One root server per top-level domain"
+          "text": "The router, the root server and the website's server"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — 13 logical identities (A–M), run by 12 organizations and served by 1,500+ anycast instances. (The video says '13 companies'; it is 12 operators.)",
-        "b": "The video stresses they are not physically 13; each letter is heavily replicated.",
-        "c": "Root servers are not allocated per country.",
-        "d": "TLDs have their own TLD servers; the root points to them."
+        "a": "These servers answer the walk; the video's three cache locations are on the user's side and at the resolver.",
+        "b": "The website's server is not where DNS answers are cached in the video.",
+        "c": "Correct — the video says the browser, the OS and the DNS resolver can all cache answers.",
+        "d": "Only the resolver (which may sit in the router) is among the video's three; root and web servers are not."
       },
       "tags": [
         "dns",
-        "video"
+        "caching"
       ]
     },
     {
       "id": "M2-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why do clients rarely contact authoritative DNS directly?",
+      "question": "When the resolver asks a root server about telescope.com, what does the root server send back?",
       "options": [
         {
           "id": "a",
-          "text": "Recursive resolvers simplify clients and centralize caching"
+          "text": "The IP address of telescope.com"
         },
         {
           "id": "b",
-          "text": "Authoritative servers forbid all queries"
+          "text": "The IP address of the TLD server that handles .com"
         },
         {
           "id": "c",
-          "text": "HTTP/2 removed DNS"
+          "text": "The IP address of the authoritative name server for it"
         },
         {
           "id": "d",
-          "text": "Only browsers may query authoritative DNS"
+          "text": "A list of every .com domain in the world"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — resolvers handle iteration.",
-        "b": "They answer queries but not meant for every client.",
-        "c": "False.",
-        "d": "Any client could but typically does not."
+        "a": "The root server does not know telescope.com's IP; it only knows about TLDs.",
+        "b": "Correct — the video says the root server doesn't know telescope.com but returns the IP of the TLD server for .com.",
+        "c": "That comes from the TLD server in the next step.",
+        "d": "No server sends a full list; the root just points to the right TLD server."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Changing nameservers at the registrar affects:",
+      "question": "What does the .com TLD server return to the resolver during the lookup of telescope.com?",
       "options": [
         {
           "id": "a",
-          "text": "Which authoritative servers answer for your zone"
+          "text": "The IP of telescope.com's authoritative name server"
         },
         {
           "id": "b",
-          "text": "Only email MX internally"
+          "text": "The final IP address of telescope.com itself, ready to use"
         },
         {
           "id": "c",
-          "text": "JavaScript bundle size"
+          "text": "The IP address of a root server"
         },
         {
           "id": "d",
-          "text": "Database primary key indexes"
+          "text": "The web page of telescope.com"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — delegation shift.",
-        "b": "MX may change separately in zone.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — the video says the TLD server returns which name server (the authoritative one) holds telescope.com's IP.",
+        "b": "The TLD server still does not give the site's IP; that comes from the authoritative server.",
+        "c": "The resolver already used the root server; the TLD server points further down.",
+        "d": "DNS servers return addresses, not web pages."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Private DNS zones (e.g., inside a VPC) help microservices by:",
+      "question": "The full root → TLD → authoritative walk takes three calls. Why does the video say this is not too slow in everyday use?",
       "options": [
         {
           "id": "a",
-          "text": "Providing internal name resolution scoped to the network"
+          "text": "Because the three calls are made at the same time to one single server"
         },
         {
           "id": "b",
-          "text": "Eliminating need for service ports"
+          "text": "Because the browser already has a built-in list of every domain"
         },
         {
           "id": "c",
-          "text": "Making all traffic public"
+          "text": "Because the root server remembers every site's IP for you"
         },
         {
           "id": "d",
-          "text": "Replacing API gateways"
+          "text": "The walk happens only the first time; later lookups use a cache"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — internal discovery.",
-        "b": "Ports still required.",
-        "c": "Opposite intent.",
-        "d": "Different layer."
+        "a": "The calls go to three different servers one after another; caching is what saves time.",
+        "b": "The previous lesson explained browsers do not ship such a list.",
+        "c": "The root server only knows TLDs, not individual sites.",
+        "d": "Correct — the video says the three calls happen the first time, and next time the value is taken from a cache."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "caching"
       ]
     },
     {
       "id": "M2-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "When debugging DNS from a laptop vs production pod, answers may differ due to:",
+      "question": "The video says '13 companies' own the root servers. What do the lesson notes say is more accurate?",
       "options": [
         {
           "id": "a",
-          "text": "Different configured recursive resolvers or split-horizon views"
+          "text": "There are exactly 13 physical machines, each one in a different company's office"
         },
         {
           "id": "b",
-          "text": "Identical resolver path guaranteed"
+          "text": "One company runs all 13 root servers from a single building"
         },
         {
           "id": "c",
-          "text": "REST vs SOAP choice"
+          "text": "13 identities run by 12 organisations, each served by many machines worldwide"
         },
         {
           "id": "d",
-          "text": "Pagination cursors"
+          "text": "There is no fixed number of root servers; any company can add one"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — resolver context matters.",
-        "b": "Often not identical.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The notes stress the 13 are not 13 physical machines; each is served by many machines.",
+        "b": "The notes say the letters are run by different organisations and spread worldwide.",
+        "c": "Correct — the notes correct the video: 12 independent organisations run the 13 letters (one runs two), across many machines worldwide.",
+        "d": "The notes keep the key idea of a small, fixed set of 13 root identities."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "root-servers"
       ]
     },
     {
       "id": "M2-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A user looks up courses.telescope.com. Where does the final answer come from in the video's model?",
+      "question": "What is a DNS zone, as described in the video?",
       "options": [
         {
           "id": "a",
-          "text": "The authoritative name server, from the telescope.com zone that holds the domain and its subdomains"
+          "text": "A domain plus all its subdomains, kept on the authoritative server"
         },
         {
           "id": "b",
-          "text": "The root server, which stores all subdomains"
+          "text": "The geographic region a root server is located in"
         },
         {
           "id": "c",
-          "text": "The .com TLD server, which stores every subdomain's IP"
+          "text": "All the .com domains handled by one TLD server"
         },
         {
           "id": "d",
-          "text": "The browser, which invents an IP if none is cached"
+          "text": "The set of DNS answers currently stored in a user's own browser cache"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the resolver still walks root → .com TLD → authoritative; the authoritative server answers from the telescope zone.",
-        "b": "The root only knows where TLD servers are.",
-        "c": "The TLD only points to the authoritative name servers for telescope.com.",
-        "d": "Browsers only use cached answers; they never invent IPs."
+        "a": "Correct — the video says a domain and its subdomains (telescope.com, docs, courses) form one zone in the authoritative name server.",
+        "b": "A zone is about a group of names, not a physical region.",
+        "c": "The video's zone is one domain and its subdomains, not every .com domain.",
+        "d": "Browser caches are separate; zones live on the authoritative server."
       },
       "tags": [
         "dns",
-        "video",
         "zones"
       ]
     },
@@ -349,262 +351,204 @@
       "id": "M2-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Geo-DNS returns different A records per region. A risk if health checks lag is:",
+      "question": "A resolver with an empty cache looks up courses.telescope.com. Which sequence matches the video?",
       "options": [
         {
           "id": "a",
-          "text": "Traffic may route to unhealthy regional edges until detection catches up"
+          "text": "Root server gives the IP directly → browser connects"
         },
         {
           "id": "b",
-          "text": "Instant global consistency of writes"
+          "text": "Root → .com TLD → authoritative server, answering from the telescope zone"
         },
         {
           "id": "c",
-          "text": "Automatic idempotency for POST"
+          "text": "Root → a separate TLD server just for 'courses' → the authoritative server"
         },
         {
           "id": "d",
-          "text": "Elimination of TLS handshakes"
+          "text": "Root → telescope.com web server → courses.telescope.com web server"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — DNS steering needs health signals.",
-        "b": "DNS does not fix data consistency.",
-        "c": "API pattern.",
-        "d": "No."
+        "a": "The root server never knows a site's IP; it only points to the TLD server.",
+        "b": "Correct — the video says a subdomain follows the same root → TLD → authoritative path, and the authoritative server finds it in the telescope zone.",
+        "c": "There is no TLD called 'courses'; the TLD here is .com.",
+        "d": "Web servers are contacted only after DNS has returned an IP."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "zones"
       ]
     },
     {
       "id": "M2-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Self-hosting authoritative BIND vs managed DNS is often rejected for public APIs because:",
+      "question": "You opened telescope.com a few minutes ago and now open it again in the same browser. What most likely happens to the DNS lookup?",
       "options": [
         {
           "id": "a",
-          "text": "You assume DDoS resilience, anycast, and ops toil"
+          "text": "The resolver repeats all three calls to the root, TLD and authoritative servers"
         },
         {
           "id": "b",
-          "text": "Managed DNS cannot set TTL"
+          "text": "The authoritative server is asked directly, skipping only the root"
         },
         {
           "id": "c",
-          "text": "BIND cannot serve A records"
+          "text": "The lookup fails because the name was already used once"
         },
         {
           "id": "d",
-          "text": "Cloud providers forbid CNAME"
+          "text": "The browser (or OS) answers from its own cache, so no DNS server is contacted"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — operational burden and resilience.",
-        "b": "TTL is configurable.",
-        "c": "BIND serves A records.",
-        "d": "False."
+        "a": "The video says the three calls are only needed the first time.",
+        "b": "With a recent cached answer, no DNS server needs to be asked at all.",
+        "c": "Names can be looked up any number of times; caching just makes it faster.",
+        "d": "Correct — the video names the browser and OS as cache locations, so a recent answer is reused without the walk."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "caching"
       ]
     },
     {
       "id": "M2-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "During cutover to a new DNS provider, safest sequencing includes:",
+      "question": "You install a brand-new browser, so its cache is empty. Your flatmate, on the same home internet, opened telescope.com a minute ago. Where will your lookup most likely be answered?",
       "options": [
         {
           "id": "a",
-          "text": "Pre-lower TTL, replicate records, switch NS/delegation, verify from multiple resolvers"
+          "text": "From the DNS resolver's cache, which everyone on that resolver shares"
         },
         {
           "id": "b",
-          "text": "Delete all records first for cleanliness"
+          "text": "From your flatmate's browser cache"
         },
         {
           "id": "c",
-          "text": "Skip verification if dig works once locally"
+          "text": "From the root server, which remembers recent lookups for each household"
         },
         {
           "id": "d",
-          "text": "Disable caching globally"
+          "text": "Nowhere; a new browser must always do the full three-call walk"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — staged migration.",
-        "b": "Causes outage.",
-        "c": "Insufficient validation.",
-        "d": "Not feasible."
+        "a": "Correct — the notes say the resolver cache is shared by everyone behind that resolver, so your flatmate's lookup already filled it.",
+        "b": "Browser caches belong to one browser on one machine and are not shared.",
+        "c": "Root servers only point to TLD servers; they do not cache households' answers.",
+        "d": "The walk can be skipped if the resolver already has a cached answer."
       },
       "tags": [
-        "dns-architecture"
+        "dns",
+        "caching"
       ]
     },
     {
       "id": "M2-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A user opens telescope.com for the second time within the TTL. Which statement best describes what happens?",
+      "question": "The owner of telescope.com wants visitors to get a new IP address. In which part of the DNS chain must they change the record?",
       "options": [
         {
           "id": "a",
-          "text": "The IP is likely served from the browser, OS, or resolver cache, skipping the root → TLD → authoritative walk"
+          "text": "At a root server, since every lookup starts there"
         },
         {
           "id": "b",
-          "text": "The resolver must always repeat all three calls for every request"
+          "text": "At the .com TLD server, since that server is in charge of all .com names"
         },
         {
           "id": "c",
-          "text": "The root server answers directly with the site's IP"
+          "text": "In each visitor's DNS resolver"
         },
         {
           "id": "d",
-          "text": "The authoritative server pushes the IP to the browser proactively"
+          "text": "On the authoritative name server, set up at a provider like GoDaddy"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — the full three-call walk is mainly for cold lookups; the video names browser, OS and resolver as cache locations.",
-        "b": "That would make every page load slow; caching exists precisely to avoid this.",
-        "c": "The root never returns a site's IP; it only refers to TLD servers.",
-        "d": "DNS is pull-based; servers do not push answers to clients."
+        "a": "Root servers only know where TLD servers are, not individual site IPs.",
+        "b": "The TLD server only points to the authoritative server; it does not store the site's IP.",
+        "c": "Owners cannot edit everyone's resolver; resolvers just cache what the authoritative server says.",
+        "d": "Correct — the video says the authoritative name servers hold the site's IP and are typically configured at providers like GoDaddy or Hostinger."
       },
       "tags": [
-        "dns",
-        "video",
-        "caching"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "If internal services use service.mesh.local and public uses api.bank.com, incident triage should:",
+      "question": "The notes say each step of the lookup returns either a final answer or a referral (\"ask this server next\"). In a cold lookup of telescope.com, how many referrals and how many final answers does the resolver receive?",
       "options": [
         {
           "id": "a",
-          "text": "Identify which resolver/zone answered and separate public vs private paths"
+          "text": "Three referrals and no final answer"
         },
         {
           "id": "b",
-          "text": "Assume one global DNS table"
+          "text": "Two referrals and one final answer"
         },
         {
           "id": "c",
-          "text": "Ignore NS delegation"
+          "text": "One referral and two final answers"
         },
         {
           "id": "d",
-          "text": "Convert all calls to SOAP"
+          "text": "No referrals and three final answers"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — multiple namespaces.",
-        "b": "DNS is partitioned.",
-        "c": "Delegation still matters.",
-        "d": "Unrelated."
+        "a": "The third call to the authoritative server returns the actual IP, which is a final answer.",
+        "b": "Correct — the root refers to the .com TLD, the TLD refers to the authoritative server, and the authoritative server gives the final IP.",
+        "c": "Only the authoritative server knows the IP, so there is just one final answer.",
+        "d": "The root and TLD servers do not know the site's IP; they only refer onward."
       },
       "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–3 sentences, what is the difference between a recursive resolver and an authoritative nameserver?",
-      "modelAnswer": "A recursive resolver looks up names on behalf of clients, following referrals and caching results. An authoritative nameserver holds the official records for a zone and answers without going elsewhere for that data.",
+      "question": "Walk through the three calls the DNS resolver makes on a first-time lookup of telescope.com, saying what each server returns.",
+      "modelAnswer": "First, the resolver asks a root server, which does not know telescope.com but returns the IP of the TLD server that handles .com. Next, it asks the .com TLD server, which returns the IP of the authoritative name server for telescope.com. Finally, it asks the authoritative name server, which returns the actual IP address of telescope.com, and the browser can then connect to the site.",
       "rubric": [
-        "Defines recursive resolver role",
-        "Defines authoritative role",
-        "Contrasts client-facing vs source of truth"
+        "Root server returns the address of the .com TLD server",
+        "TLD server returns the address of the authoritative name server",
+        "Authoritative name server returns the IP of telescope.com"
       ],
       "tags": [
-        "dns-architecture"
-      ]
-    },
-    {
-      "id": "M2-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What does DNS delegation mean in one short paragraph?",
-      "modelAnswer": "Parent zones use NS records to point to nameservers responsible for child domains. Registrars delegate domains to DNS hosts by changing NS. Each level answers only for its slice of the hierarchy.",
-      "rubric": [
-        "Mentions NS or parent/child relationship",
-        "Ties to who operates the zone",
-        "Avoids confusing with HTTP redirects"
-      ],
-      "tags": [
-        "dns-architecture"
+        "dns"
       ]
     },
     {
       "id": "M2-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Describe why NXDOMAIN vs a wrong A record causes different user-visible symptoms.",
-      "modelAnswer": "NXDOMAIN fails before a TCP connection—clients often show 'host not found.' A wrong A record connects to an unintended IP, which may present TLS errors, wrong app, or silent misrouting. Debugging steps differ (name exists vs target correct).",
+      "question": "Name the three cache locations from the video and explain why caching makes DNS fast enough for everyday browsing.",
+      "modelAnswer": "DNS answers can be cached in the browser, in the operating system, and at the DNS resolver. The full root → TLD → authoritative walk only has to happen the first time a name is looked up. After that, the answer is taken from the nearest cache, so most lookups need no calls to the DNS servers at all. The resolver's cache also helps everyone who uses that resolver.",
       "rubric": [
-        "NXDOMAIN = name missing",
-        "Wrong A = connects elsewhere",
-        "Contrasts failure modes"
+        "Names browser, operating system and DNS resolver",
+        "Explains the three-call walk is needed only on the first lookup",
+        "Explains that later lookups are answered from a cache"
       ],
       "tags": [
-        "dns-architecture"
-      ]
-    },
-    {
-      "id": "M2-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "How would you validate a DNS migration beyond running dig on your laptop?",
-      "modelAnswer": "Query from multiple regions/resolvers, compare answers to expected records/TTL, run synthetic checks through actual client paths, verify NS propagation at parent, monitor error rates and TLS/SNI failures post-cutover.",
-      "rubric": [
-        "Multiple resolver vantage points",
-        "Synthetic or production-adjacent checks",
-        "Mentions NS/delegation or monitoring"
-      ],
-      "tags": [
-        "dns-architecture"
-      ]
-    },
-    {
-      "id": "M2-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Explain split-horizon DNS and one production pitfall when developers forget it exists.",
-      "modelAnswer": "Different answers for the same name depending on resolver location (corp VPN vs internet). Pitfall: code works in office/VPN using internal IPs but fails in cloud cells or partners see only public view—bugs blamed on application logic.",
-      "rubric": [
-        "Defines split-horizon",
-        "Gives concrete pitfall",
-        "Links to debugging mindset"
-      ],
-      "tags": [
-        "dns-architecture"
-      ]
-    },
-    {
-      "id": "M2-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design review: multi-region API active-active. Where does DNS fit relative to health-checked load balancers?",
-      "modelAnswer": "DNS/ge steering sends users to regional edges; LB health checks shift traffic among instances inside a region. DNS TTL limits how fast DNS moves users between regions; LBs handle finer-grained failover. Both must align in runbooks.",
-      "rubric": [
-        "DNS for regional/edge routing",
-        "LB for in-region health",
-        "TTL / timing trade-off acknowledged"
-      ],
-      "tags": [
-        "dns-architecture"
+        "dns",
+        "caching"
       ]
     }
   ]

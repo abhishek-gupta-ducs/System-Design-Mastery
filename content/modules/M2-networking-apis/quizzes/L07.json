@@ -6,600 +6,541 @@
       "id": "M2-L07-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "URL path versioning looks like:",
+      "question": "Which example shows URL path versioning?",
       "options": [
         {
           "id": "a",
-          "text": "/v1/accounts"
+          "text": "/accounts?api-version=2"
         },
         {
           "id": "b",
-          "text": "/accounts?v=hidden-only"
+          "text": "An Accept header naming version 2"
         },
         {
           "id": "c",
-          "text": "/TCP/IP"
+          "text": "/v1/accounts"
         },
         {
           "id": "d",
-          "text": "/JSON/XML/SOAP"
+          "text": "/accounts with no version anywhere"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — path version.",
-        "b": "Different style.",
-        "c": "Unrelated.",
-        "d": "Formats not versioning."
+        "a": "This puts the version in a query parameter.",
+        "b": "This is header-based versioning.",
+        "c": "Correct — the lesson's URL path strategy puts the version in the path, as in /v1/accounts.",
+        "d": "With no version, clients cannot tell which contract they are using."
       },
       "tags": [
-        "api-production"
+        "versioning"
       ]
     },
     {
       "id": "M2-L07-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Idempotency keys most often appear on:",
+      "question": "What does it mean for an operation to be idempotent, according to the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Write operations like POST that create side effects"
+          "text": "It gives the same end result whether done once or many times"
         },
         {
           "id": "b",
-          "text": "Safe GET reads only"
+          "text": "It always runs faster the second time"
         },
         {
           "id": "c",
-          "text": "DNS NS updates only"
+          "text": "It can only be done once and then fails forever"
         },
         {
           "id": "d",
-          "text": "CSS files"
+          "text": "It never changes any data on the server, even on the first call"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — protect writes.",
-        "b": "GET already safe.",
-        "c": "Unrelated.",
-        "d": "Static assets."
+        "a": "Correct — the lesson defines idempotent operations as producing the same logical outcome if applied once or many times.",
+        "b": "Idempotency is about the outcome, not speed.",
+        "c": "An idempotent operation can be repeated; the result just doesn't change.",
+        "d": "Idempotent writes do change data the first time; repeats just don't change it further."
       },
       "tags": [
-        "api-production"
+        "idempotency"
       ]
     },
     {
       "id": "M2-L07-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cursor pagination avoids:",
+      "question": "In the lesson's idempotency pattern for POST, who creates the Idempotency-Key, and how often?",
       "options": [
         {
           "id": "a",
-          "text": "Large OFFSET scans on big tables"
+          "text": "The server, once per day"
         },
         {
           "id": "b",
-          "text": "All indexes"
+          "text": "The server, once for each new database row"
         },
         {
           "id": "c",
-          "text": "HTTP entirely"
+          "text": "The client, once per HTTP attempt, so each retry gets a new key"
         },
         {
           "id": "d",
-          "text": "Authentication"
+          "text": "The client, once per user action, reusing it for any retries"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — offset cost.",
-        "b": "Cursors need indexes.",
-        "c": "Still HTTP.",
-        "d": "Auth still needed."
+        "a": "The lesson says the client sends the key.",
+        "b": "The key comes from the client so that retries can be recognised.",
+        "c": "A new key per attempt would make every retry look like a new action.",
+        "d": "Correct — the lesson says the client sends an Idempotency-Key, a unique ID per user action, so retries of that action carry the same key."
       },
       "tags": [
-        "api-production"
+        "idempotency"
       ]
     },
     {
       "id": "M2-L07-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A default page limit should:",
+      "question": "Which request uses offset/limit pagination?",
       "options": [
         {
           "id": "a",
-          "text": "Have a server-enforced maximum cap"
+          "text": "GET /transactions?cursor=eyJpZCI6...&limit=50"
         },
         {
           "id": "b",
-          "text": "Be unlimited"
+          "text": "GET /transactions?offset=100&limit=50"
         },
         {
           "id": "c",
-          "text": "Be zero always"
+          "text": "GET /v2/transactions"
         },
         {
           "id": "d",
-          "text": "Random per request"
+          "text": "GET /transactions/100"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — protect DB.",
-        "b": "Allows DoS.",
-        "c": "Useless.",
-        "d": "Unpredictable."
+        "a": "This uses a cursor, not an offset.",
+        "b": "Correct — the lesson's offset/limit example is ?offset=100&limit=50.",
+        "c": "This shows a version in the path, not pagination.",
+        "d": "This asks for one transaction with ID 100."
       },
       "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Additive API changes mean:",
+      "question": "Which of these is an additive change that the lesson says can usually stay in the same API version?",
       "options": [
         {
           "id": "a",
-          "text": "Adding optional fields without breaking old clients"
+          "text": "Removing a field that clients currently use"
         },
         {
           "id": "b",
-          "text": "Removing fields without notice"
+          "text": "Renaming an existing field"
         },
         {
           "id": "c",
-          "text": "Changing types silently"
+          "text": "Changing a field from a number to a string"
         },
         {
           "id": "d",
-          "text": "Deleting v1 instantly"
+          "text": "Adding a new optional field to a response"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — compatible evolution.",
-        "b": "Breaking.",
-        "c": "Breaking.",
-        "d": "Breaking."
+        "a": "Removing a field breaks clients that depend on it.",
+        "b": "Renaming breaks clients that read the old name.",
+        "c": "Changing a field's type breaks clients that expect the old type.",
+        "d": "Correct — the lesson says to prefer additive changes, such as new optional fields, within the same version."
       },
       "tags": [
-        "api-production"
+        "versioning"
       ]
     },
     {
       "id": "M2-L07-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Offset pagination performs poorly at high offset because:",
+      "question": "Why does the lesson say offset pagination becomes slow for very large offsets?",
       "options": [
         {
           "id": "a",
-          "text": "Database must skip many rows matching sort"
+          "text": "The database must skip over many rows first, so the cost grows"
         },
         {
           "id": "b",
-          "text": "HTTP cannot send numbers"
+          "text": "Large offsets are not allowed in a URL"
         },
         {
           "id": "c",
-          "text": "JSON forbids arrays"
+          "text": "The client must download all earlier pages first"
         },
         {
           "id": "d",
-          "text": "TLS blocks LIMIT"
+          "text": "Offsets only work properly with page numbers that are below 10"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — O(offset) work.",
-        "b": "False.",
-        "c": "False.",
-        "d": "False."
+        "a": "Correct — the lesson says large offsets scan or skip many rows, so the database cost grows.",
+        "b": "The URL can hold large numbers; the problem is the work the database does.",
+        "c": "The client only asks for one page; the server does the skipping.",
+        "d": "There is no such limit; it just gets slower as the offset grows."
       },
       "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Idempotency store TTL of 24h implies:",
+      "question": "A server receives a POST with an Idempotency-Key it has already stored. What does the lesson say it should do?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate keys after TTL may create new resources"
+          "text": "Create a second record and return it"
         },
         {
           "id": "b",
-          "text": "Keys never expire"
+          "text": "Ignore the request and send no response"
         },
         {
           "id": "c",
-          "text": "DNS caches forever"
+          "text": "Return the stored response from the first request, same status code"
         },
         {
           "id": "d",
-          "text": "GET becomes POST"
+          "text": "Delete the original record and then create a fresh one in its place"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — TTL boundary.",
-        "b": "Opposite.",
-        "c": "Unrelated.",
-        "d": "No."
+        "a": "That is exactly the duplicate the key is meant to prevent.",
+        "b": "The client needs a reply to know what happened.",
+        "c": "Correct — the lesson says on a duplicate key the server returns the stored response with the same status code.",
+        "d": "That would change data on a retry, which idempotency avoids."
       },
       "tags": [
-        "api-production"
+        "idempotency"
       ]
     },
     {
       "id": "M2-L07-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Running /v1 and /v2 in parallel during migration helps:",
+      "question": "Why does the lesson recommend running v1 and v2 of an API side by side during a migration?",
       "options": [
         {
           "id": "a",
-          "text": "Gradual client upgrades with metrics on old version traffic"
+          "text": "So that v1 and v2 can share exactly the same response format and fields"
         },
         {
           "id": "b",
-          "text": "Eliminate documentation"
+          "text": "So clients keep working while they move over, before v1 is retired"
         },
         {
           "id": "c",
-          "text": "Remove need for tests"
+          "text": "So that each request is processed twice for safety"
         },
         {
           "id": "d",
-          "text": "Disable auth on v1"
+          "text": "So that clients never have to move to v2"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — strangler migration.",
-        "b": "Docs still needed.",
-        "c": "Tests still needed.",
-        "d": "Bad security."
+        "a": "If the formats were the same, a new version would not be needed.",
+        "b": "Correct — the lesson says to run v1 and v2 in parallel during migration and deprecate v1 with announced dates.",
+        "c": "Each request goes to one version; running both is about migration time.",
+        "d": "Parallel running is temporary; v1 is eventually retired."
       },
       "tags": [
-        "api-production"
+        "versioning"
       ]
     },
     {
       "id": "M2-L07-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Keyset cursor on (created_at, id) requires:",
+      "question": "Compared with URL path versioning, what is a pro and a con of header versioning, according to the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Stable sort and index matching that order"
+          "text": "Pro: easy to test by typing in the browser bar. Con: messy URLs"
         },
         {
           "id": "b",
-          "text": "Random sort each query"
+          "text": "Pro: needs no documentation. Con: only works for GET requests"
         },
         {
           "id": "c",
-          "text": "No primary key"
+          "text": "Pro: makes responses smaller. Con: cannot be used by any mobile apps"
         },
         {
           "id": "d",
-          "text": "SOAP envelopes"
+          "text": "Pro: clean URLs. Con: harder to test by typing in the browser bar"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — deterministic ordering.",
-        "b": "Breaks pagination.",
-        "c": "id helps tie-break.",
-        "d": "Unrelated."
+        "a": "This is reversed: header versioning keeps URLs clean but is harder to test in the browser bar.",
+        "b": "Neither of these is listed in the lesson.",
+        "c": "The lesson does not mention either of these.",
+        "d": "Correct — the lesson's table lists clean URLs as the pro and harder browser-bar testing as the con of header versioning."
       },
       "tags": [
-        "api-production"
+        "versioning"
       ]
     },
     {
       "id": "M2-L07-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Header-based versioning pros include:",
+      "question": "Why does the lesson recommend a default page limit with a maximum cap (for example, 100)?",
       "options": [
         {
           "id": "a",
-          "text": "Cleaner URLs while still routing at gateway"
+          "text": "So no single request can ask for a huge, unbounded list"
         },
         {
           "id": "b",
-          "text": "Impossible to test"
+          "text": "So that clients must always request exactly 100 items each time"
         },
         {
           "id": "c",
-          "text": "Automatic DB sharding"
+          "text": "So that the API never needs pagination at all"
         },
         {
           "id": "d",
-          "text": "Removal of TLS"
+          "text": "So that each user can only ever see 100 items in total"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Accept/vendor media types.",
-        "b": "Tools can set headers.",
-        "c": "Unrelated.",
-        "d": "No."
+        "a": "Correct — the lesson says never return unbounded lists, and to set a default limit with a max cap.",
+        "b": "The cap is a maximum, not a fixed amount.",
+        "c": "The cap works together with pagination; it doesn't replace it.",
+        "d": "Users can still see more items by fetching further pages."
       },
       "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Same Idempotency-Key, different request bodies should:",
+      "question": "A user taps Pay. The server charges the card, but the reply is lost on a weak mobile network, so the app retries the same POST with the same Idempotency-Key. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Return 409 conflict rather than silently merging"
+          "text": "The card is charged a second time, because it arrives as a brand-new request"
         },
         {
           "id": "b",
-          "text": "Create two resources"
+          "text": "The server returns the original result for that key; no second charge"
         },
         {
           "id": "c",
-          "text": "Ignore auth"
+          "text": "The server rejects the payment and refunds the first charge"
         },
         {
           "id": "d",
-          "text": "Change DNS TTL"
+          "text": "The app must wait 24 hours before it is allowed to retry"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — key ties to intent.",
-        "b": "Violates idempotency meaning.",
-        "c": "Auth still required.",
-        "d": "Unrelated."
+        "a": "The same key tells the server this is a retry, not a new action.",
+        "b": "Correct — the lesson says the server stores key → response and returns the stored response on a duplicate key, preventing duplicate writes from network retries.",
+        "c": "Nothing in the pattern refunds or rejects; it simply returns the original response.",
+        "d": "The 24–72 hour window is how long the server keeps keys, not a wait before retrying."
       },
       "tags": [
-        "api-production"
+        "idempotency"
       ]
     },
     {
       "id": "M2-L07-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Feed API with frequent inserts: best pagination for mobile infinite scroll?",
+      "question": "A feed shows newest posts first. A user loads offset=0&limit=20, and 5 new posts are added at the top before they load offset=20&limit=20. What happens, and which method from the lesson avoids it?",
       "options": [
         {
           "id": "a",
-          "text": "Cursor/keyset on stable indexed sort"
+          "text": "Nothing goes wrong, so offset is the best choice for feeds"
         },
         {
           "id": "b",
-          "text": "Very large OFFSET pages"
+          "text": "The second page skips 5 posts that were never seen; time-based versioning fixes it"
         },
         {
           "id": "c",
-          "text": "Return full table every scroll"
+          "text": "The second page repeats 5 posts already seen; cursor pagination avoids this"
         },
         {
           "id": "d",
-          "text": "Random ORDER BY"
+          "text": "The second page is empty; a larger limit fixes it"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — stable under concurrent inserts.",
-        "b": "Slow and can skip/duplicate.",
-        "c": "Unscalable.",
-        "d": "Unstable ordering."
+        "a": "The new posts push older ones down, so offsets shift.",
+        "b": "Items shift down, not up, and versioning has nothing to do with pagination.",
+        "c": "Correct — the inserts push every post down by 5, so the next offset page repeats 5 items, while a cursor continues after the last item seen and stays stable under inserts.",
+        "d": "There are still plenty of posts; the issue is shifting positions."
       },
       "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sunset v1 safely includes:",
+      "question": "Which of these requests is naturally idempotent without needing an Idempotency-Key, based on the lesson and the earlier PUT lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Metrics on v1 traffic, partner notices, hard dates, gateway routing removal"
+          "text": "PUT /users/1 with the complete user object"
         },
         {
           "id": "b",
-          "text": "Silent shutdown tomorrow"
+          "text": "POST /orders to place a brand-new order"
         },
         {
           "id": "c",
-          "text": "Delete logs"
+          "text": "POST /payments to charge a customer's card"
         },
         {
           "id": "d",
-          "text": "Disable monitoring"
+          "text": "POST /comments to add a new comment to a blog"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — governed deprecation.",
-        "b": "Breaks clients.",
-        "c": "Harms triage.",
-        "d": "Bad ops."
+        "a": "Correct — PUT replaces the whole user, so sending the same full object twice leaves the same final state; the lesson lists PUT as naturally idempotent.",
+        "b": "Each POST creates a new order, so repeating it makes duplicates.",
+        "c": "Repeating this would charge again; it needs an Idempotency-Key.",
+        "d": "Each repeat would add another comment."
       },
       "tags": [
-        "api-production"
+        "idempotency"
       ]
     },
     {
       "id": "M2-L07-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Gateway enforces max limit=100 but service default=50. Client sends limit=10000. Expected:",
+      "question": "An API team wants to switch off v1 next week. According to the lesson's playbook, what should happen before v1 is removed?",
       "options": [
         {
           "id": "a",
-          "text": "Gateway caps to 100 before upstream"
+          "text": "Rename v1 to v2 so that clients don't notice"
         },
         {
           "id": "b",
-          "text": "DB returns unlimited rows"
+          "text": "Remove v1 first, then see who complains"
         },
         {
           "id": "c",
-          "text": "DNS NXDOMAIN"
+          "text": "Make v1 return random errors so that clients are pushed to switch faster"
         },
         {
           "id": "d",
-          "text": "SOAP fault only"
+          "text": "Announce a sunset date and check how much traffic v1 still gets"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — defense in depth.",
-        "b": "Should not happen.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Renaming would silently break clients expecting the old contract.",
+        "b": "The lesson says to measure and announce before removal, not after.",
+        "c": "This is not part of the lesson's playbook and would harm users.",
+        "d": "Correct — the lesson says to document the sunset date and measure traffic on the old version before removing it."
       },
       "tags": [
-        "api-production"
+        "versioning"
       ]
     },
     {
       "id": "M2-L07-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Accept: application/vnd.company.v2+json versioning downside at CDN:",
+      "question": "A user wants to jump straight from page 1 to page 47 of a list. Which statement about the two pagination methods is correct, according to the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Cache keys must vary on Accept header"
+          "text": "Cursor pagination can jump straight to page 47 directly, at no extra cost at all"
         },
         {
           "id": "b",
-          "text": "CDNs cannot cache anything ever"
+          "text": "Offset can jump there (slower at big offsets); cursors cannot jump cheaply"
         },
         {
           "id": "c",
-          "text": "Removes need for auth"
+          "text": "Neither method allows more than 10 pages"
         },
         {
           "id": "d",
-          "text": "Forces gRPC"
+          "text": "Both methods jump directly with the same cost"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — cache complexity.",
-        "b": "Can cache with Vary.",
-        "c": "No.",
-        "d": "No."
+        "a": "The lesson says cursors give no random access to 'page 47' without cost.",
+        "b": "Correct — the lesson says offset is simple for page numbers but slows with large offsets, while cursors have no cheap random access.",
+        "c": "The lesson sets no such page limit.",
+        "d": "The lesson describes different costs: offset skips rows, cursor lacks random access."
       },
       "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Compare URL path versioning vs header versioning in one paragraph each.",
-      "modelAnswer": "URL: obvious, easy routing, visible in logs. Header: clean URLs, requires clients/tools to set Accept/vendor type; caching must vary on header.",
+      "question": "Compare offset/limit pagination with cursor pagination, giving one advantage and one disadvantage of each.",
+      "modelAnswer": "Offset/limit pagination, like ?offset=100&limit=50, is simple and works well for page numbers, but large offsets make the database skip many rows, so it gets slower as the offset grows. Cursor pagination passes a cursor that marks the last item seen, so it scales well and stays stable when new items are inserted. Its downside is that you cannot cheaply jump straight to a page such as page 47.",
       "rubric": [
-        "URL pros/cons",
-        "Header pros/cons",
-        "Not identical"
+        "Offset: simple or supports page numbers",
+        "Offset: slow for large offsets because rows are skipped",
+        "Cursor: scales or is stable under inserts, but has no cheap jump to a specific page"
       ],
       "tags": [
-        "api-production"
-      ]
-    },
-    {
-      "id": "M2-L07-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why is cursor pagination preferred for large transaction history APIs?",
-      "modelAnswer": "Offsets get slow and can skip/duplicate rows under concurrent writes; cursors use indexed sort keys for stable, efficient next pages.",
-      "rubric": [
-        "Offset cost",
-        "Concurrency stability",
-        "Large history context"
-      ],
-      "tags": [
-        "api-production"
+        "pagination"
       ]
     },
     {
       "id": "M2-L07-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Outline idempotent POST handling algorithm in 4–6 steps.",
-      "modelAnswer": "Read key; lookup store; if hit return stored response; else validate, begin transaction, process, store response with key, return; scope key to auth principal; TTL entries.",
+      "question": "Describe step by step how an Idempotency-Key makes a POST request safe to retry, and why this matters.",
+      "modelAnswer": "The client creates a unique key for one user action and sends it in the Idempotency-Key header with the POST. The server stores the key together with its response for a period such as 24–72 hours. If the same key arrives again, for example because the client retried after a timeout, the server returns the stored response with the same status code instead of doing the work again. Without this, weak mobile networks and timeouts can cause duplicate writes such as double payments.",
       "rubric": [
-        "Key lookup short-circuit",
-        "Store response on success",
-        "Principal scoping or TTL"
+        "Client sends a unique key per user action",
+        "Server stores the key with its response",
+        "Duplicate key returns the stored response instead of repeating the work",
+        "Mentions retries or timeouts causing duplicates without it"
       ],
       "tags": [
-        "api-production"
-      ]
-    },
-    {
-      "id": "M2-L07-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Migration from offset to cursor pagination—how avoid breaking mobile clients?",
-      "modelAnswer": "Ship new cursor fields alongside old offset in v1 response; add v2 endpoint; dual-write metrics; deprecate offset with caps; document cursor opaque encoding.",
-      "rubric": [
-        "Parallel fields or version",
-        "Client upgrade window",
-        "Deprecation plan"
-      ],
-      "tags": [
-        "api-production"
-      ]
-    },
-    {
-      "id": "M2-L07-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design pagination + versioning for /v2/transactions used by partners for 3 years.",
-      "modelAnswer": "v2 cursor-only with frozen schema; v1 offset frozen read-only; sunset policy with 12-month notice; gateway routes by path; monitor partner traffic; never remove fields without version bump.",
-      "rubric": [
-        "Long partner horizon",
-        "Parallel versions + sunset",
-        "Monitoring/traffic metrics"
-      ],
-      "tags": [
-        "api-production"
-      ]
-    },
-    {
-      "id": "M2-L07-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Payment API: network retries cause duplicate charges without idempotency. Full fix layers?",
-      "modelAnswer": "Client keys per user action; server store; gateway dedupe optional; ledger natural keys; reconciliation job; metrics on duplicate key hits; document retry-safe windows.",
-      "rubric": [
-        "Client + server idempotency",
-        "Reconciliation/ledger angle",
-        "Observability"
-      ],
-      "tags": [
-        "api-production"
+        "idempotency"
       ]
     }
   ]

@@ -6,602 +6,553 @@
       "id": "M2-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "REST APIs most commonly use:",
+      "question": "What does REST stand for, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "HTTP with resource-oriented URLs"
+          "text": "Remote Endpoint Service Transfer"
         },
         {
           "id": "b",
-          "text": "Only binary UDP"
+          "text": "Representational State Transfer"
         },
         {
           "id": "c",
-          "text": "Email SMTP as transport"
+          "text": "Real-time Event Streaming Technology"
         },
         {
           "id": "d",
-          "text": "Direct shared memory"
+          "text": "Request and Response Standard Text"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — HTTP resources.",
-        "b": "Not typical REST.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video spells REST out as Representational State Transfer.",
+        "b": "Correct — the video says REST stands for Representational State Transfer.",
+        "c": "Real-time channels are WebSockets in this lesson; REST stands for Representational State Transfer.",
+        "d": "This is not the expansion given in the video."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "rest"
       ]
     },
     {
       "id": "M2-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "gRPC typically uses:",
+      "question": "Which data format does SOAP use to send data, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Protocol Buffers over HTTP/2"
+          "text": "JSON"
         },
         {
           "id": "b",
-          "text": "HTML forms only"
+          "text": "Protocol Buffers"
         },
         {
           "id": "c",
-          "text": "FTP"
+          "text": "XML"
         },
         {
           "id": "d",
-          "text": "Fax"
+          "text": "Plain SQL queries"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — protobuf + HTTP/2.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video says REST mostly uses JSON; SOAP uses XML.",
+        "b": "Protocol Buffers are the format used by gRPC.",
+        "c": "Correct — the video says SOAP uses XML to transfer data.",
+        "d": "SQL is a database query language, not SOAP's data format."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "soap"
       ]
     },
     {
       "id": "M2-L04-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "GraphQL clients usually send queries to:",
+      "question": "What is the core idea of GraphQL as described in the video?",
       "options": [
         {
           "id": "a",
-          "text": "Often a single HTTP endpoint"
+          "text": "A single endpoint that receives queries from the frontend"
         },
         {
           "id": "b",
-          "text": "One endpoint per database row always"
+          "text": "A separate endpoint for every single type of data in the app"
         },
         {
           "id": "c",
-          "text": "Only UDP port 53"
+          "text": "It keeps a channel open so the server can push messages"
         },
         {
           "id": "d",
-          "text": "Only SOAP envelopes"
+          "text": "It sends data only as compact binary Protocol Buffers"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — single endpoint pattern.",
-        "b": "Not required.",
-        "c": "DNS port.",
-        "d": "Different style."
+        "a": "Correct — the video says GraphQL exposes only a single endpoint and the frontend sends its request as a query.",
+        "b": "Many separate endpoints describe REST, not GraphQL.",
+        "c": "That describes WebSockets.",
+        "d": "That describes gRPC."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "graphql"
       ]
     },
     {
       "id": "M2-L04-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "SOAP messages are commonly formatted as:",
+      "question": "Which data format does gRPC use instead of JSON or XML?",
       "options": [
         {
           "id": "a",
-          "text": "XML envelopes with WSDL-described contracts"
+          "text": "CSV files"
         },
         {
           "id": "b",
-          "text": "PNG images"
+          "text": "HTML pages"
         },
         {
           "id": "c",
-          "text": "Raw binary with no schema"
+          "text": "YAML configuration files"
         },
         {
           "id": "d",
-          "text": "Git patches"
+          "text": "Protocol Buffers"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — XML/WSDL world.",
-        "b": "No.",
-        "c": "SOAP is schema-heavy.",
-        "d": "No."
+        "a": "CSV is not mentioned for gRPC in the lesson.",
+        "b": "HTML is for web pages, not gRPC messages.",
+        "c": "YAML is not gRPC's format in the lesson.",
+        "d": "Correct — the video says gRPC uses a format called Protocol Buffers, which is small and fast to transfer."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "grpc"
       ]
     },
     {
       "id": "M2-L04-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which API type does the video recommend for real-time features such as chat and live notifications?",
+      "question": "Which API type does the video say is used for real-time features like chat and live notifications?",
       "options": [
         {
           "id": "a",
-          "text": "WebSockets"
-        },
-        {
-          "id": "b",
           "text": "SOAP"
         },
         {
+          "id": "b",
+          "text": "WebSockets"
+        },
+        {
           "id": "c",
-          "text": "Plain REST polling every few seconds"
+          "text": "GraphQL"
         },
         {
           "id": "d",
-          "text": "FTP"
+          "text": "REST"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — WebSockets keep a persistent two-way channel, used for chat, notifications and live quizzes.",
-        "b": "SOAP is request/response XML, mostly in legacy enterprise systems.",
-        "c": "Polling works but wastes requests and adds delay; that is the problem WebSockets solve.",
-        "d": "FTP is a file-transfer protocol, not a real-time API."
+        "a": "SOAP is described as an older XML-based style, often in legacy systems.",
+        "b": "Correct — the video says WebSockets are used wherever real-time connections are needed, such as chat and notifications.",
+        "c": "GraphQL is about sending queries to one endpoint, not keeping a live channel.",
+        "d": "REST is request and response; the frontend would have to keep asking for updates."
       },
       "tags": [
-        "websockets",
-        "video"
+        "api-types",
+        "websockets"
       ]
     },
     {
       "id": "M2-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "gRPC shines for internal calls primarily because:",
+      "question": "Why does the video say JSON replaced XML for most APIs?",
       "options": [
         {
           "id": "a",
-          "text": "Efficient binary payloads and strong interface contracts"
+          "text": "XML cannot represent arrays or nested objects at all, unlike JSON"
         },
         {
           "id": "b",
-          "text": "It removes need for schemas"
+          "text": "JSON is encrypted when it is sent, while XML is always sent as plain text"
         },
         {
           "id": "c",
-          "text": "It disables streaming"
+          "text": "XML is bulky, repeating attributes for every object, which JSON avoids"
         },
         {
           "id": "d",
-          "text": "It requires no code generation"
+          "text": "XML can only be read by Google's servers"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — performance + contracts.",
-        "b": "Proto is schema.",
-        "c": "gRPC supports streaming.",
-        "d": "Codegen common."
+        "a": "XML can represent them; it is just more verbose.",
+        "b": "Neither format is encrypted by itself; the issue is size.",
+        "c": "Correct — the video says XML was bulky because you had to mention the attributes again and again, which JSON solved.",
+        "d": "XML is widely readable; the video's complaint is that it is bulky."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "soap"
       ]
     },
     {
       "id": "M2-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "GraphQL reduces over-fetching when:",
+      "question": "Why does the video recommend gRPC for communication between microservices (an app split into many smaller applications that call each other)?",
       "options": [
         {
           "id": "a",
-          "text": "Clients request only the fields needed for a screen"
+          "text": "Its small Protocol Buffer messages are fast, keeping internal calls low-latency"
         },
         {
           "id": "b",
-          "text": "Server returns entire database always"
+          "text": "It is the only format browsers can read"
         },
         {
           "id": "c",
-          "text": "HTTP caching is mandatory"
+          "text": "It keeps a two-way channel open so the server can push notifications to services"
         },
         {
           "id": "d",
-          "text": "DNS TTL is zero"
+          "text": "It lets the frontend send flexible queries to one endpoint"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — shaped queries.",
-        "b": "Opposite.",
-        "c": "HTTP caching is harder.",
-        "d": "Unrelated."
+        "a": "Correct — the video says Protocol Buffers are small and fast to transfer, and internal communication should be fast so the final response stays low-latency.",
+        "b": "The lesson does not say browsers prefer gRPC; it recommends gRPC for internal calls.",
+        "c": "That is the WebSockets idea, not gRPC's.",
+        "d": "That describes GraphQL."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "grpc"
       ]
     },
     {
       "id": "M2-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A common hybrid architecture is:",
+      "question": "What is the key difference between WebSockets and request/response styles like REST?",
       "options": [
         {
           "id": "a",
-          "text": "gRPC inside the cluster, REST/GraphQL at the edge"
+          "text": "WebSockets send data as XML, while REST sends JSON"
         },
         {
           "id": "b",
-          "text": "SOAP only on mobile"
+          "text": "With WebSockets, the frontend must ask every few seconds whether there is new data"
         },
         {
           "id": "c",
-          "text": "GraphQL only for disk I/O"
+          "text": "WebSockets can only be used between two backend services"
         },
         {
           "id": "d",
-          "text": "FTP between microservices"
+          "text": "Once the channel is open, the backend can also send messages by itself"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — edge vs internal.",
-        "b": "Unusual.",
-        "c": "No.",
-        "d": "No."
+        "a": "The difference the video stresses is who can start the conversation, not the format.",
+        "b": "That constant asking is what happens without WebSockets.",
+        "c": "The video's examples are frontend features like chat, notifications and live quizzes.",
+        "d": "Correct — the video says after the channel is created, the backend can initiate the conversation and push information."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "websockets"
       ]
     },
     {
       "id": "M2-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "SOAP remains in enterprises often because:",
+      "question": "Your app must integrate with an old (legacy) system whose APIs only send XML. What two options does the video give?",
       "options": [
         {
           "id": "a",
-          "text": "Long-lived B2B integrations and rigid contract tooling"
+          "text": "Ask the legacy system to switch to WebSockets, or stop using it"
         },
         {
           "id": "b",
-          "text": "It is the fastest protocol on LAN"
+          "text": "Learn to work with XML, or use middleware that converts XML to JSON"
         },
         {
           "id": "c",
-          "text": "Browsers prefer XML"
+          "text": "Read the legacy system's database directly, or copy its data by hand"
         },
         {
           "id": "d",
-          "text": "It replaces TLS"
+          "text": "Convert all your own APIs to XML, or rewrite the legacy system"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — legacy + governance.",
-        "b": "Usually not fastest.",
-        "c": "Browsers prefer JSON.",
-        "d": "No."
+        "a": "The video does not suggest either of these.",
+        "b": "Correct — the video says to understand XML or use a middleware application that converts XML to JSON for your app.",
+        "c": "Direct database access was described as dangerous in the previous lesson.",
+        "d": "The video's options are to handle XML or convert it, not to rewrite either side."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "soap"
       ]
     },
     {
       "id": "M2-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "What is the key architectural difference between WebSockets and request/response APIs like REST?",
+      "question": "One screen needs a user's name, their latest orders and their wishlist. Using GraphQL as described in the video, how would the frontend get this data?",
       "options": [
         {
           "id": "a",
-          "text": "After the client opens the channel, the backend can also initiate messages, so clients need not poll"
+          "text": "Call three different endpoints, one for each kind of data on the screen"
         },
         {
           "id": "b",
-          "text": "WebSockets cannot send data from client to server"
+          "text": "Open a channel and wait for the backend to push the data"
         },
         {
           "id": "c",
-          "text": "WebSockets require XML payloads"
+          "text": "Send one query to the single endpoint, describing all the data it needs"
         },
         {
           "id": "d",
-          "text": "REST lets the server push messages without any client request"
+          "text": "Run SQL directly against the backend's database"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — once the channel is established, communication is two-way and either side can send at any time.",
-        "b": "WebSockets are full-duplex; both directions work.",
-        "c": "WebSocket messages can be any format (often JSON).",
-        "d": "In REST the client must always initiate; that is why polling is needed without WebSockets."
+        "a": "Calling many endpoints is the pattern GraphQL avoids.",
+        "b": "That describes WebSockets, not GraphQL.",
+        "c": "Correct — the video says GraphQL exposes a single endpoint and the frontend sends a query, similar to SQL, for the data it wants.",
+        "d": "GraphQL's query language is only compared to SQL; the frontend still goes through the API, not the database."
       },
       "tags": [
-        "websockets",
-        "video"
+        "api-types",
+        "graphql"
       ]
     },
     {
       "id": "M2-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choosing GraphQL for a simple CRUD public API with heavy CDN caching likely fails because:",
+      "question": "The video's live quiz app scores answers by response time. If it used plain request/response instead of WebSockets, what would the frontend have to do to learn about new questions and scores?",
       "options": [
         {
           "id": "a",
-          "text": "HTTP cache semantics are weaker and query cost is unpredictable"
+          "text": "Keep asking the backend again and again whether anything is new"
         },
         {
           "id": "b",
-          "text": "GraphQL cannot authorize fields"
+          "text": "Nothing different; the backend would still push updates instantly"
         },
         {
           "id": "c",
-          "text": "GraphQL requires SOAP"
+          "text": "Switch to SOAP so the backend can start conversations"
         },
         {
           "id": "d",
-          "text": "JSON is disallowed"
+          "text": "Download all questions and scores once when the app starts"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — complexity without benefit.",
-        "b": "Auth can be per-field.",
-        "c": "False.",
-        "d": "False."
+        "a": "Correct — the video says without the channel the frontend has to constantly ask the backend for new notifications or chats, which wastes requests and adds delay.",
+        "b": "In request/response the backend cannot start the conversation, so it cannot push.",
+        "c": "SOAP is also request/response; it does not let the backend push.",
+        "d": "Scores depend on live answers, so they cannot all be known at the start."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "websockets"
       ]
     },
     {
       "id": "M2-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Breaking protobuf field changes without discipline cause:",
+      "question": "Match each need to the API type the video associates with it: (1) a widely used public API for many developers, (2) fast calls between internal microservices, (3) a legacy system that only speaks XML, (4) a chat feature.",
       "options": [
         {
           "id": "a",
-          "text": "Subtle cross-service incompatibility at deploy time"
+          "text": "(1) GraphQL, (2) WebSockets, (3) REST, (4) gRPC"
         },
         {
           "id": "b",
-          "text": "Automatic DNS failover"
+          "text": "(1) SOAP, (2) REST, (3) gRPC, (4) GraphQL"
         },
         {
           "id": "c",
-          "text": "Faster pagination always"
+          "text": "(1) gRPC, (2) REST, (3) WebSockets, (4) SOAP"
         },
         {
           "id": "d",
-          "text": "Removal of need for API gateway"
+          "text": "(1) REST, (2) gRPC, (3) SOAP, (4) WebSockets"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — proto evolution rules matter.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "This mixes up the roles; WebSockets is for real-time and SOAP for legacy XML.",
+        "b": "SOAP is the XML legacy style and gRPC the fast internal one, so these are misplaced.",
+        "c": "gRPC is recommended for internal calls and WebSockets for chat, so this is reversed.",
+        "d": "Correct — the video calls REST the most used style, gRPC good for microservices, SOAP the XML style still found in legacy systems, and WebSockets the choice for chat."
       },
       "tags": [
-        "api-styles"
+        "api-types"
       ]
     },
     {
       "id": "M2-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Anti-corruption layer for legacy SOAP is valuable because:",
+      "question": "The same user record is sent once as XML, once as JSON and once as Protocol Buffers. Based on the lesson, which ordering from smallest to largest is most likely?",
       "options": [
         {
           "id": "a",
-          "text": "Modern services consume a clean internal contract without XML leakage"
+          "text": "XML, then JSON, then Protocol Buffers"
         },
         {
           "id": "b",
-          "text": "It eliminates need for any auth"
+          "text": "Protocol Buffers, then JSON, then XML"
         },
         {
           "id": "c",
-          "text": "It removes observability"
+          "text": "JSON, then Protocol Buffers, then XML"
         },
         {
           "id": "d",
-          "text": "It merges databases physically"
+          "text": "All three are the same size; only the speed differs"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — strangler/adapter pattern.",
-        "b": "Auth still needed.",
-        "c": "Should add observability.",
-        "d": "No."
+        "a": "This is reversed: XML is the bulkiest and Protocol Buffers the smallest.",
+        "b": "Correct — the video says Protocol Buffers are much smaller than JSON and XML, and XML is bulkier than JSON because of repeated tags.",
+        "c": "The video says Protocol Buffers are smaller than JSON.",
+        "d": "The lesson stresses size differences between the formats."
       },
       "tags": [
-        "api-styles"
+        "api-types"
       ]
     },
     {
       "id": "M2-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Partner needs high-rate streaming; mobile needs aggregated dashboards. Best split?",
+      "question": "A food delivery app has a menu page that loads once, and a map showing the rider's location updating every few seconds. Which choice fits the lesson best?",
       "options": [
         {
           "id": "a",
-          "text": "Stream API (gRPC/WebSocket) for feeds; BFF with GraphQL/aggregated REST for mobile"
+          "text": "WebSockets for the menu and REST for the rider's location"
         },
         {
           "id": "b",
-          "text": "Single SOAP endpoint for both"
+          "text": "SOAP for both, because XML is easy to read"
         },
         {
           "id": "c",
-          "text": "DNS TTL controls dashboard layout"
+          "text": "REST for the menu, and WebSockets so the backend can push the location"
         },
         {
           "id": "d",
-          "text": "Expose raw database TCP to mobile"
+          "text": "REST for both, with the app asking for the rider's location again and again"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — match protocol to consumer.",
-        "b": "Poor fit for mobile/streaming.",
-        "c": "Unrelated.",
-        "d": "Anti-pattern."
+        "a": "This is swapped: the live location is the real-time part that suits WebSockets.",
+        "b": "The video says XML is bulky and mainly kept for legacy systems.",
+        "c": "Correct — a normal request suits loading the menu, while the video says WebSockets suit real-time updates the backend sends by itself.",
+        "d": "The video says this constant asking is what WebSockets avoid."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "websockets"
       ]
     },
     {
       "id": "M2-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Why not expose internal gRPC directly to mobile apps?",
+      "question": "In a microservices app, one user request makes several services call each other before the answer goes back to the mobile app. Why does the speed of each internal call matter so much here?",
       "options": [
         {
           "id": "a",
-          "text": "Browser/tooling constraints, versioning with app store cycles, and security at edge"
+          "text": "Internal calls are free, so their speed does not matter"
         },
         {
           "id": "b",
-          "text": "gRPC cannot use TLS"
+          "text": "The delays of each internal call add up, so small, fast messages keep the total low"
         },
         {
           "id": "c",
-          "text": "Mobile cannot do HTTP/2"
+          "text": "Slow internal calls make the mobile app switch to WebSockets"
         },
         {
           "id": "d",
-          "text": "Protobuf is text-only"
+          "text": "Internal calls only happen once a day, so the user never has to wait for any of them"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — edge gateway/BFF pattern.",
-        "b": "gRPC supports TLS.",
-        "c": "Mobile stacks support HTTP/2.",
-        "d": "Protobuf is binary."
+        "a": "Every internal hop takes time, and those times add up.",
+        "b": "Correct — the video says internal communication should be fast to give the final answer with low latency, which is why gRPC's small messages are used.",
+        "c": "The app's API type does not switch because of slow internal calls.",
+        "d": "The scenario says they happen during each user request."
       },
       "tags": [
-        "api-styles"
+        "api-types",
+        "grpc"
       ]
     },
     {
       "id": "M2-L04-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In one sentence each, state what REST and gRPC optimize for.",
-      "modelAnswer": "REST optimizes for resource-oriented HTTP interoperability and broad tooling. gRPC optimizes for efficient typed RPC between services with protobuf contracts.",
+      "question": "Name the five API types covered in the video and give one key feature of each.",
+      "modelAnswer": "REST is the most widely used style and usually sends JSON. SOAP uses XML, which is bulky, and is still found in legacy systems. GraphQL exposes a single endpoint to which the frontend sends queries for the data it needs. gRPC uses small, fast Protocol Buffers and is common between microservices. WebSockets keep a two-way channel open so the backend can push real-time data such as chat and notifications.",
       "rubric": [
-        "REST = HTTP/resources/interop",
-        "gRPC = typed/efficient RPC",
-        "Distinct goals"
+        "Names REST, SOAP, GraphQL, gRPC and WebSockets",
+        "Gives a correct feature for at least four of them (JSON, XML, single endpoint with queries, Protocol Buffers, two-way channel)"
       ],
       "tags": [
-        "api-styles"
-      ]
-    },
-    {
-      "id": "M2-L04-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "When might GraphQL be a good fit for a product API?",
-      "modelAnswer": "When diverse clients need different field sets for complex UIs and want to avoid many REST round trips, and the team can invest in resolver performance, query limits, and per-field authorization.",
-      "rubric": [
-        "Client-shaped data need",
-        "Mentions server complexity/limits",
-        "Not 'always'"
-      ],
-      "tags": [
-        "api-styles"
+        "api-types"
       ]
     },
     {
       "id": "M2-L04-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Compare REST and GraphQL for a news feed home screen.",
-      "modelAnswer": "GraphQL can fetch user, feed items, and media metadata in one query but risks expensive resolvers without DataLoader/limits. REST with a BFF endpoint can also aggregate in one call with simpler caching at CDN for public reads.",
+      "question": "Explain how WebSockets differ from request/response APIs, and why a chat app benefits from them.",
+      "modelAnswer": "In request/response APIs, the frontend sends a request and the backend replies; the backend cannot start a conversation. With WebSockets, the frontend opens a channel once, and after that both sides, including the backend, can send messages at any time. For chat, new messages can be pushed to the user as they arrive, instead of the frontend constantly asking whether there is a new message, which wastes requests and adds delay.",
       "rubric": [
-        "Mentions round trips/aggregation",
-        "Notes GraphQL server cost or caching",
-        "Trade-off not one winner"
+        "States that request/response is always started by the client",
+        "States that WebSockets keep an open channel where the backend can also send",
+        "Explains that this avoids constant polling for new messages"
       ],
       "tags": [
-        "api-styles"
-      ]
-    },
-    {
-      "id": "M2-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why might a bank keep SOAP for one vendor but REST internally?",
-      "modelAnswer": "Vendor integration is contractually fixed on SOAP/WSDL; rewriting is costly. Internal teams move faster with REST/gRPC behind an adapter that translates SOAP ↔ internal models.",
-      "rubric": [
-        "Legacy/vendor constraint",
-        "Adapter/wrapper idea",
-        "Internal modern API"
-      ],
-      "tags": [
-        "api-styles"
-      ]
-    },
-    {
-      "id": "M2-L04-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design judgment: high-QPS internal telemetry ingestion—REST JSON vs gRPC?",
-      "modelAnswer": "gRPC with streaming and compact protos reduces CPU and bandwidth; strong schemas help evolution. REST JSON is easier to debug but heavier per event at very high QPS unless batching—pick gRPC with backpressure and still expose REST for admin tools if needed.",
-      "rubric": [
-        "Performance/schema argument",
-        "Acknowledges REST debug/batch nuance",
-        "Clear recommendation with caveat"
-      ],
-      "tags": [
-        "api-styles"
-      ]
-    },
-    {
-      "id": "M2-L04-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "List two operational differences when adopting gRPC vs public REST.",
-      "modelAnswer": "gRPC needs proto versioning discipline, codegen in CI, and L7 proxies that understand HTTP/2 routing; debugging with curl is harder. REST benefits from ubiquitous HTTP tooling, OpenAPI docs, and standard WAF/CDN patterns.",
-      "rubric": [
-        "Proto/codegen/versioning",
-        "Tooling/debug/WAF angle",
-        "Concrete ops point each"
-      ],
-      "tags": [
-        "api-styles"
+        "api-types",
+        "websockets"
       ]
     }
   ]

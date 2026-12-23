@@ -6,605 +6,557 @@
       "id": "M2-L05-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which HTTP method is safe and should not change server state?",
+      "question": "According to the video, which two things together form an endpoint?",
       "options": [
         {
           "id": "a",
-          "text": "GET"
+          "text": "The domain name and the IP address"
         },
         {
           "id": "b",
-          "text": "POST"
+          "text": "The method and the path"
         },
         {
           "id": "c",
-          "text": "PATCH"
+          "text": "The request body and the response body"
         },
         {
           "id": "d",
-          "text": "DELETE"
+          "text": "The username and the password"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — GET is safe.",
-        "b": "POST may create.",
-        "c": "PATCH mutates.",
-        "d": "DELETE removes."
+        "a": "Those are DNS ideas; an endpoint is method plus path.",
+        "b": "Correct — the video says a method (like GET) combined with a path (like /users) creates an endpoint.",
+        "c": "Bodies carry data, but they do not define the endpoint.",
+        "d": "These are login data sent in a body, not parts of an endpoint."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "endpoints"
       ]
     },
     {
       "id": "M2-L05-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In REST terms, what forms an endpoint?",
+      "question": "In the video's users example, which endpoint creates a new user?",
       "options": [
         {
           "id": "a",
-          "text": "The HTTP method combined with the path (e.g. GET /users)"
+          "text": "GET /users with the user's details in the query"
         },
         {
           "id": "b",
-          "text": "Only the domain name"
+          "text": "DELETE /users/1"
         },
         {
           "id": "c",
-          "text": "Only the JSON body"
+          "text": "PATCH /users/1 with the user's details in the body"
         },
         {
           "id": "d",
-          "text": "The database table name"
+          "text": "POST /users with the user's details in the body"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — the video defines an endpoint as method + path; GET /users and POST /users are different endpoints.",
-        "b": "The domain identifies the server, not a specific operation.",
-        "c": "The body carries data; it does not identify the endpoint.",
-        "d": "Endpoints expose resources, not raw tables."
+        "a": "GET /users lists users; it does not create one.",
+        "b": "This deletes the user with ID 1.",
+        "c": "PATCH partially updates an existing user.",
+        "d": "Correct — the video uses POST /users with a JSON body to add a user."
       },
       "tags": [
         "rest",
-        "video"
+        "methods"
       ]
     },
     {
       "id": "M2-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Authorization headers commonly carry:",
+      "question": "Which list contains only value types that the video says JSON allows?",
       "options": [
         {
           "id": "a",
-          "text": "Credentials such as Bearer tokens"
+          "text": "String, number, boolean, object, array and null"
         },
         {
           "id": "b",
-          "text": "HTML templates"
+          "text": "String, number, date, time, image and function types"
         },
         {
           "id": "c",
-          "text": "Disk partition tables"
+          "text": "Only strings and numbers"
         },
         {
           "id": "d",
-          "text": "Git merge commits"
+          "text": "Tables, rows and columns"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — auth metadata.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video lists string, number, boolean, nested objects, arrays and null as allowed values.",
+        "b": "Dates, images and functions are not among the JSON value types the video lists.",
+        "c": "The video also lists boolean, object, array and null.",
+        "d": "These are database ideas, not JSON value types."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "json"
       ]
     },
     {
       "id": "M2-L05-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "REST paths should usually use:",
+      "question": "How does the video say resources should be named in REST paths?",
       "options": [
         {
           "id": "a",
-          "text": "Nouns representing resources"
+          "text": "As verbs, like /getBlog"
         },
         {
           "id": "b",
-          "text": "Verbs like /getUser"
+          "text": "As singular nouns, like /blog"
         },
         {
           "id": "c",
-          "text": "Random GUIDs only with no hierarchy"
+          "text": "As plural nouns, like /blogs"
         },
         {
           "id": "d",
-          "text": "SQL queries in the path"
+          "text": "As numbers only, like /42"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — resource nouns.",
-        "b": "Verb in path anti-pattern.",
-        "c": "Hierarchy helps.",
-        "d": "No SQL in URLs."
+        "a": "The method already gives the action; paths name the resource.",
+        "b": "The video corrects itself and says to use plurals.",
+        "c": "Correct — the video says we normally name URLs in plural form, such as /blogs rather than /blog.",
+        "d": "IDs can appear in a path, but the resource itself is named with a noun."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "endpoints"
       ]
     },
     {
       "id": "M2-L05-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Content-Type header indicates:",
+      "question": "In the video's full request, what does the header Content-Type: application/json tell the server?",
       "options": [
         {
           "id": "a",
-          "text": "How to interpret the request body"
+          "text": "That the body is in JSON format"
         },
         {
           "id": "b",
-          "text": "DNS TTL"
+          "text": "Which user is sending the request"
         },
         {
           "id": "c",
-          "text": "Pagination cursor"
+          "text": "How many users to return"
         },
         {
           "id": "d",
-          "text": "Kubernetes namespace"
+          "text": "Which version of the API to use"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — serialization.",
-        "b": "DNS.",
-        "c": "May be elsewhere.",
-        "d": "No."
+        "a": "Correct — the video passes Content-Type as metadata to say the information is sent as JSON.",
+        "b": "The Content-Type header describes the body's format, not who is sending it.",
+        "c": "Limits on results would go in query parameters, not Content-Type.",
+        "d": "The version appears in the path in the video's example (for example v3)."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "requests"
       ]
     },
     {
       "id": "M2-L05-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "PUT is considered idempotent because:",
+      "question": "User 1 is {\"id\": 1, \"name\": \"Akshay\", \"username\": \"akshay\", \"age\": 27}. A client sends PUT /users/1 with only {\"username\": \"ak\"}. According to the video, what happens?",
       "options": [
         {
           "id": "a",
-          "text": "Repeating the same full replace yields the same resource state"
+          "text": "Only the username changes; name and age stay the same"
         },
         {
           "id": "b",
-          "text": "It cannot have a body"
+          "text": "The request is rejected because PUT is not allowed to change usernames"
         },
         {
           "id": "c",
-          "text": "It always returns 404"
+          "text": "A second user with username 'ak' is created"
         },
         {
           "id": "d",
-          "text": "It disables TLS"
+          "text": "The whole user is replaced; name and age become default or null"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — replace semantics.",
-        "b": "PUT may have body.",
-        "c": "False.",
-        "d": "No."
+        "a": "That is what PATCH does; PUT replaces the whole entity.",
+        "b": "PUT can change any field; it just replaces everything at once.",
+        "c": "Creating a user is done with POST, not PUT.",
+        "d": "Correct — the video says PUT replaces the entire entity, so fields you don't send are set to default or null values."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "put-patch"
       ]
     },
     {
       "id": "M2-L05-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "POST /v1/transfers without idempotency keys and automatic retries risks:",
+      "question": "A user searches the blog site for 'java' and wants the newest posts first. Which request matches the video's guidance?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate financial side effects"
+          "text": "GET /blogs/java/desc"
         },
         {
           "id": "b",
-          "text": "Faster DNS propagation"
+          "text": "GET /blogs?q=java&sort=desc"
         },
         {
           "id": "c",
-          "text": "Mandatory HTTP caching"
+          "text": "POST /blogs with {\"q\": \"java\"}"
         },
         {
           "id": "d",
-          "text": "Loss of JSON support"
+          "text": "DELETE /blogs?q=java"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — duplicate writes.",
-        "b": "Unrelated.",
-        "c": "POST not cacheable by default.",
-        "d": "No."
+        "a": "Search terms and sort orders are not unique IDs, so they don't belong in the path.",
+        "b": "Correct — the video uses query parameters for searching (q) and sorting (sort=desc).",
+        "c": "POST /blogs is for creating a blog, not searching.",
+        "d": "DELETE removes data; searching is a read."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "query-params"
       ]
     },
     {
       "id": "M2-L05-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Query parameters on GET are appropriate for:",
+      "question": "Where does the video say a login request should carry the username and password, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Filtering and pagination of collections"
+          "text": "In the path, because paths are short and easy to read"
         },
         {
           "id": "b",
-          "text": "Large binary uploads"
+          "text": "In query parameters, because they are made for filtering"
         },
         {
           "id": "c",
-          "text": "Storing passwords"
+          "text": "In the body, because path and query values are exposed in the URL"
         },
         {
           "id": "d",
-          "text": "Replacing entire resources"
+          "text": "In the Content-Type header, because headers are always kept secret"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — filters.",
-        "b": "Use body methods.",
-        "c": "Sensitive data should not be in URLs.",
-        "d": "Use PUT/PATCH."
+        "a": "The video says path values are exposed, so secrets must not go there.",
+        "b": "Query parameters are also exposed in the URL, so secrets must not go there.",
+        "c": "Correct — the video says sensitive information can't go in the path or query parameters, so login details go in the body.",
+        "d": "Content-Type describes the body's format; it is not for passwords."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "request-data"
       ]
     },
     {
       "id": "M2-L05-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "X-Request-Id or trace headers help primarily with:",
+      "question": "On the blog site, you need all comments on blog 42. Blogs and comments have a clear, direct relationship. Which endpoint does the video recommend?",
       "options": [
         {
           "id": "a",
-          "text": "Correlating logs across gateway and services"
+          "text": "GET /blogs/42/comments"
         },
         {
           "id": "b",
-          "text": "Choosing programming language"
+          "text": "GET /comments?blogId=42"
         },
         {
           "id": "c",
-          "text": "Setting DNS NS records"
+          "text": "GET /comments with {\"blogId\": 42} in the body"
         },
         {
           "id": "d",
-          "text": "Eliminating need for auth"
+          "text": "GET /getCommentsForBlog/42"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — observability.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video says a clear, direct relationship should use a nested URL like blogs/{id}/comments.",
+        "b": "The video calls this not recommended because there is a direct relationship, so nesting is better.",
+        "c": "The video says the body approach is not used for direct relationships.",
+        "d": "Paths should name resources with nouns, not verbs."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "nesting"
       ]
     },
     {
       "id": "M2-L05-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "User 1 is {id, name, username, age}. A client sends PUT /users/1 with only {\"username\": \"ak\"}. Under REST semantics, what is the expected result?",
+      "question": "What is a slug, and where does the video say it goes in a request?",
       "options": [
         {
           "id": "a",
-          "text": "The whole user is replaced, so name and age become default/null"
+          "text": "A secret token, sent in the body"
         },
         {
           "id": "b",
-          "text": "Only username changes; other fields are untouched"
+          "text": "A search keyword, sent as a query parameter"
         },
         {
           "id": "c",
-          "text": "The user is deleted"
+          "text": "The API version number, placed just before the resource name"
         },
         {
           "id": "d",
-          "text": "A new user is created with ID 2"
+          "text": "A short, unique, readable post name, placed in the path"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — PUT replaces the entire resource; send the full object or use PATCH for partial updates.",
-        "b": "That is PATCH behavior, which is why the video recommends PATCH for partial updates.",
-        "c": "Deletion uses DELETE.",
-        "d": "Creation uses POST /users."
+        "a": "A slug is a public, readable identifier, not a secret.",
+        "b": "Search terms go in query parameters, but a slug is a unique identifier.",
+        "c": "The version (like v1) is separate from the slug.",
+        "d": "Correct — the video says the path holds unique identifiers such as an ID or a slug like /blogs/what-is-java."
       },
       "tags": [
         "rest",
-        "video",
-        "put-patch"
+        "request-data"
       ]
     },
     {
       "id": "M2-L05-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "PATCH idempotency is tricky because:",
+      "question": "An online shop lets users filter products by colour, a price range and page number. Why does the video recommend query parameters here instead of a nested path?",
       "options": [
         {
           "id": "a",
-          "text": "Patch documents may be relative/non-commutative across retries"
+          "text": "Because nested paths cannot contain numbers"
         },
         {
           "id": "b",
-          "text": "PATCH cannot send JSON"
+          "text": "Filtering is complex, and long nested paths for it become hard to manage"
         },
         {
           "id": "c",
-          "text": "PATCH is always safe"
+          "text": "Because query parameters hide the filter values from anyone reading the URL"
         },
         {
           "id": "d",
-          "text": "PATCH forces SOAP"
+          "text": "Because products have a direct relationship with colours"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — design-dependent.",
-        "b": "JSON patch common.",
-        "c": "PATCH mutates.",
-        "d": "No."
+        "a": "Paths can contain numbers such as IDs; the problem is complexity.",
+        "b": "Correct — the video says complex relationships, filtering and pagination use query parameters, because long nested paths would be complex to handle.",
+        "c": "Query parameters are visible in the URL; that is why secrets don't go there.",
+        "d": "Direct relationships are when the video recommends nesting, not query parameters."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "query-params"
       ]
     },
     {
       "id": "M2-L05-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Automatic retry policies should retry POST only when:",
+      "question": "You want to change only the age of user 7 from 27 to 28 and leave every other field untouched. Which request does this correctly?",
       "options": [
         {
           "id": "a",
-          "text": "Idempotency keys or naturally idempotent design exists"
+          "text": "PUT /users/7 with {\"age\": 28}"
         },
         {
           "id": "b",
-          "text": "Never under any circumstances including idempotency"
+          "text": "POST /users with {\"id\": 7, \"age\": 28}"
         },
         {
           "id": "c",
-          "text": "Response was 400 Bad Request"
+          "text": "PATCH /users/7 with {\"age\": 28}"
         },
         {
           "id": "d",
-          "text": "Response was 401 Unauthorized"
+          "text": "PATCH /users?age=28"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — safe retries.",
-        "b": "Idempotent POST is OK.",
-        "c": "4xx usually not retried.",
-        "d": "401 needs new credentials."
+        "a": "PUT replaces the whole user, so the other fields would be reset.",
+        "b": "POST /users creates a new user rather than updating user 7.",
+        "c": "Correct — the video says PATCH partially updates a record, changing only the fields you send.",
+        "d": "This does not say which user to update; the ID belongs in the path."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "put-patch"
       ]
     },
     {
       "id": "M2-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You need (1) all comments on blog 42 and (2) products filtered by color and price range. Which design matches the video's guidance?",
+      "question": "The video says the request body is 'not exposed at all'. According to the lesson notes, what is the main reason to keep secrets out of URLs, even on a secure (HTTPS) connection?",
       "options": [
         {
           "id": "a",
-          "text": "GET /blogs/42/comments for (1); GET /products?color=red&minPrice=500&maxPrice=2000 for (2)"
+          "text": "URLs often end up in server logs, browser history and similar records"
         },
         {
           "id": "b",
-          "text": "GET /comments?blogId=42 for (1); GET /products/red/500/2000 for (2)"
+          "text": "URLs are always sent without any encryption, while bodies are always encrypted"
         },
         {
           "id": "c",
-          "text": "POST /getComments with blogId in body for (1); GET /products/color/red/price/500-2000 for (2)"
+          "text": "Servers cannot read values placed in the URL"
         },
         {
           "id": "d",
-          "text": "GET /comments for (1) and filter on the client; GET /products for (2) and filter on the client"
+          "text": "URLs can only contain numbers, so secrets would be cut off"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — clear parent–child relationships are nested in the path; filtering/sorting/pagination go in query parameters.",
-        "b": "Reversed: the direct blog→comments relationship should be nested, and multi-criteria filters belong in query params, not long paths.",
-        "c": "Verb-style paths and body-based reads break REST conventions; filters as path segments become unmanageable.",
-        "d": "Fetching everything and filtering client-side wastes bandwidth and does not scale."
+        "a": "Correct — the notes say the body is only private because of HTTPS, and the real reason to keep secrets out of URLs is that URLs leak into logs and browser history.",
+        "b": "The notes say HTTPS protects the URL too, and over plain HTTP the body is just as readable.",
+        "c": "Servers read path and query values all the time.",
+        "d": "URLs can contain letters too; the issue is where URLs get recorded."
       },
       "tags": [
         "rest",
-        "video",
-        "url-design"
+        "request-data"
       ]
     },
     {
       "id": "M2-L05-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Design: file upload API. RESTfully you might use:",
+      "question": "The video mentions sending filter criteria in a request body. If a product filter is too complex to fit in a URL, what do the lesson notes recommend?",
       "options": [
         {
           "id": "a",
-          "text": "POST to /uploads with streaming/chunked body or signed URL pattern—not GET with file in query"
+          "text": "Send a normal GET request and put the whole filter inside its request body"
         },
         {
           "id": "b",
-          "text": "GET with 10MB base64 in query string"
+          "text": "Put every filter into a very long nested path"
         },
         {
           "id": "c",
-          "text": "DELETE only"
+          "text": "Split the filter across several DELETE requests"
         },
         {
           "id": "d",
-          "text": "HEAD with body"
+          "text": "Use a dedicated POST /products/search endpoint with the filter in its body"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — POST/streaming or presigned.",
-        "b": "URL limits and logging risk.",
-        "c": "Wrong method.",
-        "d": "HEAD has no body."
+        "a": "The notes warn that GET bodies have no defined meaning and are often dropped along the way.",
+        "b": "The video and notes both say long nested paths become unmanageable.",
+        "c": "DELETE removes data; it is not used for searching.",
+        "d": "Correct — the notes say to prefer query parameters for reads, and for filters too complex for a URL, use a dedicated POST /products/search endpoint."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "query-params"
       ]
     },
     {
       "id": "M2-L05-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "HTTP/2 multiplexing on same connection to API edge mainly benefits:",
+      "question": "A user wants to delete their own comment, which has ID 15 and sits on blog 42. Which endpoint follows the video's design?",
       "options": [
         {
           "id": "a",
-          "text": "Reducing connection setup overhead for parallel requests"
+          "text": "DELETE /blogs/42"
         },
         {
           "id": "b",
-          "text": "Eliminating need for authentication"
+          "text": "DELETE /comments/15"
         },
         {
           "id": "c",
-          "text": "Making all methods non-idempotent"
+          "text": "POST /comments/15/delete"
         },
         {
           "id": "d",
-          "text": "Removing headers"
+          "text": "GET /blogs/42/comments?delete=15"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — connection efficiency.",
-        "b": "Auth still needed.",
-        "c": "Semantics unchanged.",
-        "d": "Headers still exist."
+        "a": "This would delete the whole blog, not one comment.",
+        "b": "Correct — the video says to update or delete a single comment, use the comments path with that comment's ID.",
+        "c": "The method already says the action; the path should not contain a verb.",
+        "d": "GET reads data; it should not be used to delete."
       },
       "tags": [
-        "rest-request"
+        "rest",
+        "nesting"
       ]
     },
     {
       "id": "M2-L05-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "State which HTTP methods are safe vs idempotent (high level).",
-      "modelAnswer": "Safe: GET, HEAD (and OPTIONS). Idempotent: GET, HEAD, PUT, DELETE (and OPTIONS). POST is neither safe nor idempotent by default; PATCH varies.",
+      "question": "Using the video's username example, explain the difference between PUT and PATCH.",
+      "modelAnswer": "PUT replaces the entire entity with whatever you send. If user 1 has an id, name, username and age, and you send PUT /users/1 with only a new username, the name and age are reset to default or null values. PATCH updates only the fields you send, so PATCH /users/1 with just the new username changes the username and keeps everything else. For partial updates you should use PATCH.",
       "rubric": [
-        "Mentions safe methods",
-        "Mentions idempotent set",
-        "POST called out"
+        "States that PUT replaces the whole entity",
+        "States that fields missing from a PUT body are reset to default or null",
+        "States that PATCH changes only the fields sent"
       ],
       "tags": [
-        "rest-request"
-      ]
-    },
-    {
-      "id": "M2-L05-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name three important HTTP request headers for production APIs.",
-      "modelAnswer": "Authorization, Content-Type, and Idempotency-Key or X-Request-Id/trace context. Accept can negotiate response format.",
-      "rubric": [
-        "Lists three real headers",
-        "Auth or tracing included",
-        "Relevant to APIs"
-      ],
-      "tags": [
-        "rest-request"
+        "rest",
+        "put-patch"
       ]
     },
     {
       "id": "M2-L05-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Walk through DNS→TLS→gateway→service for GET /v1/accounts/{id}.",
-      "modelAnswer": "Resolve hostname, TCP+TLS to edge, gateway auth/rate-limit/route, service handler loads account, response returns through chain with trace ID logged at each hop.",
+      "question": "When should request data go in the path, in query parameters, or in the body? Give one example of each from the lesson.",
+      "modelAnswer": "The path should hold only unique identifiers, such as an ID or slug, for example /users/1 or /blogs/what-is-java. Query parameters are for filtering, sorting, searching and pagination, for example /blogs?sort=desc or /blogs?q=java. The body carries payloads and sensitive data, for example a login request with a username and password, because path and query values are visible in the URL.",
       "rubric": [
-        "DNS/TLS/edge mentioned",
-        "Gateway auth or routing",
-        "Service handler + return path"
+        "Path holds unique IDs or slugs, with an example",
+        "Query parameters are for filter, sort, search or pagination, with an example",
+        "Body holds payloads or sensitive data, with a reason or example"
       ],
       "tags": [
-        "rest-request"
-      ]
-    },
-    {
-      "id": "M2-L05-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why use nouns in paths and verbs via HTTP methods?",
-      "modelAnswer": "Keeps URLs stable resources, enables HTTP semantics (caching for GET, idempotency expectations), and avoids RPC-style action explosion in paths.",
-      "rubric": [
-        "Resource-oriented URLs",
-        "HTTP semantics/caching",
-        "Avoid verb soup"
-      ],
-      "tags": [
-        "rest-request"
-      ]
-    },
-    {
-      "id": "M2-L05-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design idempotent POST for payment initiation—headers, storage, responses.",
-      "modelAnswer": "Require Idempotency-Key scoped to principal; store key hash → response + status; on duplicate return same response; conflict if same key different body returns 409; TTL 24-72h.",
-      "rubric": [
-        "Idempotency-Key",
-        "Server-side store + duplicate behavior",
-        "Conflict/TTL nuance"
-      ],
-      "tags": [
-        "rest-request"
-      ]
-    },
-    {
-      "id": "M2-L05-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Gateway adds internal user header after JWT validation. Risk if services trust it blindly on internal network?",
-      "modelAnswer": "SSRF/forged internal calls if network perimeter breached; services should validate gateway mTLS or signed internal tokens, not trust spoofable headers from arbitrary pods.",
-      "rubric": [
-        "Spoofing/forged header risk",
-        "mTLS/signature mitigation",
-        "Zero-trust angle"
-      ],
-      "tags": [
-        "rest-request"
+        "rest",
+        "request-data"
       ]
     }
   ]

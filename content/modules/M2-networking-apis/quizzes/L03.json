@@ -6,31 +6,31 @@
       "id": "M2-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "An API is best described as:",
+      "question": "What does API stand for?",
       "options": [
         {
           "id": "a",
-          "text": "A contract for how software components interact"
+          "text": "Automated Program Integration"
         },
         {
           "id": "b",
-          "text": "A type of CPU cache"
+          "text": "Application Processing Interconnect"
         },
         {
           "id": "c",
-          "text": "A CSS framework"
+          "text": "Advanced Protocol Interface"
         },
         {
           "id": "d",
-          "text": "A backup tape format"
+          "text": "Application Programming Interface"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — boundary contract.",
-        "b": "Hardware/cache.",
-        "c": "UI.",
-        "d": "Storage."
+        "a": "The video spells API out as Application Programming Interface.",
+        "b": "This is not the expansion given in the video.",
+        "c": "The 'A' and 'P' stand for Application and Programming, not Advanced and Protocol.",
+        "d": "Correct — the video says API stands for Application Programming Interface."
       },
       "tags": [
         "apis"
@@ -40,31 +40,31 @@
       "id": "M2-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Public APIs are primarily consumed by:",
+      "question": "According to the video, how do apps like Zomato, Swiggy, Uber, Ola and Rapido show a map inside their apps?",
       "options": [
         {
           "id": "a",
-          "text": "External clients such as mobile apps and third-party developers"
+          "text": "Each company built its own mapping engine from scratch"
         },
         {
           "id": "b",
-          "text": "Only kernel interrupt handlers"
+          "text": "They use the APIs that Google Maps exposes to other applications"
         },
         {
           "id": "c",
-          "text": "Only database disks"
+          "text": "They copy Google's map database onto their own servers"
         },
         {
           "id": "d",
-          "text": "Only CI lint rules"
+          "text": "Their users install Google Maps separately and switch between apps"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — external surface.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video's point is that they did not need to build their own map.",
+        "b": "Correct — the video says Google Maps presents APIs that other applications use to show maps.",
+        "c": "The video says the maps come through Google's APIs, not by copying its database.",
+        "d": "The map is shown inside their own app, made possible by APIs."
       },
       "tags": [
         "apis"
@@ -74,66 +74,65 @@
       "id": "M2-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "How do apps like Uber, Zomato and Swiggy show maps without building their own mapping engine?",
+      "question": "In the video, a developer wants to build an app using the movie ratings that a movie application (like IMDb) already stores. What does the video suggest?",
       "options": [
         {
           "id": "a",
-          "text": "They call APIs that Google Maps exposes to other applications"
+          "text": "Call the movie application's endpoints to get the ratings"
         },
         {
           "id": "b",
-          "text": "They copy Google's map database into their own servers"
+          "text": "Collect and curate all the ratings again from scratch"
         },
         {
           "id": "c",
-          "text": "They screenshot the Google Maps website"
+          "text": "Ask the movie application for direct access to its database"
         },
         {
           "id": "d",
-          "text": "They connect directly to Google's internal database"
+          "text": "Download the movie application's source code and run a copy"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's opening example: Google Maps exposes APIs that other apps consume.",
-        "b": "Copying the data is neither practical nor permitted; APIs exist to avoid this.",
-        "c": "Not a real integration approach.",
-        "d": "Direct database access is exactly what APIs are meant to prevent."
+        "a": "Correct — the video says the developer can call the movie app's APIs (endpoints) instead of re-curating all the data.",
+        "b": "The video says this wastes time when the work has already been done.",
+        "c": "The video calls direct database access dangerous.",
+        "d": "The video's suggestion is to use the existing endpoints, not to copy the app."
       },
       "tags": [
-        "apis",
-        "video"
+        "apis"
       ]
     },
     {
       "id": "M2-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "API documentation helps consumers by:",
+      "question": "What are the two core uses of APIs described in the video?",
       "options": [
         {
           "id": "a",
-          "text": "Describing endpoints, schemas, errors, and usage limits"
+          "text": "Storing data and deleting data"
         },
         {
           "id": "b",
-          "text": "Replacing all testing"
+          "text": "Drawing maps and showing movie ratings"
         },
         {
           "id": "c",
-          "text": "Eliminating need for versioning"
+          "text": "Serving other applications, and serving your own frontend"
         },
         {
           "id": "d",
-          "text": "Making DNS unnecessary"
+          "text": "Replacing the database, and replacing the frontend app entirely"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — contract clarity.",
-        "b": "Testing still needed.",
-        "c": "Versioning still needed.",
-        "d": "DNS still needed."
+        "a": "These are database actions, not the two uses of APIs the video names.",
+        "b": "These are examples from the video, not the two general uses.",
+        "c": "Correct — the video's two core uses are letting other applications use your endpoints and letting your own frontend (web or mobile) use them.",
+        "d": "APIs sit in front of the database and are used by frontends; they replace neither."
       },
       "tags": [
         "apis"
@@ -143,31 +142,31 @@
       "id": "M2-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Rate limiting on an API gateway mainly protects:",
+      "question": "The video says some backends 'restrict' their APIs. What does that mean?",
       "options": [
         {
           "id": "a",
-          "text": "Upstream services from abuse and overload"
+          "text": "The APIs only work on weekdays"
         },
         {
           "id": "b",
-          "text": "Only CSS rendering"
+          "text": "The APIs return only part of each response they send"
         },
         {
           "id": "c",
-          "text": "Git history"
+          "text": "The APIs can read data but never write it"
         },
         {
           "id": "d",
-          "text": "CPU microcode"
+          "text": "Only the company's own frontends may call them"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — abuse and capacity control.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Restriction in the video is about who may use the APIs, not when.",
+        "b": "The video's meaning is about who can call the APIs, not how much they return.",
+        "c": "Restricting is about which applications may call the APIs.",
+        "d": "Correct — the video says some backends restrict APIs to their own frontends, while others open them to other applications too."
       },
       "tags": [
         "apis"
@@ -177,31 +176,31 @@
       "id": "M2-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Treating the API as the team boundary means:",
+      "question": "Why does the video say giving another application direct access to your database is dangerous?",
       "options": [
         {
           "id": "a",
-          "text": "Schema and SLAs are negotiated; internals can evolve behind stable edges"
+          "text": "Databases cannot be reached over a network"
         },
         {
           "id": "b",
-          "text": "Teams share one database with no contracts"
+          "text": "The other app could delete data that other apps rely on"
         },
         {
           "id": "c",
-          "text": "Every service exposes raw SQL"
+          "text": "Database access is always slower than any API call"
         },
         {
           "id": "d",
-          "text": "Mobile apps link libraries directly into monolith code"
+          "text": "The other app would need to be written in the same language as yours"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — encapsulation at boundary.",
-        "b": "No clear boundary.",
-        "c": "Anti-pattern.",
-        "d": "Couples clients to implementation."
+        "a": "Databases can be reached over a network; the concern is safety and control.",
+        "b": "Correct — the video warns that the other application could delete important data that other applications depend on.",
+        "c": "Speed is not the reason the video gives.",
+        "d": "The video's concerns are data safety and handling query edge cases, not language."
       },
       "tags": [
         "apis"
@@ -211,31 +210,31 @@
       "id": "M2-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Partner (B2B) APIs often need stronger:",
+      "question": "A product has a React web app and a mobile app that both use the same backend. Why does it not matter which language the backend is written in?",
       "options": [
         {
           "id": "a",
-          "text": "Audit trails, SLAs, and long-lived compatibility commitments"
+          "text": "Both only need to make HTTP calls to the endpoints, whatever runs behind them"
         },
         {
           "id": "b",
-          "text": "Only anonymous access"
+          "text": "React and mobile apps can only talk to backends that are written in JavaScript"
         },
         {
           "id": "c",
-          "text": "Zero authentication"
+          "text": "The frontends read the backend's database directly"
         },
         {
           "id": "d",
-          "text": "Undocumented breaking changes weekly"
+          "text": "Each frontend needs its own separate backend in its own language"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — enterprise expectations.",
-        "b": "Partners need identity.",
-        "c": "False.",
-        "d": "Would break integrations."
+        "a": "Correct — the video says React and mobile clients just call the APIs and don't care which language the backend used.",
+        "b": "The video says the frontends don't care about the backend's language.",
+        "c": "The video says direct database access is restricted for security, even for your own frontend.",
+        "d": "The video describes one backend serving both frontends."
       },
       "tags": [
         "apis"
@@ -245,66 +244,65 @@
       "id": "M2-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A product has a React web app and a native mobile app sharing one backend. Why can both use the same backend APIs?",
+      "question": "In the movie example, a developer's app lets users write a review through an endpoint the movie application already has. What benefit does the video point out?",
       "options": [
         {
           "id": "a",
-          "text": "APIs are language-agnostic: any client that can make HTTP calls can consume them regardless of the backend's language"
+          "text": "The developer's app gets a copy of the movie database"
         },
         {
           "id": "b",
-          "text": "Both clients must be written in the same language as the backend"
+          "text": "Reviews no longer need to be stored anywhere"
         },
         {
           "id": "c",
-          "text": "They read the backend's database tables directly"
+          "text": "The developer saves time by reusing what is already built"
         },
         {
           "id": "d",
-          "text": "Mobile apps cannot call APIs, so they share the web app's session"
+          "text": "The movie application can no longer change its review rules"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — the video's second use case: frontends don't care which language the backend uses.",
-        "b": "The whole point is that client and server languages are independent.",
-        "c": "The video says direct DB access from frontends is restricted for security.",
-        "d": "Mobile apps call APIs just like web apps do."
+        "a": "Using an endpoint does not hand over the database.",
+        "b": "The review is still saved, just by the movie application through its endpoint.",
+        "c": "Correct — the video says the developer doesn't need to create a new endpoint, because the existing review endpoint already handles that case.",
+        "d": "The owner still controls the endpoint; the benefit is reuse for the developer."
       },
       "tags": [
-        "apis",
-        "video"
+        "apis"
       ]
     },
     {
       "id": "M2-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A BFF (backend-for-frontend) API layer exists to:",
+      "question": "Even for your own frontend, the video says reading the database directly is restricted. What is the reason?",
       "options": [
         {
           "id": "a",
-          "text": "Shape responses for specific client needs without bloating core domain services"
+          "text": "Frontends are not able to send any network requests"
         },
         {
           "id": "b",
-          "text": "Remove all business logic"
+          "text": "The database would run out of space if every frontend read from it directly"
         },
         {
           "id": "c",
-          "text": "Disable auth"
+          "text": "Frontends can only read data in XML format"
         },
         {
           "id": "d",
-          "text": "Replace databases"
+          "text": "The same data-security risk: the API is the gate in front of the data"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — client-shaped aggregation.",
-        "b": "Logic moves but remains.",
-        "c": "Auth still applied.",
-        "d": "No."
+        "a": "Frontends send requests all the time; they do it through APIs.",
+        "b": "Space is not the concern; data security is.",
+        "c": "Data format is not the reason given.",
+        "d": "Correct — the video says direct database access is prohibited for the security of the data, as in the first use case."
       },
       "tags": [
         "apis"
@@ -314,31 +312,31 @@
       "id": "M2-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Backward-compatible API changes most often mean:",
+      "question": "The lesson notes call an API a 'contract'. What does that mean?",
       "options": [
         {
           "id": "a",
-          "text": "Adding optional fields without breaking existing clients"
+          "text": "Callers use an agreed way of calling it without knowing its internals"
         },
         {
           "id": "b",
-          "text": "Removing required fields without notice"
+          "text": "Every caller must sign a separate legal document before making each request"
         },
         {
           "id": "c",
-          "text": "Changing field types silently"
+          "text": "The API's code must be shared with every caller"
         },
         {
           "id": "d",
-          "text": "Renaming auth headers weekly"
+          "text": "The API can never be changed after it is first written"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — additive evolution.",
-        "b": "Breaking.",
-        "c": "Breaking.",
-        "d": "Breaking."
+        "a": "Correct — the notes describe an API as an agreed way for one piece of software to use another without sharing internal implementation.",
+        "b": "The 'contract' is an agreement about how to call the API, not a legal signature per request.",
+        "c": "The point of the contract is that internals are not shared.",
+        "d": "The notes don't say APIs are frozen; they say callers depend on the agreed shape."
       },
       "tags": [
         "apis"
@@ -348,31 +346,31 @@
       "id": "M2-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Why expose a narrow public API over a rich internal model?",
+      "question": "A new fitness app wants to show nearby gyms on a map and let users post reviews to an existing gym review website. Which approach best follows the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Reduces attack surface and stabilizes contracts while domain evolves internally"
+          "text": "Build its own map engine and ask the review site for database login details"
         },
         {
           "id": "b",
-          "text": "Increases data over-fetching for everyone always"
+          "text": "Use a maps API for the map and the review site's existing review endpoint"
         },
         {
           "id": "c",
-          "text": "Forces all partners into your database"
+          "text": "Copy the review site's database each night and build a map from scratch"
         },
         {
           "id": "d",
-          "text": "Eliminates need for error handling"
+          "text": "Ask users to open the review site and the map app separately"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — security and evolution.",
-        "b": "Narrow API reduces exposure.",
-        "c": "No.",
-        "d": "Errors still required."
+        "a": "The lesson argues against both rebuilding maps and direct database access.",
+        "b": "Correct — like Uber using Google Maps APIs and the movie example's review endpoint, the app reuses existing capabilities through APIs.",
+        "c": "Copying data and rebuilding maps is exactly the wasted work the video says APIs avoid.",
+        "d": "That avoids APIs entirely; the lesson shows how APIs let one app use another's features inside it."
       },
       "tags": [
         "apis"
@@ -382,31 +380,31 @@
       "id": "M2-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Synchronous HTTP APIs vs async messaging at boundaries:",
+      "question": "A company's backend APIs are currently used only by its own web and mobile apps. It now wants outside developers to read its product catalogue as well. What does the video say about this?",
       "options": [
         {
           "id": "a",
-          "text": "Sync couples availability tails; async decouples in time at cost of complexity"
+          "text": "It must build a second database just for outside developers"
         },
         {
           "id": "b",
-          "text": "Async always gives instant user feedback"
+          "text": "It must give outside developers read access to its database instead of APIs"
         },
         {
           "id": "c",
-          "text": "Sync removes need for idempotency"
+          "text": "It must rewrite the backend in the outside developers' language"
         },
         {
           "id": "d",
-          "text": "Messaging cannot cross teams"
+          "text": "It can open the same APIs to other apps, so both uses happen at once"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — availability coupling trade-off.",
-        "b": "Async delays feedback.",
-        "c": "Retries still matter.",
-        "d": "False."
+        "a": "The video doesn't call for a new database; the existing APIs can be exposed.",
+        "b": "The video says direct database access is dangerous for other applications.",
+        "c": "APIs are language-agnostic, so callers don't care about the backend's language.",
+        "d": "Correct — the video says both uses can happen at the same time; it is up to the owner whether APIs stay restricted or are opened."
       },
       "tags": [
         "apis"
@@ -416,31 +414,31 @@
       "id": "M2-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "When two teams disagree on JSON field semantics, best resolution process:",
+      "question": "Three different apps all connect directly to the same movie database. One of them runs a buggy script that deletes many rows. What does the lesson predict, and how would an API have helped?",
       "options": [
         {
           "id": "a",
-          "text": "Version or namespace fields, document in schema/OpenAPI, align owners before merge"
+          "text": "Only the buggy app is affected; an API would not have changed anything"
         },
         {
           "id": "b",
-          "text": "Ship both meanings in one field silently"
+          "text": "The database automatically restores the rows; an API would only add extra delay"
         },
         {
           "id": "c",
-          "text": "Remove documentation"
+          "text": "All three lose data; an API would control which actions callers can perform"
         },
         {
           "id": "d",
-          "text": "Disable integration tests"
+          "text": "None of the apps notice, because each keeps its own copy of the database"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — contract governance.",
-        "b": "Ambiguity breaks clients.",
-        "c": "Worsens problem.",
-        "d": "Hides regressions."
+        "a": "Shared data means all apps are affected, and an API controls what callers can do.",
+        "b": "Nothing in the lesson says deleted data restores itself.",
+        "c": "Correct — the video warns direct access lets one app delete data that affects others, while an API is a controlled gate with only the actions the owner exposes.",
+        "d": "The scenario says they share one database, so all are affected."
       },
       "tags": [
         "apis"
@@ -450,67 +448,65 @@
       "id": "M2-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A partner asks for read-write credentials to your production database instead of using your APIs, to 'save time'. What is the strongest reason to refuse?",
+      "question": "Classify these two situations by the video's two core uses: (1) Swiggy's mobile app fetching the restaurant list from Swiggy's own backend; (2) Swiggy's app showing a Google map.",
       "options": [
         {
           "id": "a",
-          "text": "They could modify or delete shared data, bypass your validation, and couple to your internal schema"
+          "text": "(1) is serving your own frontend; (2) is using another application's APIs"
         },
         {
           "id": "b",
-          "text": "Databases cannot be accessed over a network"
+          "text": "(1) is using another application's APIs; (2) is serving your own frontend app"
         },
         {
           "id": "c",
-          "text": "APIs are always faster than database queries"
+          "text": "Both are examples of serving your own frontend"
         },
         {
           "id": "d",
-          "text": "Partners are not allowed to read any data"
+          "text": "Both are examples of direct database access"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's argument: direct DB access is dangerous (data loss affects other apps) and pushes query handling onto consumers; APIs are the controlled gate.",
-        "b": "Databases are routinely accessed over networks; the issue is control and safety.",
-        "c": "Performance is not the main argument; safety and contract stability are.",
-        "d": "Partners can read data—through APIs with proper authorization."
+        "a": "Correct — Swiggy's app calling its own backend is the frontend use case, and showing Google Maps is using another application's APIs.",
+        "b": "These are swapped: Swiggy's backend belongs to Swiggy, while Google Maps is another company's application.",
+        "c": "Google Maps is not Swiggy's own backend, so (2) is the other-applications use.",
+        "d": "Neither touches a database directly; both go through APIs."
       },
       "tags": [
-        "apis",
-        "video",
-        "security"
+        "apis"
       ]
     },
     {
       "id": "M2-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "For interview system design, after requirements you outline APIs because:",
+      "question": "The movie application changes how it stores ratings internally, but keeps its 'get ratings' endpoint returning the same response. What happens to a third-party app that uses this endpoint, compared with one that read the database tables directly?",
       "options": [
         {
           "id": "a",
-          "text": "They define component boundaries, data flows, and failure isolation"
+          "text": "Both apps break, because any internal change breaks all callers"
         },
         {
           "id": "b",
-          "text": "They replace capacity estimation"
+          "text": "The endpoint user keeps working; the database reader may break"
         },
         {
           "id": "c",
-          "text": "They pick the programming language"
+          "text": "The direct-database reader keeps working; the endpoint user breaks"
         },
         {
           "id": "d",
-          "text": "They eliminate databases"
+          "text": "Neither app is affected, because databases never change shape"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — structure the architecture.",
-        "b": "Estimation is separate.",
-        "c": "Implementation detail.",
-        "d": "Data still stored somewhere."
+        "a": "Callers using the endpoint only depend on the agreed response, which did not change.",
+        "b": "Correct — the API is a contract that hides internal implementation, while a direct database reader depends on the internal layout that changed.",
+        "c": "This is reversed: the database layout changed, not the endpoint's response.",
+        "d": "The scenario says the storage changed, which affects anything reading it directly."
       },
       "tags": [
         "apis"
@@ -520,27 +516,11 @@
       "id": "M2-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List two differences between public and internal APIs.",
-      "modelAnswer": "Public APIs face untrusted consumers, need stronger abuse controls, versioning, and legal/compliance review. Internal APIs optimize for low latency and team velocity but still need auth, observability, and clear ownership.",
+      "question": "Describe the two core uses of APIs from the video, giving one example of each.",
+      "modelAnswer": "First, an application can expose endpoints so that other applications can use its data or features, such as Uber and Zomato using Google Maps APIs, or a developer reading ratings from a movie app. Second, a single product can be split into a backend and a frontend, where the backend exposes APIs that its own web (for example React) or mobile app calls. Both uses can happen at the same time if the owner chooses to open its APIs.",
       "rubric": [
-        "Contrasts trust/abuse or compliance",
-        "Mentions internal ops concerns",
-        "Both are APIs with contracts"
-      ],
-      "tags": [
-        "apis"
-      ]
-    },
-    {
-      "id": "M2-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why do APIs matter for organizational scaling?",
-      "modelAnswer": "Teams ship independently when contracts are stable. APIs encode ownership of schemas and SLAs, reducing merge conflicts in one codebase and allowing polyglot implementations behind the boundary.",
-      "rubric": [
-        "Independent team delivery",
-        "Contract/ownership angle",
-        "Not just 'communication' fluff"
+        "Describes giving other applications access, with an example",
+        "Describes serving your own frontend (web or mobile), with an example"
       ],
       "tags": [
         "apis"
@@ -550,57 +530,12 @@
       "id": "M2-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Give an example API boundary in a mobile banking flow (names only, no deep implementation).",
-      "modelAnswer": "Mobile → public REST API gateway → accounts service → ledger service. External contract is initiate transfer / list transactions; internal contracts may be richer RPC between services.",
+      "question": "Why should applications expose APIs instead of giving other applications direct access to their database? Give two reasons from the lesson.",
+      "modelAnswer": "With direct database access, the other application could modify or delete important data, breaking every other app that relies on that data. It would also have to understand the database and handle many query scenarios itself. An API already contains built-in functionality, such as a 'write a review' endpoint, so callers reuse that logic and the owner controls exactly which actions are allowed.",
       "rubric": [
-        "Names at least two components",
-        "External vs internal distinction",
-        "Coherent money-movement flow"
-      ],
-      "tags": [
-        "apis"
-      ]
-    },
-    {
-      "id": "M2-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "What cross-cutting concerns should almost every production API include?",
-      "modelAnswer": "Authentication/authorization, rate limiting, request IDs/tracing, structured errors, documentation/schema, and backward compatibility policy. Optional: idempotency for writes.",
-      "rubric": [
-        "At least three concrete concerns",
-        "Includes auth or limits",
-        "Includes observability or errors"
-      ],
-      "tags": [
-        "apis"
-      ]
-    },
-    {
-      "id": "M2-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Argue for synchronous REST vs async events for notifying a partner of a completed payment.",
-      "modelAnswer": "REST webhook (sync HTTP POST) is simple for partners but retries/idempotency and signing are required; failures couple to your delivery worker. Async outbox + message bus decouples peak load but partners still need a consumption endpoint—often hybrid: event internally, signed webhook externally.",
-      "rubric": [
-        "Acknowledges webhook/http coupling",
-        "Mentions idempotency or signing",
-        "Trade-off not one-sided"
-      ],
-      "tags": [
-        "apis"
-      ]
-    },
-    {
-      "id": "M2-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "How would you prevent an internal microservice API from becoming a 'shadow public API' used by mobile clients?",
-      "modelAnswer": "Network policies and gateway routing so only BFF/gateway is internet-facing; authentication scopes; architectural review; no mobile certs against internal DNS; catalog ownership and deprecation policy.",
-      "rubric": [
-        "Network/gateway isolation",
-        "Auth or review process",
-        "BFF/public boundary explicit"
+        "Mentions the risk of other apps changing or deleting important data",
+        "Mentions callers having to handle database queries themselves, or losing built-in endpoint logic",
+        "Describes the API as a controlled gate in front of the data"
       ],
       "tags": [
         "apis"
