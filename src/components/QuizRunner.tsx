@@ -142,6 +142,8 @@ export function QuizRunner({
     };
 
     for (const q of mcqs) {
+      // Unanswered questions stay open instead of being graded as wrong.
+      if (!mcqAnswers[q.id]) continue;
       submitted[q.id] = true;
       const bucket = byDiff[q.difficulty];
       bucket.total += 1;
