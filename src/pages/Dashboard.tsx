@@ -268,6 +268,9 @@ export function Dashboard() {
           </a>{" "}
           and it will be taken down.
         </p>
+        <p className="muted">
+          See the <Link to="/privacy">privacy policy</Link> for what is stored when you sign in.
+        </p>
       </section>
 
       <ProgressTransfer />

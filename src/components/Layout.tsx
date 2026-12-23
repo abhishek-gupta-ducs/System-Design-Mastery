@@ -16,6 +16,7 @@ function useTopbarContext(): string {
 
   if (pathname === "/") return "Dashboard";
   if (pathname === "/final-exam") return "Final exam";
+  if (pathname === "/privacy") return "Privacy policy";
 
   if (moduleSlug) {
     const mod = getModuleBySlug(moduleSlug);

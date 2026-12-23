@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { GoogleIcon, startSignIn } from "./AccountControl";
 
@@ -19,7 +20,8 @@ export function SignInBanner() {
     <aside className="signin-banner" aria-label="Save your progress">
       <p>
         <strong>Sign in to save your progress.</strong> Right now it's kept only in this browser.
-        Sign in with Google to keep it in your account and carry on from any device.
+        Sign in with Google to keep it in your account and carry on from any device.{" "}
+        <Link to="/privacy">Privacy policy</Link>
       </p>
       <div className="signin-banner-actions">
         <button type="button" className="btn-primary signin-google" onClick={() => void startSignIn()}>

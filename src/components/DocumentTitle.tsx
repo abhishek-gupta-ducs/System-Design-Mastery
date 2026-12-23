@@ -18,6 +18,8 @@ export function DocumentTitle() {
       title = `Dashboard · ${SITE}`;
     } else if (pathname === "/final-exam") {
       title = `Final exam · ${SITE}`;
+    } else if (pathname === "/privacy") {
+      title = `Privacy policy · ${SITE}`;
     } else if (moduleSlug) {
       const mod = getModuleBySlug(moduleSlug);
       const modTitle = mod?.title ?? moduleSlug;

@@ -6,6 +6,7 @@ import { QuizPage } from "./pages/QuizPage";
 import { ModuleExamPage } from "./pages/ModuleExamPage";
 import { FinalExamPage } from "./pages/FinalExamPage";
 import { ModuleOverviewPage } from "./pages/ModuleOverviewPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           />
           <Route path="module/:moduleSlug/exam" element={<ModuleExamPage />} />
           <Route path="final-exam" element={<FinalExamPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
