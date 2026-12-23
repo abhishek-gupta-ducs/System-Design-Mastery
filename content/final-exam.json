@@ -8,31 +8,31 @@
       "id": "final-m1-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the primary goal of system design?",
+      "question": "In this course's working definition, what is a system?",
       "options": [
         {
           "id": "a",
-          "text": "Write the fastest possible single algorithm"
+          "text": "A single program that runs on one powerful server"
         },
         {
           "id": "b",
-          "text": "Define how components interact to meet functional and non-functional requirements at scale"
+          "text": "One or more components working together toward a common goal"
         },
         {
           "id": "c",
-          "text": "Pick a cloud vendor before any requirements"
+          "text": "A database together with the queries written against it"
         },
         {
           "id": "d",
-          "text": "Design only the database schema"
+          "text": "A list of features written down as functional requirements"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Local optimization, not holistic architecture.",
-        "b": "Correct — architecture for features and quality attributes under scale.",
-        "c": "Vendor choice should follow constraints, not precede design.",
-        "d": "Storage is one component among many."
+        "a": "A system can have many components, not just one program on one machine.",
+        "b": "Correct — the video splits the term in two and defines a system as components working together for a common goal (one or several use cases).",
+        "c": "A database is only one component; the definition covers any components that share a goal.",
+        "d": "Requirements describe what to build; the system is the set of components built to meet them."
       },
       "tags": [
         "M1",
@@ -43,66 +43,66 @@
       "id": "final-m1-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Functional requirements describe:",
+      "question": "In the Alien Bank story, the cashier is trained to count cash and type receipts faster, cutting the time per customer from 10 to 5 minutes without any new equipment. Which system design idea does this map to?",
       "options": [
         {
           "id": "a",
-          "text": "Latency and availability targets"
+          "text": "Vertical scaling"
         },
         {
           "id": "b",
-          "text": "What features and behaviors the system must provide"
+          "text": "Horizontal scaling"
         },
         {
           "id": "c",
-          "text": "CPU clock speed"
+          "text": "Adding a load balancer"
         },
         {
           "id": "d",
-          "text": "Office seating chart"
+          "text": "Improving code quality"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Those are non-functional requirements.",
-        "b": "Correct — capabilities and workflows users expect.",
-        "c": "Hardware spec, not a requirement class.",
-        "d": "Irrelevant to requirements engineering."
+        "a": "Vertical scaling is the next step in the story: upgrading the counter itself with a cash counting machine and pre-filled forms.",
+        "b": "Horizontal scaling is opening a second cash counter.",
+        "c": "The load balancer is the middleman who directs customers between counters.",
+        "d": "Correct — the video maps training the cashier, with no new resources, to improving code quality (better algorithms and cleaner low-level design)."
       },
       "tags": [
         "M1",
-        "requirements"
+        "alien-bank"
       ]
     },
     {
       "id": "final-m1-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Non-functional requirements (NFRs) include:",
+      "question": "Which of these is a non-functional requirement in the video's Amazon example?",
       "options": [
         {
           "id": "a",
-          "text": "Exact button labels in the UI"
+          "text": "Each request should respond in under 200 ms"
         },
         {
           "id": "b",
-          "text": "Latency, scalability, security, and cost constraints"
+          "text": "A user can apply coupon codes for discounts"
         },
         {
           "id": "c",
-          "text": "One specific SQL query text"
+          "text": "A user can track the order after placing it"
         },
         {
           "id": "d",
-          "text": "Variable naming style guide only"
+          "text": "A user can filter products by price or brand"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Mostly functional or UX copy.",
-        "b": "Correct — how well the system meets operational needs.",
-        "c": "Implementation detail, not NFR category.",
-        "d": "Team convention, not architectural NFR."
+        "a": "Correct — the video lists response time under 200 ms per request as a non-functional requirement: it says how well the system performs.",
+        "b": "Applying a coupon is something the system does, so it is a functional requirement.",
+        "c": "Tracking an order is a user-visible feature, so it is a functional requirement.",
+        "d": "Filtering products is a feature; the video even lists it separately from search as a functional requirement."
       },
       "tags": [
         "M1",
@@ -113,66 +113,66 @@
       "id": "final-m1-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A workload that must store and scan petabytes of logs is best classified as:",
+      "question": "Two apps have the same number of users on the same network, and both feel slow. App A spends most of each request waiting on database and network calls. App B spends most of each request running heavy calculations on uploaded images. Using the video's rule of thumb, how should you classify them?",
       "options": [
         {
           "id": "a",
-          "text": "Compute-intensive because CPUs are used"
+          "text": "Both are data-intensive, since both slow down at the same user count"
         },
         {
           "id": "b",
-          "text": "Data-intensive because data volume and I/O dominate design"
+          "text": "A is compute-intensive and B is data-intensive"
         },
         {
           "id": "c",
-          "text": "Neither — all applications share one architecture"
+          "text": "A is data-intensive and B is compute-intensive"
         },
         {
           "id": "d",
-          "text": "Purely presentation-layer"
+          "text": "Both are compute-intensive, so more CPU or GPU fixes both"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "CPU matters but data scale drives storage and pipelines.",
-        "b": "Correct — partitioning, retention, and query paths matter most.",
-        "c": "Workload shape changes priorities.",
-        "d": "Analytics backends are not primarily UI problems."
+        "a": "The video's point is that the same symptom (latency) can have different causes, so user count alone does not decide the type.",
+        "b": "This is reversed: waiting on data movement is the sign of a data-intensive app.",
+        "c": "Correct — the video's rule: if time is lost in data movement it is data-intensive; if time is lost in computation (like image processing) it is compute-intensive.",
+        "d": "Adding CPU or GPU only helps App B; the video warns that spending on the wrong component wastes money."
       },
       "tags": [
         "M1",
-        "data-intensive"
+        "app-types"
       ]
     },
     {
       "id": "final-m1-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Back-of-envelope: 50M DAU, 20 actions/user/day → average write QPS is about:",
+      "question": "An app has 50 million daily active users, and each user performs 20 write actions per day. Using 86,400 seconds in a day, what is the average write rate?",
       "options": [
         {
           "id": "a",
-          "text": "~12 writes/s (50M×20/86400) before peak multipliers"
+          "text": "About 12 writes per second"
         },
         {
           "id": "b",
-          "text": "50M writes/s"
+          "text": "About 1,200 writes per second"
         },
         {
           "id": "c",
-          "text": "Zero — always use batch only"
+          "text": "About 116,000 writes per second"
         },
         {
           "id": "d",
-          "text": "Exactly 1 write/s regardless of DAU"
+          "text": "About 11,600 writes per second"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — multiply daily volume by peak factor for capacity.",
-        "b": "Confuses DAU with per-second rates.",
-        "c": "Online systems still need sustained throughput estimates.",
-        "d": "Ignores workload math."
+        "a": "This is 1,000 times too small; 1 billion writes cannot fit into 12 per second over a day.",
+        "b": "This is 10 times too small; check the number of zeros in 1 billion.",
+        "c": "This is 10 times too large; 1 billion divided by 86,400 is in the ten-thousands, not the hundred-thousands.",
+        "d": "Correct — 50 million × 20 = 1 billion writes per day, and 1,000,000,000 ÷ 86,400 ≈ 11,574, about 11,600 per second (the ~100,000 s shortcut from the notes gives about 10,000)."
       },
       "tags": [
         "M1",
@@ -180,69 +180,34 @@
       ]
     },
     {
-      "id": "final-m1-mcq-h1",
+      "id": "final-m1-mcq-m3",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "Stakeholders demand 99.99% availability for v1 on a single region budget. The best design move is:",
+      "difficulty": "medium",
+      "question": "In the video's online-order example, why does the order service put the SMS notification request into a message queue instead of calling the SMS service directly?",
       "options": [
         {
           "id": "a",
-          "text": "Promise 100% and skip error budgets"
+          "text": "So the SMS is sent before the order is saved, which confirms the order faster"
         },
         {
           "id": "b",
-          "text": "Clarify allowed downtime, dependency SLOs, and multi-AZ vs multi-region cost"
+          "text": "So the order service moves on while the queue stores, delivers and retries it"
         },
         {
           "id": "c",
-          "text": "Add one server without redundancy"
+          "text": "Because the queue replaces the database, so the order no longer has to be stored"
         },
         {
           "id": "d",
-          "text": "Defer all non-functional discussion"
+          "text": "Because a load balancer can only route traffic to services that read from a queue"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "100% availability is not achievable in distributed systems.",
-        "b": "Correct — align architecture with measurable SLO and budget.",
-        "c": "Single instance is a single point of failure.",
-        "d": "NFRs define feasibility of the architecture."
-      },
-      "tags": [
-        "M1",
-        "requirements"
-      ]
-    },
-    {
-      "id": "final-m1-mcq-h2",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Decomposing a monolith into services primarily helps with:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Eliminating all network calls"
-        },
-        {
-          "id": "b",
-          "text": "Independent scaling, blast-radius isolation, and team ownership — at coordination cost"
-        },
-        {
-          "id": "c",
-          "text": "Guaranteeing zero eventual consistency"
-        },
-        {
-          "id": "d",
-          "text": "Removing need for APIs"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Services add RPC/network overhead.",
-        "b": "Correct — trade distributed complexity for operability at scale.",
-        "c": "Distributed data still needs consistency models.",
-        "d": "Services communicate via APIs/events."
+        "a": "The queue does not change the order of saving; the order is still placed first and the SMS follows.",
+        "b": "Correct — the video explains that the order service drops the request in the queue and moves on without waiting, and the queue stores it, delivers it and handles retries and failures.",
+        "c": "The queue holds requests for delivery; the order data still lives in the database.",
+        "d": "The load balancer and the queue are separate components with separate jobs; neither depends on the other this way."
       },
       "tags": [
         "M1",
@@ -250,34 +215,104 @@
       ]
     },
     {
-      "id": "final-m2-mcq-e1",
+      "id": "final-m1-mcq-h1",
       "type": "mcq",
-      "difficulty": "easy",
-      "question": "DNS primarily translates:",
+      "difficulty": "hard",
+      "question": "A ticket counter takes 4 minutes per customer. Nine customers arrive at the same moment. A second counter is opened, and a middleman (a load balancer) keeps both counters evenly busy. How long does the 9th customer wait before being served?",
       "options": [
         {
           "id": "a",
-          "text": "Domain names to IP addresses and other records"
+          "text": "36 minutes"
         },
         {
           "id": "b",
-          "text": "SQL queries to bytecode"
+          "text": "32 minutes"
         },
         {
           "id": "c",
-          "text": "MAC addresses to hostnames only"
+          "text": "16 minutes"
         },
         {
           "id": "d",
-          "text": "JSON to XML"
+          "text": "20 minutes"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "36 minutes is 9 × 4, which counts the customer's own service time and ignores the second counter.",
+        "b": "32 minutes (8 people ahead × 4 minutes) is the wait with only one counter, like the video's 10th customer waiting 27 minutes at 3 minutes each.",
+        "c": "Correct — two counters serve customers in pairs starting at 0, 4, 8 and 12 minutes, so the 9th customer starts at 16 minutes; this is the video's waiting-time reasoning with a second counter added.",
+        "d": "20 minutes is when the 9th customer finishes (16 minutes waiting plus 4 minutes of service), not when service starts."
+      },
+      "tags": [
+        "M1",
+        "alien-bank"
+      ]
+    },
+    {
+      "id": "final-m1-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An online store expects 1 million daily active users, each making about 50 requests per day, and its requirements say sale days bring 10× normal traffic. Using the course shortcut of about 100,000 seconds per day, what peak request rate should you plan for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 5,000 requests per second"
+        },
+        {
+          "id": "b",
+          "text": "About 500 requests per second"
+        },
+        {
+          "id": "c",
+          "text": "About 580 requests per second"
+        },
+        {
+          "id": "d",
+          "text": "About 50,000 requests per second"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — hierarchical distributed naming.",
-        "b": "Database engine concern.",
-        "c": "ARP handles L2; DNS is higher layer naming.",
-        "d": "Serialization, not DNS."
+        "a": "Correct — 1 million × 50 = 50 million requests per day; ÷ 100,000 s ≈ 500 per second on average; × 10 for sale days ≈ 5,000 per second at peak.",
+        "b": "500 per second is the average; it forgets the 10× sale-day peak that the requirement states.",
+        "c": "580 per second is the average using exactly 86,400 seconds, still without the 10× peak.",
+        "d": "50,000 per second applies the 10× multiplier twice or slips a zero; the peak is 10 × 500."
+      },
+      "tags": [
+        "M1",
+        "estimation"
+      ]
+    },
+    {
+      "id": "final-m2-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "When you type telescope.com in a browser, what job does DNS do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the page so nobody can read it on the way"
+        },
+        {
+          "id": "b",
+          "text": "It stores the website's files on servers close to you"
+        },
+        {
+          "id": "c",
+          "text": "It turns the domain name into the IP address of the server"
+        },
+        {
+          "id": "d",
+          "text": "It picks the least busy server to handle your request"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Encryption is not DNS's job; DNS only answers which address a name points to.",
+        "b": "Keeping copies of files close to users is what a CDN does, not DNS.",
+        "c": "Correct — the video explains that humans use names while computers use IP addresses, and DNS resolves the name to an IP.",
+        "d": "Choosing among servers is the load balancer's job; DNS just returns an address."
       },
       "tags": [
         "M2",
@@ -288,66 +323,101 @@
       "id": "final-m2-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which HTTP method is safe and idempotent by convention?",
+      "question": "During a cold DNS lookup for telescope.com, what does the root server send back to the resolver?",
       "options": [
         {
           "id": "a",
-          "text": "POST"
+          "text": "The IP address of telescope.com's web server"
         },
         {
           "id": "b",
-          "text": "GET"
+          "text": "The IP address of the .com TLD server"
         },
         {
           "id": "c",
-          "text": "PATCH (always, in all APIs)"
+          "text": "The IP address of the authoritative name server for telescope.com"
         },
         {
           "id": "d",
-          "text": "Any method with a body"
+          "text": "A cached answer taken from the browser's DNS cache"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "POST creates resources; repeats may duplicate without keys.",
-        "b": "Correct — read without server state change expected.",
-        "c": "PATCH semantics vary; not universally idempotent.",
-        "d": "Body presence does not define safety."
+        "a": "Only the authoritative name server, the last of the three calls, returns the site's own IP.",
+        "b": "Correct — in the video's three-call walk, the root server does not know telescope.com but knows the TLDs, so it returns the IP of the .com TLD server.",
+        "c": "The authoritative name server's address comes from the TLD server in the second call.",
+        "d": "The root server does not read your browser's cache; the browser cache is checked before the resolver even starts."
       },
       "tags": [
         "M2",
-        "rest"
+        "dns"
+      ]
+    },
+    {
+      "id": "final-m2-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "A POST /users request successfully creates a new user. Which status code does the video say fits this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 OK"
+        },
+        {
+          "id": "b",
+          "text": "204 No Content"
+        },
+        {
+          "id": "c",
+          "text": "302 Found"
+        },
+        {
+          "id": "d",
+          "text": "201 Created"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "200 means general success; some APIs use it here, but the video's code for a newly created entity is 201.",
+        "b": "204 is for success with nothing to return, such as a successful delete.",
+        "c": "302 is a temporary redirect, not a creation result.",
+        "d": "Correct — the video uses 201 Created when a new entity has been created, for example by POST /users."
+      },
+      "tags": [
+        "M2",
+        "rest-response"
       ]
     },
     {
       "id": "final-m2-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A caching recursive resolver reduces latency by:",
+      "question": "Why does the video reject keeping one giant domain-to-IP table on a single server?",
       "options": [
         {
           "id": "a",
-          "text": "Storing answers until TTL expires and skipping upstream when valid"
+          "text": "There are too many names for one machine, and its failure would stop every lookup"
         },
         {
           "id": "b",
-          "text": "Deleting all TTLs to zero"
+          "text": "Browsers are not allowed to send lookups to a server that belongs to another company"
         },
         {
           "id": "c",
-          "text": "Replacing HTTPS with FTP"
+          "text": "A single table can hold top-level domains but not subdomains like docs.telescope.com"
         },
         {
           "id": "d",
-          "text": "Banning authoritative servers"
+          "text": "IP addresses change too often to be stored in any kind of table at all"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — local/ISP resolver caches per record TTL.",
-        "b": "Would hammer authoritative infrastructure.",
-        "c": "Unrelated protocol.",
-        "d": "Authoritative servers remain required."
+        "a": "Correct — the video says the table is too large for one machine and is a single point of failure: if that server breaks, nobody can reach any website.",
+        "b": "Resolvers routinely query servers run by others; ownership is not the problem the video names.",
+        "c": "Subdomains are ordinary names and can be stored like any other; size and failure are the issues.",
+        "d": "Mappings do change, which is why browsers must not hard-code them, but a table can still store them."
       },
       "tags": [
         "M2",
@@ -358,101 +428,101 @@
       "id": "final-m2-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "GraphQL compared to REST for a mobile app with varied screens often:",
+      "question": "A live quiz app must show each player's updated score the moment the backend computes it, without the frontend asking again and again. Which option from the API lesson fits best?",
       "options": [
         {
           "id": "a",
-          "text": "Forces over-fetching on every endpoint"
+          "text": "gRPC unary calls from the frontend to the backend"
         },
         {
           "id": "b",
-          "text": "Lets clients request shaped graphs in one round trip — with server complexity and caching trade-offs"
+          "text": "WebSockets, which keep a two-way channel open"
         },
         {
           "id": "c",
-          "text": "Cannot run over HTTP"
+          "text": "REST, with the frontend polling every second"
         },
         {
           "id": "d",
-          "text": "Eliminates need for authorization"
+          "text": "SOAP, with each update wrapped in an XML envelope"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "GraphQL targets under-fetching/over-fetching issues.",
-        "b": "Correct — flexible reads vs N+1 resolvers and cache granularity.",
-        "c": "Typically HTTP POST/GET transports.",
-        "d": "Auth still required at field or edge."
+        "a": "A unary call is still request-then-response; the backend cannot speak first.",
+        "b": "Correct — the video's live quiz example uses WebSockets: after the connection opens, either side, including the backend, can send messages at any time.",
+        "c": "Polling is exactly the repeated asking the video says WebSockets avoid; it wastes requests and adds delay.",
+        "d": "SOAP is request/response with bulky XML, mainly for legacy systems, and does not let the server push."
       },
       "tags": [
         "M2",
-        "apis"
+        "api-types"
       ]
     },
     {
       "id": "final-m2-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Keyset (cursor) pagination beats OFFSET for deep pages because:",
+      "question": "User 1 is stored as {\"id\": 1, \"name\": \"Akshay\", \"username\": \"akshay\", \"age\": 27}. A client sends PUT /users/1 with the body {\"username\": \"ak\"}. Following the video, what is the result?",
       "options": [
         {
           "id": "a",
-          "text": "OFFSET cost grows as skipped rows grow"
+          "text": "Only username changes; name and age keep their old values"
         },
         {
           "id": "b",
-          "text": "OFFSET always uses constant time"
+          "text": "The server rejects the request because PUT cannot carry a body"
         },
         {
           "id": "c",
-          "text": "Cursors require full table scans"
+          "text": "A second user is created that has only a username field"
         },
         {
           "id": "d",
-          "text": "OFFSET cannot work with indexes"
+          "text": "The whole user is replaced, so name and age end up empty or default"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — seek from last seen sort key.",
-        "b": "Large offsets scan many rows in most engines.",
-        "c": "Keyset seeks with index support.",
-        "d": "OFFSET can use indexes but still skips rows."
+        "a": "Changing only the sent fields is what PATCH does, not PUT.",
+        "b": "PUT does carry a body; the video says it must contain the entire object.",
+        "c": "Creating a new resource is what POST /users does; PUT /users/1 targets the existing user 1.",
+        "d": "Correct — the video explains that PUT replaces the whole entity, so fields missing from the body end up default or null; use PATCH for partial updates."
       },
       "tags": [
         "M2",
-        "pagination"
+        "rest-request"
       ]
     },
     {
       "id": "final-m2-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Payment POST with Idempotency-Key: server committed charge then crashed before HTTP 200. On client retry:",
+      "question": "A banking app sends POST /transfers with an Idempotency-Key header. The server saves the transfer and stores its response for that key, but the network drops before the reply reaches the phone. The app retries with the same key. What should the server do?",
       "options": [
         {
           "id": "a",
-          "text": "Charge again for revenue"
+          "text": "Create a second transfer, because POST is not idempotent by default"
         },
         {
           "id": "b",
-          "text": "Return stored outcome for that key without duplicate charge"
+          "text": "Reply 404, because that key has already been used once"
         },
         {
           "id": "c",
-          "text": "Return 404"
+          "text": "Return the stored response for that key without creating another transfer"
         },
         {
           "id": "d",
-          "text": "Drop idempotency table"
+          "text": "Reply 500 so the app stops retrying and the user tries again later"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Double charging violates financial correctness.",
-        "b": "Correct — persist key → response mapping transactionally.",
-        "c": "Client cannot distinguish missing vs failed.",
-        "d": "Destroys safety guarantee."
+        "a": "POST alone is not idempotent, which is exactly why the key exists: it stops this duplicate.",
+        "b": "404 means the resource does not exist; the transfer does exist and the client needs its result.",
+        "c": "Correct — the lesson's pattern stores key → response and, on a duplicate key, returns the stored response, so a retry cannot cause a duplicate write.",
+        "d": "500 signals a server fault; nothing broke, and it would leave the user unsure whether money moved."
       },
       "tags": [
         "M2",
@@ -463,241 +533,101 @@
       "id": "final-m2-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choosing gRPC between internal microservices vs public REST often reflects:",
+      "question": "A feed table holds millions of posts, new posts arrive every second, and users scroll very deep. Why is a cursor such as ?cursor=<last seen id>&limit=50 better here than ?offset=200000&limit=50?",
       "options": [
         {
           "id": "a",
-          "text": "Browsers natively stream gRPC without gateways"
+          "text": "A large offset makes the database skip many rows; a cursor resumes after the last key"
         },
         {
           "id": "b",
-          "text": "Internal typed contracts and HTTP/2 efficiency vs human-friendly HTTP caching at the edge"
+          "text": "A cursor lets the client jump straight to any page number, such as page 47, at no extra cost"
         },
         {
           "id": "c",
-          "text": "REST cannot use TLS"
+          "text": "Offset paging only works with POST requests, so it cannot be used for reading a feed"
         },
         {
           "id": "d",
-          "text": "gRPC forbids load balancers"
+          "text": "A cursor returns the whole list in one response, so the client needs fewer requests"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Browsers need grpc-web or gateways.",
-        "b": "Correct — audience and tooling differ.",
-        "c": "REST commonly uses HTTPS.",
-        "d": "L7 proxies support gRPC."
+        "a": "Correct — the lesson says large offsets scan and skip many rows, while a cursor encodes the last-seen sort key, works with indexes and stays stable as new posts are inserted.",
+        "b": "The lesson lists the opposite trade-off: cursors give no cheap random access to a page like 47.",
+        "c": "Offset and limit are ordinary query parameters on GET requests.",
+        "d": "Both styles return one bounded page at a time; the lesson says never return unbounded lists."
       },
       "tags": [
         "M2",
-        "apis"
+        "pagination"
+      ]
+    },
+    {
+      "id": "final-m2-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "On a learning site, two requests hit GET /courses/7/lessons/3. Request A carries no login token at all. Request B comes from a logged-in student who has not enrolled in course 7. Which pair of responses is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A gets 403 and B gets 401"
+        },
+        {
+          "id": "b",
+          "text": "Both get 404 Not Found"
+        },
+        {
+          "id": "c",
+          "text": "A gets 400 and B gets 500"
+        },
+        {
+          "id": "d",
+          "text": "A gets 401 and B gets 403"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "This swaps the meanings: 401 is for an unknown caller and 403 for a known caller without permission.",
+        "b": "The lesson exists, so 404 (wrong URL or missing resource) is not the honest answer for either request.",
+        "c": "Neither request is malformed (400), and nothing broke on the server (500).",
+        "d": "Correct — the video's own 403 example is a user opening a lesson of a course they have not enrolled in; the notes clarify that 401 means the caller is not authenticated, as with no token."
+      },
+      "tags": [
+        "M2",
+        "rest-response"
       ]
     },
     {
       "id": "final-m3-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A PRIMARY KEY guarantees:",
+      "question": "On an Instagram-style signup page, once someone has registered the username abc, nobody else may register abc. Which database constraint enforces this?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate rows for the same key"
+          "text": "NOT NULL"
         },
         {
           "id": "b",
-          "text": "Unique identity of each row in the table"
+          "text": "DEFAULT"
         },
         {
           "id": "c",
-          "text": "All columns are NOT NULL"
+          "text": "UNIQUE"
         },
         {
           "id": "d",
-          "text": "Automatic sharding globally"
+          "text": "CHECK"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Violates PK uniqueness.",
-        "b": "Correct — uniqueness + row identity.",
-        "c": "Only PK columns are NOT NULL required.",
-        "d": "Sharding is application/topology choice."
-      },
-      "tags": [
-        "M3",
-        "sql"
-      ]
-    },
-    {
-      "id": "final-m3-mcq-e2",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Key-value stores like Redis (used as datastore) fit:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Complex multi-table joins as primary model"
-        },
-        {
-          "id": "b",
-          "text": "Simple lookups by key with extreme speed"
-        },
-        {
-          "id": "c",
-          "text": "Only batch analytics SQL"
-        },
-        {
-          "id": "d",
-          "text": "Immutable audit logs only"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Relational DBs excel at joins.",
-        "b": "Correct — O(1)-style access patterns.",
-        "c": "OLAP warehouses differ.",
-        "d": "Audit may use append-only logs elsewhere."
-      },
-      "tags": [
-        "M3",
-        "nosql"
-      ]
-    },
-    {
-      "id": "final-m3-mcq-m1",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "INNER JOIN between orders and users returns:",
-      "options": [
-        {
-          "id": "a",
-          "text": "All users even without orders"
-        },
-        {
-          "id": "b",
-          "text": "Only rows with matching join predicate in both tables"
-        },
-        {
-          "id": "c",
-          "text": "Cartesian product always"
-        },
-        {
-          "id": "d",
-          "text": "Only the orders table columns"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "That is LEFT JOIN from users.",
-        "b": "Correct — intersection of keys satisfying ON clause.",
-        "c": "CROSS JOIN without predicate.",
-        "d": "Both sides contribute columns (unless SELECT * limited)."
-      },
-      "tags": [
-        "M3",
-        "sql"
-      ]
-    },
-    {
-      "id": "final-m3-mcq-m2",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "B-tree index on (created_at) helps timeline queries when:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Table has two rows total"
-        },
-        {
-          "id": "b",
-          "text": "Queries filter/sort by created_at on large tables"
-        },
-        {
-          "id": "c",
-          "text": "You never query by date"
-        },
-        {
-          "id": "d",
-          "text": "You want to disable writes"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Full scan may be cheaper on tiny tables.",
-        "b": "Correct — range scans vs sequential read cost.",
-        "c": "Index unused if column unused.",
-        "d": "Indexes add write overhead but don't block writes."
-      },
-      "tags": [
-        "M3",
-        "indexing"
-      ]
-    },
-    {
-      "id": "final-m3-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Pick PostgreSQL over DynamoDB when:",
-      "options": [
-        {
-          "id": "a",
-          "text": "You need ad hoc joins and ACID transactions across entities"
-        },
-        {
-          "id": "b",
-          "text": "You only need partition-key lookups at unlimited scale with no joins"
-        },
-        {
-          "id": "c",
-          "text": "You want automatic multi-master without thought"
-        },
-        {
-          "id": "d",
-          "text": "Schema flexibility with zero migration"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — relational model and SQL expressiveness.",
-        "b": "Dynamo fits simple access patterns at scale.",
-        "c": "Neither gives free global multi-master.",
-        "d": "All stores need migration discipline."
-      },
-      "tags": [
-        "M3",
-        "sql-vs-nosql"
-      ]
-    },
-    {
-      "id": "final-m3-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "ON DELETE CASCADE on a deep comment tree can:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Shrink delete blast radius"
-        },
-        {
-          "id": "b",
-          "text": "Lock many rows and surprise operators with slow cascading deletes"
-        },
-        {
-          "id": "c",
-          "text": "Disable foreign keys globally"
-        },
-        {
-          "id": "d",
-          "text": "Guarantee sub-millisecond deletes at any depth"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "CASCADE expands propagation.",
-        "b": "Correct — prefer async cleanup or soft delete at scale.",
-        "c": "FKs remain enforced.",
-        "d": "Depth increases work linearly or worse."
+        "a": "NOT NULL only requires a value to be present; two users could still both pick abc.",
+        "b": "DEFAULT supplies a value when none is given; it does not block duplicates.",
+        "c": "Correct — the video's UNIQUE example is exactly this: once abc is taken, a second user cannot register it.",
+        "d": "CHECK tests a rule on each row's own values (like digits only); it does not compare against other rows."
       },
       "tags": [
         "M3",
@@ -705,139 +635,349 @@
       ]
     },
     {
-      "id": "final-m3-mcq-h2",
+      "id": "final-m3-mcq-e2",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "Read replicas for PostgreSQL OLTP offload reads but:",
+      "difficulty": "easy",
+      "question": "Which type of NoSQL database stores entities as nodes and relationships as edges, where both can carry properties?",
       "options": [
         {
           "id": "a",
-          "text": "Always show zero replication lag"
+          "text": "Graph database"
         },
         {
           "id": "b",
-          "text": "May serve stale reads; routing must respect RPO/RTO and consistency needs"
+          "text": "Document database"
         },
         {
           "id": "c",
-          "text": "Replace primary for writes automatically"
+          "text": "Key-value store"
         },
         {
           "id": "d",
-          "text": "Remove need for connection pooling"
+          "text": "Columnar database"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video describes graph databases like a detective's wall: nodes are entities, edges are relationships, and both can have properties.",
+        "b": "Document databases store self-contained JSON documents, not nodes and edges.",
+        "c": "Key-value stores map unique keys to values with no relationships between them.",
+        "d": "Columnar databases group values by column to speed up analysis like averages."
+      },
+      "tags": [
+        "M3",
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's users table, the full record 1, Akshay, Agarwal, 987654321 is called what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A column"
+        },
+        {
+          "id": "b",
+          "text": "A table"
+        },
+        {
+          "id": "c",
+          "text": "A foreign key"
+        },
+        {
+          "id": "d",
+          "text": "A row"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "A column is one attribute, such as first_name, across all records.",
+        "b": "The table is the whole users entity holding many such records.",
+        "c": "A foreign key is a column that points to another table's primary key.",
+        "d": "Correct — the video calls one complete record a row; fetching it gives all the information about that one user."
+      },
+      "tags": [
+        "M3",
+        "relational"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "On a learning platform, a student can enroll in many courses and each course has many students. How does the video model this relationship?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a course_id column to the students table for each student"
+        },
+        {
+          "id": "b",
+          "text": "Create a junction table of student_id and course_id pairs"
+        },
+        {
+          "id": "c",
+          "text": "Add a student_id column to the courses table for each course"
+        },
+        {
+          "id": "d",
+          "text": "Put students and courses in one table with a type column"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Async replication has lag under load.",
-        "b": "Correct — route critical reads to primary or use sync replica.",
-        "c": "Writes still go to primary in standard topology.",
-        "d": "Pooling still helps connection count."
+        "a": "One course_id column lets a student hold only one course, so it cannot express many-to-many.",
+        "b": "Correct — the video explains many-to-many cannot be modelled with a single foreign key column and uses a junction table (students_courses) with student_id and course_id.",
+        "c": "One student_id column lets a course hold only one student, the same limit in reverse.",
+        "d": "Mixing two different entities in one table does not record which student takes which course."
       },
       "tags": [
         "M3",
-        "sql"
+        "relationships"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In the blog example, the posts table stores only author_id = 1 instead of copying the author's name into every post. What role does author_id play in the posts table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A primary key that must be unique across all posts"
+        },
+        {
+          "id": "b",
+          "text": "A DEFAULT value filled in when the author is missing"
+        },
+        {
+          "id": "c",
+          "text": "A CHECK rule that validates the author's name"
+        },
+        {
+          "id": "d",
+          "text": "A foreign key that points to the author's primary key"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Many posts share author_id = 1, so it cannot be unique; each post has its own id as primary key.",
+        "b": "DEFAULT only fills a value when an insert leaves the column out; it does not link tables.",
+        "c": "CHECK tests a condition on a row's values; it does not reference another table.",
+        "d": "Correct — the video shows the post storing the author's primary key, which acts as a foreign key, so author details live once in the authors table."
+      },
+      "tags": [
+        "M3",
+        "constraints"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which pairing follows the video's rule of thumb for choosing between SQL and NoSQL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Payments in SQL; user profiles whose fields vary per user in a document database"
+        },
+        {
+          "id": "b",
+          "text": "Payments in a document database; user profiles in SQL because profiles are fixed"
+        },
+        {
+          "id": "c",
+          "text": "Everything in SQL, because NoSQL databases cannot be scaled horizontally"
+        },
+        {
+          "id": "d",
+          "text": "Everything in NoSQL, because consistency stops mattering once an app is large"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video picks SQL for payments and transactions where consistency matters, and document databases for user profiles where some users fill every field and others few.",
+        "b": "This reverses the rule: payments need SQL's consistency, and varying profiles suit flexible documents.",
+        "c": "The video says NoSQL is easier to scale horizontally, the opposite of this claim.",
+        "d": "The video keeps SQL for cases like payments where consistency matters more than availability."
+      },
+      "tags": [
+        "M3",
+        "sql-vs-nosql"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A students table has 17 columns, and you want the class's average marks. Why does the video say a columnar store does this faster than a row-oriented store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps a precomputed average for every column at all times"
+        },
+        {
+          "id": "b",
+          "text": "It reads only the marks column instead of reading every full row"
+        },
+        {
+          "id": "c",
+          "text": "It keeps rows sorted so the average is simply the middle row"
+        },
+        {
+          "id": "d",
+          "text": "It skips the id values, which are what slow row stores down"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Nothing is precomputed in the video's example; the store still reads values, just fewer of them.",
+        "b": "Correct — the video explains that a row store reads each row left to right including all other columns, while a columnar store keeps each column together and reads only marks.",
+        "c": "Sorting has nothing to do with it, and the middle row is not the average.",
+        "d": "Ids are how column values are stitched back into rows; the saving comes from skipping the other columns."
+      },
+      "tags": [
+        "M3",
+        "nosql-types"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An orders table has a composite index on (customer_id, created_at). Which query gets little or no help from this index?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WHERE customer_id = 7"
+        },
+        {
+          "id": "b",
+          "text": "WHERE customer_id = 7 AND created_at > '2026-01-01'"
+        },
+        {
+          "id": "c",
+          "text": "WHERE created_at > '2026-01-01'"
+        },
+        {
+          "id": "d",
+          "text": "WHERE customer_id = 7 AND created_at = '2026-03-15'"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Filtering on the first column alone uses the index's prefix, which the lesson says works.",
+        "b": "First column equal plus a range on the second column is exactly the shape the lesson says this index supports.",
+        "c": "Correct — the lesson's prefix rule: a composite index generally does not help a filter on only the second column, because the index is ordered by the first column first.",
+        "d": "Both columns are given in index order, so the index narrows straight to the matching rows."
+      },
+      "tags": [
+        "M3",
+        "indexing"
+      ]
+    },
+    {
+      "id": "final-m3-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A customers table has Asha, Ben, Chen, Dev and Eva. An orders table has 2 orders for Asha, 1 for Ben and 1 for Chen; Dev and Eva have none. How many rows does customers LEFT JOIN orders ON orders.customer_id = customers.id return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "4 is the INNER JOIN result, which drops customers with no matching orders.",
+        "b": "5 is one row per customer, but Asha has two orders, so she appears twice.",
+        "c": "9 just adds the two table sizes; a join does not work that way.",
+        "d": "Correct — LEFT JOIN keeps every left row: Asha's 2 rows + Ben 1 + Chen 1 = 4 matched rows, plus 1 row each (with empty order columns) for Dev and Eva = 6."
+      },
+      "tags": [
+        "M3",
+        "joins"
       ]
     },
     {
       "id": "final-m4-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cache-aside pattern means:",
+      "question": "In caching, what does an entry's TTL (time to live) control?",
       "options": [
         {
           "id": "a",
-          "text": "Application loads cache on miss from origin DB"
+          "text": "How many times the entry can be read before it is removed"
         },
         {
           "id": "b",
-          "text": "Database writes never happen"
+          "text": "How long the database takes to answer on a cache miss"
         },
         {
           "id": "c",
-          "text": "CDN replaces auth service"
+          "text": "How long the entry may stay in the cache before it expires"
         },
         {
           "id": "d",
-          "text": "Cache is the system of record"
+          "text": "How many copies of the entry are kept across servers"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — lazy population by app code.",
-        "b": "Origin remains source of truth.",
-        "c": "CDN caches content, not auth logic.",
-        "d": "DB/object store stays authoritative."
+        "a": "TTL is about time, not a count of reads.",
+        "b": "Database response time is not set by the cache entry.",
+        "c": "Correct — the lesson defines TTL as how long an entry may stay in the cache, after which it expires to make room for fresher data.",
+        "d": "The number of copies is a replication question, not what TTL means."
       },
       "tags": [
         "M4",
-        "cache"
-      ]
-    },
-    {
-      "id": "final-m4-mcq-e2",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "CDN edge caching mainly improves:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Latency to users and reduces origin load"
-        },
-        {
-          "id": "b",
-          "text": "CAP theorem proof"
-        },
-        {
-          "id": "c",
-          "text": "SQL normalization form"
-        },
-        {
-          "id": "d",
-          "text": "Git merge conflicts"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — geographic proximity and offload.",
-        "b": "Theorem unchanged.",
-        "c": "Schema design separate.",
-        "d": "Version control unrelated."
-      },
-      "tags": [
-        "M4",
-        "cache"
+        "cache-basics"
       ]
     },
     {
       "id": "final-m4-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Write-through caching updates:",
+      "question": "Twitter/X receives millions of new tweets, but only some are ever read. Why does the video pick write-around caching for tweets?",
       "options": [
         {
           "id": "a",
-          "text": "Cache and database synchronously on write"
+          "text": "New tweets are written to the cache and database together, so every read hits"
         },
         {
           "id": "b",
-          "text": "Only cache, never DB"
+          "text": "Tweets go straight to the database and enter the cache only when someone reads them"
         },
         {
           "id": "c",
-          "text": "DB only after random delay always"
+          "text": "Tweets are written only to the cache and saved to the database later in batches"
         },
         {
           "id": "d",
-          "text": "Neither layer"
+          "text": "Tweets are cached in insertion order, and the oldest ones are removed first"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — higher write latency, simpler read consistency from cache.",
-        "b": "Loses durability.",
-        "c": "That resembles write-behind with risk.",
-        "d": "Invalid."
+        "a": "Writing to both is write-through, the video's stock-price strategy.",
+        "b": "Correct — the video says a tweet's importance is decided when it is read, so write-around skips the cache on writes and caches only tweets people actually view.",
+        "c": "Writing to the cache first and the database later is write-back, the food-delivery example.",
+        "d": "Removing the oldest entries first is the FIFO eviction policy, not a write strategy."
       },
       "tags": [
         "M4",
@@ -848,31 +988,66 @@
       "id": "final-m4-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "LFU eviction tends to keep:",
+      "question": "Food delivery apps update order status in the cache first and write it to the database later in the background (write-back). What is the main risk of this approach?",
       "options": [
         {
           "id": "a",
-          "text": "Keys with highest access frequency"
+          "text": "Every status update becomes slower because it waits for the database"
         },
         {
           "id": "b",
-          "text": "Keys never accessed again only"
+          "text": "The first read after each update always misses the cache"
         },
         {
           "id": "c",
-          "text": "All keys forever"
+          "text": "Reads must always go to the database, so the cache is never used"
         },
         {
           "id": "d",
-          "text": "Newest keys regardless of hits"
+          "text": "If the cache fails before the background write, updates are lost"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Write-back gives the lowest write latency precisely because it does not wait for the database.",
+        "b": "First-read misses are the trade-off of write-around, not write-back.",
+        "c": "In write-back, customers read the status from the cache.",
+        "d": "Correct — the lesson notes write-back risks data loss if the cache fails before the flush; the video frames it as trading consistency for speed."
+      },
+      "tags": [
+        "M4",
+        "cache-strategies"
+      ]
+    },
+    {
+      "id": "final-m4-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A full shopping-site cache holds three entries: phone case (viewed 40 times, last viewed 2 hours ago), jacket (viewed 25 times, last viewed 1 hour ago) and plant (viewed once, last viewed 1 minute ago). A new item must be added. Which entry would LFU evict, and which would LRU evict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LFU evicts the plant; LRU evicts the phone case"
+        },
+        {
+          "id": "b",
+          "text": "LFU evicts the phone case; LRU evicts the plant"
+        },
+        {
+          "id": "c",
+          "text": "Both LFU and LRU evict the plant"
+        },
+        {
+          "id": "d",
+          "text": "Both LFU and LRU evict the jacket"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — frequency-based retention.",
-        "b": "Cold keys evicted, not kept.",
-        "c": "Memory is finite.",
-        "d": "That is closer to LRU/recency."
+        "a": "Correct — LFU removes the entry with the fewest accesses (the plant, viewed once), while LRU removes the one not used for the longest time (the phone case, 2 hours ago).",
+        "b": "This swaps the two policies: the plant was used most recently, and the phone case most often.",
+        "c": "LRU looks at recency, and the plant was the most recently viewed entry, so LRU keeps it.",
+        "d": "The jacket is neither the least frequently nor the least recently used entry."
       },
       "tags": [
         "M4",
@@ -880,104 +1055,69 @@
       ]
     },
     {
-      "id": "final-m4-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Mitigations for cache stampede on a viral key include:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Single-flight / request coalescing and jittered TTL"
-        },
-        {
-          "id": "b",
-          "text": "Expire all keys at the same second without locking"
-        },
-        {
-          "id": "c",
-          "text": "Disable caching for hot keys only at peak"
-        },
-        {
-          "id": "d",
-          "text": "Route all reads to one DB shard intentionally"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — one rebuild serves many waiters.",
-        "b": "Synchronized expiry causes thundering herd.",
-        "c": "Sudden DB spike if cache removed abruptly.",
-        "d": "Creates hotspot shard."
-      },
-      "tags": [
-        "M4",
-        "stampede"
-      ]
-    },
-    {
       "id": "final-m4-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Version stamp in cache entry (e.g., etag) helps:",
+      "question": "A popular homepage key expires, and thousands of requests miss it at the same moment and all send the same heavy query to the database. Which fix lets only one request reload the value while the others wait or get the old value?",
       "options": [
         {
           "id": "a",
-          "text": "Detect stale cached object vs DB without full compare"
+          "text": "Shorten the TTL so the key is refreshed more often"
         },
         {
           "id": "b",
-          "text": "Eliminate need for TTL"
+          "text": "Use a per-key lock so a single loader refreshes the entry"
         },
         {
           "id": "c",
-          "text": "Guarantee linearizability globally"
+          "text": "Switch the eviction policy from LRU to FIFO"
         },
         {
           "id": "d",
-          "text": "Remove invalidation permanently"
+          "text": "Write every update to both the cache and the database"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — compare version on read or write invalidate.",
-        "b": "TTL still bounds unbounded staleness.",
-        "c": "Linearizability needs stronger coordination.",
-        "d": "Still need policies on version bump."
+        "a": "A shorter TTL makes the key expire more often, which causes more stampedes, not fewer.",
+        "b": "Correct — the lesson lists a mutex or per-key lock as a stampede fix: one loader refreshes while the others wait or are served the stale value.",
+        "c": "Eviction policy decides what leaves a full cache; it does not stop many requests missing the same expired key.",
+        "d": "Write-through keeps cache and database in step on writes but does nothing about a burst of misses after expiry."
       },
       "tags": [
         "M4",
-        "invalidation"
+        "cache-stampede"
       ]
     },
     {
       "id": "final-m5-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Load balancers primarily:",
+      "question": "After a load balancer is added in front of three servers, what does DNS return when a user looks up the site's name?",
       "options": [
         {
           "id": "a",
-          "text": "Spread client requests across healthy backends"
+          "text": "The IP address of the least busy server"
         },
         {
           "id": "b",
-          "text": "Compile source code"
+          "text": "A list of all three server IPs for the client to choose from"
         },
         {
           "id": "c",
-          "text": "Replace databases"
+          "text": "The IP address of the database the servers share"
         },
         {
           "id": "d",
-          "text": "Encrypt disks only"
+          "text": "The IP address of the load balancer"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — utilization and failover.",
-        "b": "CI/CD tooling.",
-        "c": "State still lives in stores.",
-        "d": "Storage encryption separate."
+        "a": "DNS does not track server load; choosing a server is the load balancer's job.",
+        "b": "The point of the load balancer is that the client should not have to pick a server itself.",
+        "c": "Clients never talk to the database directly; requests go through the servers.",
+        "d": "Correct — the video explains that with a load balancer, DNS returns the load balancer's IP instead of a server's, and the load balancer forwards each request."
       },
       "tags": [
         "M5",
@@ -985,139 +1125,69 @@
       ]
     },
     {
-      "id": "final-m5-mcq-e2",
+      "id": "final-m5-mcq-m1",
       "type": "mcq",
-      "difficulty": "easy",
-      "question": "Health checks help load balancers:",
+      "difficulty": "medium",
+      "question": "With weighted round robin, S1 has weight 1, S2 has weight 2 and S3 has weight 3. Out of 600 requests, about how many go to S2?",
       "options": [
         {
           "id": "a",
-          "text": "Route traffic only to instances passing probes"
+          "text": "200"
         },
         {
           "id": "b",
-          "text": "Increase traffic to failing nodes"
+          "text": "300"
         },
         {
           "id": "c",
-          "text": "Skip TLS configuration"
+          "text": "100"
         },
         {
           "id": "d",
-          "text": "Remove need for redundancy"
+          "text": "None, since every request goes to S3, the heaviest server"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — drain bad backends.",
-        "b": "Opposite goal.",
-        "c": "TLS is independent.",
-        "d": "Redundancy still needed."
+        "a": "Correct — weights set the share of traffic: S2 gets 2 of every 6 requests, and 600 × 2/6 = 200.",
+        "b": "300 is S3's share (3 of every 6 requests).",
+        "c": "100 is S1's share (1 of every 6 requests).",
+        "d": "The notes correct the video's loose wording here: the heaviest server gets the largest share, not every request."
       },
       "tags": [
         "M5",
-        "health-checks"
-      ]
-    },
-    {
-      "id": "final-m5-mcq-m1",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Weighted round-robin is useful when:",
-      "options": [
-        {
-          "id": "a",
-          "text": "All servers have identical capacity"
-        },
-        {
-          "id": "b",
-          "text": "Backend capacities differ"
-        },
-        {
-          "id": "c",
-          "text": "You have exactly one server"
-        },
-        {
-          "id": "d",
-          "text": "Health checks are disabled"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Plain RR suffices if homogeneous.",
-        "b": "Correct — proportion traffic to capacity.",
-        "c": "LB pointless with one target.",
-        "d": "Health checks orthogonal."
-      },
-      "tags": [
-        "M5",
-        "algorithms"
+        "lb-algorithms"
       ]
     },
     {
       "id": "final-m5-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Least-connections works well for:",
+      "question": "You want requests for /api/* to go to one group of servers and requests for /static/* to another. Which kind of load balancer can make this decision, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Very short uniform requests only always"
+          "text": "Layer 4, because it reads IP addresses and ports very quickly"
         },
         {
           "id": "b",
-          "text": "Long-lived connections or variable processing time per request"
+          "text": "Layer 4, because it keeps each connection on the same server"
         },
         {
           "id": "c",
-          "text": "DNS caching"
+          "text": "Layer 7, because it reads the HTTP request, including the path"
         },
         {
           "id": "d",
-          "text": "Static file hashing"
+          "text": "Either layer, because both read the full URL of every request"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "RR may suffice for tiny uniform work.",
-        "b": "Correct — balances in-flight work.",
-        "c": "DNS separate layer.",
-        "d": "Consistent hashing partition concern."
-      },
-      "tags": [
-        "M5",
-        "algorithms"
-      ]
-    },
-    {
-      "id": "final-m5-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "L7 reverse proxy can:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Route /api vs /static by path and inject headers"
-        },
-        {
-          "id": "b",
-          "text": "Only see TCP ports without TLS termination options"
-        },
-        {
-          "id": "c",
-          "text": "Never terminate TLS"
-        },
-        {
-          "id": "d",
-          "text": "Replace message queues"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — application-aware routing.",
-        "b": "L7 terminates TLS commonly.",
-        "c": "Many L7s terminate TLS.",
-        "d": "Async messaging separate."
+        "a": "Speed is Layer 4's strength, but it does not parse HTTP, so it never sees the path.",
+        "b": "Connection stickiness does not help choose a pool by URL path.",
+        "c": "Correct — the lesson says Layer 7 inspects the HTTP request and can route on host, path and headers, while Layer 4 cannot send /api and /static to different pools.",
+        "d": "Layer 4 forwards traffic by IP and port only and never reads the URL."
       },
       "tags": [
         "M5",
@@ -1125,69 +1195,139 @@
       ]
     },
     {
-      "id": "final-m5-mcq-h2",
+      "id": "final-m5-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Session affinity without centralized session store risks:",
+      "question": "S1 has 30 open connections, all heavy AI requests. S2 has 50 open connections, all light chat messages. Under least connections, where does the next request go, and what weakness does this show?",
       "options": [
         {
           "id": "a",
-          "text": "Perfect elasticity on scale-in"
+          "text": "S2, because it handles cheaper work and will finish its requests sooner"
         },
         {
           "id": "b",
-          "text": "User logout/data loss if instance dies unless sessions replicated externally"
+          "text": "S1, because the algorithm counts connections, not how heavy each one is"
         },
         {
           "id": "c",
-          "text": "Eliminating hot spots"
+          "text": "S2, because least connections always prefers the more powerful server"
         },
         {
           "id": "d",
-          "text": "Strong global consistency for free"
+          "text": "S1, because least connections measures each server's average response time"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Draining sticky nodes is painful.",
-        "b": "Correct — use Redis/session service for state.",
-        "c": "Affinity can skew load.",
-        "d": "Consistency still a design choice."
+        "a": "Least connections does not look at how cheap the work is, only at the count.",
+        "b": "Correct — this is the video's own example: S1 has fewer connections so it gets the request, even though its 30 heavy AI calls may be far more work than S2's 50 light ones.",
+        "c": "The video lists ignoring server capacity as another weakness of least connections.",
+        "d": "Response time is what least response time measures; least connections only counts open connections."
       },
       "tags": [
         "M5",
-        "load-balancer"
+        "lb-algorithms"
+      ]
+    },
+    {
+      "id": "final-m5-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An app server's /health endpoint always returns 200, even when the server has lost its connection to the database. What goes wrong, and what does the course suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Users keep reaching a server that can't serve them; test the database too"
+        },
+        {
+          "id": "b",
+          "text": "The load balancer removes the server at once, because a 200 means it is overloaded"
+        },
+        {
+          "id": "c",
+          "text": "Nothing goes wrong, because active checks make passive checks unnecessary"
+        },
+        {
+          "id": "d",
+          "text": "The server is marked unhealthy, because health checks always query the database"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the lesson calls this a false healthy: the load balancer keeps routing to the server, so readiness checks should validate critical dependencies like the database.",
+        "b": "200 means success, so the load balancer keeps the server in the pool.",
+        "c": "The course presents active and passive checks as complements; here the active check itself is misleading.",
+        "d": "A health check only tests what its endpoint tests; this one never touches the database."
+      },
+      "tags": [
+        "M5",
+        "health-checks"
       ]
     },
     {
       "id": "final-m6-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Under network partition, CAP forces a choice between:",
+      "question": "The video names two ideas: keeping the same data on several databases, and dividing data so each database holds a different part. What are they called, in that order?",
       "options": [
         {
           "id": "a",
-          "text": "Consistency and availability"
+          "text": "Partitioning, then replication"
         },
         {
           "id": "b",
-          "text": "HTTP and HTTPS"
+          "text": "Replication, then partitioning"
         },
         {
           "id": "c",
-          "text": "Reads and indexes"
+          "text": "Caching, then indexing"
         },
         {
           "id": "d",
-          "text": "UI and API"
+          "text": "Indexing, then load balancing"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — with partition tolerance assumed in distributed systems.",
-        "b": "Transport security unrelated.",
-        "c": "Both still possible with trade-offs.",
-        "d": "Layers, not CAP axes."
+        "a": "This is reversed: partitioning divides data, replication copies it.",
+        "b": "Correct — the video calls copying the same data across databases replication, and dividing data so each part lives on one database partitioning.",
+        "c": "Caching keeps hot copies for speed and indexing speeds up lookups; neither is what the video describes here.",
+        "d": "Indexing and load balancing solve other problems; they do not copy or divide the dataset."
+      },
+      "tags": [
+        "M6",
+        "distributed-db"
+      ]
+    },
+    {
+      "id": "final-m6-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's CAP examples, which situation shows an AP choice, where answering every request matters more than showing the latest data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A bank transfer that the receiver sees only after it is fully processed"
+        },
+        {
+          "id": "b",
+          "text": "A small app that runs on a single database"
+        },
+        {
+          "id": "c",
+          "text": "Followers seeing a new Instagram photo a second or two late"
+        },
+        {
+          "id": "d",
+          "text": "A node that shows a loading screen until it has the update"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The bank transfer is the video's CP example: waiting to stay consistent.",
+        "b": "A single database is the video's CA case, which only works with one node.",
+        "c": "Correct — the video's AP example is Instagram, where followers seeing your photo 1–2 seconds late is fine.",
+        "d": "Waiting with a loading screen is how the video describes choosing consistency."
       },
       "tags": [
         "M6",
@@ -1195,69 +1335,34 @@
       ]
     },
     {
-      "id": "final-m6-mcq-e2",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Single-leader replication:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Allows any replica to accept writes without coordination"
-        },
-        {
-          "id": "b",
-          "text": "Sends writes to one primary; replicas follow the log"
-        },
-        {
-          "id": "c",
-          "text": "Eliminates replicas"
-        },
-        {
-          "id": "d",
-          "text": "Is the same as DNS anycast"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Multi-leader differs.",
-        "b": "Correct — common OLTP pattern.",
-        "c": "Replicas are for read scale/failover.",
-        "d": "DNS routing unrelated."
-      },
-      "tags": [
-        "M6",
-        "replication"
-      ]
-    },
-    {
       "id": "final-m6-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "With N=3, W=2, R=2 quorum:",
+      "question": "A user updates their profile picture. The leader saves it and immediately replies \"done\", then sends the change to its followers in the background. What can go wrong right after?",
       "options": [
         {
           "id": "a",
-          "text": "R+W>N helps reads see latest committed write (with versions)"
+          "text": "The user's next read may hit a follower that still has the old picture"
         },
         {
           "id": "b",
-          "text": "No read ever succeeds"
+          "text": "The update stays blocked until every follower has confirmed the change"
         },
         {
           "id": "c",
-          "text": "Only one replica may exist"
+          "text": "The followers apply the change first and the leader receives it later"
         },
         {
           "id": "d",
-          "text": "Partitions impossible"
+          "text": "The leader keeps the record locked until all of the followers reply"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — overlapping quorum sets.",
-        "b": "Reads succeed with sufficient live nodes.",
-        "c": "N defines replica count.",
-        "d": "Partitions still happen."
+        "a": "Correct — this is asynchronous replication; the video notes a user who reads from a lagging follower can see stale data.",
+        "b": "Waiting for every follower is synchronous replication, not what the leader did here.",
+        "c": "The video says the server writes only to the leader, which then forwards changes to followers.",
+        "d": "Locking the record while waiting is a downside of synchronous replication."
       },
       "tags": [
         "M6",
@@ -1268,31 +1373,31 @@
       "id": "final-m6-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Range partitioning by user_id ranges can cause:",
+      "question": "Users user1–user50000 are on partition P1 (mostly Indian users) and user50001–user100000 on P2 (mostly US users). The app is far more popular in the US. What problem does the video warn about?",
       "options": [
         {
           "id": "a",
-          "text": "Hot spots if power users cluster in one range"
+          "text": "P1 becomes a hotspot because it holds the lower user IDs"
         },
         {
           "id": "b",
-          "text": "Perfect balance always"
+          "text": "Data is lost because the two ranges do not cover every user"
         },
         {
           "id": "c",
-          "text": "No need for rebalancing"
+          "text": "Every query must be sent to both partitions to find a user"
         },
         {
           "id": "d",
-          "text": "Elimination of secondary indexes"
+          "text": "P2 becomes a hotspot, getting far more requests than P1"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — skewed access patterns need hash or compound keys.",
-        "b": "Skew is common without salting.",
-        "c": "Splits/merges still needed as data grows.",
-        "d": "Indexes may still exist per shard."
+        "a": "The ID values do not matter; P1's users are the less active group.",
+        "b": "The two ranges together cover all users, so the completeness rule holds.",
+        "c": "With range partitioning, a user's ID tells you exactly which partition to ask.",
+        "d": "Correct — the video's key-range example has P1 at about 100 req/s and P2 at about 10,000 req/s, a hotspot that breaks the even-distribution rule."
       },
       "tags": [
         "M6",
@@ -1303,31 +1408,31 @@
       "id": "final-m6-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "PACELC 'EL' means when network is normal you trade:",
+      "question": "PACELC adds a second question to CAP. When there is no network partition and everything is healthy, what trade-off does it say you still make?",
       "options": [
         {
           "id": "a",
-          "text": "Latency vs consistency"
+          "text": "Availability versus partition tolerance"
         },
         {
           "id": "b",
-          "text": "DNS vs DHCP"
+          "text": "Latency versus consistency"
         },
         {
           "id": "c",
-          "text": "CSS vs HTML"
+          "text": "Replication versus partitioning"
         },
         {
           "id": "d",
-          "text": "Batch vs CLI"
+          "text": "Reads versus writes"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — extends CAP beyond partitions.",
-        "b": "Networking config, not PACELC.",
-        "c": "Frontend tech.",
-        "d": "Unrelated."
+        "a": "Availability versus consistency is the choice during a partition; partition tolerance is not traded away.",
+        "b": "Correct — PACELC says: if partitioned, choose availability or consistency; else (normal operation), choose latency or consistency.",
+        "c": "Replication and partitioning are ways to distribute data, not the PACELC trade-off.",
+        "d": "PACELC is not about the balance of reads and writes."
       },
       "tags": [
         "M6",
@@ -1338,31 +1443,66 @@
       "id": "final-m6-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Consistent hashing minimizes:",
+      "question": "In a leaderless store, each key has N = 3 replicas. Which write quorum W and read quorum R guarantee that every read overlaps at least one replica holding the latest write?",
       "options": [
         {
           "id": "a",
-          "text": "Data movement when nodes added/removed vs naive mod-N"
+          "text": "W = 1, R = 1"
         },
         {
           "id": "b",
-          "text": "Need for any replication"
+          "text": "W = 2, R = 1"
         },
         {
           "id": "c",
-          "text": "Client-side caching"
+          "text": "W = 2, R = 2"
         },
         {
           "id": "d",
-          "text": "Network partitions"
+          "text": "W = 1, R = 2"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "1 + 1 = 2 is not greater than 3, so a read can miss the one replica that took the write.",
+        "b": "2 + 1 = 3 is not greater than 3; the single replica read may be the one that missed the write.",
+        "c": "Correct — the rule is W + R > N; 2 + 2 = 4 > 3, which matches the video's majority quorum for N = 3.",
+        "d": "1 + 2 = 3 is not greater than 3, so both replicas read could be ones that missed the write."
+      },
+      "tags": [
+        "M6",
+        "quorum"
+      ]
+    },
+    {
+      "id": "final-m6-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A cache spreads keys using hash(key) % N across 100 nodes, and one node is added. Roughly what share of keys move to a different node, compared with consistent hashing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Almost all keys move with % N; about 1% with consistent hashing"
+        },
+        {
+          "id": "b",
+          "text": "About 1% move with % N; almost all keys move with consistent hashing"
+        },
+        {
+          "id": "c",
+          "text": "About half of the keys move with either method"
+        },
+        {
+          "id": "d",
+          "text": "Only about 1% move with either method, since one node is small"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — only adjacent key ranges move.",
-        "b": "Replication still required for durability.",
-        "c": "Client cache orthogonal.",
-        "d": "Cannot prevent partitions."
+        "a": "Correct — the lesson says changing N from 100 to 101 remaps almost every key with mod N, while consistent hashing moves only the keys next to the new node, about 1/N of them.",
+        "b": "This is reversed; avoiding mass remapping is the whole point of consistent hashing.",
+        "c": "Neither method moves about half; mod N moves nearly all, consistent hashing about 1/N.",
+        "d": "With % N nearly every key's result changes when N changes, even by one."
       },
       "tags": [
         "M6",
@@ -1370,174 +1510,104 @@
       ]
     },
     {
-      "id": "final-m6-mcq-h2",
+      "id": "final-m6-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Dynamo-style tunable quorum with sloppy quorum and hinted handoff:",
+      "question": "Two leaders accept writes: L1 (replica ID 10) and L2 (replica ID 11). User 1 renames file A to B on L1 at 10:00:05; User 2 renames A to C on L2 at 10:00:01. What is the final name under last-write-wins, and under higher-replica-ID-wins?",
       "options": [
         {
           "id": "a",
-          "text": "Improves availability during failures at risk of temporary divergence"
+          "text": "B under both rules"
         },
         {
           "id": "b",
-          "text": "Guarantees strict serializability always"
+          "text": "C under both rules"
         },
         {
           "id": "c",
-          "text": "Eliminates need for anti-entropy/repair"
+          "text": "C under last-write-wins; B under higher-replica-ID-wins"
         },
         {
           "id": "d",
-          "text": "Forbids hinted writes"
+          "text": "B under last-write-wins; C under higher-replica-ID-wins"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — availability focus; repair merges divergence.",
-        "b": "Serializability is stronger model.",
-        "c": "Merkle trees/read repair still needed.",
-        "d": "Handoff is explicit feature."
+        "a": "Higher-ID-wins ignores timing, and L2 has the higher ID, so it gives C.",
+        "b": "Last-write-wins uses the later timestamp, which is User 1's rename to B.",
+        "c": "This swaps the two rules.",
+        "d": "Correct — last-write-wins keeps the later write (B at 10:00:05); higher replica ID wins always prefers L2 (ID 11), so C, as in the video's rename conflict."
       },
       "tags": [
         "M6",
-        "replication"
+        "multi-leader"
       ]
     },
     {
       "id": "final-m7-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Message queues primarily:",
+      "question": "When someone buys a product, which task does the video say must stay synchronous?",
       "options": [
         {
           "id": "a",
-          "text": "Decouple producers and consumers and buffer spikes"
+          "text": "Sending the order-confirmation email"
         },
         {
           "id": "b",
-          "text": "Replace all databases"
+          "text": "Notifying the delivery partner"
         },
         {
           "id": "c",
-          "text": "Compile TypeScript"
+          "text": "Sending an SMS about the order"
         },
         {
           "id": "d",
-          "text": "Render HTML in browsers"
+          "text": "Updating the inventory count"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — async handoff and load leveling.",
-        "b": "Queues are not durable system of record alone.",
-        "c": "Build tooling.",
-        "d": "Client-side rendering."
+        "a": "The video says the email can be a minute late, so it is async.",
+        "b": "Notifying the delivery partner is not urgent in the video, so it is async.",
+        "c": "SMS and other notifications are the video's classic async examples.",
+        "d": "Correct — the video keeps inventory sync: if one unit is left, it must go out of stock immediately or another buyer may purchase it."
       },
       "tags": [
         "M7",
-        "message-queue"
-      ]
-    },
-    {
-      "id": "final-m7-mcq-e2",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Pub/sub differs from point-to-point queue because:",
-      "options": [
-        {
-          "id": "a",
-          "text": "One message can fan out to many subscribers"
-        },
-        {
-          "id": "b",
-          "text": "Only one consumer ever exists globally"
-        },
-        {
-          "id": "c",
-          "text": "It cannot use Kafka"
-        },
-        {
-          "id": "d",
-          "text": "It removes ordering"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — broadcast pattern.",
-        "b": "Queues often have competing consumers.",
-        "c": "Kafka supports both patterns.",
-        "d": "Ordering depends on broker config."
-      },
-      "tags": [
-        "M7",
-        "pub-sub"
+        "sync-async"
       ]
     },
     {
       "id": "final-m7-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "At-least-once delivery means:",
+      "question": "In a strict-order FIFO queue, message 3 fails because its payload is bad. What happens to message 4?",
       "options": [
         {
           "id": "a",
-          "text": "Messages may duplicate; consumers must be idempotent"
+          "text": "It waits, because the queue will not move past message 3"
         },
         {
           "id": "b",
-          "text": "Messages never retry"
+          "text": "It is delivered at once while message 3 goes to a dead-letter queue"
         },
         {
           "id": "c",
-          "text": "Exactly one delivery guaranteed without effort"
+          "text": "It is merged with message 3 and both are retried together"
         },
         {
           "id": "d",
-          "text": "No ordering possible"
+          "text": "It jumps ahead because it now has the highest priority"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — ack/retry can cause duplicates.",
-        "b": "Retries are common on failure.",
-        "c": "Exactly-once needs transactions or dedupe.",
-        "d": "Ordering can exist per partition."
-      },
-      "tags": [
-        "M7",
-        "delivery-guarantees"
-      ]
-    },
-    {
-      "id": "final-m7-mcq-m2",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Dead-letter queue (DLQ) is used to:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Park poison messages after max retries for inspection"
-        },
-        {
-          "id": "b",
-          "text": "Speed up infinite retry loops"
-        },
-        {
-          "id": "c",
-          "text": "Store only successful messages"
-        },
-        {
-          "id": "d",
-          "text": "Replace monitoring"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — isolate failures from main queue.",
-        "b": "DLQ stops infinite poison retries.",
-        "c": "Success stays on primary flow.",
-        "d": "Observability still required."
+        "a": "Correct — the video explains that a strict-order FIFO queue does not move on when a message fails, so message 4 waits (head-of-line blocking).",
+        "b": "Moving on and setting the failure aside is how the unordered queue behaves.",
+        "c": "Queues do not merge messages; each one is handled on its own.",
+        "d": "Priorities belong to priority queues, not a strict FIFO queue."
       },
       "tags": [
         "M7",
@@ -1545,104 +1615,34 @@
       ]
     },
     {
-      "id": "final-m7-mcq-m3",
+      "id": "final-m7-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Backpressure when consumer is slow should:",
+      "question": "When an order is placed, the fraud service, the analytics service and the email worker must each get their own copy of the order.created event. Which pattern fits?",
       "options": [
         {
           "id": "a",
-          "text": "Unbounded buffer until OOM"
+          "text": "A point-to-point queue where one worker takes each message"
         },
         {
           "id": "b",
-          "text": "Signal producers to slow (block, drop policy, or scale consumers)"
+          "text": "A priority queue that orders events by importance"
         },
         {
           "id": "c",
-          "text": "Delete all messages silently"
+          "text": "Publish-subscribe, where each subscriber gets its own copy"
         },
         {
           "id": "d",
-          "text": "Disable acks always"
+          "text": "A synchronous call from the order service to each of them"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Unbounded queues risk outages.",
-        "b": "Correct — flow control preserves stability.",
-        "c": "Data loss unless explicit policy.",
-        "d": "Acks needed for delivery guarantees."
-      },
-      "tags": [
-        "M7",
-        "backpressure"
-      ]
-    },
-    {
-      "id": "final-m7-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Exactly-once processing semantics in practice usually means:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Exactly-once effect via idempotent consumers and dedupe keys / transactional outbox"
-        },
-        {
-          "id": "b",
-          "text": "Broker deletes network entirely"
-        },
-        {
-          "id": "c",
-          "text": "No persistence on broker"
-        },
-        {
-          "id": "d",
-          "text": "Consumers never crash"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — end-to-end requires app + broker patterns.",
-        "b": "Network still exists.",
-        "c": "Persistence needed for recovery.",
-        "d": "Crashes expected; design for retry."
-      },
-      "tags": [
-        "M7",
-        "delivery-guarantees"
-      ]
-    },
-    {
-      "id": "final-m7-mcq-h2",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Ordering global events in Kafka-like systems typically requires:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Single partition or key-based partitioning so related events share partition"
-        },
-        {
-          "id": "b",
-          "text": "Random partition assignment for all events"
-        },
-        {
-          "id": "c",
-          "text": "No consumers"
-        },
-        {
-          "id": "d",
-          "text": "UDP transport only"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — order guaranteed per partition.",
-        "b": "Random spread loses global order.",
-        "c": "Consumers read streams.",
-        "d": "Kafka uses TCP."
+        "a": "In a point-to-point queue each message usually goes to just one consumer, so two services would miss it.",
+        "b": "A priority queue changes delivery order but still hands each message out once.",
+        "c": "Correct — the pub-sub lesson describes fan-out: a publisher sends to a topic and every subscriber receives its own copy.",
+        "d": "Direct sync calls make the order service wait on all three, which the async lessons try to avoid."
       },
       "tags": [
         "M7",
@@ -1650,174 +1650,174 @@
       ]
     },
     {
-      "id": "final-m8-mcq-e1",
+      "id": "final-m7-mcq-h1",
       "type": "mcq",
-      "difficulty": "easy",
-      "question": "An SLI (Service Level Indicator) is:",
+      "difficulty": "hard",
+      "question": "A worker takes a \"charge customer\" message, charges the card, and crashes before it sends the ACK, so the broker delivers the message again. Which delivery guarantee is this, and what stops the customer being charged twice?",
       "options": [
         {
           "id": "a",
-          "text": "A measurable aspect of service behavior (e.g., success rate)"
+          "text": "At-most-once; the broker deletes the duplicate on its own"
         },
         {
           "id": "b",
-          "text": "The legal contract penalty only"
+          "text": "At-least-once; the worker skips message ids it has already processed"
         },
         {
           "id": "c",
-          "text": "A Dockerfile"
+          "text": "Exactly-once; the broker guarantees one delivery even across crashes"
         },
         {
           "id": "d",
-          "text": "A UI color palette"
+          "text": "At-most-once; the worker should ACK before charging so nothing repeats"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — metric you measure.",
-        "b": "That leans toward SLA commercial terms.",
-        "c": "Packaging artifact.",
-        "d": "Design token."
+        "a": "Redelivery after a crash means duplicates are possible, which is at-least-once, not at-most-once.",
+        "b": "Correct — ACK after the work gives at-least-once delivery, and the lesson's fix is an idempotent consumer that dedupes by message id.",
+        "c": "The lesson says true end-to-end exactly-once is rare; in practice it is at-least-once plus idempotent handling.",
+        "d": "ACKing first would turn this into at-most-once, where a crash loses the message instead."
+      },
+      "tags": [
+        "M7",
+        "delivery-guarantees"
+      ]
+    },
+    {
+      "id": "final-m8-mcq-e1",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which kind of fault does the video describe as random and abrupt, such as a disk failure or a power cut?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Software faults"
+        },
+        {
+          "id": "b",
+          "text": "Human faults"
+        },
+        {
+          "id": "c",
+          "text": "Hardware faults"
+        },
+        {
+          "id": "d",
+          "text": "Dependency faults"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The video calls software faults deterministic: the same steps reproduce the error.",
+        "b": "The video calls human faults the least predictable, but its random-and-abrupt label is for hardware.",
+        "c": "Correct — the video describes hardware faults (server down, disk failure, power supply) as random, abrupt and inevitable.",
+        "d": "Dependency faults are slow or failing upstream services, not sudden machine failures."
       },
       "tags": [
         "M8",
-        "sli-slo-sla"
+        "faults"
       ]
     },
     {
       "id": "final-m8-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The three pillars of observability commonly include:",
+      "question": "In the video's machine monitoring, which four resources get threshold alerts?",
       "options": [
         {
           "id": "a",
-          "text": "Metrics, logs, and traces"
+          "text": "CPU, memory, disk I/O and network I/O"
         },
         {
           "id": "b",
-          "text": "Only printf debugging"
+          "text": "CPU, error codes, latency and throughput"
         },
         {
           "id": "c",
-          "text": "Only git blame"
+          "text": "Memory, cache hits, queue depth and logs"
         },
         {
           "id": "d",
-          "text": "Only unit tests"
+          "text": "Disk space, DNS, load balancer and database"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — correlated telemetry.",
-        "b": "Insufficient at scale.",
-        "c": "Ownership tool, not telemetry pillar.",
-        "d": "Tests complement but don't replace prod signals."
+        "a": "Correct — the video sets a limit on CPU (about 75%), memory (about 90%), disk I/O and network I/O, and alerts when one is crossed.",
+        "b": "Error codes, latency and throughput belong to API monitoring, the other half of the video's split.",
+        "c": "Cache hits, queue depth and logs are not the video's machine resources.",
+        "d": "These are components, not the hardware resources the video measures."
       },
       "tags": [
         "M8",
-        "observability"
+        "machine-monitoring"
       ]
     },
     {
       "id": "final-m8-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "SLO differs from SLA because:",
+      "question": "Why does the video say to read latency with percentiles such as P50 and P90 instead of the average?",
       "options": [
         {
           "id": "a",
-          "text": "SLO is internal target; SLA is customer-facing commitment often with consequences"
+          "text": "Percentiles are cheaper to compute than an average"
         },
         {
           "id": "b",
-          "text": "They are identical always"
+          "text": "The average leaves the slowest requests out of the calculation"
         },
         {
           "id": "c",
-          "text": "SLO is only for databases"
+          "text": "Percentiles count errors, while averages count only successes"
         },
         {
           "id": "d",
-          "text": "SLA cannot include availability"
+          "text": "A few very slow requests drag the average away from typical users"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — SLO drives error budgets internally.",
-        "b": "Different audiences.",
-        "c": "SLOs apply to services broadly.",
-        "d": "SLAs often specify uptime."
+        "a": "Cost is not the video's reason; it is about giving the right picture.",
+        "b": "The average includes every request; the problem is that slow ones drag it up.",
+        "c": "Percentiles describe response times, not error counts.",
+        "d": "Correct — the video's 10-request example averages 6.8 s while most requests are much faster, so the average gives a wrong impression."
       },
       "tags": [
         "M8",
-        "sli-slo-sla"
+        "latency"
       ]
     },
     {
       "id": "final-m8-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Exponential backoff on retries helps:",
+      "question": "A service calls a payment partner through a circuit breaker. The partner starts failing, and the breaker moves to the open state. What does the breaker do now?",
       "options": [
         {
           "id": "a",
-          "text": "Reduce thundering herd on recovering dependency"
+          "text": "Retries every call immediately until the partner answers"
         },
         {
           "id": "b",
-          "text": "Maximize load during outages"
+          "text": "Rejects calls right away and returns a fallback or an error"
         },
         {
           "id": "c",
-          "text": "Eliminate need for timeouts"
+          "text": "Sends a few trial calls and closes again if they succeed"
         },
         {
           "id": "d",
-          "text": "Guarantee success on first retry"
+          "text": "Passes every call through while it counts the failures"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — spread retry attempts over time.",
-        "b": "Opposite — avoids amplifying failure.",
-        "c": "Timeouts still required.",
-        "d": "Retries may still fail."
-      },
-      "tags": [
-        "M8",
-        "retries"
-      ]
-    },
-    {
-      "id": "final-m8-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Circuit breaker OPEN state:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Fails fast without hammering unhealthy dependency"
-        },
-        {
-          "id": "b",
-          "text": "Forces infinite retries"
-        },
-        {
-          "id": "c",
-          "text": "Disables all logging"
-        },
-        {
-          "id": "d",
-          "text": "Means CPU is 100%"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — shed load until half-open probe.",
-        "b": "Retries occur in closed/half-open with limits.",
-        "c": "Logging should increase during incidents.",
-        "d": "CPU metric unrelated to breaker state name."
+        "a": "Immediate unlimited retries are the retry storm a breaker exists to prevent.",
+        "b": "Correct — in the open state the breaker stops calling the failing dependency and fails fast with a fallback or error.",
+        "c": "Trial calls happen in the half-open state, after the cooling period.",
+        "d": "Passing calls through and tracking failures is the closed (normal) state."
       },
       "tags": [
         "M8",
@@ -1828,31 +1828,66 @@
       "id": "final-m8-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Error budget policy when SLO burn is high should:",
+      "question": "Ten requests took these times in seconds: 1, 1, 2, 2, 2, 2, 3, 4, 10, 23. Using the video's meaning (P90 is the time within which 90% of requests finish), what are the average, P50 and P90?",
       "options": [
         {
           "id": "a",
-          "text": "Freeze risky launches and focus reliability work"
+          "text": "Average 5 s, P50 2 s, P90 10 s"
         },
         {
           "id": "b",
-          "text": "Ignore metrics until quarter end"
+          "text": "Average 5 s, P50 5 s, P90 23 s"
         },
         {
           "id": "c",
-          "text": "Remove all retries"
+          "text": "Average 2 s, P50 5 s, P90 10 s"
         },
         {
           "id": "d",
-          "text": "Delete monitoring to reduce noise"
+          "text": "Average 5 s, P50 2 s, P90 23 s"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — balance velocity vs reliability.",
-        "b": "Reactive firefighting worsens.",
-        "c": "Retries needed with backoff.",
-        "d": "Blindness increases outage duration."
+        "a": "Correct — the sum is 50 s, so the average is 5 s; sorted, 5 of 10 requests finish within 2 s (P50) and 9 of 10 within 10 s (P90).",
+        "b": "P50 is not the average, and 23 s is the slowest request (P100), not P90.",
+        "c": "This swaps the average and P50; the one 23 s request pulls the average up to 5 s.",
+        "d": "P50 and the average are right, but 23 s is the maximum; 90% of requests already finish within 10 s."
+      },
+      "tags": [
+        "M8",
+        "latency"
+      ]
+    },
+    {
+      "id": "final-m8-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A service's SLO is 99.5% availability over a 30-day month. Roughly how much downtime does its error budget allow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 22 minutes"
+        },
+        {
+          "id": "b",
+          "text": "About 43 minutes"
+        },
+        {
+          "id": "c",
+          "text": "About 216 minutes (3.6 hours)"
+        },
+        {
+          "id": "d",
+          "text": "About 360 minutes (6 hours)"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "22 minutes is roughly 0.05% of the month, ten times too strict.",
+        "b": "43 minutes is the lesson's figure for 99.9%, not 99.5%.",
+        "c": "Correct — 30 days = 43,200 minutes, and the 0.5% error budget is 43,200 × 0.005 = 216 minutes, using the same method as the lesson's 99.9% ≈ 43 minutes.",
+        "d": "360 minutes would be about 0.83% of the month, more than a 99.5% target allows."
       },
       "tags": [
         "M8",
@@ -1860,209 +1895,34 @@
       ]
     },
     {
-      "id": "final-m8-mcq-h2",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Distributed trace context propagation fails when:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Services drop/pass headers inconsistently across async boundaries"
-        },
-        {
-          "id": "b",
-          "text": "All services use the same trace ID format"
-        },
-        {
-          "id": "c",
-          "text": "You log JSON"
-        },
-        {
-          "id": "d",
-          "text": "Metrics exist"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — must inject/extract on HTTP and messages.",
-        "b": "Consistent format helps.",
-        "c": "Logging complements traces.",
-        "d": "Metrics are separate pillar."
-      },
-      "tags": [
-        "M8",
-        "observability"
-      ]
-    },
-    {
       "id": "final-m9-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A URL shortener read path is typically:",
+      "question": "Why does the video split a 2 GB, one-hour video into small segments instead of letting viewers download the whole file first?",
       "options": [
         {
           "id": "a",
-          "text": "Much higher QPS than writes for public links"
+          "text": "Files larger than 1 GB cannot be stored on a single server"
         },
         {
           "id": "b",
-          "text": "Write-heavy only"
+          "text": "Viewers would wait for the full file and waste data if they quit early"
         },
         {
           "id": "c",
-          "text": "Never cached"
+          "text": "Segments let the video be watched without any internet connection"
         },
         {
           "id": "d",
-          "text": "Handled only by batch jobs"
+          "text": "Smaller files always have a higher resolution than one large file"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — redirects dominate; cache/CDN helps.",
-        "b": "Creates exist but reads dominate.",
-        "c": "Hot URLs are cached aggressively.",
-        "d": "Online redirects need synchronous path."
-      },
-      "tags": [
-        "M9",
-        "url-shortener"
-      ]
-    },
-    {
-      "id": "final-m9-mcq-m1",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "News feed fan-out on write (push) trades:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Fast reads for active users vs high write amplification for celebrities"
-        },
-        {
-          "id": "b",
-          "text": "Zero storage"
-        },
-        {
-          "id": "c",
-          "text": "Instant global strong consistency for free"
-        },
-        {
-          "id": "d",
-          "text": "No need for caches"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — hybrid push/pull common for skew.",
-        "b": "Materialized feeds use storage.",
-        "c": "Consistency still designed explicitly.",
-        "d": "Caches still help hot timelines."
-      },
-      "tags": [
-        "M9",
-        "news-feed"
-      ]
-    },
-    {
-      "id": "final-m9-mcq-m2",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Token bucket rate limiter allows:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Controlled burst while averaging to a rate"
-        },
-        {
-          "id": "b",
-          "text": "Unlimited traffic always"
-        },
-        {
-          "id": "c",
-          "text": "Only fixed window with zero burst"
-        },
-        {
-          "id": "d",
-          "text": "Elimination of clocks"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — refill rate + bucket capacity.",
-        "b": "Limiter blocks/throttles over limit.",
-        "c": "Fixed window differs; token bucket allows bursts.",
-        "d": "Time-based refill needs clocks."
-      },
-      "tags": [
-        "M9",
-        "rate-limiter"
-      ]
-    },
-    {
-      "id": "final-m9-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Chat presence at scale often uses:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Heartbeats + pub/sub or connection servers with sharded session state"
-        },
-        {
-          "id": "b",
-          "text": "Single global mutex in one JVM"
-        },
-        {
-          "id": "c",
-          "text": "DNS TXT records only"
-        },
-        {
-          "id": "d",
-          "text": "No WebSocket/long-poll options"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — partition users across connection tier.",
-        "b": "Does not scale horizontally.",
-        "c": "Not realtime presence channel.",
-        "d": "Long-lived connections are standard."
-      },
-      "tags": [
-        "M9",
-        "chat"
-      ]
-    },
-    {
-      "id": "final-m9-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Live video streaming architecture separates:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Ingest/encode, origin storage, and CDN edge delivery with adaptive bitrate"
-        },
-        {
-          "id": "b",
-          "text": "Only monolithic DB reads"
-        },
-        {
-          "id": "c",
-          "text": "Chat and video on one unpartitioned thread"
-        },
-        {
-          "id": "d",
-          "text": "No need for geographic distribution"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — pipeline + segmented delivery.",
-        "b": "Video is object/chunk storage + CDN.",
-        "c": "Scale needs dedicated paths.",
-        "d": "Latency requires edge caching."
+        "a": "The video's concern is the viewer's wait and wasted bandwidth, not a storage size limit.",
+        "b": "Correct — the video says downloading 2 GB first adds start-up latency and wastes bandwidth if the viewer quits after 10 seconds, so the client pulls segments one by one.",
+        "c": "Segments are still pulled over the network; only a little ahead of playback is pre-fetched.",
+        "d": "Resolution is a separate choice; each segment is stored at several resolutions."
       },
       "tags": [
         "M9",
@@ -2070,95 +1930,238 @@
       ]
     },
     {
-      "id": "final-m9-mcq-h2",
+      "id": "final-m9-mcq-e2",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "Designing for multi-region active-active user data requires addressing:",
+      "difficulty": "easy",
+      "question": "In the rate limiter design, what does the API return when a client goes over its limit?",
       "options": [
         {
           "id": "a",
-          "text": "Conflict resolution, data residency, and consistency/latency trade-offs"
+          "text": "500 Internal Server Error with the error details"
         },
         {
           "id": "b",
-          "text": "Ignoring partitions"
+          "text": "404 Not Found"
         },
         {
           "id": "c",
-          "text": "Single SQLite file"
+          "text": "403 Forbidden with no further detail"
         },
         {
           "id": "d",
-          "text": "Disabling replication"
+          "text": "429 with a Retry-After header"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "500 signals a server fault; being over a limit is expected, controlled behaviour.",
+        "b": "404 means the resource does not exist, which is not the case here.",
+        "c": "403 means the caller is never allowed; a rate-limited client is allowed again later.",
+        "d": "Correct — the rate limiter lesson returns HTTP 429 with Retry-After and a consistent error body when a client exceeds its limit."
+      },
+      "tags": [
+        "M9",
+        "rate-limiter"
+      ]
+    },
+    {
+      "id": "final-m9-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A desktop viewer is watching 4K segments on a 300 Mbps connection when the network drops to 10 Mbps. Following the video's adaptive bitrate rule, what happens next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buffered 4K keeps playing; later segments come at a lower resolution"
+        },
+        {
+          "id": "b",
+          "text": "Playback stops until the connection is back at 300 Mbps"
+        },
+        {
+          "id": "c",
+          "text": "The player keeps fetching 4K because the viewer chose the Auto setting"
+        },
+        {
+          "id": "d",
+          "text": "The player first re-downloads the buffered segments at 480p"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — CAP/PACELC in production geography.",
-        "b": "Partitions happen cross-region.",
-        "c": "SQLite not multi-region OLTP solution.",
-        "d": "Replication needed for availability."
+        "a": "Correct — in the video's walkthrough the already-buffered 4K segments play from local cache, and because throughput is now below the segment bitrate the next segments come at 480p.",
+        "b": "Avoiding this stall is the whole purpose of adaptive bitrate streaming.",
+        "c": "Auto is the mode that switches quality automatically; pinning one quality is the manual option.",
+        "d": "Buffered segments are already on the device and are played, not fetched again."
       },
       "tags": [
         "M9",
-        "capstone"
+        "streaming"
+      ]
+    },
+    {
+      "id": "final-m9-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In the chat design, a message is sent to a user whose phone is offline. What does the design do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drops the message, since nobody is connected to receive it"
+        },
+        {
+          "id": "b",
+          "text": "Keeps retrying the WebSocket send until the phone reconnects"
+        },
+        {
+          "id": "c",
+          "text": "Saves it, sends a push notification, and the app syncs when opened"
+        },
+        {
+          "id": "d",
+          "text": "Keeps the message only on the sender's phone until both users are online"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The requirements say messages are never lost once acknowledged to the sender.",
+        "b": "There is no open connection to retry on; the design relies on storage and later sync.",
+        "c": "Correct — the lesson's offline flow is to persist the message first, trigger a push notification, and have the client sync everything since its last cursor when the app opens.",
+        "d": "The messaging service stores the message on the server, not on the sender's device."
+      },
+      "tags": [
+        "M9",
+        "chat"
+      ]
+    },
+    {
+      "id": "final-m9-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In a feed design, the push approach has fan-out workers copy each new post's id into every follower's feed cache as soon as the post is written. Why do the notes call this impractical for a celebrity with 50 million followers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Followers would see the post later than with any other design"
+        },
+        {
+          "id": "b",
+          "text": "One post would trigger about 50 million cache writes at once"
+        },
+        {
+          "id": "c",
+          "text": "The posts database cannot store posts written by popular users"
+        },
+        {
+          "id": "d",
+          "text": "The feed cache can hold only one post id for each user"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Push makes reads fast for followers; the problem is the cost of writing, not slow reads.",
+        "b": "Correct — the estimates note that 1 post × 50 million followers makes the push model impractical, because one write fans out into tens of millions of cache updates.",
+        "c": "The post itself is stored once like any other; the cost is in copying its id everywhere.",
+        "d": "Feed caches hold many post ids per user; the issue is the number of followers to update."
+      },
+      "tags": [
+        "M9",
+        "news-feed"
+      ]
+    },
+    {
+      "id": "final-m9-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video's 20-minute match is stored in all resolutions at a total of 87.5 GB. The audience grows from 100 to 100,000 viewers, each streaming about 5 Mbps. According to the lesson's correction, what changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storage grows to 87,500 GB, while outgoing bandwidth stays near 0.5 Gbps"
+        },
+        {
+          "id": "b",
+          "text": "Both storage and bandwidth stay the same, because segments are cached"
+        },
+        {
+          "id": "c",
+          "text": "Storage and bandwidth both grow about 1,000 times"
+        },
+        {
+          "id": "d",
+          "text": "Storage stays 87.5 GB; bandwidth grows from ~0.5 to ~500 Gbps"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Storage does not depend on viewers: the video is stored once whoever watches it.",
+        "b": "Caching helps deliver the bytes, but every viewer still has to receive their own stream.",
+        "c": "Only bandwidth scales with viewers; storage stays fixed.",
+        "d": "Correct — the notes correct the video: 87.5 GB is stored once, but egress grows from 100 × 5 Mbps ≈ 0.5 Gbps to 100,000 × 5 Mbps ≈ 500 Gbps, which is why a CDN is needed."
+      },
+      "tags": [
+        "M9",
+        "streaming"
+      ]
+    },
+    {
+      "id": "final-desc-scaling-photo-app",
+      "type": "descriptive",
+      "difficulty": "medium",
+      "question": "A small photo-sharing app runs as one server with one database. Users grow quickly, pages slow down, and the homepage loads the details of the same popular photos again and again. Using the Alien Bank story and what the course taught about load balancers and caching, describe in order the steps you would take to handle the growth, and name at least one new problem that appears along the way.",
+      "modelAnswer": "First improve the code (better algorithms, fewer wasted database calls), because it is the cheapest fix, then scale vertically by upgrading the server until it reaches its upper limit. Next scale horizontally by adding more servers; as in the Alien Bank story this creates new problems: every server needs the same data, so they share one central database, and traffic can pile onto one server, so a load balancer is added. DNS now returns the load balancer's IP, and the load balancer health-checks the servers and spreads requests across the healthy ones. Finally, keep the popular homepage photo details in a cache so repeat views skip the database, with a TTL so entries refresh, accepting that cached data can be briefly stale; the photo files themselves can be served from a CDN while the database stores only their location.",
+      "rubric": [
+        "Orders the steps cheapest first: optimise code, then vertical scaling, then horizontal scaling",
+        "Explains that extra servers need a shared database and a load balancer that health-checks and spreads requests",
+        "Adds a cache for the frequently read homepage data, noting hits skip the database and entries expire by TTL",
+        "Names at least one new problem: unsynced data, uneven load, or stale cached data"
+      ],
+      "tags": [
+        "M1",
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "id": "final-desc-video-pipeline",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "question": "Sketch the upload-to-viewer pipeline for a sports platform that uploads recorded 20-minute matches and serves viewers in India and the US (do not cover live streaming). Describe the path from the uploaded file to the viewer's player, explain why queues and separate workers are used, and explain how the player keeps playback smooth on a changing network. Then use the course's numbers: each match is stored in five resolutions totalling 87.5 GB and cut into 1-second segments. Say how much storage one segment takes across all resolutions, what one viewer actually downloads per segment, and what grows when viewers go from 100 to 100,000 at about 5 Mbps each.",
+      "modelAnswer": "The source video is uploaded into storage, and a transformation service cuts it into short segments. Segments go into a priority queue, and separate workers each produce one resolution (1080p, 720p, 480p, 240p and so on); the queue decouples them so each worker pool scales on its own, a slow high-resolution encode does not hold up the low ones, and priority lets important content or low resolutions be processed first. Encoded segments pass through a second queue to a distributed CDN with regional edges, so Indian viewers read from the India edge and US viewers from the US edge, with caching at the CDN and in the browser. The player pulls segments one by one with adaptive bitrate: if throughput is higher than the bitrate of the segment just downloaded it switches up, and if lower it switches down, while already-buffered segments keep playing. Twenty minutes is 1,200 one-second segments, so storage is about 87.5 GB ÷ 1,200 ≈ 73 MB per segment across all resolutions, but a viewer downloads only one resolution per segment (about 2 MB at 240p or about 17 MB at 1080p). Storage stays 87.5 GB however many people watch; what grows is outgoing bandwidth, from about 0.5 Gbps for 100 viewers to about 500 Gbps for 100,000, which is why a CDN is needed.",
+      "rubric": [
+        "Describes the path: upload, transformation service into segments, queue, per-resolution workers, regional CDN edges, client player",
+        "Justifies queues and workers: decoupling, independent scaling, priority ordering, slow encodes not blocking others",
+        "Explains adaptive bitrate: switch up when throughput exceeds the segment's bitrate, down when lower, buffered segments keep playing",
+        "Computes 1,200 segments and about 73 MB per segment across all resolutions, noting a viewer fetches only one resolution",
+        "States that storage stays fixed while bandwidth grows (about 0.5 Gbps to about 500 Gbps), which motivates the CDN"
+      ],
+      "tags": [
+        "M9",
+        "M7",
+        "M4",
+        "M1"
       ]
     },
     {
       "id": "final-desc-url-shortener",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Design a URL shortening service like bit.ly used by millions of users.\n\n**Clarify** functional scope (create short links, redirect, optional analytics/custom aliases, expiration) and non-functional targets (read latency, availability, abuse prevention).\n\n**Deliver**: back-of-envelope traffic/storage estimates, high-level architecture (API, storage, cache, CDN), deep dives on ID generation, read path optimization, and write scalability. Discuss trade-offs and failure modes.",
-      "modelAnswer": "**Requirements clarified**\n- Functional: shorten long URL → unique short code; HTTP 301/302 redirect on GET /{code}; optional custom alias, TTL, click analytics; optional auth for creators.\n- Non-functional: very read-heavy (100:1+); redirect p99 < 50–100ms; 99.9%+ availability; prevent enumeration/abuse; durable mapping.\n\n**Estimates** (example assumptions)\n- 100M new URLs/month → ~40 writes/s avg; reads 10B/month → ~4k/s avg; peak 5–10×.\n- 7-char base62 → huge keyspace; 500B mapping × 500 bytes ≈ 250GB/year mapping data (plus indexes).\n\n**HLD**\n- Clients → Geo DNS → L7 LB → stateless API tier.\n- Write: validate URL → generate key (counter+base62 or random with collision check) → persist to primary SQL/NoSQL → async analytics event to queue.\n- Read: edge CDN cache for 301/302 + Cache-Control; on miss, Redis cluster cache-aside → shard store lookup → redirect. Hot viral links served mostly from CDN/Redis.\n- Storage: KV table (short_code PK, long_url, user_id, created_at, expiry); partition/hash by short_code; primary + replicas.\n- Analytics: Kafka + stream processor → OLAP or counter store (not on critical read path).\n\n**Deep dives**\n- ID generation: centralized counter (single writer + cache) vs random retries; avoid predictable sequences if security matters.\n- Cache stampede: single-flight on miss; stagger TTL; warm CDN on trend detection.\n- Custom aliases: uniqueness constraint; rate limit creates; reserved-word blocklist.\n- Deletion/expiry: lazy expiry on read + background sweeper.\n\n**Trade-offs / risks**\n- 301 (cacheable, SEO) vs 302 (easier revocation) — product choice.\n- Strong consistency on create vs AP store — use unique constraint + retry on clash.\n- Global latency: multi-region read replicas + CDN; writes may funnel to primary region.\n- Abuse: rate limits, malware scanning queue, blocklists, CAPTCHA on anonymous create.",
+      "question": "Design the core of a URL shortener that receives 100 million new links per month and about 100 redirects for every link created. Give (1) the average create rate, the average redirect rate and a 10× peak redirect rate, (2) the two main API endpoints with their success status codes, (3) how the short code is stored so it can never be duplicated, (4) how redirects stay fast, and (5) how click counting is done without slowing redirects. Use only components taught in the course.",
+      "modelAnswer": "A month is about 2.6 million seconds, so 100 million links ÷ 2.6 million s ≈ 40 creates per second; at 100:1 that is about 4,000 redirects per second on average and about 40,000 per second at a 10× peak, so the system is heavily read-dominated. Creating uses POST /urls, which returns 201 Created with the short link, and redirecting uses GET /{code}, which answers with a 301 (permanent) or 302 (temporary) redirect to the long URL. Each database row stores the code, long URL, user and creation time, with a UNIQUE constraint (backed by an index) on the code so the database rejects any duplicate. Redirect requests pass through a load balancer to redirect servers that first check a cache (and a CDN at the edge) for code → long URL; on a miss they read the database and fill the cache, so the database is hit only on misses. Each click is placed on a message queue and counted asynchronously by a worker into an analytics store, so the redirect returns immediately without waiting for that write.",
       "rubric": [
-        "Requirements clarified: separates functional redirect/create/analytics from NFRs (latency, availability, abuse)",
-        "Back-of-envelope estimates: reasonable read/write QPS and storage order-of-magnitude",
-        "High-level design: names API tier, persistent store, cache/CDN, and async analytics path",
-        "Deep dive areas: ID generation, read-heavy redirect path, cache stampede, custom aliases",
-        "Trade-offs and risks: 301 vs 302, consistency, multi-region, security/abuse"
+        "Correct estimates: about 40 creates/s, about 4,000 redirects/s on average and about 40,000/s at peak",
+        "Endpoints: POST /urls returning 201, and GET /{code} returning a 301 or 302 redirect",
+        "A UNIQUE constraint (with index) on the short code in the database",
+        "Fast reads: cache and/or CDN checked first, database only on a miss, servers behind a load balancer",
+        "Click analytics sent asynchronously through a message queue so redirects are not slowed"
       ],
       "tags": [
         "M9",
-        "url-shortener",
-        "system-design"
-      ]
-    },
-    {
-      "id": "final-desc-chat",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design a real-time chat application supporting 1:1 and group messaging for tens of millions of daily active users.\n\nCover: message send/receive latency, online presence, message history, group membership, and notification when offline. Include mobile and web clients.\n\nProvide requirements summary, capacity estimates, high-level components, and deep dives on connection management, message ordering/delivery guarantees, and storage. Call out trade-offs and failure modes.",
-      "modelAnswer": "**Requirements clarified**\n- Functional: 1:1 and group chats; send text/media metadata; delivery to online members; push/email when offline; history pagination; presence (online/last seen); read receipts optional.\n- Non-functional: delivery p99 < 200ms for online users; durable history; eventually consistent presence acceptable; scale to 50M DAU; tolerate connection server loss.\n\n**Estimates**\n- 50M DAU × 50 msgs/day ≈ 2.5B msgs/day ≈ 29k msgs/s avg; peaks 5×.\n- 1KB avg message → ~2.5TB/day raw (compress/archive cold tiers).\n\n**HLD**\n- Clients use WebSocket (or QUIC/WebTransport) to **connection/chat gateway** fleet sharded by user_id (consistent hashing).\n- **Chat service** (stateless) validates membership, assigns message_id (time-ordered UUID/snowflake), writes to durable log.\n- **Message store**: Cassandra/Dynamo partitioned by conversation_id; time-based clustering for pagination.\n- **Presence service**: heartbeat to gateway → Redis/pub-sub fan-out; TTL for stale presence.\n- **Push pipeline**: offline users enqueued to notification service (APNs/FCM).\n- **Group service**: membership table; fan-out on write for small groups, hybrid for large (store in conversation log only + pull on open).\n\n**Deep dives**\n- Connection layer: sticky routing by user_id; millions of concurrent sockets → horizontal gateway shards; backpressure on slow clients.\n- Ordering: per-conversation sequence from single partition/log; idempotent client retries with client_msg_id dedupe table.\n- Delivery: at-least-once over WebSocket with ack + replay cursor on reconnect; gap fill from history API.\n- Media: upload to object storage; message carries pointer; CDN for download.\n\n**Trade-offs / risks**\n- Fan-out on write explodes for 100k-member groups → use pull model + only notify active subset.\n- CAP: favor availability + ordering per chat partition; presence may be stale briefly.\n- Gateway failure: clients reconnect to another shard with exponential backoff; session resume token.\n- E2E encryption complicates server-side search and moderation — product trade-off.",
-      "rubric": [
-        "Requirements clarified: 1:1/group messaging, presence, history, offline notifications",
-        "Back-of-envelope estimates: message throughput and storage scale",
-        "High-level design: gateways, chat service, durable store, presence, push pipeline",
-        "Deep dive areas: connection sharding, ordering/idempotency, delivery on reconnect, group fan-out",
-        "Trade-offs and risks: push vs pull for large groups, consistency, gateway failover, encryption"
-      ],
-      "tags": [
-        "M9",
-        "chat",
-        "system-design"
-      ]
-    },
-    {
-      "id": "final-desc-video-streaming",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design a video-on-demand and live streaming platform (e.g., global audience watching live events and replays).\n\nAddress upload/ingest, transcoding, storage, playback with adaptive bitrate, global latency, and concurrency spikes during live events. Mobile, web, and smart-TV clients.\n\nInclude clarified requirements, estimates, architecture diagram in words, deep dives (CDN, encoding ladder, live vs VOD), and trade-offs/risks.",
-      "modelAnswer": "**Requirements clarified**\n- Functional: creators ingest live or upload VOD; viewers play with quality adaptation; pause/resume; live DVR optional; subtitles; basic analytics (watch time).\n- Non-functional: live glass-to-glass latency target (e.g., 3–30s depending on product); support 1M concurrent viewers on marquee event; 99.9% playback start success; cost-aware storage tiers.\n\n**Estimates**\n- 10M DAU, 1h video/day equivalent → huge egress; live peak 1M viewers × 3Mbps ≈ 3Tbps aggregate (CDN absorbs regionally).\n- 1080p VOD 2GB/hour; catalog 1M hours → petabytes cold storage with lifecycle policies.\n\n**HLD**\n- **Ingest**: RTMP/SRT/WebRTC to ingest tier → validates stream key → forwards to packager/encoder farm.\n- **Transcoding**: ladder 240p–1080p (HLS/DASH segments 2–6s); manifest per user bandwidth; GPU workers autoscaled; metadata in DB.\n- **Origin**: object storage (S3/GCS) for segments + manifests; live playlists rolling window.\n- **Delivery**: multi-CDN with geo DNS; signed URLs/tokens; edge caching of segments; central manifest updates for live.\n- **Playback API**: returns manifest URL, DRM license endpoint if needed; heartbeats for QoE metrics.\n- **Control plane**: catalog DB (video_id, states), job queue for transcode, workflow orchestrator.\n\n**Deep dives**\n- Live vs VOD: live uses segmenters writing rolling playlists; VOD batch transcode then long TTL CDN cache.\n- ABR: player switches rungs via manifest; server-side per-title encoding optional cost win.\n- Concurrency spike: pre-warm CDN tokens; scale encoders separately from API; absorb read load at edge not API.\n- DRM/Widevine for premium — license server separate path.\n\n**Trade-offs / risks**\n- Low latency live (LL-HLS/WebRTC) costs complexity vs 30s HLS.\n- Multi-CDN adds operational overhead but reduces vendor outage risk.\n- Transcode cost vs mezzanine once + just-in-time ladders.\n- Copyright/abuse: fingerprinting, geo blocks, rate-limited ingest keys.",
-      "rubric": [
-        "Requirements clarified: live + VOD, adaptive playback, concurrency and latency NFRs",
-        "Back-of-envelope estimates: egress Tbps order for live peaks and storage for catalog",
-        "High-level design: ingest, transcode, origin storage, CDN delivery, control plane",
-        "Deep dive areas: live segment pipeline, ABR manifests, CDN caching, encoder scaling",
-        "Trade-offs and risks: latency vs cost, multi-CDN, DRM, abuse/copyright"
-      ],
-      "tags": [
-        "M9",
-        "streaming",
-        "system-design"
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M7"
       ]
     }
   ]
