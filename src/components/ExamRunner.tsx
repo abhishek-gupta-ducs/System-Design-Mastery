@@ -479,12 +479,7 @@ function ExamDescriptiveCard({
         onChange={(e) => onDraftChange(e.target.value)}
       />
       {!revealed ? (
-        <button
-          type="button"
-          className="btn-secondary"
-          disabled={submitted}
-          onClick={onReveal}
-        >
+        <button type="button" className="btn-secondary" onClick={onReveal}>
           Reveal model answer
         </button>
       ) : (

@@ -4,6 +4,7 @@ import { getAllModules, getModuleBySlug, totalLessonCount } from "../lib/content
 import { useProgress } from "../hooks/useProgress";
 import { isFinalExamUnlocked, isModuleExamUnlocked, weakAreas } from "../lib/stats";
 import { getLessonProgress } from "../lib/progress";
+import { writeAllReviews } from "../lib/aiReview";
 import {
   COURSE_INSTRUCTOR,
   clipTitle,
@@ -54,6 +55,7 @@ export function Dashboard() {
       )
     ) {
       resetAllProgress();
+      writeAllReviews({});
     }
   };
 
