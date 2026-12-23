@@ -170,6 +170,13 @@ export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
     }
     setProgress(next);
     setSubmitted(true);
+    try {
+      for (const q of descriptors) {
+        sessionStorage.removeItem(draftStorageKey(exam.id, q.id));
+      }
+    } catch {
+      /* sessionStorage unavailable */
+    }
     if (descriptors.length > 0) setAiOpen("start");
   };
 
