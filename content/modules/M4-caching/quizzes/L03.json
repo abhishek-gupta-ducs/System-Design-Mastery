@@ -6,602 +6,551 @@
       "id": "M4-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "LRU evicts:",
+      "question": "Why does a cache need an eviction policy at all?",
       "options": [
         {
           "id": "a",
-          "text": "The most frequently used key ever"
+          "text": "Because every cache hit makes the stored value slightly out of date"
         },
         {
           "id": "b",
-          "text": "The key not accessed for the longest time"
+          "text": "Because the database deletes data that has been cached for too long"
         },
         {
           "id": "c",
-          "text": "Random keys only"
+          "text": "Because its memory is limited, so something must be removed when it is full"
         },
         {
           "id": "d",
-          "text": "The newest key always"
+          "text": "Because users cannot read data that has stayed in the cache overnight"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "That is closer to LFU.",
-        "b": "Correct — least recently used.",
-        "c": "Some policies use random; not LRU.",
-        "d": "LRU can evict old cold keys, not always newest."
+        "a": "A hit does not make the value older; staleness comes from changes in the database.",
+        "b": "The database keeps its data; eviction only removes the cached copy.",
+        "c": "Correct — The video's examples assume a fixed size (such as 180 MB), and eviction decides which data to remove when that limit is reached.",
+        "d": "Nothing in the lesson says cached data becomes unreadable overnight."
       },
       "tags": [
-        "eviction-policies"
+        "eviction"
       ]
     },
     {
       "id": "M4-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "LFU evicts:",
+      "question": "Under LRU (least recently used), which entry is removed when the cache is full?",
       "options": [
         {
           "id": "a",
-          "text": "Keys with lowest access frequency"
+          "text": "The entry that has not been used for the longest time"
         },
         {
           "id": "b",
-          "text": "Keys with highest TTL"
+          "text": "The entry that was added to the cache first"
         },
         {
           "id": "c",
-          "text": "Keys inserted first regardless of use (FIFO)"
+          "text": "The entry that has been used the fewest times"
         },
         {
           "id": "d",
-          "text": "All keys at midnight"
+          "text": "The entry that was used most recently"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — least frequently used.",
-        "b": "TTL is expiration, not LFU.",
-        "c": "FIFO description.",
-        "d": "Not LFU semantics."
+        "a": "Correct — The video says LRU evicts the data that has not been used recently.",
+        "b": "Removing the first-added entry is FIFO.",
+        "c": "Removing the entry with the fewest uses is LFU.",
+        "d": "Removing the most recently used entry is MRU, the opposite of LRU."
       },
       "tags": [
-        "eviction-policies"
+        "lru"
       ]
     },
     {
       "id": "M4-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "FIFO evicts:",
+      "question": "In the video's LRU example, a new iPhone 17 Pro Max launches and everyone searches for it. Which cached data gets evicted?",
       "options": [
         {
           "id": "a",
-          "text": "Least recently used"
+          "text": "The iPhone 17 Pro Max pages"
         },
         {
           "id": "b",
-          "text": "Oldest inserted entry regardless of access pattern"
+          "text": "The most-clicked phone pages"
         },
         {
           "id": "c",
-          "text": "Only keys without TTL"
+          "text": "The newest search results"
         },
         {
           "id": "d",
-          "text": "The largest value only"
+          "text": "The iPhone 11 pages"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "LRU.",
-        "b": "Correct — queue order.",
-        "c": "Not FIFO definition.",
-        "d": "Size-aware is different."
+        "a": "The new phone is being used constantly, so LRU keeps it.",
+        "b": "The most-clicked pages are recently used and stay in the cache.",
+        "c": "LRU keeps the newest, recently used results.",
+        "d": "Correct — The video says hardly anyone looks at the iPhone 11 any more, so it is the least recently used data and is evicted."
       },
       "tags": [
-        "eviction-policies"
+        "lru",
+        "video-example"
       ]
     },
     {
       "id": "M4-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "TTL on a cache key:",
+      "question": "In the video's LFU example, a shopper keeps browsing gadgets and clothes but searched for a plant only once. What does LFU evict first?",
       "options": [
         {
           "id": "a",
-          "text": "Replaces need for any memory limit"
+          "text": "The gadget searches"
         },
         {
           "id": "b",
-          "text": "Expires the key after a duration"
+          "text": "The clothes searches"
         },
         {
           "id": "c",
-          "text": "Increases key size"
+          "text": "The plant search"
         },
         {
           "id": "d",
-          "text": "Forbids eviction"
+          "text": "The most recent search"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Capacity eviction still needed if keys keep arriving.",
-        "b": "Correct — time-based expiration.",
-        "c": "Unrelated.",
-        "d": "TTL and eviction coexist."
+        "a": "Gadgets are viewed again and again, so their use count is high.",
+        "b": "Clothes are also viewed repeatedly, so LFU keeps them.",
+        "c": "Correct — The video says the plant was searched only once, so it is the least frequently used item and goes first.",
+        "d": "LFU looks at how often an item is used, not how recently."
       },
       "tags": [
-        "eviction-policies"
+        "lfu",
+        "video-example"
       ]
     },
     {
       "id": "M4-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "LIFO (last in, first out) eviction removes:",
+      "question": "In the video's FIFO example, a cache is limited to 180 MB and is full. Which entry is removed when new data arrives?",
       "options": [
         {
           "id": "a",
-          "text": "The entry inserted most recently"
+          "text": "The entry used least often"
         },
         {
           "id": "b",
-          "text": "The entry inserted earliest"
+          "text": "The entry that was added first"
         },
         {
           "id": "c",
-          "text": "The entry accessed least often"
+          "text": "The entry used most recently"
         },
         {
           "id": "d",
-          "text": "The entry accessed most recently"
+          "text": "The entry added most recently"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — like popping a stack; the earliest-inserted entries stay longest.",
-        "b": "No — that is FIFO.",
-        "c": "No — that is LFU.",
-        "d": "No — that is MRU, which looks at access time rather than insertion order."
+        "a": "Looking at how often data is used is LFU.",
+        "b": "Correct — The video says FIFO removes the first data that entered the cache, without looking at frequency or recency.",
+        "c": "Removing the most recently used entry is MRU.",
+        "d": "Removing the most recently added entry is LIFO."
       },
       "tags": [
-        "eviction-policies",
-        "video"
+        "fifo",
+        "video-example"
       ]
     },
     {
       "id": "M4-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "The video's YouTube example: segments you have already watched are dropped while upcoming segments stay buffered. Which policy does this illustrate?",
+      "question": "Why does the video say MRU (most recently used) makes sense for a streaming site like YouTube?",
       "options": [
         {
           "id": "a",
-          "text": "LRU"
+          "text": "Segments watched by many viewers should always be removed"
         },
         {
           "id": "b",
-          "text": "MRU (most recently used)"
+          "text": "Segments you have just watched are the most likely to be replayed"
         },
         {
           "id": "c",
-          "text": "LFU"
+          "text": "Segments that were loaded first are the least useful to keep"
         },
         {
           "id": "d",
-          "text": "FIFO"
+          "text": "Segments you have just watched are unlikely to be replayed soon"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — LRU would keep the just-watched segment because it was used most recently.",
-        "b": "Correct — the item just used is the least likely to be needed again, so it is evicted first.",
-        "c": "No — every segment is played roughly once, so frequency does not separate them.",
-        "d": "No — FIFO evicts by insertion order, not by what was just consumed."
+        "a": "The video's point is about what one viewer just watched, not about popularity.",
+        "b": "This is the reasoning for LRU, which keeps recently used data.",
+        "c": "Removing the earliest-loaded data is FIFO reasoning.",
+        "d": "Correct — The video explains that once you are past a part of the video, the chance of going back is low, so that recently used data can be dropped."
       },
       "tags": [
-        "eviction-policies",
-        "video"
+        "mru",
+        "video-example"
       ]
     },
     {
       "id": "M4-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "One-time scan of many new keys can hurt LRU because:",
+      "question": "LIFO and MRU both remove something 'recent'. What is the difference between them?",
       "options": [
         {
           "id": "a",
-          "text": "LRU never evicts"
+          "text": "LIFO counts how often entries are used; MRU counts nothing"
         },
         {
           "id": "b",
-          "text": "Working set temporarily larger than cache; cold scan displaces hot data"
+          "text": "LIFO looks at when an entry was last used; MRU looks at when it was added"
         },
         {
           "id": "c",
-          "text": "LFU is always worse"
+          "text": "LIFO looks at when an entry was added; MRU looks at when it was last used"
         },
         {
           "id": "d",
-          "text": "TTL cannot be set"
+          "text": "There is no difference; they are two names for the same policy"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "LRU evicts when full.",
-        "b": "Correct — cache pollution / churn.",
-        "c": "Context-specific.",
-        "d": "TTL independent."
+        "a": "Counting uses is LFU, not LIFO.",
+        "b": "This swaps the two definitions.",
+        "c": "Correct — The notes say LIFO uses insertion order (like popping a stack) while MRU uses access time.",
+        "d": "The notes explicitly say they differ: insertion order versus access time."
       },
       "tags": [
-        "eviction-policies"
+        "lifo",
+        "mru"
       ]
     },
     {
       "id": "M4-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "volatile-lru in Redis evicts:",
+      "question": "A shop's best-selling product has been viewed hundreds of times this month but not in the last hour. A new product was viewed twice in the last few minutes. Which policy is more likely to keep the best-seller?",
       "options": [
         {
           "id": "a",
-          "text": "All keys including those without TTL"
+          "text": "LFU, because it keeps entries that are used often over time"
         },
         {
           "id": "b",
-          "text": "Among keys with TTL when memory pressure hits"
+          "text": "LRU, because it keeps the entry with the most total views"
         },
         {
           "id": "c",
-          "text": "Only replica keys"
+          "text": "FIFO, because the best-seller was added to the cache first"
         },
         {
           "id": "d",
-          "text": "Nothing; same as noeviction"
+          "text": "MRU, because the best-seller was used most recently"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "That is allkeys-lru.",
-        "b": "Correct — TTL keys only pool.",
-        "c": "Nonsense.",
-        "d": "Different policy."
+        "a": "Correct — LFU evicts the item with the lowest use count, and the notes say it suits items that stay popular over long periods.",
+        "b": "LRU looks at recency, so the best-seller, unused for an hour, would be the one evicted.",
+        "c": "FIFO would remove the entry added first, which could be the best-seller.",
+        "d": "The best-seller was not used most recently, and MRU would remove the most recent item anyway."
       },
       "tags": [
-        "eviction-policies"
+        "lfu",
+        "lru"
       ]
     },
     {
       "id": "M4-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Session keys with idle timeout map naturally to:",
+      "question": "How does TTL differ from an eviction policy like LRU?",
       "options": [
         {
           "id": "a",
-          "text": "TTL aligned to session timeout plus LRU under cap"
+          "text": "TTL limits how long an entry lives; LRU picks a victim when memory is full"
         },
         {
           "id": "b",
-          "text": "FIFO only with no TTL"
+          "text": "TTL picks which entry to remove when memory is full; LRU sets an expiry time"
         },
         {
           "id": "c",
-          "text": "Permanent keys"
+          "text": "TTL and LRU do the same job, so a cache only ever needs one of them"
         },
         {
           "id": "d",
-          "text": "CDN surrogate keys only"
+          "text": "TTL removes the least used entries; LRU removes entries that are too old"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — TTL + capacity policy.",
-        "b": "Sessions need expiry.",
-        "c": "Would leak memory.",
-        "d": "Sessions usually app/Redis."
+        "a": "Correct — The notes say TTL is expiration, which limits an entry's lifetime, while a capacity policy such as LRU decides what to remove when the cache is full.",
+        "b": "This swaps the two roles.",
+        "c": "The notes say to use both, because TTL alone does not stop the cache from filling up.",
+        "d": "LRU looks at the last use, not at age, and TTL does not look at usage."
       },
       "tags": [
-        "eviction-policies"
+        "ttl",
+        "eviction"
       ]
     },
     {
       "id": "M4-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Identical TTL on millions of keys risks:",
+      "question": "Why does FIFO usually give a worse hit ratio than LRU or LFU?",
       "options": [
         {
           "id": "a",
-          "text": "Higher hit ratio always"
+          "text": "It always removes the newest entry, which is usually the most popular"
         },
         {
           "id": "b",
-          "text": "Synchronized expiry and thundering herd"
+          "text": "It removes entries based on use counts, which change too quickly"
         },
         {
           "id": "c",
-          "text": "LFU becomes FIFO"
+          "text": "It never removes anything, so the cache fills up and stops working"
         },
         {
           "id": "d",
-          "text": "Redis cannot store strings"
+          "text": "It removes entries by arrival time, even ones that are still popular"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Sync expiry hurts.",
-        "b": "Correct — correlate misses.",
-        "c": "Nonsense.",
-        "d": "Redis stores strings."
+        "a": "Removing the newest entry is LIFO, not FIFO.",
+        "b": "Use counts are LFU's signal, not FIFO's.",
+        "c": "FIFO does remove entries, the oldest-added ones first.",
+        "d": "Correct — The notes say FIFO evicts the oldest inserted entry regardless of use, so a popular early item can be thrown out."
       },
       "tags": [
-        "eviction-policies"
+        "fifo"
       ]
     },
     {
       "id": "M4-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "8GB Redis, 10GB of cache-aside keys without TTL. Best fix combo?",
+      "question": "An LRU cache holds 3 entries. The items are accessed in this order: A, B, C, A, D. Which item is evicted when D is added?",
       "options": [
         {
           "id": "a",
-          "text": "Hope memory grows infinitely"
+          "text": "A"
         },
         {
           "id": "b",
-          "text": "Per-key TTL, maxmemory cap, allkeys-lru (or similar)"
+          "text": "B"
         },
         {
           "id": "c",
-          "text": "noeviction and ignore errors"
+          "text": "C"
         },
         {
           "id": "d",
-          "text": "Delete Redis permanently"
+          "text": "D"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "OOM or write failures.",
-        "b": "Correct — TTL + capacity eviction.",
-        "c": "Writes fail under pressure.",
-        "d": "Throws away cache benefits."
+        "a": "A was used again just before D, so it is the most recently used of the old items.",
+        "b": "Correct — After A is used again, the order from oldest use to newest is B, C, A, so B is the least recently used and is evicted.",
+        "c": "C was used after B, so it is more recent than B.",
+        "d": "D is the item being added, not removed."
       },
       "tags": [
-        "eviction-policies"
+        "lru"
       ]
     },
     {
       "id": "M4-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "One huge cache value evicts thousands of small hot keys. Mitigation?",
+      "question": "A cache holds 3 entries. X, Y and Z are added in that order, then X is read twice. When W is added, which item does FIFO evict, and which would LRU evict?",
       "options": [
         {
           "id": "a",
-          "text": "Ignore value sizes"
+          "text": "FIFO evicts Z; LRU evicts Y"
         },
         {
           "id": "b",
-          "text": "Size-aware caching, separate clusters, or reject huge values"
+          "text": "FIFO evicts Y; LRU evicts X"
         },
         {
           "id": "c",
-          "text": "Switch to FIFO only"
+          "text": "FIFO evicts X; LRU evicts Y"
         },
         {
           "id": "d",
-          "text": "Disable monitoring"
+          "text": "FIFO evicts X; LRU evicts Z"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Worsens problem.",
-        "b": "Correct — elephant key problem.",
-        "c": "FIFO does not fix size skew.",
-        "d": "Bad ops practice."
+        "a": "Z was added last, so FIFO removes it last.",
+        "b": "Y was not the first added, and X is the most recently used, so LRU keeps it.",
+        "c": "Correct — FIFO ignores the reads and removes X, the first added; LRU removes Y, which now has the oldest last use.",
+        "d": "Z was used after Y, so Y is the least recently used, not Z."
       },
       "tags": [
-        "eviction-policies"
+        "fifo",
+        "lru"
       ]
     },
     {
       "id": "M4-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "LFU weakness for newly viral content:",
+      "question": "A cache holds 3 entries. K, L and M were added in that order, and L was read a moment ago. When N arrives, which item does LIFO evict?",
       "options": [
         {
           "id": "a",
-          "text": "Admits hot items instantly always"
+          "text": "K"
         },
         {
           "id": "b",
-          "text": "Slow to promote new keys vs established high-count keys"
+          "text": "L"
         },
         {
           "id": "c",
-          "text": "Cannot count accesses"
+          "text": "M"
         },
         {
           "id": "d",
-          "text": "Same as TTL"
+          "text": "N"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Opposite — admission problem.",
-        "b": "Correct — cache pollution / slow warm.",
-        "c": "LFU tracks frequency.",
-        "d": "Different mechanisms."
+        "a": "K was added first, so LIFO keeps it the longest.",
+        "b": "L is the most recently used item; MRU would evict it, but LIFO looks at insertion order.",
+        "c": "Correct — LIFO works like a stack and evicts the last item inserted, which is M, no matter what was read recently.",
+        "d": "N is the item being added."
       },
       "tags": [
-        "eviction-policies"
+        "lifo",
+        "mru"
       ]
     },
     {
       "id": "M4-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A job repeatedly scans 1,000 items in the same order through a cache that holds 800. Which policy gives a better hit ratio, and why?",
+      "question": "An LFU cache holds 3 entries with these use counts: P = 5, Q = 1, R = 3. Q was the last item used. When S arrives, which item is evicted?",
       "options": [
         {
           "id": "a",
-          "text": "LRU — it always keeps the hottest items"
+          "text": "P"
         },
         {
           "id": "b",
-          "text": "MRU — evicting the just-read item keeps most of the earlier items cached for the next pass"
+          "text": "Q"
         },
         {
           "id": "c",
-          "text": "FIFO — insertion order matches scan order so everything hits"
+          "text": "R"
         },
         {
           "id": "d",
-          "text": "No policy matters; the hit ratio is always 80%"
+          "text": "Nothing; S is rejected"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "No — in a cyclic scan larger than the cache, LRU always evicts exactly the item needed next, giving near-0% hits.",
-        "b": "Correct — this sequential-scan pattern is the textbook case where MRU beats LRU.",
-        "c": "No — FIFO behaves like LRU here and also misses almost every time.",
-        "d": "No — the policy decides whether you get near 0% or a large share of hits."
+        "a": "P has the highest count, so LFU keeps it.",
+        "b": "Correct — LFU evicts the lowest use count, so Q goes even though it was used most recently.",
+        "c": "R's count of 3 is higher than Q's count of 1.",
+        "d": "The lesson's policies make room for new data; they do not refuse it."
       },
       "tags": [
-        "eviction-policies"
+        "lfu"
       ]
     },
     {
       "id": "M4-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "noeviction can be correct when:",
+      "question": "A cache holds 3 items, and an app reads items 1, 2, 3, 4 in a loop, over and over. Which policy does the lesson say suits this pattern better than LRU, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Cache is optional and failing writes should surface overload vs silent data loss"
+          "text": "LFU, because all four items are used equally often"
         },
         {
           "id": "b",
-          "text": "You want random eviction always"
+          "text": "LIFO, because the newest item is always needed again first"
         },
         {
           "id": "c",
-          "text": "Memory is unlimited"
+          "text": "FIFO, because items are always read in the order they were added"
         },
         {
           "id": "d",
-          "text": "You never read data"
+          "text": "MRU, because LRU keeps evicting exactly the item needed next"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — fail fast vs wrong evictions.",
-        "b": "Opposite.",
-        "c": "Memory is bounded.",
-        "d": "Reads still happen."
+        "a": "Equal counts give LFU nothing useful to choose by.",
+        "b": "The item added last is needed again last in this loop, not first.",
+        "c": "FIFO behaves like LRU here and would also keep evicting the next item needed.",
+        "d": "Correct — The notes say repeated sequential scans larger than the cache are the classic MRU case, because LRU always throws out the item that comes next."
       },
       "tags": [
-        "eviction-policies"
+        "mru",
+        "lru"
       ]
     },
     {
       "id": "M4-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Compare LRU and LFU in 2–3 sentences.",
-      "modelAnswer": "LRU removes the key unused for the longest time, favoring recency. LFU removes the least frequently accessed key, favoring long-term popularity. LRU is a common default; LFU helps stable hot sets.",
+      "question": "What does the MRU eviction policy remove, and why does the video say it works for a streaming site like YouTube?",
+      "modelAnswer": "MRU (most recently used) removes the entry that was used most recently, which is the opposite of LRU. On YouTube the video is loaded in parts, and once you have watched a part you are unlikely to go back to it. So the parts you just watched can be dropped from the cache, while the upcoming parts stay loaded.",
       "rubric": [
-        "LRU defined",
-        "LFU defined",
-        "When each helps"
+        "MRU evicts the most recently used entry.",
+        "Watched parts of a video are unlikely to be replayed.",
+        "Upcoming parts are kept while watched parts are removed."
       ],
       "tags": [
-        "eviction-policies"
-      ]
-    },
-    {
-      "id": "M4-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why use both TTL and an eviction policy like LRU?",
-      "modelAnswer": "TTL bounds staleness and lifetime; LRU (or LFU) frees space when memory is full even if keys have not expired.",
-      "rubric": [
-        "TTL role",
-        "Eviction role",
-        "Both needed for cap + freshness"
-      ],
-      "tags": [
-        "eviction-policies"
+        "mru"
       ]
     },
     {
       "id": "M4-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Pick eviction/TTL for session store vs product metadata cache.",
-      "modelAnswer": "Sessions: TTL = idle timeout, LRU under maxmemory. Product metadata: longer TTL + invalidate on change, LRU/allkeys-lru for cap.",
+      "question": "Using the video's 180 MB cache, explain what FIFO and LIFO each remove when the cache is full, and how LIFO differs from MRU.",
+      "modelAnswer": "When the 180 MB cache is full, FIFO removes the entry that was added first, without looking at how often or how recently it was used. LIFO works like a stack: it removes the entry that was added last, so the earliest entries stay the longest. LIFO looks at insertion order, while MRU looks at which entry was used most recently, so they can pick different victims.",
       "rubric": [
-        "Sessions use idle TTL",
-        "Metadata TTL + invalidation",
-        "Capacity policy named"
+        "FIFO removes the first-added entry, ignoring frequency and recency.",
+        "LIFO removes the last-added entry, like a stack.",
+        "LIFO uses insertion order; MRU uses last access time."
       ],
       "tags": [
-        "eviction-policies"
-      ]
-    },
-    {
-      "id": "M4-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Explain cache pollution in the context of LRU.",
-      "modelAnswer": "A burst of one-time keys fills the cache and evicts repeatedly used items, dropping hit ratio until hot data warms again.",
-      "rubric": [
-        "One-time scan/displacement",
-        "Hit ratio impact",
-        "Tied to LRU behavior"
-      ],
-      "tags": [
-        "eviction-policies"
-      ]
-    },
-    {
-      "id": "M4-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Redis evicted_keys metric spikes after launch. Diagnostic steps?",
-      "modelAnswer": "Check maxmemory, policy, key TTL distribution, sudden key cardinality growth, object sizes; correlate with traffic and miss latency.",
-      "rubric": [
-        "Checks maxmemory/policy",
-        "Key growth or size",
-        "Correlates evictions with latency"
-      ],
-      "tags": [
-        "eviction-policies"
-      ]
-    },
-    {
-      "id": "M4-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design policy for feed chunks cached 5 minutes with bounded 4GB memory.",
-      "modelAnswer": "TTL ~300s with jitter; allkeys-lru or volatile-lru if all have TTL; monitor evictions; avoid synchronized TTL; consider separate hot tier for celebrities.",
-      "rubric": [
-        "TTL with jitter",
-        "Named eviction policy",
-        "Monitoring or skew handling"
-      ],
-      "tags": [
-        "eviction-policies"
+        "fifo",
+        "lifo"
       ]
     }
   ]

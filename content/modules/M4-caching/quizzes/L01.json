@@ -6,603 +6,550 @@
       "id": "M4-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the primary purpose of a cache in system design?",
+      "question": "In the video's course homepage example, each course card needs 4 resources and the homepage shows 6 courses. How many lookups does one homepage view need without a cache?",
       "options": [
         {
           "id": "a",
-          "text": "Replace the database as system of record"
+          "text": "6 lookups"
         },
         {
           "id": "b",
-          "text": "Store copies closer to readers to reduce latency and load"
+          "text": "10 lookups"
         },
         {
           "id": "c",
-          "text": "Eliminate the need for backups"
+          "text": "24 lookups"
         },
         {
           "id": "d",
-          "text": "Guarantee strong consistency without coordination"
+          "text": "60 lookups"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Caches are optimizations, not authoritative stores.",
-        "b": "Correct — speed and scale via proximity.",
-        "c": "Durability still needs persistent storage.",
-        "d": "Caches trade freshness for speed."
+        "a": "6 is only the number of courses; each course needs 4 resources.",
+        "b": "10 adds the numbers instead of multiplying them.",
+        "c": "Correct — The video multiplies 6 courses by 4 resources and gets 24 requests for every homepage view.",
+        "d": "60 comes from the video's 60,000 figure (10,000 users × 6 courses), not from one view."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-basics",
+        "video-example"
       ]
     },
     {
       "id": "M4-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A cache hit means:",
+      "question": "What does the video call the situation where the backend finds the requested data in the cache?",
       "options": [
         {
           "id": "a",
-          "text": "The key was not found and the DB was queried"
+          "text": "A cache hit"
         },
         {
           "id": "b",
-          "text": "The requested data was found in the cache"
+          "text": "A cache miss"
         },
         {
           "id": "c",
-          "text": "The cache cluster failed over"
+          "text": "A cache refresh"
         },
         {
           "id": "d",
-          "text": "TTL was set to zero"
+          "text": "A cache expiry"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "That describes a miss path.",
-        "b": "Correct — served from cache.",
-        "c": "Unrelated to hit/miss semantics.",
-        "d": "TTL zero would expire immediately."
+        "a": "Correct — The video defines a cache hit as finding the data in the cache so the database is not touched.",
+        "b": "A cache miss is the opposite case: the data is not in the cache and the database must be queried.",
+        "c": "Refreshing is replacing old cache contents with newer, more relevant data, not finding data.",
+        "d": "Expiry is when an entry's TTL runs out and it is removed."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-hit"
       ]
     },
     {
       "id": "M4-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Hit ratio is defined as:",
+      "question": "What does TTL (time to live) tell you about an entry in the cache?",
       "options": [
         {
           "id": "a",
-          "text": "writes / reads"
+          "text": "How long the entry stays in the cache before expiring"
         },
         {
           "id": "b",
-          "text": "hits / (hits + misses)"
+          "text": "How many users have requested the entry so far"
         },
         {
           "id": "c",
-          "text": "memory used / max memory"
+          "text": "How long the database took to return the entry"
         },
         {
           "id": "d",
-          "text": "evictions per second"
+          "text": "How much memory the entry takes up in the cache"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Not hit ratio.",
-        "b": "Correct — fraction of reads served from cache.",
-        "c": "Memory utilization metric.",
-        "d": "Eviction rate, not hit ratio."
+        "a": "Correct — The video says TTL specifies how long data stays in the cache, i.e. after how much time it expires.",
+        "b": "Counting requests is about popularity, not TTL.",
+        "c": "Database response time is latency, not TTL.",
+        "d": "Entry size is a memory concern, not what TTL measures."
       },
       "tags": [
-        "cache-fundamentals"
+        "ttl"
       ]
     },
     {
       "id": "M4-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In caching, TTL (time to live) specifies:",
+      "question": "According to the video, in what form is data normally stored in a cache?",
       "options": [
         {
           "id": "a",
-          "text": "How many clients may read a key at once"
+          "text": "As rows joined across several tables"
         },
         {
           "id": "b",
-          "text": "How long an entry stays in the cache before it expires"
+          "text": "As copies of whole database tables"
         },
         {
           "id": "c",
-          "text": "The network latency between cache and database"
+          "text": "As one large file per user session"
         },
         {
           "id": "d",
-          "text": "The number of replicas of the cache"
+          "text": "As key-value pairs, each with a TTL"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — that is concurrency, not TTL.",
-        "b": "Correct — the video defines TTL as how long data lives in the cache / when it expires.",
-        "c": "No — TTL is a lifetime, not a latency measure.",
-        "d": "No — replication factor is unrelated to TTL."
+        "a": "Joining tables is how the database builds the data; the cache stores the ready result.",
+        "b": "The video stresses that the cache holds only frequently used data, not whole tables.",
+        "c": "The video does not describe storing one file per session.",
+        "d": "Correct — The video says data is stored as key-value pairs and read by key, with a TTL kept alongside each pair."
       },
       "tags": [
-        "cache-fundamentals",
-        "video"
+        "key-value",
+        "ttl"
       ]
     },
     {
       "id": "M4-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Temporal locality means:",
+      "question": "The video mentions that a database can keep its most requested information ready so that popular reads do not have to go to its tables. What is this called?",
       "options": [
         {
           "id": "a",
-          "text": "Data accessed once is never read again"
+          "text": "Client-side cache"
         },
         {
           "id": "b",
-          "text": "Recently accessed data is likely to be accessed again soon"
+          "text": "Server-side cache"
         },
         {
           "id": "c",
-          "text": "All keys are equally popular"
+          "text": "Database cache"
         },
         {
           "id": "d",
-          "text": "Cache must never expire"
+          "text": "Browser cache"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Opposite of temporal locality.",
-        "b": "Correct — recency predicts reuse.",
-        "c": "Uniform access reduces cache value.",
-        "d": "Expiration is separate from locality."
+        "a": "Client-side cache lives on the user's browser or mobile app.",
+        "b": "Server-side cache is kept in the backend systems.",
+        "c": "Correct — The video calls caching inside the database itself a database cache.",
+        "d": "A browser cache is a kind of client-side cache, not something inside the database."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-locations"
       ]
     },
     {
       "id": "M4-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Product page: 10k RPS, 95% cache hit ratio on `product:42`. Approximate DB read QPS for that key?",
+      "question": "Why is a cache miss slower than a cache hit?",
       "options": [
         {
           "id": "a",
-          "text": "~10,000"
+          "text": "On a miss the data must still be fetched from the slower database"
         },
         {
           "id": "b",
-          "text": "~500"
+          "text": "On a miss the cache has to be cleared before the request can continue"
         },
         {
           "id": "c",
-          "text": "~0"
+          "text": "On a miss the user's request is sent back to the client to retry"
         },
         {
           "id": "d",
-          "text": "~5,000"
+          "text": "On a miss the TTL of every other entry has to be reset first"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "That would be 0% hit ratio.",
-        "b": "Correct — 5% of 10k ≈ 500.",
-        "c": "Some misses always occur unless 100% hits.",
-        "d": "Would imply 50% miss rate."
+        "a": "Correct — The video explains that on a miss we must go to the database to fetch the data, so the response is slower.",
+        "b": "A miss does not clear the cache; the entry is simply not there.",
+        "c": "The backend handles the miss itself; it does not ask the client to retry.",
+        "d": "A miss does not touch the TTL of other entries."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-miss"
       ]
     },
     {
       "id": "M4-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "When is caching often a poor first optimization?",
+      "question": "Why does the video say the cache must be much smaller than the database?",
       "options": [
         {
           "id": "a",
-          "text": "Skewed hot keys with read-heavy traffic"
+          "text": "Because a cache can only store numbers and short text"
         },
         {
           "id": "b",
-          "text": "Uniform random access across a huge cold dataset"
+          "text": "Because the cache must fit inside the user's mobile phone"
         },
         {
           "id": "c",
-          "text": "Product catalog with minute-level staleness tolerance"
+          "text": "Because the database deletes any data that is copied to the cache"
         },
         {
           "id": "d",
-          "text": "Session tokens with TTL"
+          "text": "Because it should hold only frequently used data, not everything"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Skew makes caches effective.",
-        "b": "Correct — low reuse yields poor hit ratio.",
-        "c": "Catalog is a classic cache win.",
-        "d": "Sessions are commonly cached."
+        "a": "The video puts course names, prices, and sections in the cache, so it is not limited to numbers.",
+        "b": "A cache can live on the server or in the database too, not only on a phone.",
+        "c": "The database remains the full source of truth; copying data to a cache does not remove it.",
+        "d": "Correct — The video says the cache collects only the frequently used information, while the database has all the data the site needs."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-size"
       ]
     },
     {
       "id": "M4-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "The video's homepage shows 6 courses, and each course card needs 4 resources (CDN thumbnail, courses table, prices table, course_info table). Without a cache, how many lookups does one homepage view cost?",
+      "question": "In the video, today's homepage campaign promotes 'Mastering Java', but tomorrow the focus moves to AI courses. What point about caches does this example make?",
       "options": [
         {
           "id": "a",
-          "text": "4"
+          "text": "The cache must be cleared completely every night"
         },
         {
           "id": "b",
-          "text": "6"
+          "text": "Its contents must be refreshed as popular data changes"
         },
         {
           "id": "c",
-          "text": "10"
+          "text": "Java content should be stored in the database only"
         },
         {
           "id": "d",
-          "text": "24"
+          "text": "AI courses should never be placed in a cache"
         }
       ],
-      "answer": "d",
+      "answer": "b",
       "explanations": {
-        "a": "No — 4 is per course, not per page.",
-        "b": "No — 6 is the number of courses, not lookups.",
-        "c": "No — the resources multiply, they do not add.",
-        "d": "Correct — 6 × 4 = 24 lookups per view, repeated for every user, which is why the video introduces caching."
+        "a": "The video does not say to wipe the cache every night; it says to replace content that is no longer relevant.",
+        "b": "Correct — The video uses the Java-to-AI switch to show that a size-limited cache must keep refreshing to hold what users want now.",
+        "c": "Both Java and AI content live in the database; the question is which one is worth caching.",
+        "d": "The video says the AI content should replace Java in the cache, not be kept out."
       },
       "tags": [
-        "cache-fundamentals",
-        "video"
+        "cache-size",
+        "video-example"
       ]
     },
     {
       "id": "M4-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Price changes on a product with 60s TTL. Users may see old price because:",
+      "question": "A news app saves today's headlines on the user's phone so reopening the app shows them without asking the backend. Using the video's terms, what kind of cache is this?",
       "options": [
         {
           "id": "a",
-          "text": "Caches always use write-through"
+          "text": "Server-side cache"
         },
         {
           "id": "b",
-          "text": "Cached values can be stale until TTL or invalidation"
+          "text": "Database cache"
         },
         {
           "id": "c",
-          "text": "CDNs cannot cache HTML"
+          "text": "Client-side cache"
         },
         {
           "id": "d",
-          "text": "Hit ratio must be 100%"
+          "text": "Backend cache"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Write-through is one strategy, not universal.",
-        "b": "Correct — staleness window without invalidation.",
-        "c": "CDNs can cache many content types.",
-        "d": "Hit ratio does not eliminate staleness."
+        "a": "Server-side cache is stored in the backend, not on the user's phone.",
+        "b": "Database cache lives inside the database.",
+        "c": "Correct — The video calls caches kept on the user's device, such as a mobile app or browser, client-side caches.",
+        "d": "A backend cache is another name for a server-side cache, which is not on the phone."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-locations"
       ]
     },
     {
       "id": "M4-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Power-law / skewed access patterns help caching because:",
+      "question": "Cached data can be stale (older than the database). For which data is a few minutes of staleness most acceptable?",
       "options": [
         {
           "id": "a",
-          "text": "Every key gets equal traffic"
+          "text": "The list of popular courses on a homepage"
         },
         {
           "id": "b",
-          "text": "A small fraction of keys dominates reads"
+          "text": "A user's bank account balance"
         },
         {
           "id": "c",
-          "text": "Writes exceed reads 100:1"
+          "text": "The amount left on a gift card at checkout"
         },
         {
           "id": "d",
-          "text": "Data never repeats"
+          "text": "The number of seats left on a flight being booked"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Equal traffic hurts cache ROI.",
-        "b": "Correct — hot set fits in memory.",
-        "c": "Write-heavy workloads need different tactics.",
-        "d": "Repeats enable hits."
+        "a": "Correct — The lesson says staleness is fine when the product allows it, like a catalog or trending list, and the homepage courses barely change.",
+        "b": "The lesson gives an account balance as an example where stale data is not acceptable without careful design.",
+        "c": "Showing an old gift card amount at checkout could let someone spend money they do not have.",
+        "d": "An old seat count during booking could sell seats that are already gone."
       },
       "tags": [
-        "cache-fundamentals"
+        "staleness"
       ]
     },
     {
       "id": "M4-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "In-process cache per app instance vs shared Redis for the same hot key:",
+      "question": "The homepage shows 6 courses with 4 resources each, as in the video. If 10,000 users each open the homepage once a day and there is no cache, how many lookups happen per day?",
       "options": [
         {
           "id": "a",
-          "text": "In-process always gives identical values across instances without extra design"
+          "text": "24,000"
         },
         {
           "id": "b",
-          "text": "Redis shares state; in-process can be fastest per instance but inconsistent across nodes"
+          "text": "60,000"
         },
         {
           "id": "c",
-          "text": "Redis is slower than DB on every workload"
+          "text": "240,000"
         },
         {
           "id": "d",
-          "text": "In-process caches cannot have TTL"
+          "text": "2,400,000"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Per-instance caches diverge without coordination.",
-        "b": "Correct — classic latency vs consistency trade-off.",
-        "c": "Redis is usually faster than DB for hot keys.",
-        "d": "In-process caches often support TTL."
+        "a": "24,000 would mean only about 2.4 lookups per user instead of 24.",
+        "b": "60,000 is the video's 10,000 × 6 courses figure, which leaves out the 4 resources per course.",
+        "c": "Correct — Each view needs 6 × 4 = 24 lookups, and 24 × 10,000 users = 240,000 lookups a day.",
+        "d": "2,400,000 is ten times too large; it multiplies by an extra 10."
       },
       "tags": [
-        "cache-fundamentals"
+        "cache-basics",
+        "estimation"
       ]
     },
     {
       "id": "M4-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Miss path must stay healthy because:",
+      "question": "A backend receives 1,000 requests for course details. 900 are found in the cache and the rest are not. How many requests reach the database, and what is the hit ratio?",
       "options": [
         {
           "id": "a",
-          "text": "Caches guarantee 100% hit ratio in production"
+          "text": "900 requests; hit ratio 90%"
         },
         {
           "id": "b",
-          "text": "On cold start, expiry, or invalidation, traffic still reaches the backing store"
+          "text": "100 requests; hit ratio 90%"
         },
         {
           "id": "c",
-          "text": "Misses never occur with Redis"
+          "text": "100 requests; hit ratio 10%"
         },
         {
           "id": "d",
-          "text": "DB is only used during deploys"
+          "text": "900 requests; hit ratio 10%"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Misses are normal.",
-        "b": "Correct — design for miss storms and baseline load.",
-        "c": "Misses always occur.",
-        "d": "DB serves authoritative reads on miss."
+        "a": "The 900 found in the cache are hits and do not reach the database.",
+        "b": "Correct — Only the 100 misses go to the database, and hit ratio = hits / (hits + misses) = 900 / 1,000 = 90%.",
+        "c": "100 reach the database, but 10% is the miss ratio, not the hit ratio.",
+        "d": "This mixes up hits and misses on both counts."
       },
       "tags": [
-        "cache-fundamentals"
+        "hit-ratio",
+        "estimation"
       ]
     },
     {
       "id": "M4-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Account balance reads with zero staleness tolerance. What is the weakest caching plan?",
+      "question": "A course's price is cached at 10:00 with a TTL of 1 hour. The price changes in the database at 10:15 and nothing else updates the cache. What will users see?",
       "options": [
         {
           "id": "a",
-          "text": "No cache; read authoritative row with transactional semantics"
+          "text": "The new price from 10:15, because the database changed"
         },
         {
           "id": "b",
-          "text": "60-minute TTL on balance with no invalidation on transfer"
+          "text": "An error until the cache entry expires at 11:00"
         },
         {
           "id": "c",
-          "text": "Short TTL plus invalidate on write after DB commit"
+          "text": "The old price forever, because cached data never expires"
         },
         {
           "id": "d",
-          "text": "Versioned balance snapshot with explicit invalidation"
+          "text": "The old price until about 11:00, then the new price"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Valid for strict correctness.",
-        "b": "Correct — long TTL without invalidation violates freshness needs.",
-        "c": "Reasonable pattern.",
-        "d": "Can work with care."
+        "a": "The cache does not know the database changed, so hits keep returning the old value.",
+        "b": "The entry is still present, so reads are hits, not errors.",
+        "c": "TTL exists exactly so that entries expire; after 11:00 the old value is removed.",
+        "d": "Correct — Reads stay hits on the stale entry until its TTL ends at 11:00; the next read is a miss that loads the new price from the database."
       },
       "tags": [
-        "cache-fundamentals"
+        "ttl",
+        "staleness"
       ]
     },
     {
       "id": "M4-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Why shouldn't you simply load the entire database into the cache?",
+      "question": "The video argues that copying the entire database into the cache would make lookups slow. The lesson notes correct this. Which reason do the notes give for not caching everything?",
       "options": [
         {
           "id": "a",
-          "text": "Hash lookups in a large cache become O(n), so a big cache is slower than the DB"
+          "text": "Memory costs far more than disk and is lost on a restart"
         },
         {
           "id": "b",
-          "text": "RAM is far costlier than disk, memory is volatile, and every cached copy can go stale — so cache only the hot, frequently read subset and refresh it"
+          "text": "Finding a key gets much slower as the cache grows larger"
         },
         {
           "id": "c",
-          "text": "Caches cannot store more than a few thousand keys"
+          "text": "A cache cannot store more than a few thousand keys at once"
         },
         {
           "id": "d",
-          "text": "Databases forbid copying their data elsewhere"
+          "text": "Key-value pairs cannot hold data that came from a table"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "No — key-value caches use hash lookups that stay roughly O(1); the video's 'harder to find in a big space' argument is not the real reason.",
-        "b": "Correct — cost, volatility, and consistency keep caches small and focused on hot data that is refreshed as popularity changes.",
-        "c": "No — production caches hold millions to billions of keys.",
-        "d": "No — replication and caching both copy data routinely."
+        "a": "Correct — The notes say the real reasons are cost (RAM is much more expensive than disk), volatility (memory is lost on restart), and keeping many copies fresh.",
+        "b": "This is the video's claim; the notes say key lookups stay roughly constant time regardless of size.",
+        "c": "The notes do not give any such hard limit on the number of keys.",
+        "d": "The video's own homepage example caches data that came from tables."
       },
       "tags": [
-        "cache-fundamentals",
-        "video"
+        "cache-size",
+        "video-correction"
       ]
     },
     {
       "id": "M4-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Cache is described as optional replica. Senior implication:",
+      "question": "Both apps below use a small cache that holds only a few thousand entries. App A: most visitors view the same 10 trending items. App B: each request reads a random item from 50 million items, rarely repeating. Which app gets the higher hit ratio, and why?",
       "options": [
         {
           "id": "a",
-          "text": "You can delete cache data without losing authoritative state if DB is source of truth"
+          "text": "App B, because it has more items to choose from"
         },
         {
           "id": "b",
-          "text": "Cache replaces backups"
+          "text": "Both the same, because the cache size is identical"
         },
         {
           "id": "c",
-          "text": "Cache must survive region loss for correctness"
+          "text": "App A, because a few items take most of the reads"
         },
         {
           "id": "d",
-          "text": "Never persist anything to disk"
+          "text": "App B, because random reads spread the load evenly"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — cache loss should be recoverable from backing store.",
-        "b": "Backups are separate.",
-        "c": "Cache loss is OK if DB holds truth.",
-        "d": "DB still needs durability."
+        "a": "More items with rare repeats means the cache seldom has the requested item.",
+        "b": "Equal cache size does not mean equal hit ratio; the access pattern matters.",
+        "c": "Correct — The lesson says caching helps when access is skewed, so a small set of hot items in App A stays cached and keeps getting hits.",
+        "d": "Spreading reads evenly over many items is exactly when a small cache helps least."
       },
       "tags": [
-        "cache-fundamentals"
+        "hit-ratio",
+        "access-patterns"
       ]
     },
     {
       "id": "M4-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–4 sentences, define cache hit, cache miss, and hit ratio.",
-      "modelAnswer": "A hit is when data is served from the cache. A miss is when the key is absent and the system loads from the backing store (and may populate the cache). Hit ratio is hits divided by total reads (hits + misses) and indicates how often the cache avoids the slower path.",
+      "question": "Using the video's course homepage example, explain what a cache hit, a cache miss, and TTL are.",
+      "modelAnswer": "When a user opens the homepage, the backend first looks for the course data in the cache. If it is there, that is a cache hit and the response is fast because the database is not touched. If it is not there, that is a cache miss and the backend must fetch the data from the database, which is slower. TTL (time to live) says how long an entry may stay in the cache before it expires and is removed to make room.",
       "rubric": [
-        "Defines hit",
-        "Defines miss and backing store",
-        "Gives hit ratio formula"
+        "Cache hit: data found in the cache, faster, database not hit.",
+        "Cache miss: data not in the cache, fetched from the database, slower.",
+        "TTL: how long an entry stays in the cache before it expires."
       ],
       "tags": [
-        "cache-fundamentals"
-      ]
-    },
-    {
-      "id": "M4-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name three places caches commonly appear in a web request path.",
-      "modelAnswer": "Browser cache, CDN/edge, in-process app cache, shared cache (Redis/Memcached), and database buffer pool are all valid layers.",
-      "rubric": [
-        "Names at least three distinct layers",
-        "Includes at least one edge or client layer",
-        "Includes app or DB-adjacent cache"
-      ],
-      "tags": [
-        "cache-fundamentals"
+        "cache-hit",
+        "ttl"
       ]
     },
     {
       "id": "M4-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "A feed service is read-heavy with skewed keys. Where would you cache and what key shape might you use?",
-      "modelAnswer": "Use Redis for shared hot keys (e.g., `feed:user:{id}:page1`) with TTL; optional CDN for public static fragments. Mention invalidation on post creation and monitoring hit ratio.",
+      "question": "Why is a cache kept much smaller than the database instead of holding a full copy of it? Give the video's reasoning and the correction from the lesson notes.",
+      "modelAnswer": "The video says a cache is useful because it holds only frequently used data, so it stays much smaller than the database and must keep being refreshed, like replacing the Java campaign with AI courses. The video also claims that a huge cache would be slow to search. The notes correct this: key lookups stay fast even in a large cache, and the real reasons are that memory is far more expensive than disk, is lost on restart, and every extra cached copy can go stale. The conclusion is the same: keep the cache small and focused on hot data.",
       "rubric": [
-        "Chooses appropriate layer (Redis/CDN)",
-        "Suggests concrete key pattern",
-        "Mentions TTL or invalidation"
+        "States that a cache holds only frequently used (hot) data and must be refreshed.",
+        "Mentions an example such as the Java-to-AI campaign switch.",
+        "Gives the notes' correction: cost of memory, data lost on restart, or staleness rather than slower lookups."
       ],
       "tags": [
-        "cache-fundamentals"
-      ]
-    },
-    {
-      "id": "M4-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "List two benefits and two costs of adding Redis to a read-heavy API.",
-      "modelAnswer": "Benefits: lower latency, reduced DB load, better spike absorption. Costs: staleness, operational complexity, memory cost, harder debugging of inconsistent views.",
-      "rubric": [
-        "Two real benefits",
-        "Two real costs",
-        "Mentions staleness or ops"
-      ],
-      "tags": [
-        "cache-fundamentals"
-      ]
-    },
-    {
-      "id": "M4-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design caching for a product detail page (10k RPS, 5ms DB read). State what you cache, TTL, and consistency note on price updates.",
-      "modelAnswer": "Cache `product:{id}` in Redis with 30–120s TTL and high hit ratio expectation; on price update, delete key after DB commit or shorten TTL. Note users may see stale price within window; unacceptable for regulated pricing may need stricter invalidation.",
-      "rubric": [
-        "Key design and layer",
-        "TTL or invalidation on mutation",
-        "Addresses staleness trade-off"
-      ],
-      "tags": [
-        "cache-fundamentals"
-      ]
-    },
-    {
-      "id": "M4-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When would you avoid caching despite high read traffic?",
-      "modelAnswer": "Highly mutable data with strict freshness, uniformly cold huge datasets, values too large for memory, or reads that must be linearizable with writes without careful coordination.",
-      "rubric": [
-        "At least two valid reasons",
-        "Connects to consistency or hit ratio",
-        "Not generic 'caching is bad'"
-      ],
-      "tags": [
-        "cache-fundamentals"
+        "cache-size",
+        "video-correction"
       ]
     }
   ]

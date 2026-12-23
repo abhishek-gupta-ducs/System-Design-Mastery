@@ -8,246 +8,385 @@
       "id": "M4-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Caches are best described as:",
+      "question": "In the video's course homepage example, where did each course's thumbnail image come from?",
       "options": [
         {
           "id": "a",
-          "text": "Authoritative system of record"
+          "text": "The courses table"
         },
         {
           "id": "b",
-          "text": "Optional replicas optimizing read path"
+          "text": "The prices table"
         },
         {
           "id": "c",
-          "text": "Replacement for replication"
+          "text": "A CDN for static files"
         },
         {
           "id": "d",
-          "text": "Only for writes"
+          "text": "The course_info table"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "DB is authoritative.",
-        "b": "Correct.",
-        "c": "Replication is separate.",
-        "d": "Caches optimize reads."
+        "a": "The courses table supplied the course name.",
+        "b": "The prices table supplied the region-based price and discounted price.",
+        "c": "Correct — The video says the thumbnail comes from the CDN, where static files are saved.",
+        "d": "The course_info table supplied the important sections."
       },
       "tags": [
-        "exam",
-        "fundamentals"
+        "cache-basics",
+        "video-example"
       ]
     },
     {
       "id": "M4-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Hit ratio measures:",
+      "question": "What does the video call it when requested data is not in the cache and the backend has to go to the database?",
       "options": [
         {
           "id": "a",
-          "text": "Fraction of reads served from cache"
+          "text": "A cache hit"
         },
         {
           "id": "b",
-          "text": "DB write QPS"
+          "text": "A cache miss"
         },
         {
           "id": "c",
-          "text": "CDN cost"
+          "text": "A cache eviction"
         },
         {
           "id": "d",
-          "text": "Eviction policy name"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Different metric.",
-        "c": "Cost metric.",
-        "d": "Definition not metric."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Skewed read patterns help caching because:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Hot set fits memory"
-        },
-        {
-          "id": "b",
-          "text": "Every key equally cold"
-        },
-        {
-          "id": "c",
-          "text": "Writes dominate"
-        },
-        {
-          "id": "d",
-          "text": "TTL is illegal"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Hurts caching.",
-        "c": "Different optimization.",
-        "d": "False."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m4",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Placing cache at CDN vs Redis:",
-      "options": [
-        {
-          "id": "a",
-          "text": "CDN for geo-static; Redis for shared dynamic hot keys"
-        },
-        {
-          "id": "b",
-          "text": "Redis always replaces CDN"
-        },
-        {
-          "id": "c",
-          "text": "CDN stores SQL rows authoritatively"
-        },
-        {
-          "id": "d",
-          "text": "No difference"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct layering.",
-        "b": "They complement.",
-        "c": "DB authoritative.",
-        "d": "Different roles."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-h5",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Strict balance freshness. Weakest approach?",
-      "options": [
-        {
-          "id": "a",
-          "text": "No cache"
-        },
-        {
-          "id": "b",
-          "text": "Long TTL no invalidation"
-        },
-        {
-          "id": "c",
-          "text": "Invalidate on transfer"
-        },
-        {
-          "id": "d",
-          "text": "Read from primary"
+          "text": "A cache write"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "OK.",
-        "b": "Correct — stale balances.",
-        "c": "Good.",
-        "d": "Good."
+        "a": "A cache hit is when the data is found in the cache.",
+        "b": "Correct — The video defines a cache miss as not finding the data in the cache and fetching it from the database instead.",
+        "c": "Eviction is removing data to make room, not failing to find it.",
+        "d": "A write stores data; it is not about a failed lookup."
       },
       "tags": [
-        "exam"
+        "cache-miss"
       ]
     },
     {
-      "id": "M4-exam-mcq-m6",
+      "id": "M4-exam-mcq-e3",
       "type": "mcq",
-      "difficulty": "medium",
-      "question": "Miss path engineering matters because:",
+      "difficulty": "easy",
+      "question": "According to the video, what is a cache kept in the backend systems called?",
       "options": [
         {
           "id": "a",
-          "text": "100% hits guaranteed"
+          "text": "Client-side cache"
         },
         {
           "id": "b",
-          "text": "Cold start and expiry still hit DB"
+          "text": "Browser cache"
         },
         {
           "id": "c",
-          "text": "DB unused"
+          "text": "Database cache"
         },
         {
           "id": "d",
-          "text": "CDN handles all misses"
+          "text": "Server-side cache"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Client-side cache is on the user's browser or mobile app.",
+        "b": "A browser cache is on the user's device, so it is client-side.",
+        "c": "Database cache is inside the database itself.",
+        "d": "Correct — The video says data stored in backend systems is called server-side cache."
+      },
+      "tags": [
+        "cache-locations"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video's read-through cache (RTC), where do writes go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Into the cache only"
+        },
+        {
+          "id": "b",
+          "text": "Into the cache, then the database"
+        },
+        {
+          "id": "c",
+          "text": "Directly into the database"
+        },
+        {
+          "id": "d",
+          "text": "Into the cache, with the database updated later"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The video says read-through does not write values into the cache.",
+        "b": "Cache-then-database describes write-through.",
+        "c": "Correct — The video says that in RTC, reads go to the cache but writes go straight to the database.",
+        "d": "Updating the database later describes write-back."
+      },
+      "tags": [
+        "read-through"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does the video say is the main benefit of the write-through cache (WTC)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data that nobody reads never enters the cache"
+        },
+        {
+          "id": "b",
+          "text": "Writes are finished before the database is touched"
+        },
+        {
+          "id": "c",
+          "text": "The cache always holds the latest written value"
+        },
+        {
+          "id": "d",
+          "text": "The cache never needs an eviction policy"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Keeping unread data out of the cache is the benefit of write-around and read-through.",
+        "b": "Finishing before the database is updated is write-back.",
+        "c": "Correct — The video says every write goes into the cache and then the database, so the cache always has the latest value.",
+        "d": "A write-through cache still has limited memory and needs eviction."
+      },
+      "tags": [
+        "write-through"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which entry does the MRU (most recently used) policy evict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The entry used least recently"
+        },
+        {
+          "id": "b",
+          "text": "The entry used most recently"
+        },
+        {
+          "id": "c",
+          "text": "The entry used least often"
+        },
+        {
+          "id": "d",
+          "text": "The entry added first"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "False.",
-        "b": "Correct.",
-        "c": "False.",
-        "d": "Partial at best."
+        "a": "Evicting the least recently used entry is LRU.",
+        "b": "Correct — The video describes MRU as the exact opposite of LRU: it deletes the most recently used data.",
+        "c": "Evicting the least often used entry is LFU.",
+        "d": "Evicting the first-added entry is FIFO."
       },
       "tags": [
-        "exam"
+        "mru"
       ]
     },
     {
       "id": "M4-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Temporal locality implies:",
+      "question": "The video compares one eviction policy to a stack, where the last item put in is the first taken out. Which policy is it?",
       "options": [
         {
           "id": "a",
-          "text": "Recent data likely reread"
+          "text": "FIFO"
         },
         {
           "id": "b",
-          "text": "Never reread"
+          "text": "LFU"
         },
         {
           "id": "c",
-          "text": "Only writes"
+          "text": "LRU"
         },
         {
           "id": "d",
-          "text": "No TTL"
+          "text": "LIFO"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "FIFO removes the first item put in, like a queue.",
+        "b": "LFU removes the least frequently used item.",
+        "c": "LRU removes the least recently used item.",
+        "d": "Correct — The video describes LIFO (last in, first out) as a stack, where the last object inserted is evicted first."
       },
       "tags": [
-        "exam"
+        "lifo"
       ]
     },
     {
       "id": "M4-exam-mcq-e8",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Food delivery order status changes very rapidly. Which strategy does the video use for it?",
+      "question": "Which stampede fix gives keys slightly different random expiry times so they do not all expire together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Versioned keys"
+        },
+        {
+          "id": "b",
+          "text": "Negative caching"
+        },
+        {
+          "id": "c",
+          "text": "TTL jitter"
+        },
+        {
+          "id": "d",
+          "text": "Write-around"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Versioned keys are an invalidation tactic, not a way to spread expiry times.",
+        "b": "Negative caching stores 'not found' results; it does not spread out expiry.",
+        "c": "Correct — The lesson's 'never expire all at once' fix adds jitter to TTLs so expiry times are spread out.",
+        "d": "Write-around is a write strategy from the strategies lesson."
+      },
+      "tags": [
+        "stampede",
+        "ttl"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why was the list of popular courses on the video's homepage a good thing to cache?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is written far more often than it is ever read by visitors"
+        },
+        {
+          "id": "b",
+          "text": "It is different for every visitor, so the database cannot store it"
+        },
+        {
+          "id": "c",
+          "text": "It changes every second, so the database is too slow to keep up"
+        },
+        {
+          "id": "d",
+          "text": "It is the same for everyone, rarely changes, and is read on every view"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Homepage course data is read on every visit and rarely written.",
+        "b": "The database does store the course data; the problem was fetching the same data again and again.",
+        "c": "The video's point is that the data hardly changes, not that it changes constantly.",
+        "d": "Correct — The video points out that the homepage courses are effectively static, yet every visit fetched them again, adding latency."
+      },
+      "tags": [
+        "cache-basics"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A server-side cache restarts and loses all its entries. What happens to the data and to the next requests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is safe in the database; requests miss until the cache refills"
+        },
+        {
+          "id": "b",
+          "text": "The data is gone for good, because the cache was its only copy"
+        },
+        {
+          "id": "c",
+          "text": "Requests fail until someone copies the whole database into the cache"
+        },
+        {
+          "id": "d",
+          "text": "Requests keep getting hits from the lost entries until their TTL ends"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — The lesson says the cache is an optimization you can afford to lose; the database still has the data, and misses reload and refill the cache.",
+        "b": "The database remains the source of truth; the cache holds only copies.",
+        "c": "Misses are handled by reading the database, and the video says not to copy the whole database into the cache anyway.",
+        "d": "Entries that were lost cannot produce hits."
+      },
+      "tags": [
+        "cache-basics",
+        "source-of-truth"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When is a write treated as complete in write-through compared with write-back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write-through: after the cache and database; write-back: after the cache only"
+        },
+        {
+          "id": "b",
+          "text": "Write-through: after the cache only; write-back: after the database"
+        },
+        {
+          "id": "c",
+          "text": "Both: only after the database has saved the write"
+        },
+        {
+          "id": "d",
+          "text": "Both: as soon as the cache has saved the write"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — In write-through the write goes to the cache and then the database before it is done; in write-back it is done at the cache and the database is updated asynchronously.",
+        "b": "This reverses the two strategies.",
+        "c": "Neither strategy skips the cache on writes; that would be write-around.",
+        "d": "Write-through also updates the database as part of the write."
+      },
+      "tags": [
+        "write-through",
+        "write-back"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A blogging site gets millions of new comments a day, but only a few comments are ever viewed again. Which write strategy keeps unread comments out of the cache?",
       "options": [
         {
           "id": "a",
@@ -255,670 +394,525 @@
         },
         {
           "id": "b",
-          "text": "Write-around"
-        },
-        {
-          "id": "c",
           "text": "Write-back"
         },
         {
+          "id": "c",
+          "text": "Write-around"
+        },
+        {
           "id": "d",
-          "text": "No cache"
+          "text": "Write-through with a long TTL"
         }
       ],
       "answer": "c",
       "explanations": {
-        "a": "No — paying a synchronous DB write on every status change is what they want to avoid.",
-        "b": "No — writes would go to the DB and readers would see misses.",
-        "c": "Correct — updates land in the cache fast and are persisted to the DB asynchronously, trading consistency for speed.",
-        "d": "No — the write volume is exactly why a cache helps."
+        "a": "Write-through puts every new comment into the cache, read or not.",
+        "b": "Write-back also writes every comment into the cache first.",
+        "c": "Correct — Like the video's Twitter example, write-around sends writes straight to the database and caches only what people actually read.",
+        "d": "A long TTL would keep unread comments in the cache even longer."
       },
       "tags": [
-        "exam",
-        "video"
+        "write-around"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why does the video warn that the write-back cache must be handled very carefully?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every write waits for the database, which makes the app very slow"
+        },
+        {
+          "id": "b",
+          "text": "The later database write can fail, leaving data missing or inconsistent"
+        },
+        {
+          "id": "c",
+          "text": "The cache is skipped on writes, so reads always miss"
+        },
+        {
+          "id": "d",
+          "text": "The cache refuses to store data that changes often"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Waiting for the database is write-through behaviour, not write-back.",
+        "b": "Correct — The video says the database write is asynchronous, so errors can happen there, and the notes add that data can be lost if the cache fails first.",
+        "c": "Skipping the cache on writes is write-around.",
+        "d": "Write-back is used exactly for data that changes often, like order status."
+      },
+      "tags": [
+        "write-back",
+        "failure-modes"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A new product suddenly becomes very popular, but an LFU cache keeps evicting it soon after it is added. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its TTL is shorter than the TTL of the older items"
+        },
+        {
+          "id": "b",
+          "text": "It was added most recently, so LFU always removes it first"
+        },
+        {
+          "id": "c",
+          "text": "It was the first item added, so LFU always removes it first"
+        },
+        {
+          "id": "d",
+          "text": "Its use count is still low compared with long-popular items"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "LFU decides by use count, not by TTL.",
+        "b": "Removing the most recently added item is LIFO, not LFU.",
+        "c": "Removing the first-added item is FIFO, and the new product was not added first.",
+        "d": "Correct — The notes say LFU can be slow to admit new hot items because their counts start low."
+      },
+      "tags": [
+        "lfu"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Every key in a cache has a 1-day TTL, but new keys arrive faster than old ones expire. What still happens when the cache fills up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; TTL alone keeps the cache from ever filling"
+        },
+        {
+          "id": "b",
+          "text": "The database starts storing the extra keys instead"
+        },
+        {
+          "id": "c",
+          "text": "An eviction policy such as LRU picks entries to remove"
+        },
+        {
+          "id": "d",
+          "text": "All keys expire immediately to free memory"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The notes say TTL alone does not cap memory when keys keep being added.",
+        "b": "The database is not an overflow area for the cache.",
+        "c": "Correct — The notes say TTL limits lifetime but a capacity policy is still needed to pick victims when memory is full.",
+        "d": "TTL does not cut itself short when memory runs out."
+      },
+      "tags": [
+        "ttl",
+        "eviction"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "When a hot key expires, a per-key lock lets only one request reload it from the database. What do the other requests do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They wait for the reload or are given the old value"
+        },
+        {
+          "id": "b",
+          "text": "They each query the database as well"
+        },
+        {
+          "id": "c",
+          "text": "They receive an error and must retry later"
+        },
+        {
+          "id": "d",
+          "text": "They delete the key so it is reloaded again"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — The lesson says with a mutex or per-key lock one loader refreshes while the others wait or get the stale value.",
+        "b": "If every request queried the database, the lock would not protect anything.",
+        "c": "The lesson does not describe returning errors to the waiting requests.",
+        "d": "Deleting the key again would cause more misses."
+      },
+      "tags": [
+        "stampede"
       ]
     },
     {
       "id": "M4-exam-mcq-m9",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Write-through trade-off:",
+      "question": "Why are versioned keys useful when the same data is cached in more than one place, such as a CDN and a server-side cache?",
       "options": [
         {
           "id": "a",
-          "text": "Lower write latency"
+          "text": "They make every layer expire its entries at the same time"
         },
         {
           "id": "b",
-          "text": "Higher write latency; cache aligned on ack"
+          "text": "Each layer automatically copies the newest version from the others"
         },
         {
           "id": "c",
-          "text": "No cache writes"
+          "text": "Old copies are never requested again, so they need not be deleted"
         },
         {
           "id": "d",
-          "text": "Async DB only"
+          "text": "They stop the database from accepting conflicting writes"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Versioning does not line up expiry times.",
+        "b": "Cache layers do not sync versions with each other automatically.",
+        "c": "Correct — The lesson says to version keys when multiple cache layers exist, because readers ask for the new key and old copies become harmless.",
+        "d": "Versioned keys affect cache lookups, not how the database accepts writes."
+      },
+      "tags": [
+        "versioned-keys"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A course homepage shows 8 courses, each needing 4 lookups, and is viewed 5,000 times a day. After adding a cache, 95% of these lookups are hits. How many lookups per day still reach the backing stores?",
+      "options": [
+        {
+          "id": "a",
+          "text": "800"
+        },
+        {
+          "id": "b",
+          "text": "8,000"
+        },
+        {
+          "id": "c",
+          "text": "16,000"
+        },
+        {
+          "id": "d",
+          "text": "152,000"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Opposite.",
-        "b": "Correct.",
-        "c": "Writes cache too.",
-        "d": "Write-back."
+        "a": "800 is ten times too small.",
+        "b": "Correct — 8 × 4 × 5,000 = 160,000 lookups a day, and the 5% that miss is 160,000 × 0.05 = 8,000.",
+        "c": "16,000 would be a 10% miss rate.",
+        "d": "152,000 is the number of hits, which the cache serves."
       },
       "tags": [
-        "exam"
+        "hit-ratio",
+        "estimation"
       ]
     },
     {
-      "id": "M4-exam-mcq-m10",
+      "id": "M4-exam-mcq-h2",
       "type": "mcq",
-      "difficulty": "medium",
-      "question": "Cache-aside write order:",
+      "difficulty": "hard",
+      "question": "A course list is cached at 9:00 with a TTL of 5 minutes. Requests arrive at 9:02 and 9:06. What happens to each request?",
       "options": [
         {
           "id": "a",
-          "text": "Cache first"
+          "text": "9:02 is a miss; 9:06 is a hit"
         },
         {
           "id": "b",
-          "text": "DB commit then invalidate cache"
+          "text": "Both requests are hits"
         },
         {
           "id": "c",
-          "text": "Skip DB"
+          "text": "Both requests are misses"
         },
         {
           "id": "d",
-          "text": "CDN first"
+          "text": "9:02 is a hit; 9:06 is a miss"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "At 9:02 the entry is still within its TTL, so it is found.",
+        "b": "By 9:06 the 5-minute TTL has passed, so the entry has expired.",
+        "c": "9:02 falls inside the TTL, so it cannot be a miss.",
+        "d": "Correct — The entry lives until 9:05, so 9:02 is a hit; at 9:06 it has expired, so the request misses and loads from the database."
+      },
+      "tags": [
+        "ttl",
+        "cache-hit"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A stock app uses write-through and a tweet app uses write-around. Each gets a new write, followed immediately by a read of that same item. What happens to each read?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stock: hit with the new value; tweet: miss, then cached"
+        },
+        {
+          "id": "b",
+          "text": "Stock: miss, then cached; tweet: hit with the new value"
+        },
+        {
+          "id": "c",
+          "text": "Both: hits that return the new value"
+        },
+        {
+          "id": "d",
+          "text": "Both: misses, loaded from the database"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — Write-through put the new price in the cache, so the read hits; write-around skipped the cache, so the tweet read misses and fills the cache.",
+        "b": "This swaps the two strategies.",
+        "c": "Write-around does not put the new tweet in the cache.",
+        "d": "Write-through did put the new price in the cache."
+      },
+      "tags": [
+        "write-through",
+        "write-around"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A food app uses write-back. An order's status changes in the cache from 'placed' to 'preparing' to 'out for delivery', but only 'placed' has reached the database so far. The cache then crashes. What does the database show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Out for delivery"
+        },
+        {
+          "id": "b",
+          "text": "Preparing"
+        },
+        {
+          "id": "c",
+          "text": "Placed"
+        },
+        {
+          "id": "d",
+          "text": "No order at all"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "That update only existed in the cache, which crashed.",
+        "b": "That update also had not reached the database yet.",
+        "c": "Correct — Only 'placed' was written to the database in the background, so the two later updates are lost, which is the risk the video warns about with the async write.",
+        "d": "The order itself was saved with status 'placed'."
+      },
+      "tags": [
+        "write-back",
+        "failure-modes"
+      ]
+    },
+    {
+      "id": "M4-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A cache holds 3 entries. Items are accessed in this order: A, B, C, B, A, D. Which item is evicted when D is added under FIFO, and which under LRU?",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIFO evicts C; LRU evicts A"
+        },
+        {
+          "id": "b",
+          "text": "FIFO evicts A; LRU evicts C"
+        },
+        {
+          "id": "c",
+          "text": "FIFO evicts A; LRU evicts B"
+        },
+        {
+          "id": "d",
+          "text": "FIFO evicts B; LRU evicts C"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Risky.",
-        "b": "Correct.",
-        "c": "Wrong.",
-        "d": "Wrong order."
+        "a": "C was added last of the three, so FIFO keeps it, and A was used just before D.",
+        "b": "Correct — FIFO removes A, the first added; for LRU, after B and A are used again, C has the oldest last use.",
+        "c": "B was used more recently than C, so LRU keeps B.",
+        "d": "B was not the first item added."
       },
       "tags": [
-        "exam"
+        "fifo",
+        "lru"
       ]
     },
     {
-      "id": "M4-exam-mcq-h11",
+      "id": "M4-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Write-back primary risk:",
+      "question": "A music app plays a playlist from start to finish. A song that just finished is unlikely to be played again soon, while the next songs are preloaded in the cache. Which policy matches this pattern, as in the video's streaming example?",
       "options": [
         {
           "id": "a",
-          "text": "Loss before DB flush on crash"
+          "text": "LRU"
         },
         {
           "id": "b",
-          "text": "Instant durability"
+          "text": "MRU"
         },
         {
           "id": "c",
-          "text": "Too much consistency"
+          "text": "LFU"
         },
         {
           "id": "d",
-          "text": "Cannot batch"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "Weaker consistency.",
-        "d": "Batching is feature."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-e12",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Read-through on miss:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Cache loads from DB"
-        },
-        {
-          "id": "b",
-          "text": "App bypasses cache"
-        },
-        {
-          "id": "c",
-          "text": "Only DELETE"
-        },
-        {
-          "id": "d",
-          "text": "No loader"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "App uses cache API.",
-        "c": "Unrelated.",
-        "d": "Loader required."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m13",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "DEL vs UPDATE on write in cache-aside:",
-      "options": [
-        {
-          "id": "a",
-          "text": "UPDATE always safer for partial fields"
-        },
-        {
-          "id": "b",
-          "text": "DEL avoids torn partial state; reload consistent row"
-        },
-        {
-          "id": "c",
-          "text": "DEL deletes DB"
-        },
-        {
-          "id": "d",
-          "text": "Same always"
+          "text": "FIFO"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Can be torn.",
-        "b": "Correct.",
-        "c": "Cache only.",
-        "d": "DEL often preferred."
+        "a": "LRU would keep the song that just finished, since it was used most recently.",
+        "b": "Correct — Like the video's YouTube example, MRU drops the item just used because it is the least likely to be needed again.",
+        "c": "LFU looks at use counts, and each song here is played once.",
+        "d": "FIFO removes by arrival order, which could drop the preloaded upcoming songs."
       },
       "tags": [
-        "exam"
+        "mru"
       ]
     },
     {
-      "id": "M4-exam-mcq-h14",
+      "id": "M4-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "DB OK, invalidation fails. Result?",
+      "question": "A hot key is read 10,000 times per second and updated every few seconds. The app deletes the key after every update. What problem does the lesson warn about, and what helps?",
       "options": [
         {
           "id": "a",
-          "text": "Stale reads until TTL/retry"
+          "text": "Stale reads that last for hours; a longer TTL helps"
         },
         {
           "id": "b",
-          "text": "DB rolled back"
+          "text": "The cache filling up; switching from LRU to FIFO helps"
         },
         {
           "id": "c",
-          "text": "Cache always empty"
+          "text": "Lost writes after a cache crash; write-back helps"
         },
         {
           "id": "d",
-          "text": "Instant consistency"
+          "text": "A burst of misses after each delete; singleflight helps"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct bug.",
-        "b": "DB committed.",
-        "c": "Old value may remain.",
-        "d": "Opposite."
+        "a": "Deleting after each update keeps data fresh, so long-lasting stale reads are not the issue.",
+        "b": "Deleting keys frees space; the problem is the crowd of misses, not memory.",
+        "c": "Lost writes are a write-back risk, and switching to write-back would not stop the misses.",
+        "d": "Correct — The lesson's trade-off table says aggressive delete on write can cause miss storms when many readers want the key, and coalescing loads with singleflight or a lock protects the database."
       },
       "tags": [
-        "exam"
+        "stampede",
+        "invalidation"
       ]
     },
     {
-      "id": "M4-exam-mcq-e15",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "LRU evicts:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Least recently used"
-        },
-        {
-          "id": "b",
-          "text": "Highest frequency only"
-        },
-        {
-          "id": "c",
-          "text": "Newest always"
-        },
-        {
-          "id": "d",
-          "text": "Random only"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "LFU.",
-        "c": "Not always.",
-        "d": "LRU rule."
-      },
-      "tags": [
-        "exam",
-        "eviction"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m16",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "TTL alone without cap policy when keys grow unbounded:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Memory still fills if keys added faster than expire"
-        },
-        {
-          "id": "b",
-          "text": "Guarantees fixed memory"
-        },
-        {
-          "id": "c",
-          "text": "Disables LRU"
-        },
-        {
-          "id": "d",
-          "text": "Forbids SET"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Need eviction.",
-        "c": "Unrelated.",
-        "d": "False."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m17",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Which policy evicts the most recently used entry, and when does it make sense?",
-      "options": [
-        {
-          "id": "a",
-          "text": "LRU — for skewed hot keys"
-        },
-        {
-          "id": "b",
-          "text": "MRU — when just-used items are unlikely to be needed again (watched video segments, sequential scans)"
-        },
-        {
-          "id": "c",
-          "text": "LFU — for viral content"
-        },
-        {
-          "id": "d",
-          "text": "LIFO — for long-term popularity"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "No — LRU evicts the least recently used.",
-        "b": "Correct — MRU is niche but wins for 'used once, move on' access.",
-        "c": "No — LFU evicts by frequency.",
-        "d": "No — LIFO evicts by newest insertion, not access."
-      },
-      "tags": [
-        "exam",
-        "video"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-h18",
+      "id": "M4-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Redis noeviction when full:",
+      "question": "A website changes its logo and starts linking to logo-v4.png instead of logo-v3.png. Some browsers (client-side caches) still hold logo-v3.png. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "Write errors"
+          "text": "Pages now ask for logo-v4.png, so old v3 copies just go unused"
         },
         {
           "id": "b",
-          "text": "Silent data corruption"
+          "text": "Those browsers keep showing the old logo until their cache expires"
         },
         {
           "id": "c",
-          "text": "Auto LRU all keys"
+          "text": "The browsers show an error because v3 and v4 conflict"
         },
         {
           "id": "d",
-          "text": "Becomes SQL"
+          "text": "The server must delete logo-v3.png from every browser first"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Errors not corruption.",
-        "c": "That is eviction policy.",
-        "d": "No."
+        "a": "Correct — This is the versioned-keys idea from the lesson: the new name is a cache miss that loads the new logo, and old copies become harmless.",
+        "b": "The page no longer asks for logo-v3.png, so the old cached file is not shown.",
+        "c": "Different names are different keys, so they do not conflict.",
+        "d": "The point of versioning is that you do not need to delete old copies from every cache."
       },
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-e19",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "LFU optimizes for:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Long-term popularity / frequency"
-        },
-        {
-          "id": "b",
-          "text": "Recency only"
-        },
-        {
-          "id": "c",
-          "text": "Insert order only"
-        },
-        {
-          "id": "d",
-          "text": "DNS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "LRU.",
-        "c": "FIFO.",
-        "d": "Unrelated."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-h20",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Elephant cache entry problem:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Huge value evicts many small hot keys"
-        },
-        {
-          "id": "b",
-          "text": "Only affects FIFO"
-        },
-        {
-          "id": "c",
-          "text": "Impossible in Redis"
-        },
-        {
-          "id": "d",
-          "text": "Fix by ignoring memory"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Any policy.",
-        "c": "Possible.",
-        "d": "Bad."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-e21",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Cache stampede is:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Correlated misses on hot key"
-        },
-        {
-          "id": "b",
-          "text": "Single slow client"
-        },
-        {
-          "id": "c",
-          "text": "Eviction policy"
-        },
-        {
-          "id": "d",
-          "text": "API versioning"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Different.",
-        "d": "Unrelated."
-      },
-      "tags": [
-        "exam",
-        "stampede"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m22",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Singleflight:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Coalesces in-flight loads"
-        },
-        {
-          "id": "b",
-          "text": "Deletes all keys"
-        },
-        {
-          "id": "c",
-          "text": "Disables cache"
-        },
-        {
-          "id": "d",
-          "text": "CDN routing"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-m23",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Stale-while-revalidate:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Serve stale while async refresh"
-        },
-        {
-          "id": "b",
-          "text": "Never stale"
-        },
-        {
-          "id": "c",
-          "text": "DB only"
-        },
-        {
-          "id": "d",
-          "text": "TTL=0 required"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Allows stale.",
-        "c": "Cache used.",
-        "d": "No."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-h24",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Versioned keys after publish:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Old entries harmless; readers use new version"
-        },
-        {
-          "id": "b",
-          "text": "DB deleted"
-        },
-        {
-          "id": "c",
-          "text": "No CDN use"
-        },
-        {
-          "id": "d",
-          "text": "Stampede guaranteed"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "CDN benefits.",
-        "d": "Mitigation possible."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M4-exam-mcq-h25",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Negative caching purpose:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Cache brief not-found to reduce repeat DB load"
-        },
-        {
-          "id": "b",
-          "text": "Store passwords"
-        },
-        {
-          "id": "c",
-          "text": "Replace invalidation"
-        },
-        {
-          "id": "d",
-          "text": "Disable TLS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Never.",
-        "c": "Complements.",
-        "d": "No."
-      },
-      "tags": [
-        "exam"
+        "versioned-keys",
+        "cache-locations"
       ]
     },
     {
       "id": "M4-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain hit, miss, and hit ratio in 3–4 sentences.",
-      "modelAnswer": "Hit: data from cache. Miss: load backing store. Hit ratio = hits/(hits+misses), drives cache effectiveness.",
+      "question": "The video names three places where a cache can live. Name them and say where each one is.",
+      "modelAnswer": "A client-side cache lives on the user's device, such as a browser or mobile app. A server-side cache lives in the backend systems. A database cache is the database's own way of keeping frequently requested data ready so popular reads do not have to go to the tables.",
       "rubric": [
-        "Defines hit and miss",
-        "Formula for hit ratio",
-        "Connects to effectiveness"
+        "Client-side cache: on the user's browser or mobile app.",
+        "Server-side cache: in the backend.",
+        "Database cache: inside the database, for frequently requested data."
       ],
       "tags": [
-        "exam"
+        "cache-locations"
       ]
     },
     {
-      "id": "M4-exam-desc-m2",
+      "id": "M4-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Compare cache-aside and write-through for a profile service (100:1 read:write).",
-      "modelAnswer": "Cache-aside: flexible, invalidate on update, good default. Write-through: stronger cache consistency on writes but higher write latency; use if must read latest from cache immediately.",
+      "question": "Pick a write strategy for each case and explain why, using the video's examples as a guide: (a) a live cricket score that must always be current when read from the cache, (b) a photo app where millions of photos are uploaded but most are rarely viewed, (c) a delivery tracker whose location updates many times a minute and can be a few seconds behind in the database.",
+      "modelAnswer": "(a) Write-through, like the video's stock prices: every update goes into the cache and the database, so readers always see the latest score from the cache. (b) Write-around, like Twitter: uploads go straight to the database and only photos that people actually view get cached, so unread photos do not waste cache space. (c) Write-back, like Swiggy/Zomato order status: updates are written to the cache and acknowledged quickly, and the database is updated in the background, trading some consistency and the risk of losing recent updates for speed.",
       "rubric": [
-        "Names both patterns",
-        "Trade-off on writes/latency",
-        "Matches read-heavy profile"
+        "(a) Write-through, because the cache always holds the latest value.",
+        "(b) Write-around, because importance is known only when photos are read.",
+        "(c) Write-back, because of the high write rate and tolerance for delay.",
+        "Mentions a trade-off, such as write-back's risk of losing updates or write-around's first-read miss."
       ],
       "tags": [
-        "exam"
+        "cache-strategies"
       ]
     },
     {
-      "id": "M4-exam-desc-h3",
+      "id": "M4-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "A 30s TTL homepage aggregate expires; DB spikes. List four mitigations.",
-      "modelAnswer": "Singleflight, per-key lock, TTL jitter, stale-while-revalidate, probabilistic early refresh, pre-warm/cron, soften expiry.",
+      "question": "Sketch a caching plan for the video's course homepage (popular courses with name, price, and sections). Cover: where you cache it, how hits, misses, and TTL work, which eviction policy you would choose when memory is full, and how you would stop a rush of database queries when the cached homepage expires.",
+      "modelAnswer": "Cache the homepage course data in a server-side cache (and optionally a client-side cache) under keys such as one per course, each with a TTL. A request first checks the cache: a hit returns quickly, and a miss loads from the database and stores the result. When the campaign changes, for example from Java to AI, the updated courses are loaded and old entries expire or are deleted after the database is updated. LRU is a sensible eviction policy because courses that nobody views any more are removed first. To avoid a stampede when the popular entry expires, use singleflight or a per-key lock so only one request reloads it, add TTL jitter, or serve the stale value while one worker refreshes it.",
       "rubric": [
-        "At least four distinct mitigations",
-        "Includes coalescing or jitter",
-        "Production realistic"
+        "Places the cache (server-side and/or client-side) and describes hit, miss, and TTL behaviour.",
+        "Handles content changes (refresh, or invalidate after the database update).",
+        "Chooses an eviction policy with a reason (e.g. LRU for courses no longer viewed).",
+        "Names at least one stampede fix: singleflight, lock, jitter, or stale-while-revalidate."
       ],
       "tags": [
-        "exam",
+        "cache-basics",
         "stampede"
-      ]
-    },
-    {
-      "id": "M4-exam-desc-h4",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design caching + invalidation for product price change across Redis and CDN.",
-      "modelAnswer": "DB commit first; DEL Redis keys or version bump; CDN purge/tag or versioned URL; TTL safety net; document key registry; test write APIs invalidate.",
-      "rubric": [
-        "Order DB before cache/CDN",
-        "Redis + CDN tactic",
-        "Version or purge + TTL safety"
-      ],
-      "tags": [
-        "exam",
-        "invalidation"
       ]
     }
   ]

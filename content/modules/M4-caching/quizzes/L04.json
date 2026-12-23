@@ -6,621 +6,546 @@
       "id": "M4-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cache invalidation aims to:",
+      "question": "What does cache invalidation mean?",
       "options": [
         {
           "id": "a",
-          "text": "Increase staleness indefinitely"
+          "text": "Copying every row of the database into the cache at startup"
         },
         {
           "id": "b",
-          "text": "Remove or supersede stale entries so readers get fresh data"
+          "text": "Removing stale entries, or making them unreachable, before TTL ends"
         },
         {
           "id": "c",
-          "text": "Delete the primary database"
+          "text": "Choosing which entry to remove when the cache runs out of memory"
         },
         {
           "id": "d",
-          "text": "Disable TTL"
+          "text": "Checking whether a user is allowed to read a cached value"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Opposite goal.",
-        "b": "Correct — freshness control.",
-        "c": "DB remains source of truth.",
-        "d": "TTL is one tactic."
+        "a": "Filling the cache up front is warming, not invalidation.",
+        "b": "Correct — The lesson defines invalidation as making stale entries disappear or become unreachable before TTL.",
+        "c": "Picking a victim when memory is full is eviction, covered in the previous lesson.",
+        "d": "Checking permissions is not what invalidation means."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "invalidation"
       ]
     },
     {
       "id": "M4-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cache stampede (thundering herd) is:",
+      "question": "What is a cache stampede (also called a thundering herd)?",
       "options": [
         {
           "id": "a",
-          "text": "Single client slow read"
+          "text": "Many requests miss one popular key at once and all hit the database"
         },
         {
           "id": "b",
-          "text": "Many concurrent misses on the same hot key hammering the backing store"
+          "text": "One request keeps reading the same key many times from the cache"
         },
         {
           "id": "c",
-          "text": "Eviction of cold keys only"
+          "text": "The cache evicts too many entries because its memory is full"
         },
         {
           "id": "d",
-          "text": "A CDN geographic routing feature"
+          "text": "Writes go to the cache first and reach the database later"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Not correlated misses.",
-        "b": "Correct — parallel reload storm.",
-        "c": "Different phenomenon.",
-        "d": "Unrelated."
+        "a": "Correct — The lesson defines a stampede as many concurrent requests missing the same hot key and all hammering the backing store at once.",
+        "b": "Repeated hits on one key are fast and do not overload the database.",
+        "c": "Heavy eviction is a memory problem, not the definition of a stampede.",
+        "d": "Writing to the cache first is write-back, from the strategies lesson."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "After DB commit in cache-aside, a common invalidation tactic is:",
+      "question": "Which event can trigger a cache stampede?",
       "options": [
         {
           "id": "a",
-          "text": "DELETE the cache key"
+          "text": "A user updates their own profile photo"
         },
         {
           "id": "b",
-          "text": "Shutdown all app servers"
+          "text": "A rarely read key is deleted"
         },
         {
           "id": "c",
-          "text": "Drop the database"
+          "text": "A popular key is served from the cache"
         },
         {
           "id": "d",
-          "text": "Set TTL to 10 years"
+          "text": "A very popular key's TTL expires"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — lazy reload on next read.",
-        "b": "Extreme and wrong.",
-        "c": "Destroys truth.",
-        "d": "Increases staleness."
+        "a": "One user's single update does not send many identical requests to the database.",
+        "b": "Few requests want a rarely read key, so removing it does not cause a crowd of misses.",
+        "c": "Serving from the cache is a hit, which protects the database.",
+        "d": "Correct — The lesson lists an expired TTL on a hot key (and cold starts or new releases) as stampede triggers."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Versioned cache keys (`item:42:v7`) help because:",
+      "question": "With the 'delete key' tactic, what happens on the next read after the key is deleted?",
       "options": [
         {
           "id": "a",
-          "text": "Old versions remain valid forever"
+          "text": "The read returns the old value one last time"
         },
         {
           "id": "b",
-          "text": "Publish bumps version; old entries become unreachable without mass delete"
+          "text": "The read fails until someone writes the key again"
         },
         {
           "id": "c",
-          "text": "Versions disable HTTP"
+          "text": "It misses and loads the fresh value from the database"
         },
         {
           "id": "d",
-          "text": "They remove need for DB"
+          "text": "The read is sent to a different cache automatically"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Old versions are ignored by new readers.",
-        "b": "Correct — immutable URL/key pattern.",
-        "c": "HTTP still works.",
-        "d": "DB still needed."
+        "a": "The old value is gone once the key is deleted.",
+        "b": "A miss is handled normally by loading from the database, not by failing.",
+        "c": "Correct — The lesson's table says deleting the key means the next read reloads it, so it gets the fresh value from the database.",
+        "d": "The lesson does not describe any automatic redirect to another cache."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "invalidation"
       ]
     },
     {
       "id": "M4-L04-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Singleflight on cache miss:",
+      "question": "What does negative caching mean?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicates parallel identical loads into one in-flight request"
+          "text": "Caching a 'not found' result for a short time"
         },
         {
           "id": "b",
-          "text": "Deletes all cache keys hourly"
+          "text": "Removing entries whose values are negative numbers"
         },
         {
           "id": "c",
-          "text": "Disables locking"
+          "text": "Refusing to cache data that users rarely read"
         },
         {
           "id": "d",
-          "text": "Writes only to CDN"
+          "text": "Keeping deleted rows in the cache for recovery"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — request coalescing.",
-        "b": "Unrelated.",
-        "c": "Uses coordination.",
-        "d": "App-level pattern."
+        "a": "Correct — The lesson says negative caching stores a 'not found' answer with a short TTL so repeated misses do not keep hitting the database.",
+        "b": "It has nothing to do with numbers being negative.",
+        "c": "Choosing not to cache rarely read data is closer to write-around.",
+        "d": "The lesson does not use the cache as a recycle bin for deleted rows."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "negative-caching"
       ]
     },
     {
       "id": "M4-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Stale-while-revalidate means:",
+      "question": "When a value changes, the lesson says to save it in the database first and only then remove the old cache entry. Why this order?",
       "options": [
         {
           "id": "a",
-          "text": "Never serve stale data"
+          "text": "The database refuses writes while the matching cache key exists"
         },
         {
           "id": "b",
-          "text": "Serve slightly stale value while one worker refreshes asynchronously"
+          "text": "Deleting a cache key is slower than a database write, so it goes last"
         },
         {
           "id": "c",
-          "text": "Only DB reads allowed"
+          "text": "Clearing the cache first lets a read in between reload the old value"
         },
         {
           "id": "d",
-          "text": "TTL must be zero"
+          "text": "Clearing the cache first would make the new value expire too early"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Allows controlled staleness.",
-        "b": "Correct — protects DB during refresh.",
-        "c": "Cache still used.",
-        "d": "TTL still positive."
+        "a": "A database does not check the cache before accepting writes.",
+        "b": "Speed is not the reason; correctness of what ends up cached is.",
+        "c": "Correct — Clearing the cache before the database is updated leaves a gap where a miss reloads the old value, so the lesson says commit the database first, then invalidate.",
+        "d": "The order of steps does not change the new value's TTL."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "invalidation"
       ]
     },
     {
       "id": "M4-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "TTL jitter primarily prevents:",
+      "question": "With versioned keys, a product moves from key item:42:v7 to item:42:v8 when it changes. Why does this help?",
       "options": [
         {
           "id": "a",
-          "text": "Higher hit ratio"
+          "text": "The cache merges v7 and v8 into one combined value"
         },
         {
           "id": "b",
-          "text": "Aligned expirations causing correlated misses"
+          "text": "Readers ask for v8, so old v7 copies are simply never used again"
         },
         {
           "id": "c",
-          "text": "JSON parsing"
+          "text": "Version numbers make every key expire at the same moment"
         },
         {
           "id": "d",
-          "text": "SSL handshakes"
+          "text": "The database stores only the newest version and deletes v7"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Jitter spreads expiry.",
-        "b": "Correct — anti-stampede.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Caches do not merge versions; each key is separate.",
+        "b": "Correct — The lesson says bumping the version makes the old cached copy unreachable, so old cache entries are harmless even if they are never deleted.",
+        "c": "Versioning is not about expiry timing; making keys expire together would cause a stampede.",
+        "d": "The version is part of the cache key, not a database clean-up rule."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "versioned-keys"
       ]
     },
     {
       "id": "M4-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Negative caching caches:",
+      "question": "Singleflight (request coalescing) is one stampede fix. What does it do when many requests miss the same key at the same time?",
       "options": [
         {
           "id": "a",
-          "text": "Only successful DB rows"
+          "text": "It sends each request to the database separately"
         },
         {
           "id": "b",
-          "text": "Short-lived 'not found' responses to protect DB"
+          "text": "It gives each request a different TTL for the key"
         },
         {
           "id": "c",
-          "text": "User passwords"
+          "text": "It makes every request fail until the key is refilled"
         },
         {
           "id": "d",
-          "text": "TLS private keys"
+          "text": "It lets them share one database call for that key"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Also caches misses.",
-        "b": "Correct — reduces repeat miss load.",
-        "c": "Security risk — never.",
-        "d": "Never cache secrets."
+        "a": "Sending each request separately is exactly the stampede that singleflight prevents.",
+        "b": "Different TTLs are TTL jitter, a separate fix.",
+        "c": "Requests wait for the shared result; they do not fail.",
+        "d": "Correct — The lesson says singleflight makes duplicate in-flight loads share one database call."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede",
+        "singleflight"
       ]
     },
     {
       "id": "M4-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Multi-layer invalidation order after write:",
+      "question": "Why add jitter (a small random amount) to TTLs, for example 25–35 seconds instead of exactly 30?",
       "options": [
         {
           "id": "a",
-          "text": "Purge CDN before DB commit"
+          "text": "So that many keys do not all expire at the same moment"
         },
         {
           "id": "b",
-          "text": "Commit DB first, then invalidate outward (Redis, in-process, CDN) or use versions"
+          "text": "So that each key is read more often from the cache"
         },
         {
           "id": "c",
-          "text": "Only invalidate browser"
+          "text": "So that stale data is never served to any user"
         },
         {
           "id": "d",
-          "text": "Never invalidate"
+          "text": "So that the cache needs less memory for each key"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Can serve inconsistent state.",
-        "b": "Correct — durable write first.",
-        "c": "Incomplete.",
-        "d": "Causes staleness."
+        "a": "Correct — The lesson says jitter spreads out expiry times so expirations do not line up and cause a wave of misses.",
+        "b": "Jitter changes when keys expire, not how often they are read.",
+        "c": "Entries can still be stale until they expire; jitter does not remove staleness.",
+        "d": "The size of each entry stays the same."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede",
+        "ttl"
       ]
     },
     {
       "id": "M4-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Tag-based purge is useful when:",
+      "question": "What does stale-while-revalidate do when a popular entry has just expired?",
       "options": [
         {
           "id": "a",
-          "text": "One logical entity maps to many cache keys"
+          "text": "It blocks every request until the fresh value is loaded"
         },
         {
           "id": "b",
-          "text": "No writes occur"
+          "text": "It deletes the entry along with all related keys"
         },
         {
           "id": "c",
-          "text": "Cache is disabled"
+          "text": "It serves the old value while one worker refreshes it"
         },
         {
           "id": "d",
-          "text": "Only FIFO is used"
+          "text": "It caches a short 'not found' result for that key"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — surrogate keys / tags.",
-        "b": "Writes trigger invalidation.",
-        "c": "Opposite.",
-        "d": "Unrelated."
+        "a": "Making everyone wait is what stale-while-revalidate avoids.",
+        "b": "Deleting related keys would cause more misses, not fewer.",
+        "c": "Correct — The lesson says it serves the slightly stale value while a single worker fetches the fresh one asynchronously.",
+        "d": "Caching 'not found' is negative caching."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "homepage `home:feed` 30s TTL, 5k RPS at expiry. Best mitigation stack?",
+      "question": "A popular key expires while 5,000 requests per second ask for it, and loading it from the database takes 0.2 seconds. Roughly how many identical database queries start during that 0.2 seconds without protection, and how many with singleflight?",
       "options": [
         {
           "id": "a",
-          "text": "Remove cache entirely without replacement"
+          "text": "5,000 without protection; 1,000 with singleflight"
         },
         {
           "id": "b",
-          "text": "Singleflight + TTL jitter + stale-while-revalidate + optional pre-warm"
+          "text": "1,000 without protection; 1 with singleflight"
         },
         {
           "id": "c",
-          "text": "Set TTL to 30 days only"
+          "text": "200 without protection; 1 with singleflight"
         },
         {
           "id": "d",
-          "text": "One global lock on entire API"
+          "text": "1,000 without protection; 200 with singleflight"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "DB still needs protection.",
-        "b": "Correct — layered stampede controls.",
-        "c": "Huge staleness.",
-        "d": "Global lock bottleneck."
+        "a": "Only 0.2 seconds pass, so it is 1,000 requests, and singleflight cuts it to one call, not 1,000.",
+        "b": "Correct — 5,000 requests/s × 0.2 s = 1,000 misses that each query the database, and singleflight makes them share one call.",
+        "c": "200 confuses the milliseconds (200 ms) with the number of requests.",
+        "d": "Singleflight shares one call among all waiting requests, so it is not 200."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede",
+        "singleflight",
+        "estimation"
       ]
     },
     {
       "id": "M4-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Aggressive delete-on-write for hot key with many readers can cause:",
+      "question": "A news app's top-stories list is read thousands of times per second. Readers must never wait for a refresh, and a list that is a few seconds old is fine. Which fix fits best?",
       "options": [
         {
           "id": "a",
-          "text": "Zero DB load always"
+          "text": "A per-key lock where other requests wait for the loader"
         },
         {
           "id": "b",
-          "text": "Miss storm on next read wave if not coalesced"
+          "text": "Caching a short 'not found' result for the list"
         },
         {
           "id": "c",
-          "text": "Immutable data"
+          "text": "Deleting the key every time someone reads it"
         },
         {
           "id": "d",
-          "text": "Higher TTL"
+          "text": "Stale-while-revalidate, serving the old list during refresh"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Misses increase load.",
-        "b": "Correct — balance freshness vs herd.",
-        "c": "Unrelated.",
-        "d": "Delete is not TTL."
+        "a": "A lock protects the database, but having requests wait breaks the 'never wait' rule.",
+        "b": "Negative caching is for data that does not exist, not for a list that does.",
+        "c": "Deleting on every read would turn every request into a miss.",
+        "d": "Correct — The lesson says stale-while-revalidate serves the slightly stale value while one worker refreshes, so the database is protected and nobody waits."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Probabilistic early refresh before TTL ends:",
+      "question": "Right after a new version of an app is released, the cache starts out empty and heavy traffic arrives at once. Which fix from the lesson most directly prevents the resulting rush of misses?",
       "options": [
         {
           "id": "a",
-          "text": "Spreads recomputation so fewer keys expire empty simultaneously"
+          "text": "Moving every key to a new version number"
         },
         {
           "id": "b",
-          "text": "Eliminates need for DB"
+          "text": "Caching 'not found' results with a short TTL"
         },
         {
           "id": "c",
-          "text": "Disables caching"
+          "text": "Warming the cache before the traffic arrives"
         },
         {
           "id": "d",
-          "text": "Only works on FIFO"
+          "text": "Giving every key a much longer TTL"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — smooth refresh.",
-        "b": "DB still authoritative.",
-        "c": "Opposite.",
-        "d": "Policy-agnostic technique."
+        "a": "New version numbers make all keys miss, which makes a cold cache worse.",
+        "b": "Negative caching helps for data that does not exist, but here the data exists and simply is not cached yet.",
+        "c": "Correct — The lesson lists cold start and new releases as stampede triggers and suggests warming the cache after a release.",
+        "d": "A longer TTL does nothing for entries that were never loaded."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Event bus tells all app nodes to drop in-process cache after Redis DEL. Why both?",
+      "question": "Because of a bug, an app asks thousands of times per second for product 999, which does not exist. Every request misses the cache and queries the database. Which fix from the lesson targets this?",
       "options": [
         {
           "id": "a",
-          "text": "Layers are independent; local cache can still serve stale after remote delete"
+          "text": "Adding random TTL jitter to every product key"
         },
         {
           "id": "b",
-          "text": "Redis cannot delete keys"
+          "text": "Using versioned keys for all product pages"
         },
         {
           "id": "c",
-          "text": "In-process is always empty"
+          "text": "Caching the 'not found' answer briefly"
         },
         {
           "id": "d",
-          "text": "Events replace DB"
+          "text": "Using write-back for every product update"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — multi-layer coherence.",
-        "b": "Redis DEL works.",
-        "c": "In-process often populated.",
-        "d": "DB still truth."
+        "a": "Jitter spreads out expiry for existing keys; it does nothing for a key that is never cached.",
+        "b": "Versioned keys help with updates, not with data that does not exist.",
+        "c": "Correct — The lesson says negative caching (a short TTL for 'not found') protects the database from repeated misses caused by a bug or attack.",
+        "d": "Write-back changes how writes reach the database; these are reads."
       },
       "tags": [
-        "invalidation",
-        "cache-stampede"
+        "negative-caching"
       ]
     },
     {
       "id": "M4-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Load test should include:",
+      "question": "A shop changes a product's price and deletes the product's key from the server-side cache. The product page is also cached at the CDN (the network that serves pages and files close to users). What will some users see, and what fixes it?",
       "options": [
         {
           "id": "a",
-          "text": "Only cold cache forever"
+          "text": "The old price from the CDN; purge it or use a versioned URL"
         },
         {
           "id": "b",
-          "text": "Expiring a hot key under realistic RPS to observe stampede"
+          "text": "The new price, because deleting the server key clears every cache"
         },
         {
           "id": "c",
-          "text": "Disabling monitoring"
+          "text": "An error page, because the server-side key is missing"
         },
         {
           "id": "d",
-          "text": "Mock DB that never responds"
+          "text": "The old price until the database is also updated again"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Need expiry scenario.",
-        "b": "Correct — validates mitigations.",
-        "c": "Bad practice.",
-        "d": "Tests failure not stampede."
+        "a": "Correct — The lesson says invalidation must cover every layer, such as purging the CDN on publish, or using versioned keys so old copies are harmless.",
+        "b": "Each cache layer is separate; deleting the server key does not touch the CDN copy.",
+        "c": "A missing server-side key is just a miss that reloads from the database.",
+        "d": "The database already has the new price; the problem is the stale CDN copy."
       },
       "tags": [
         "invalidation",
-        "cache-stampede"
+        "versioned-keys"
       ]
     },
     {
       "id": "M4-L04-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List three invalidation tactics.",
-      "modelAnswer": "Delete key on write, update cache in place, TTL expiry, versioned keys, tag/CDN purge, event-driven purge across layers.",
+      "question": "What is a cache stampede, what can trigger it, and what are two ways to prevent it?",
+      "modelAnswer": "A cache stampede happens when many requests miss the same popular key at the same time and all go to the database together, which can overload it. It can be triggered by a hot key's TTL expiring, by an empty cache at startup, or by a new release. Two fixes are singleflight, where the duplicate requests share one database call, and TTL jitter, which spreads expiry times so keys do not all expire together. Others are a per-key lock, stale-while-revalidate, and warming the cache.",
       "rubric": [
-        "At least three distinct tactics",
-        "Includes delete or version",
-        "Recognizes TTL as blunt tool"
+        "Defines a stampede: many simultaneous misses on one hot key hitting the database.",
+        "Names a trigger such as TTL expiry, cold start, or a new release.",
+        "Gives two correct mitigations (singleflight, lock, stale-while-revalidate, jitter/early refresh, warming)."
       ],
       "tags": [
-        "invalidation",
-        "cache-stampede"
-      ]
-    },
-    {
-      "id": "M4-L04-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What triggers a cache stampede?",
-      "modelAnswer": "Hot key expires or is deleted, cold start/deploy, or synchronized TTL causing many concurrent misses on the same expensive backing query.",
-      "rubric": [
-        "Hot key + correlated miss",
-        "At least one trigger",
-        "Mentions backing store load"
-      ],
-      "tags": [
-        "invalidation",
-        "cache-stampede"
+        "stampede"
       ]
     },
     {
       "id": "M4-L04-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Describe singleflight and per-key lock for miss handling.",
-      "modelAnswer": "Per-key lock ensures one loader refreshes while others wait or read stale. Singleflight merges duplicate in-flight loads so only one DB query runs for concurrent misses.",
+      "question": "Compare the 'delete key' and 'versioned keys' invalidation tactics, and explain why the database should be updated before the cache is invalidated.",
+      "modelAnswer": "With delete key, the app removes the cache entry after a change, so the next read misses and loads the fresh value from the database. With versioned keys, the version is part of the key (for example item:42:v7 becomes v8), so readers ask for the new key and old copies are never used again, which is handy when several cache layers such as a CDN hold copies. Versioned keys use more keys and storage. The database should be updated first because if the cache is cleared before the write, a read in between can reload the old value into the cache.",
       "rubric": [
-        "Explains coalescing",
-        "Mentions one loader",
-        "Contrast wait vs stale option"
+        "Delete key: remove the entry, next read reloads from the database.",
+        "Versioned keys: new key on change, old copies become unreachable; useful for multiple layers.",
+        "Database first, otherwise a read can refill the cache with the old value."
       ],
       "tags": [
         "invalidation",
-        "cache-stampede"
-      ]
-    },
-    {
-      "id": "M4-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "How do versioned keys help CDN + Redis together?",
-      "modelAnswer": "Bump version on publish so new URLs/keys fetch fresh content; old cached entries harmless. Avoids mass purge failures missing keys.",
-      "rubric": [
-        "Version bump on change",
-        "Old cache harmless",
-        "Multi-layer angle"
-      ],
-      "tags": [
-        "invalidation",
-        "cache-stampede"
-      ]
-    },
-    {
-      "id": "M4-L04-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design invalidation for product update affecting listing + detail + CDN HTML.",
-      "modelAnswer": "DB commit → delete/publish events for Redis keys (product, listings tags) → CDN surrogate/tag purge → in-process event; or versioned asset URLs.",
-      "rubric": [
-        "Order after DB commit",
-        "Multiple key/tag surfaces",
-        "CDN or version mention"
-      ],
-      "tags": [
-        "invalidation",
-        "cache-stampede"
-      ]
-    },
-    {
-      "id": "M4-L04-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Interview: top two caching pitfalls and mitigations.",
-      "modelAnswer": "Invalidation gaps (explicit keys, tests on write paths) and stampede (singleflight, jitter, SWR, pre-warm).",
-      "rubric": [
-        "Names invalidation and stampede",
-        "Mitigation for each",
-        "Production-minded"
-      ],
-      "tags": [
-        "invalidation",
-        "cache-stampede"
+        "versioned-keys"
       ]
     }
   ]
