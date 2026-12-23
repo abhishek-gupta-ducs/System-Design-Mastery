@@ -663,8 +663,9 @@ kbd {
   right: 0;
   top: calc(100% + 0.5rem);
   z-index: calc(var(--drawer-z) + 5);
-  width: min(17rem, 80vw);
-  padding: 0.9rem 1rem 1rem;
+  width: min(16rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: 0.85rem 0.9rem 0.9rem;
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-lift), 0 0 0 1px var(--border);
@@ -672,7 +673,8 @@ kbd {
 
 .account-sidebar .account-popover {
   left: 0;
-  right: auto;
+  right: 0;
+  width: auto;
   top: auto;
   bottom: calc(100% + 0.5rem);
 }
@@ -681,25 +683,69 @@ kbd {
   margin: 0;
 }
 
+.account-popover-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-popover-head .account-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.account-popover-who {
+  min-width: 0;
+}
+
 .account-popover-name {
   font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.3;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .account-popover-email {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .account-popover-sync {
-  margin-top: 0.6rem !important;
-  font-size: 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.7rem !important;
+  font-size: 0.78rem;
+  line-height: 1.4;
   color: var(--text-2);
+}
+
+.account-popover-sync-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 0.4em;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--success, #3f9b6b);
+}
+
+.account-popover-sync.saving .account-popover-sync-dot {
+  background: var(--accent);
 }
 
 .account-popover-sync.error {
   color: var(--warning);
+}
+
+.account-popover-sync.error .account-popover-sync-dot {
+  background: var(--warning);
 }
 
 .account-signout {

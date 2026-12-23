@@ -77,6 +77,13 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
 
   const { user, sync } = auth;
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
+  const avatar = user.photoURL ? (
+    <img className="account-avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
+  ) : (
+    <span className="account-avatar" aria-hidden="true">
+      {initial}
+    </span>
+  );
 
   return (
     <div ref={rootRef} className={`account-menu account-${placement}`}>
@@ -88,13 +95,7 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
         aria-label={`Account: ${user.name}`}
         onClick={() => setOpen((o) => !o)}
       >
-        {user.photoURL ? (
-          <img className="account-avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
-        ) : (
-          <span className="account-avatar" aria-hidden="true">
-            {initial}
-          </span>
-        )}
+        {avatar}
         {placement === "sidebar" && <span className="account-name">{user.name}</span>}
         {sync !== "saved" && (
           <span className={`account-sync-dot ${sync}`} aria-hidden="true" />
@@ -102,9 +103,17 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
       </button>
       {open && (
         <div className="account-popover" role="dialog" aria-label="Account">
-          <p className="account-popover-name">{user.name}</p>
-          {user.email && <p className="account-popover-email">{user.email}</p>}
-          <p className={`account-popover-sync ${sync}`}>{SYNC_LABEL[sync]}</p>
+          <div className="account-popover-head">
+            {avatar}
+            <div className="account-popover-who">
+              <p className="account-popover-name">{user.name}</p>
+              {user.email && <p className="account-popover-email">{user.email}</p>}
+            </div>
+          </div>
+          <p className={`account-popover-sync ${sync}`}>
+            <span className="account-popover-sync-dot" aria-hidden="true" />
+            {SYNC_LABEL[sync]}
+          </p>
           <button
             type="button"
             className="btn-secondary account-signout"
