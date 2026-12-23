@@ -15,7 +15,12 @@ import { useProgress } from "../hooks/useProgress";
 import { stableShuffle } from "../lib/shuffle";
 import type { CourseProgress } from "../types";
 import { ExamResults } from "./ExamResults";
-import { loadReview, type ReviewReport } from "../lib/aiReview";
+import { deleteReview, loadReview, type ReviewReport } from "../lib/aiReview";
+import {
+  clearExamAttempt,
+  loadExamAttempt,
+  saveExamAttempt,
+} from "../lib/examAttempt";
 import { AiReviewCallout, AiReviewDialog, type AiReviewOpen } from "./AiReview";
 
 type Props = {
@@ -25,28 +30,6 @@ type Props = {
   /** Course material included in the AI answer sheet. */
   getContext?: () => string;
 };
-
-const DRAFT_PREFIX = "exam-draft";
-
-function draftStorageKey(examId: string, questionId: string) {
-  return `${DRAFT_PREFIX}:${examId}:${questionId}`;
-}
-
-function loadDraftsFromSession(
-  examId: string,
-  descriptors: DescriptiveQuestion[]
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  try {
-    for (const q of descriptors) {
-      const raw = sessionStorage.getItem(draftStorageKey(examId, q.id));
-      if (raw != null) out[q.id] = raw;
-    }
-  } catch {
-    /* sessionStorage unavailable */
-  }
-  return out;
-}
 
 function formatElapsed(seconds: number) {
   const m = Math.floor(seconds / 60);
@@ -76,17 +59,30 @@ export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
     [exam.questions]
   );
 
-  const [mcqAnswers, setMcqAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [saved] = useState(() => loadExamAttempt(exam.id));
+  const [mcqAnswers, setMcqAnswers] = useState<Record<string, string>>(
+    saved?.mcqAnswers ?? {}
+  );
+  const [submitted, setSubmitted] = useState(saved?.submitted ?? false);
   const [descRevealed, setDescRevealed] = useState<Record<string, boolean>>(
-    {}
+    saved?.descRevealed ?? {}
   );
   const [rubricChecked, setRubricChecked] = useState<Record<string, boolean[]>>(
-    {}
+    saved?.rubricChecked ?? {}
   );
-  const [drafts, setDrafts] = useState<Record<string, string>>(() =>
-    loadDraftsFromSession(exam.id, descriptors)
+  const [drafts, setDrafts] = useState<Record<string, string>>(
+    saved?.drafts ?? {}
   );
+
+  useEffect(() => {
+    saveExamAttempt(exam.id, {
+      mcqAnswers,
+      drafts,
+      rubricChecked,
+      descRevealed,
+      submitted,
+    });
+  }, [exam.id, mcqAnswers, drafts, rubricChecked, descRevealed, submitted]);
   const [explExpanded, setExplExpanded] = useState<Record<string, boolean>>({});
   const [timerEnabled, setTimerEnabled] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -122,17 +118,9 @@ export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
     });
   }, []);
 
-  const onDraftChange = useCallback(
-    (questionId: string, text: string) => {
-      setDrafts((d) => ({ ...d, [questionId]: text }));
-      try {
-        sessionStorage.setItem(draftStorageKey(exam.id, questionId), text);
-      } catch {
-        /* ignore quota / private mode */
-      }
-    },
-    [exam.id]
-  );
+  const onDraftChange = useCallback((questionId: string, text: string) => {
+    setDrafts((d) => ({ ...d, [questionId]: text }));
+  }, []);
 
   const submitExam = () => {
     const mcqs = exam.questions.filter(
@@ -170,14 +158,25 @@ export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
     }
     setProgress(next);
     setSubmitted(true);
-    try {
-      for (const q of descriptors) {
-        sessionStorage.removeItem(draftStorageKey(exam.id, q.id));
-      }
-    } catch {
-      /* sessionStorage unavailable */
-    }
     if (descriptors.length > 0) setAiOpen("start");
+  };
+
+  const handleRetake = () => {
+    const ok = window.confirm(
+      "Start a fresh attempt? Your answers on this page will be cleared. Your saved score stays until you submit again."
+    );
+    if (!ok) return;
+    clearExamAttempt(exam.id);
+    deleteReview(sheetId);
+    setMcqAnswers({});
+    setDrafts({});
+    setRubricChecked({});
+    setDescRevealed({});
+    setExplExpanded({});
+    setAiReport(undefined);
+    setElapsedSec(0);
+    setSubmitted(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSubmitClick = () => {
@@ -316,14 +315,15 @@ export function ExamRunner({ exam, storageKey, moduleId, getContext }: Props) {
         </div>
       ))}
 
-      <button
-        type="button"
-        className="btn-primary"
-        disabled={submitted}
-        onClick={handleSubmitClick}
-      >
-        {submitted ? "Exam submitted" : "Submit exam"}
-      </button>
+      {submitted ? (
+        <button type="button" className="btn-secondary" onClick={handleRetake}>
+          Retake exam
+        </button>
+      ) : (
+        <button type="button" className="btn-primary" onClick={handleSubmitClick}>
+          Submit exam
+        </button>
+      )}
     </div>
   );
 }
