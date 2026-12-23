@@ -15,6 +15,16 @@ function ensureMermaid(theme: Theme) {
   configuredFor = theme;
 }
 
+/** Removes the temporary nodes Mermaid appends to <body> while rendering. */
+function removeLeftovers(renderId: string) {
+  for (const id of [renderId, `${renderId}-retry`]) {
+    document.getElementById(`d${id}`)?.remove();
+    // A failed render can leave the svg itself outside the page container.
+    const stray = document.getElementById(id);
+    if (stray && stray.parentElement === document.body) stray.remove();
+  }
+}
+
 export function MermaidBlock({ chart }: { chart: string }) {
   const id = useId().replace(/:/g, "");
   const { theme } = useTheme();
@@ -24,21 +34,34 @@ export function MermaidBlock({ chart }: { chart: string }) {
   useEffect(() => {
     ensureMermaid(theme);
     let cancelled = false;
+    const renderId = `mmd-${id}-${theme}`;
     (async () => {
-      try {
-        const { svg: rendered } = await mermaid.render(`mmd-${id}-${theme}`, chart);
-        if (!cancelled) {
-          setSvg(rendered);
-          setError(null);
+      let lastError: unknown;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const { svg: rendered } = await mermaid.render(
+            attempt === 0 ? renderId : `${renderId}-retry`,
+            chart
+          );
+          if (!cancelled) {
+            setSvg(rendered);
+            setError(null);
+          }
+          return;
+        } catch (e) {
+          lastError = e;
+          // Mermaid leaves its error graphic in <body> when a render fails.
+          removeLeftovers(renderId);
+          if (cancelled) return;
         }
-      } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof Error ? e.message : "Diagram render failed");
-        }
+      }
+      if (!cancelled) {
+        setError(lastError instanceof Error ? lastError.message : "Diagram render failed");
       }
     })();
     return () => {
       cancelled = true;
+      removeLeftovers(renderId);
     };
   }, [chart, id, theme]);
 
