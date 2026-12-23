@@ -1,58 +1,5 @@
 import type { ClipProgress, CourseProgress, LessonProgress } from "../types";
 import { emptyLessonProgress } from "../types";
-import { normalizeProgress } from "./progress";
-import { downloadText, readStore, writeAllReviews, type ReviewReport } from "./aiReview";
-
-const APP_ID = "system-design-mastery";
-const FORMAT = 1;
-
-type ExportFile = {
-  app: typeof APP_ID;
-  format: number;
-  exportedAt: string;
-  progress: CourseProgress;
-  aiReviews: Record<string, ReviewReport>;
-};
-
-export type ImportedData = {
-  exportedAt: string;
-  progress: CourseProgress;
-  aiReviews: Record<string, ReviewReport>;
-};
-
-export function exportProgress(progress: CourseProgress): void {
-  const data: ExportFile = {
-    app: APP_ID,
-    format: FORMAT,
-    exportedAt: new Date().toISOString(),
-    progress,
-    aiReviews: readStore(),
-  };
-  const stamp = data.exportedAt.slice(0, 16).replace("T", "_").replace(":", "-");
-  downloadText(`sd-mastery-progress-${stamp}.json`, JSON.stringify(data, null, 2));
-}
-
-export function parseProgressFile(text: string): ImportedData | string {
-  let data: Partial<ExportFile>;
-  try {
-    data = JSON.parse(text) as Partial<ExportFile>;
-  } catch {
-    return "That file isn't a progress export. Choose the .json file you exported.";
-  }
-  if (data.app !== APP_ID) {
-    return "That file isn't a System Design Mastery progress export.";
-  }
-  if (typeof data.format !== "number" || data.format > FORMAT) {
-    return "That export was made by a newer version of the site. Reload the page and try again.";
-  }
-  const progress = normalizeProgress(data.progress);
-  if (!progress) return "The progress in that file is damaged and can't be imported.";
-  return {
-    exportedAt: data.exportedAt ?? "",
-    progress,
-    aiReviews: data.aiReviews && typeof data.aiReviews === "object" ? data.aiReviews : {},
-  };
-}
 
 function later<T extends { at: string }>(a: T | undefined, b: T | undefined): T | undefined {
   if (!a) return b;
@@ -126,17 +73,4 @@ export function mergeProgress(local: CourseProgress, incoming: CourseProgress): 
     lastVisited: later(local.lastVisited, incoming.lastVisited),
     videoSpeed: local.videoSpeed ?? incoming.videoSpeed ?? 1,
   };
-}
-
-export function applyImportedReviews(incoming: Record<string, ReviewReport>, mode: "merge" | "replace") {
-  if (mode === "replace") {
-    writeAllReviews(incoming);
-    return;
-  }
-  const out = { ...readStore() };
-  for (const [id, report] of Object.entries(incoming)) {
-    const mine = out[id];
-    if (!mine || report.checkedAt > mine.checkedAt) out[id] = report;
-  }
-  writeAllReviews(out);
 }

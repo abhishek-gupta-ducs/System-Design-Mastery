@@ -46,13 +46,15 @@ export function FinalExamPage() {
               </ul>
             </>
           )}
-          <button
-            type="button"
-            className="btn-secondary unlock-anyway"
-            onClick={() => setUnlockOverride(true)}
-          >
-            Unlock anyway
-          </button>
+          {import.meta.env.DEV && (
+            <button
+              type="button"
+              className="btn-secondary unlock-anyway"
+              onClick={() => setUnlockOverride(true)}
+            >
+              Unlock anyway
+            </button>
+          )}
         </div>
       ) : (
         <ExamRunner exam={exam} storageKey="final" />

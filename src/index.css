@@ -1287,47 +1287,6 @@ kbd {
   margin: 0.75rem 0;
 }
 
-.transfer-panel > p {
-  margin: 0 0 1rem;
-}
-
-.transfer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.transfer-confirm {
-  margin-top: 1rem;
-  padding: 1rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-}
-
-.transfer-confirm > p:first-child {
-  margin: 0 0 0.85rem;
-}
-
-.transfer-hint {
-  margin: 0.75rem 0 0;
-  font-size: 0.85rem;
-}
-
-.transfer-message {
-  margin: 1rem 0 0;
-  font-size: 0.92rem;
-}
-
-.transfer-message.is-ok {
-  color: var(--success);
-}
-
-.transfer-message.is-error {
-  color: var(--danger);
-}
-
 .unlock-override {
   display: flex;
   align-items: center;

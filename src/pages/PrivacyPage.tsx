@@ -22,8 +22,7 @@ export function PrivacyPage() {
         <h2>What is stored without signing in</h2>
         <p>
           Your progress, quiz answers, exam attempts, AI review results and theme choice are saved
-          in your own browser's local storage. They never leave your device unless you export
-          them to a file yourself.
+          in your own browser's local storage. They never leave your device unless you sign in.
         </p>
 
         <h2>What is stored when you sign in with Google</h2>

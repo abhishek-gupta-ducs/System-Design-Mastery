@@ -22,7 +22,6 @@ import {
 import { LessonCard } from "../components/LessonCard";
 import { Arrow } from "../components/Arrow";
 import { LessonCover } from "../components/LessonCover";
-import { ProgressTransfer } from "../components/ProgressTransfer";
 import { SignInBanner } from "../components/SignInBanner";
 import type { CourseProgress, ModuleMeta } from "../types";
 
@@ -273,22 +272,24 @@ export function Dashboard() {
         </p>
       </section>
 
-      <ProgressTransfer />
-
       <details className="panel settings-panel">
         <summary>Settings</summary>
-        <p className="muted settings-hint">
-          The unlock override is for local testing. It opens every module exam
-          and the final exam without completing lessons.
-        </p>
-        <label className="unlock-override">
-          <input
-            type="checkbox"
-            checked={!!progress.unlockOverride}
-            onChange={(e) => setUnlockOverride(e.target.checked)}
-          />
-          Unlock all exams
-        </label>
+        {import.meta.env.DEV && (
+          <>
+            <p className="muted settings-hint">
+              The unlock override is for local testing. It opens every module exam
+              and the final exam without completing lessons.
+            </p>
+            <label className="unlock-override">
+              <input
+                type="checkbox"
+                checked={!!progress.unlockOverride}
+                onChange={(e) => setUnlockOverride(e.target.checked)}
+              />
+              Unlock all exams
+            </label>
+          </>
+        )}
         <button type="button" className="btn-secondary" onClick={handleReset}>
           Reset progress
         </button>

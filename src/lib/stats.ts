@@ -42,12 +42,12 @@ export function isModuleExamUnlocked(
   progress: CourseProgress,
   moduleId: string
 ): boolean {
-  if (progress.unlockOverride) return true;
+  if (import.meta.env.DEV && progress.unlockOverride) return true;
   return moduleLessonsComplete(progress, moduleId);
 }
 
 export function isFinalExamUnlocked(progress: CourseProgress): boolean {
-  if (progress.unlockOverride) return true;
+  if (import.meta.env.DEV && progress.unlockOverride) return true;
   return allModulesLessonsComplete(progress);
 }
 

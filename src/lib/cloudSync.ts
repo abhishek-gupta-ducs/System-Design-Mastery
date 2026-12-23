@@ -5,7 +5,7 @@ import { readAllExamAttempts, writeAllExamAttempts, type ExamAttempt } from "./e
 import { isFirebaseConfigured } from "./firebase";
 import type { CloudUser, UserDoc } from "./firebaseClient";
 import { loadProgress, normalizeProgress, resetProgress, saveProgress } from "./progress";
-import { mergeProgress } from "./progressTransfer";
+import { mergeProgress } from "./progressMerge";
 import { onLocalChange, withoutNotify } from "./syncSignal";
 
 type Client = typeof import("./firebaseClient");
