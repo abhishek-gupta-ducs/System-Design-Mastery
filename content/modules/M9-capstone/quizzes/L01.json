@@ -6,598 +6,544 @@
       "id": "M9-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Live video for millions of viewers is usually delivered via:",
+      "question": "When the instructor writes down requirements for the streaming app, which features does he explicitly leave out of scope?",
       "options": [
         {
           "id": "a",
-          "text": "Application servers streaming MP4"
+          "text": "Splitting the video into segments and choosing a resolution"
         },
         {
           "id": "b",
-          "text": "CDN-cached HLS/DASH segments"
+          "text": "Serving viewers in different regions such as India and the US"
         },
         {
           "id": "c",
-          "text": "Email attachments"
+          "text": "User login, reviews, and ratings"
         },
         {
           "id": "d",
-          "text": "DNS TXT records"
+          "text": "Switching video quality automatically when the network changes"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Apps should not proxy all bytes.",
-        "b": "Correct — segmented media at the edge.",
-        "c": "Not for live scale.",
-        "d": "DNS is not the media plane."
+        "a": "Segments and resolutions are the heart of the design, so they are in scope.",
+        "b": "Regional delivery through the distributed CDN is part of the design the video draws.",
+        "c": "Correct — the video says it does not care about user login, reviews, or ratings, only about how a video gets from a server to the client.",
+        "d": "Automatic quality switching (adaptive bitrate) is a core part of what the video designs."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "requirements"
       ]
     },
     {
       "id": "M9-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video's pipeline, what does the transformation service do with an uploaded source video?",
+      "question": "In the video's design, a viewer in India and a viewer in the US watch the same video. Where does each of them get the video segments from?",
       "options": [
         {
           "id": "a",
-          "text": "Splits it into segments and hands them to a queue for the resolution workers"
+          "text": "From the server of the distributed CDN in their own region"
         },
         {
           "id": "b",
-          "text": "Authenticates the viewer before playback"
+          "text": "Directly from the transformation service"
         },
         {
           "id": "c",
-          "text": "Stores reviews and ratings for the video"
+          "text": "From the worker that encoded their resolution"
         },
         {
           "id": "d",
-          "text": "Streams the full original file directly to every client"
+          "text": "From the original upload server, wherever it is located"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the transformation service segments the video, then a priority queue feeds workers that produce each resolution.",
-        "b": "Login was explicitly out of scope in the video, and auth is a control-plane concern, not transformation.",
-        "c": "Reviews and ratings were explicitly excluded from the design.",
-        "d": "Sending the full original is exactly what the design avoids; clients pull small segments via the CDN."
+        "a": "Correct — the video sends encoded segments to a distributed CDN so a viewer in India reads from the India server and a US viewer from the US server.",
+        "b": "The transformation service only cuts the uploaded video into segments; it does not serve viewers.",
+        "c": "Workers hand their results to the second priority queue, not to viewers.",
+        "d": "The upload server is only the source; viewers are served from regional CDN servers."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "cdn"
       ]
     },
     {
       "id": "M9-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Why did the instructor reject downloading the whole 2 GB video before starting playback?",
+      "question": "According to the video, which resolution is fine for someone watching on a smartwatch?",
       "options": [
         {
           "id": "a",
-          "text": "TCP cannot transfer files larger than 1 GB"
+          "text": "4K, so the picture is always as sharp as possible"
         },
         {
           "id": "b",
-          "text": "It adds start-up latency and wastes bandwidth and storage if the viewer stops early"
+          "text": "HD, the same as a TV"
         },
         {
           "id": "c",
-          "text": "CDNs cannot store files larger than 2 GB"
+          "text": "Whatever resolution the source file was uploaded in"
         },
         {
           "id": "d",
-          "text": "Browsers cannot play locally downloaded video"
+          "text": "480p, because the screen is very small"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "TCP has no such file-size limit; it is a byte stream.",
-        "b": "Correct — the viewer waits for 2 GB to arrive and may quit after 10 seconds, wasting network and storage. Segments fix this.",
-        "c": "CDNs routinely cache large objects; size limits are not the reason.",
-        "d": "Local playback works fine; the problem is waiting time and waste, not playability."
+        "a": "The video says we do not want 4K on a watch; it is wasted on such a small screen.",
+        "b": "The video keeps 4K for TVs, and HD is its suggestion for phones and iPads, not watches.",
+        "c": "The whole point of multiple resolutions is not to send the source quality to every device.",
+        "d": "Correct — the instructor says that on a watch 480p works fine, since screen size is one reason to change resolution."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "resolution",
+        "devices"
       ]
     },
     {
       "id": "M9-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Adaptive bitrate switching uses:",
+      "question": "What is the job of the transformation service in the video's pipeline?",
       "options": [
         {
           "id": "a",
-          "text": "Player buffer and throughput metrics"
+          "text": "It lowers each segment to 720p, 480p, and other resolutions"
         },
         {
           "id": "b",
-          "text": "Random quality each second"
+          "text": "It takes the uploaded video and cuts it into segments"
         },
         {
           "id": "c",
-          "text": "User blood type"
+          "text": "It measures the viewer's network speed and picks a quality"
         },
         {
           "id": "d",
-          "text": "Only audio"
+          "text": "It copies finished segments to the regional servers"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "ABR is measured.",
-        "c": "Nonsense.",
-        "d": "Video too."
+        "a": "Lowering the resolution is done by the workers that read from the first priority queue.",
+        "b": "Correct — the video passes the stored video to a transformation service that creates the segments before they go into the queue.",
+        "c": "Choosing quality from network speed is adaptive bitrate streaming, done on the viewer's side.",
+        "d": "Distribution to regions is the job of the distributed CDN after the second priority queue."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "pipeline"
       ]
     },
     {
       "id": "M9-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "VOD catalogs store mostly:",
+      "question": "The instructor's diagram has no cache drawn, but he says caching can be added. Where does he say it can go?",
       "options": [
         {
           "id": "a",
-          "text": "Every video pixel in SQL rows"
+          "text": "Only inside the transformation service"
         },
         {
           "id": "b",
-          "text": "Metadata and pointers to manifests in object storage"
+          "text": "Only on the original upload server"
         },
         {
           "id": "c",
-          "text": "Only chat logs"
+          "text": "At the CDN level and at the browser level"
         },
         {
           "id": "d",
-          "text": "CDN TLS certs"
+          "text": "Inside the priority queues, in place of the workers"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Blobs live in object storage.",
-        "b": "Correct.",
-        "c": "Separate store.",
-        "d": "Ops concern."
+        "a": "The transformation service makes segments; the video does not place the cache there.",
+        "b": "The upload server is the source, not where the video suggests caching.",
+        "c": "Correct — the video says caching can be used at the CDN level or the browser level to hold the segments coming up next.",
+        "d": "Queues pass work between stages; the video never replaces workers with a cache."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "caching"
       ]
     },
     {
       "id": "M9-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "2M concurrent viewers at ~2.5 Mbps average implies egress on the order of:",
+      "question": "Why does the instructor reject the idea of downloading his whole 2 GB recording before starting playback?",
       "options": [
         {
           "id": "a",
-          "text": "5 Mbps"
+          "text": "Viewers wait long to start, and quitting early wastes the download"
         },
         {
           "id": "b",
-          "text": "Terabits per second aggregate"
+          "text": "A 2 GB file is too large for any phone or laptop to store"
         },
         {
           "id": "c",
-          "text": "5 KB/s"
+          "text": "Downloading the whole file lowers the video to the smallest resolution"
         },
         {
           "id": "d",
-          "text": "Zero — CDN is free"
+          "text": "Servers are not allowed to send a single file larger than 1 GB"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Far too low.",
-        "b": "Correct — CDN/egress dominates.",
-        "c": "Too low.",
-        "d": "CDN has cost and design."
+        "a": "Correct — the video says downloading 2 GB first adds latency, and if you watch only the first 10 seconds you have wasted internet and storage.",
+        "b": "The problem the video describes is waiting and waste, not that devices cannot hold 2 GB.",
+        "c": "A full download keeps the original quality; resolution is not the issue raised.",
+        "d": "The video mentions no file size limit on servers; the concern is latency and wasted bandwidth."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "segments"
       ]
     },
     {
       "id": "M9-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "For live chat at scale, a common pattern is:",
+      "question": "How does a 60 FPS video compare with a 30 FPS video of the same length, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "One SQL UPDATE per viewer per message"
+          "text": "It is smaller, because more frames let the video compress better"
         },
         {
           "id": "b",
-          "text": "Pub/sub room topics with gateway fan-out"
+          "text": "It is the same size, because only the resolution changes the size"
         },
         {
           "id": "c",
-          "text": "Fax each message"
+          "text": "It is less smooth, because the player has more frames to load"
         },
         {
           "id": "d",
-          "text": "Poll DB every 100 ms from all clients"
+          "text": "It is smoother, but bigger, since each second holds 60 images"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Does not scale.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "Too heavy."
+        "a": "More frames per second means more images to store, so the file grows rather than shrinks.",
+        "b": "The video says frame rate changes the size too, not only resolution.",
+        "c": "The video says 60 FPS is smoother than 30 FPS, not less smooth.",
+        "d": "Correct — the video explains that 60 FPS splits each second into 60 images, so it is smoother but larger than 30 FPS."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "fps"
       ]
     },
     {
       "id": "M9-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "HLS live typically has glass-to-glass latency of:",
+      "question": "In the video's example, a desktop viewer has watched segments 1 and 2 in 4K when the network drops from 300 Mbps to 10 Mbps. What happens next?",
       "options": [
         {
           "id": "a",
-          "text": "Sub-50 ms"
+          "text": "Segments 1 and 2 are downloaded again at 480p before playback continues"
         },
         {
           "id": "b",
-          "text": "Multiple seconds to tens of seconds"
+          "text": "Loaded 4K segments still play; next ones come at a lower quality like 480p"
         },
         {
           "id": "c",
-          "text": "One week"
+          "text": "Playback stops until the network returns to 300 Mbps"
         },
         {
           "id": "d",
-          "text": "Exactly zero"
+          "text": "The player keeps fetching 4K segments but downloads only part of each one to save time"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "WebRTC territory.",
-        "b": "Correct — segment buffer trade-off.",
-        "c": "No.",
-        "d": "Impossible."
+        "a": "Already-loaded segments are kept in the local cache and are not fetched again.",
+        "b": "Correct — the video says what is already loaded can still be seen in 4K, and after that the lower-quality (480p) segments are downloaded.",
+        "c": "Avoiding this kind of stall is exactly why the video uses adaptive bitrate streaming.",
+        "d": "Each segment is fetched whole at one resolution; the fix is to pick a smaller resolution."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "adaptive-bitrate"
       ]
     },
     {
       "id": "M9-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "When encoders fall behind during a live event, you might first:",
+      "question": "The instructor uses a priority queue after the transformation service and leaves 'why a priority queue?' as an exercise. Based on what a priority queue does, which answer fits?",
       "options": [
         {
           "id": "a",
-          "text": "Drop highest renditions or reduce ladder"
+          "text": "Urgent work, like a new popular film, gets encoded before other videos"
         },
         {
           "id": "b",
-          "text": "Delete the database"
+          "text": "It guarantees that every segment is stored at every resolution forever"
         },
         {
           "id": "c",
-          "text": "Disable TLS"
+          "text": "It lets the workers skip the queue and write straight to the viewers"
         },
         {
           "id": "d",
-          "text": "Route video through chat servers"
+          "text": "It replaces the CDN, because queued segments can be served to viewers"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — degrade quality before dropping stream.",
-        "b": "No.",
-        "c": "Security risk.",
-        "d": "Wrong plane."
+        "a": "Correct — a priority queue (from the message queue lessons) hands out higher-priority messages first, so urgent or popular videos get encoded sooner.",
+        "b": "A queue holds work waiting to be done; it is not long-term storage for every resolution.",
+        "c": "Workers read from the queue; they do not bypass it to reach viewers.",
+        "d": "Viewers are served from the distributed CDN, not from a queue."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "priority-queue"
       ]
     },
     {
       "id": "M9-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Signed URLs on segments help with:",
+      "question": "A learner adds every component they have studied to their streaming design 'just in case'. What does the instructor say is wrong with this?",
       "options": [
         {
           "id": "a",
-          "text": "Hotlink and unauthorized playback prevention"
+          "text": "Nothing; more components always make the design more reliable"
         },
         {
           "id": "b",
-          "text": "Faster SQL"
+          "text": "Interviewers only accept a fixed number of components in each diagram"
         },
         {
           "id": "c",
-          "text": "Emoji rendering"
+          "text": "Every component adds cost, so each one should be there for a real reason"
         },
         {
           "id": "d",
-          "text": "DNS propagation"
+          "text": "Components only work if they come from the same company"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video warns against this; extra components are not free.",
+        "b": "The video sets no fixed count; it asks that each component be used for the right reason.",
+        "c": "Correct — the instructor says every component you add also adds to the cost, so the design must be cost efficient as well as working.",
+        "d": "The video says nothing about vendors; its point is about cost and purpose."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "interview-approach"
       ]
     },
     {
       "id": "M9-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Under mega-event load, a sensible degradation order is often:",
+      "question": "The video's example source is a 20-minute 4K video of 50 GB, cut into 1-second segments (1,200 segments of about 41.7 MB each). If the segments were 2 seconds long instead, how many 4K segments would there be and about how big would each be?",
       "options": [
         {
           "id": "a",
-          "text": "Video first, then everything else"
+          "text": "2,400 segments of about 21 MB each"
         },
         {
           "id": "b",
-          "text": "Chat and non-critical APIs before core playback"
+          "text": "600 segments of about 42 MB each"
         },
         {
           "id": "c",
-          "text": "Delete all VOD"
+          "text": "600 segments of about 83 MB each"
         },
         {
           "id": "d",
-          "text": "Turn off TLS"
+          "text": "1,200 segments of about 83 MB each"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Playback is core product.",
-        "b": "Correct.",
-        "c": "Extreme.",
-        "d": "No."
+        "a": "Longer segments mean fewer segments, not more; 2,400 would be half-second segments.",
+        "b": "The count is right, but the same 50 GB spread over half as many segments makes each one twice as big.",
+        "c": "Correct — 1,200 seconds ÷ 2 = 600 segments, and 50,000 MB ÷ 600 ≈ 83 MB, using the video's divide-by-segment-count method.",
+        "d": "The size per segment is right, but 1,200 is the count for 1-second segments."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "estimation"
       ]
     },
     {
       "id": "M9-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "WebRTC vs HLS for 2M viewer live stream:",
+      "question": "In the video's sizing table, one segment across all five resolutions (4K, 1080p, 720p, 480p, 240p) adds up to about 73 MB. A viewer on a 720p screen plays one segment. Roughly how much do they download for it?",
       "options": [
         {
           "id": "a",
-          "text": "WebRTC is the default fan-out to millions"
+          "text": "About 8.3 MB, the 720p copy of that segment"
         },
         {
           "id": "b",
-          "text": "HLS+CDN scales mass audience; WebRTC suits interactive low latency"
+          "text": "About 73 MB, because every resolution of the segment is sent"
         },
         {
           "id": "c",
-          "text": "Neither works"
+          "text": "About 41.7 MB, because the 4K copy is always sent first"
         },
         {
           "id": "d",
-          "text": "Only RTMP to browsers without players"
+          "text": "About 36 MB, half of the total across all resolutions"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "SFU costs explode.",
-        "b": "Correct trade-off.",
-        "c": "Both work in niches.",
-        "d": "Players need packaged media."
+        "a": "Correct — the notes correct the video here: 73 MB is what is stored per segment across all resolutions, but a viewer fetches only one resolution, and 10 GB ÷ 1,200 ≈ 8.3 MB for 720p.",
+        "b": "The 73 MB total is storage for all copies; the player picks just one resolution per segment.",
+        "c": "The player does not fetch 4K first; it fetches the resolution it has chosen.",
+        "d": "Halving the total has no basis in the design; the size depends on the one resolution fetched."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "estimation",
+        "storage-vs-bandwidth"
       ]
     },
     {
       "id": "M9-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Ingest stickiness matters because:",
+      "question": "All five resolutions of the example video take 87.5 GB. The audience grows from 100 viewers to 100,000 viewers. Following the notes' correction of the video, what grows?",
       "options": [
         {
           "id": "a",
-          "text": "Encoders maintain session state for a live publish"
+          "text": "The storage, to about 87.5 TB, because each viewer needs their own copy"
         },
         {
           "id": "b",
-          "text": "CSS caches"
+          "text": "Nothing grows, because it is still the same video"
         },
         {
           "id": "c",
-          "text": "Shorter URLs"
+          "text": "The number of resolutions, because more viewers need more quality levels"
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "The amount of data sent out to viewers, while storage stays at 87.5 GB"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Minor."
+        "a": "Copies are stored once, not once per viewer, so storage does not multiply with the audience.",
+        "b": "Each extra viewer downloads segments, so the data sent out does grow.",
+        "c": "The set of resolutions depends on devices and networks, not on the number of viewers.",
+        "d": "Correct — the notes point out that 87.5 GB is stored once; what scales with viewers is the bandwidth sent out, which is why regional CDN servers are needed."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "scaling",
+        "storage-vs-bandwidth"
       ]
     },
     {
       "id": "M9-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video sizes a 50 GB, 20-minute 4K source into 1,200 one-second segments and adds up all five renditions (4K, 1080p, 720p, 480p, 240p) to get ~72.9 MB per segment. What is the most accurate reading of that number when scaling from 100 to 100,000 viewers?",
+      "question": "A viewer opens the quality menu and picks 720p instead of 'Auto'. Later their network becomes much slower. Based on the video, what should you expect?",
       "options": [
         {
           "id": "a",
-          "text": "Each viewer downloads ~73 MB every second, so per-viewer bandwidth is ~580 Mbps"
+          "text": "The player still drops to 480p, because adaptive switching always runs"
         },
         {
           "id": "b",
-          "text": "It is storage per segment across the whole ladder; each viewer fetches one rendition per segment, and it is egress bandwidth (not the 87.5 GB stored) that grows with viewers"
+          "text": "The player stays on 720p, so the viewer may see buffering"
         },
         {
           "id": "c",
-          "text": "Total storage must be multiplied by the number of viewers, so 100,000 viewers need 8.75 PB"
+          "text": "The player switches up to 1080p to make up for the slow network"
         },
         {
           "id": "d",
-          "text": "Segments must stay at least 72 MB, otherwise ABR cannot switch quality"
+          "text": "The workers re-encode the 720p segments to make them smaller"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Wrong — summing renditions gives storage, not what one player downloads. A 240p viewer pulls ~2 MB per segment, a 1080p viewer ~17 MB.",
-        "b": "Correct — the ladder is stored once (87.5 GB). Scaling viewers multiplies egress (e.g. 100,000 × ~5 Mbps ≈ 500 Gbps), which is why a CDN is needed.",
-        "c": "Wrong — the same stored segments are served to every viewer; storage does not scale with audience size.",
-        "d": "Wrong — smaller segments actually make switching faster; the video even suggests splitting into more segments."
+        "a": "The video says the automatic switching happens when you choose Auto; picking a quality fixes it.",
+        "b": "Correct — the video explains that Auto performs the switching, while choosing 720p directly keeps that one quality, so a slow network can cause buffering.",
+        "c": "Switching up on a slower network goes against the rule; and with a manual pick there is no switching.",
+        "d": "Encoding happens once in the pipeline, not in reaction to one viewer's network."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "adaptive-bitrate"
       ]
     },
     {
       "id": "M9-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Origin overload during a viral stream is mitigated by:",
+      "question": "Encoding a segment to 4K takes much longer than encoding it to 240p. In the video's pipeline, why don't the slow 4K jobs hold up the 240p segments?",
       "options": [
         {
           "id": "a",
-          "text": "More CDN cache affinity and multi-region origin"
+          "text": "The transformation service sends 240p segments straight to the CDN, skipping the queue"
         },
         {
           "id": "b",
-          "text": "Serving from one laptop"
+          "text": "The CDN builds the 240p segments from the 4K ones only when a viewer asks for them"
         },
         {
           "id": "c",
-          "text": "Disabling segments"
+          "text": "The viewer's browser shrinks 4K segments down to 240p"
         },
         {
           "id": "d",
-          "text": "Polling SQL for each byte"
+          "text": "Each resolution has its own worker between two queues, so each runs at its own pace"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Breaks playback.",
-        "d": "No."
+        "a": "In the video all segments go through the first priority queue and the workers; nothing skips to the CDN.",
+        "b": "The CDN only stores and serves finished segments in the video's design.",
+        "c": "Sending 4K to the browser would defeat the purpose of smaller segments for slow networks.",
+        "d": "Correct — the video puts a queue before and after separate workers (worker 1 for HD, worker 2 for 720p, and so on), so each works at its own pace."
       },
       "tags": [
-        "System Design of Streaming Application"
+        "pipeline",
+        "message-queue"
       ]
     },
     {
       "id": "M9-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Name the three planes in a streaming architecture (control, media, engagement) and one responsibility of each.",
-      "modelAnswer": "Control: auth, metadata, channel APIs. Media: ingest, transcode, package, CDN playback. Engagement: chat, presence, live counts.",
+      "question": "Explain why the video cuts a video into segments instead of letting the viewer download the whole file, and how the client gets those segments.",
+      "modelAnswer": "Downloading the whole file first (2 GB for the instructor's 1-hour recording) makes the viewer wait before playback and wastes bandwidth and storage if they stop after a few seconds. Cutting the video into small segments lets playback start as soon as the first segments arrive. The client pulls the segments one by one, based on the network, and only a little ahead of what is being watched is pre-downloaded. The instructor links this to the pull model from message queues.",
       "rubric": [
-        "Names three planes",
-        "One duty per plane"
+        "Names start-up delay from downloading the whole file",
+        "Names wasted bandwidth or storage if the viewer stops early",
+        "Says the client pulls segments one by one, with only a little pre-downloaded"
       ],
       "tags": [
-        "System Design of Streaming Application"
-      ]
-    },
-    {
-      "id": "M9-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why should players fetch video from a CDN instead of the main API tier?",
-      "modelAnswer": "Video is bandwidth-heavy; CDNs cache segments near users. APIs handle metadata and auth, not multi-Tbps egress.",
-      "rubric": [
-        "CDN for bytes",
-        "API for control/metadata"
-      ],
-      "tags": [
-        "System Design of Streaming Application"
+        "segments"
       ]
     },
     {
       "id": "M9-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Sketch the live path from broadcaster camera to viewer screen in 5–7 bullets.",
-      "modelAnswer": "Capture → ingest (RTMP/WebRTC) → transcode ladder → package HLS segments to origin → CDN → player manifest + ABR segments → decode/display. Chat/metadata via separate real-time path.",
+      "question": "State the adaptive bitrate rule from the video for switching quality up or down, and explain how the 'Auto' option differs from picking a fixed quality such as 720p.",
+      "modelAnswer": "Each segment is stored at several resolutions. If the network throughput is greater than the bitrate of the segment just downloaded, the player switches up to a better quality for the next segment; if the throughput is lower, it switches down. With 'Auto' the player keeps making this choice during playback, as in the video's 300 Mbps to 10 Mbps example. Picking 720p fixes one quality, so the player does not switch when the network changes.",
       "rubric": [
-        "Ingest through CDN",
-        "ABR mentioned",
-        "Chat separate"
+        "Throughput above the segment's bitrate means switch up",
+        "Throughput below the segment's bitrate means switch down",
+        "Auto switches per segment; a manual pick stays on one quality"
       ],
       "tags": [
-        "System Design of Streaming Application"
-      ]
-    },
-    {
-      "id": "M9-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Estimate chat write QPS if 2M viewers send 0.05 messages/minute on average.",
-      "modelAnswer": "2e6 * 0.05 / 60 ≈ 1,667 writes/s average; note fan-out cost dominates delivery.",
-      "rubric": [
-        "Shows multiplication",
-        "Reasonable QPS",
-        "Mentions fan-out"
-      ],
-      "tags": [
-        "System Design of Streaming Application"
-      ]
-    },
-    {
-      "id": "M9-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A channel hits 50k concurrent chatters. How do you avoid O(N) work per message in one pod?",
-      "modelAnswer": "Shard room across gateway pods; publish each message once to a bus topic per channel; gateways push only to local sockets; rate limits and slow mode; persist append-only then fan-out asynchronously.",
-      "rubric": [
-        "Bus/topic fan-out",
-        "Stateful gateways scoped",
-        "Rate limits or persistence"
-      ],
-      "tags": [
-        "System Design of Streaming Application"
-      ]
-    },
-    {
-      "id": "M9-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Compare HLS live vs WebRTC for a 2M-viewer concert vs a 4-person video call.",
-      "modelAnswer": "Concert: HLS+CDN — seconds latency, cheap egress. Call: WebRTC/SFU — sub-second, small N. State latency and cost trade-offs explicitly.",
-      "rubric": [
-        "Mass audience protocol",
-        "Interactive protocol",
-        "Latency/cost trade-off"
-      ],
-      "tags": [
-        "System Design of Streaming Application"
+        "adaptive-bitrate"
       ]
     }
   ]

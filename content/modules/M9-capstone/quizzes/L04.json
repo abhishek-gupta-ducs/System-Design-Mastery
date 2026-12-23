@@ -6,596 +6,549 @@
       "id": "M9-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Home timeline shows posts from:",
+      "question": "What does a news feed (like a Twitter or Instagram home timeline) show a user?",
       "options": [
         {
           "id": "a",
-          "text": "Users you follow"
+          "text": "Every post made on the platform, in random order"
         },
         {
           "id": "b",
-          "text": "Only yourself always"
+          "text": "Only the user's own posts"
         },
         {
           "id": "c",
-          "text": "Random DNS"
+          "text": "Posts from accounts the user follows, by time or rank"
         },
         {
           "id": "d",
-          "text": "TLS certs"
+          "text": "Only the most-liked posts of the day, from anyone at all"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "That's profile only.",
-        "c": "No.",
-        "d": "No."
+        "a": "The feed is built from the accounts the user follows, not the whole platform.",
+        "b": "A single user's posts is the profile feed, a separate requirement.",
+        "c": "Correct — the notes define the feed as a chronological or ranked list of posts from people you follow.",
+        "d": "Likes may affect ranking, but the feed is still built from followed accounts."
       },
       "tags": [
-        "News Feed Design"
+        "requirements"
       ]
     },
     {
       "id": "M9-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Fan-out on write means:",
+      "question": "Which service in the design stores who follows whom?",
       "options": [
         {
           "id": "a",
-          "text": "Precomputing follower feeds when someone posts"
+          "text": "The graph service"
         },
         {
           "id": "b",
-          "text": "Deleting followers"
+          "text": "The post service"
         },
         {
           "id": "c",
-          "text": "Only pull on read always"
+          "text": "The ranking service"
         },
         {
           "id": "d",
-          "text": "No cache"
+          "text": "The feed service"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct push model.",
-        "b": "No.",
-        "c": "Opposite.",
-        "d": "Caches used."
+        "a": "Correct — the notes list the graph service as the one that holds follow relationships.",
+        "b": "The post service creates posts and their media references.",
+        "c": "The ranking service scores posts on the read path.",
+        "d": "The feed service merges posts into a timeline; it uses follow data but does not own it."
       },
       "tags": [
-        "News Feed Design"
+        "architecture"
       ]
     },
     {
       "id": "M9-L04-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Celebrity with 50M followers breaks naive:",
+      "question": "What happens in fan-out on write (the push model) when someone creates a post?",
       "options": [
         {
           "id": "a",
-          "text": "Push fan-out on each post"
+          "text": "Nothing happens until a follower opens their own feed"
         },
         {
           "id": "b",
-          "text": "HTTPS"
+          "text": "The post is emailed to every follower"
         },
         {
           "id": "c",
-          "text": "UTF-8"
+          "text": "The post body is copied into the graph database"
         },
         {
           "id": "d",
-          "text": "Logging"
+          "text": "A worker adds its id to each follower's cached feed"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — hybrid needed.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Waiting until read time describes fan-out on read (pull).",
+        "b": "The design delivers posts through feed caches, not email.",
+        "c": "The graph database holds follow relationships, not posts.",
+        "d": "Correct — the notes say a worker loads the follower list and prepends the post id to each follower's feed cache."
       },
       "tags": [
-        "News Feed Design"
+        "fan-out",
+        "push"
       ]
     },
     {
       "id": "M9-L04-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Post bodies are often stored:",
+      "question": "What happens in fan-out on read (the pull model) when a user opens their feed?",
       "options": [
         {
           "id": "a",
-          "text": "Separately from feed id lists"
+          "text": "The user's ready-made feed is read straight from the cache"
         },
         {
           "id": "b",
-          "text": "Inside every follower row duplicated"
+          "text": "It fetches recent posts of followed accounts and merges them"
         },
         {
           "id": "c",
-          "text": "Only in CDN"
+          "text": "The system asks every user on the platform for new posts"
         },
         {
           "id": "d",
-          "text": "Only client memory"
+          "text": "The followed users' apps send their posts directly to the reader"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — fetch by id batch.",
-        "b": "Wasteful.",
-        "c": "Metadata DB.",
-        "d": "Not durable."
+        "a": "A ready-made cached feed is the result of the push model.",
+        "b": "Correct — the notes describe pull as loading the followee list, querying recent posts per followee, and merge-sorting by time.",
+        "c": "Only the accounts the user follows are queried.",
+        "d": "Posts are read from the servers' post storage, not from other users' apps."
       },
       "tags": [
-        "News Feed Design"
+        "fan-out",
+        "pull"
       ]
     },
     {
       "id": "M9-L04-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cursor pagination avoids:",
+      "question": "What is the 'celebrity problem' in feed design?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate/skipped rows when feed mutates during paging"
+          "text": "Celebrities post too rarely, so their followers' feeds look empty"
         },
         {
           "id": "b",
-          "text": "All caching"
+          "text": "Celebrities follow too many people, so their own feed is slow"
         },
         {
           "id": "c",
-          "text": "HTTPS"
+          "text": "One post would need millions of feed updates under push"
         },
         {
           "id": "d",
-          "text": "Follow graph"
+          "text": "Celebrity posts are too large to store in the posts database"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct vs offset.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "How often celebrities post is not the issue the notes describe.",
+        "b": "Following many accounts makes pull expensive, but that is a different problem.",
+        "c": "Correct — the notes' worst case is one post × 50M followers, which makes the push model impractical.",
+        "d": "Post size is the same for everyone; the issue is the number of followers."
       },
       "tags": [
-        "News Feed Design"
+        "celebrity-problem"
       ]
     },
     {
       "id": "M9-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "500M posts/day is roughly:",
+      "question": "Why does each user's cached feed keep only the latest K post ids instead of every post ever?",
       "options": [
         {
           "id": "a",
-          "text": "~6k posts/s average"
+          "text": "Older posts are deleted from the platform once there are K newer ones"
         },
         {
           "id": "b",
-          "text": "6 posts/s"
+          "text": "It keeps cache memory bounded; people read recent posts"
         },
         {
           "id": "c",
-          "text": "600M/s"
+          "text": "The ranking service can only score exactly K posts"
         },
         {
           "id": "d",
-          "text": "Zero"
+          "text": "It stops users from following more than K accounts"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct BOE.",
-        "b": "Low.",
-        "c": "Absurd.",
-        "d": "Wrong."
+        "a": "Posts stay in the posts database; only the cached list is trimmed.",
+        "b": "Correct — the notes cap each feed list at K items to keep the cache size bounded ('cap cached feed length').",
+        "c": "Ranking works on candidates from the cache; K is a cache limit, not a ranking rule.",
+        "d": "The follow cap (5k) is a separate limit from the cached feed length."
       },
       "tags": [
-        "News Feed Design"
+        "caching"
       ]
     },
     {
       "id": "M9-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Hybrid feed model:",
+      "question": "The feed cache stores post ids, and post bodies are fetched in a batch from the posts store. Why not copy the full post into every follower's feed?",
       "options": [
         {
           "id": "a",
-          "text": "Push normal users, pull celebrities at read"
+          "text": "Post bodies cannot be cached at all"
         },
         {
           "id": "b",
-          "text": "Pull everyone always"
+          "text": "Ids sort by time, while full posts cannot be sorted at all"
         },
         {
           "id": "c",
-          "text": "Push everyone always"
+          "text": "Full posts would make fan-out on read impossible"
         },
         {
           "id": "d",
-          "text": "No graph"
+          "text": "Ids are small, and each post body is kept in one place"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct industry pattern.",
-        "b": "Slow reads.",
-        "c": "Celebrity fail.",
-        "d": "Need follows."
+        "a": "The notes do cache post bodies, keyed by post_id.",
+        "b": "Sorting is not the reason; posts can be ordered by their ids or time either way.",
+        "c": "Pull reads posts from the posts store; copying bodies does not stop it.",
+        "d": "Correct — the notes say store post bodies separately and fetch them in batch, keeping feed lists of small ids per user."
       },
       "tags": [
-        "News Feed Design"
+        "caching",
+        "storage"
       ]
     },
     {
       "id": "M9-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fan-out workers consume:",
+      "question": "A user is scrolling their feed when five new posts arrive at the top. Why do the notes use a cursor rather than an offset (page number) for the next page?",
       "options": [
         {
           "id": "a",
-          "text": "Post-created events from a bus"
+          "text": "New posts shift offsets so pages repeat; a cursor does not"
         },
         {
           "id": "b",
-          "text": "Only cron yearly"
+          "text": "Cursors load the whole feed at once, so there is no next page"
         },
         {
           "id": "c",
-          "text": "DNS NOTIFY"
+          "text": "Offsets only work with fan-out on read"
         },
         {
           "id": "d",
-          "text": "Manual fax"
+          "text": "Cursors make the feed show newest posts again from the top"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct async fan-out.",
-        "b": "Too slow.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes use a cursor based on (score, post_id) because it is stable under new inserts, as taught in the pagination lesson.",
+        "b": "Cursor pagination still returns one page at a time.",
+        "c": "The offset problem appears with any feed that gets new items, push or pull.",
+        "d": "A cursor continues past the last item seen; it does not restart at the top."
       },
       "tags": [
-        "News Feed Design"
+        "pagination"
       ]
     },
     {
       "id": "M9-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Feed cache commonly stores:",
+      "question": "Why does the post service publish an event to an event bus, with fan-out workers updating feed caches, instead of updating all followers' feeds inside the 'create post' request?",
       "options": [
         {
           "id": "a",
-          "text": "Ordered list of post IDs capped at K"
+          "text": "Workers make the post appear instantly in every follower's feed"
         },
         {
           "id": "b",
-          "text": "Full JPEG bytes per follower row"
+          "text": "The event bus stores the post so the posts database is not needed"
         },
         {
           "id": "c",
-          "text": "Private keys"
+          "text": "Posting returns quickly while fan-out runs in the background"
         },
         {
           "id": "d",
-          "text": "Only comments"
+          "text": "Events let followers write directly into the poster's feed"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Use object store.",
-        "c": "Never.",
-        "d": "Partial."
+        "a": "Background work may take a moment; the benefit is that posting is not held up.",
+        "b": "The post is still saved in the posts database; the event only triggers fan-out.",
+        "c": "Correct — the notes say event-driven fan-out keeps post creation fast and resilient, like the async queues taught in Module 7.",
+        "d": "Fan-out goes from the poster to followers' feeds, not the other way."
       },
       "tags": [
-        "News Feed Design"
+        "fan-out",
+        "message-queue"
       ]
     },
     {
       "id": "M9-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Ranking usually runs:",
+      "question": "When ranking is used, how does the design build a page of the feed?",
       "options": [
         {
           "id": "a",
-          "text": "On read over candidate posts"
+          "text": "It ranks every post on the whole platform again for each request"
         },
         {
           "id": "b",
-          "text": "Only at signup"
+          "text": "It scores cached candidate ids by recency, engagement, and affinity"
         },
         {
           "id": "c",
-          "text": "Never"
+          "text": "It sorts posts by their length so that short posts appear first"
         },
         {
           "id": "d",
-          "text": "Only on logout"
+          "text": "It shows posts in the order the poster's followers liked them"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — can be async features too.",
-        "b": "No.",
-        "c": "Product needs order.",
-        "d": "No."
+        "a": "Scoring the whole platform per request would be far too expensive; candidates come from the cached feed.",
+        "b": "Correct — the notes describe candidate generation from cached ids, scoring on recency, engagement, and affinity, then truncating to a page.",
+        "c": "Post length is not one of the signals the notes list.",
+        "d": "Engagement is one signal among several, not the only ordering rule."
       },
       "tags": [
-        "News Feed Design"
+        "ranking"
       ]
     },
     {
       "id": "M9-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Push fan-out write amplification for user with 10k followers:",
+      "question": "The app uses the hybrid model. A user follows 200 normal accounts and 2 celebrities. How is their feed built when they open it?",
       "options": [
         {
           "id": "a",
-          "text": "O(followers) cache updates per post"
+          "text": "All 202 accounts are pulled at read time and merged"
         },
         {
           "id": "b",
-          "text": "O(1) always regardless"
+          "text": "Only the cached push feed is read, so celebrity posts never appear"
         },
         {
           "id": "c",
-          "text": "O(log DNS)"
+          "text": "The 2 celebrities' posts were pushed earlier, and the 200 normal accounts are pulled now"
         },
         {
           "id": "d",
-          "text": "Zero writes"
+          "text": "Cached feed of the 200 merged with posts pulled from the 2 celebrities"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Only for pull.",
-        "c": "Nonsense.",
-        "d": "Must write post at least."
+        "a": "Pulling every account is the pure pull model; hybrid uses the push cache for normal users.",
+        "b": "Hybrid adds a pull step so celebrity posts do appear.",
+        "c": "This is reversed; normal users are pushed and celebrities are pulled.",
+        "d": "Correct — the notes say hybrid pushes for normal users, only stores celebrity posts, and merges the cached feed with a pull slice from followed celebrities at read time."
       },
       "tags": [
-        "News Feed Design"
+        "hybrid",
+        "celebrity-problem"
       ]
     },
     {
       "id": "M9-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Graph service separation helps:",
+      "question": "The notes estimate 100M daily users × 10 feed refreshes a day ≈ 12,000 feed reads per second. A smaller app has 50M daily users who each refresh 20 times a day. About how many feed reads per second is that? (A day is about 86,400 seconds.)",
       "options": [
         {
           "id": "a",
-          "text": "Scale follow relationships independently from posts"
+          "text": "About 12,000 per second"
         },
         {
           "id": "b",
-          "text": "Eliminate storage"
+          "text": "About 6,000 per second"
         },
         {
           "id": "c",
-          "text": "Remove need for IDs"
+          "text": "About 24,000 per second"
         },
         {
           "id": "d",
-          "text": "Disable pagination"
+          "text": "About 120,000 per second"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct bounded context.",
-        "b": "Still stored.",
-        "c": "Still need IDs.",
-        "d": "Still need pages."
+        "a": "Correct — 50M × 20 = 1 billion reads a day, the same total as 100M × 10, and 1 billion ÷ 86,400 ≈ 12,000 per second.",
+        "b": "Halving the users is cancelled out by doubling the refreshes.",
+        "c": "This doubles the refreshes but forgets that the users were halved.",
+        "d": "This is ten times too large; recheck the division by 86,400."
       },
       "tags": [
-        "News Feed Design"
+        "estimation"
       ]
     },
     {
       "id": "M9-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hot post read storm is cushioned by:",
+      "question": "Under pure push, an account with 50 million followers makes one post. How many feed-cache updates does that cause, and what does the hybrid model do instead?",
       "options": [
         {
           "id": "a",
-          "text": "Caching post body by post_id"
+          "text": "One update, because the post is stored once; hybrid changes nothing"
         },
         {
           "id": "b",
-          "text": "Deleting post"
+          "text": "50 updates, one per thousand followers; hybrid removes the cache"
         },
         {
           "id": "c",
-          "text": "Offset pagination only"
+          "text": "About 50 million; hybrid stores it once and followers pull it"
         },
         {
           "id": "d",
-          "text": "One DB row lock per feed"
+          "text": "About 50 million updates; hybrid sends them all inside the post request to finish faster"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Weak for storms.",
-        "d": "Bottleneck."
+        "a": "Push writes the post id into every follower's feed, not just once.",
+        "b": "Push makes one update per follower, not per thousand.",
+        "c": "Correct — push means one cache update per follower (50M), so the notes' hybrid only stores celebrity posts and pulls them at read time.",
+        "d": "The count is right, but doing it inside the request would make posting very slow; hybrid avoids the fan-out instead."
       },
       "tags": [
-        "News Feed Design"
+        "celebrity-problem",
+        "hybrid"
       ]
     },
     {
       "id": "M9-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Eventual consistency on fan-out means:",
+      "question": "The notes size the push feed cache as users × post ids kept × 8 bytes per id. A smaller app has 10 million users and keeps 200 post ids per user. About how much memory does the feed cache need?",
       "options": [
         {
           "id": "a",
-          "text": "Followers may see post seconds late — often acceptable"
+          "text": "About 1.6 GB"
         },
         {
           "id": "b",
-          "text": "Posts never appear"
+          "text": "About 16 GB"
         },
         {
           "id": "c",
-          "text": "Strong global serializability always required"
+          "text": "About 160 GB"
         },
         {
           "id": "d",
-          "text": "No workers"
+          "text": "About 16 TB"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct social SLA.",
-        "b": "No.",
-        "c": "Too strict.",
-        "d": "Workers needed."
+        "a": "This is ten times too small.",
+        "b": "Correct — 10,000,000 × 200 × 8 bytes = 16 × 10^9 bytes ≈ 16 GB, using the notes' sizing method.",
+        "c": "This is ten times too large.",
+        "d": "This is a thousand times too large."
       },
       "tags": [
-        "News Feed Design"
+        "estimation",
+        "caching"
       ]
     },
     {
       "id": "M9-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Cap on feed cache length K implies:",
+      "question": "A small hobby club app has users who post rarely and each follow only a handful of accounts. Using the notes' trade-off table, which feed model fits best?",
       "options": [
         {
           "id": "a",
-          "text": "Older posts fall off cache — fetch from post store/history APIs"
+          "text": "Push, because it is always best when there are many readers"
         },
         {
           "id": "b",
-          "text": "Infinite memory"
+          "text": "Hybrid, because every app has celebrities"
         },
         {
           "id": "c",
-          "text": "No celebrities"
+          "text": "Push, because rare posts make writes expensive"
         },
         {
           "id": "d",
-          "text": "No ranking"
+          "text": "Pull, since writes stay cheap and few followees are read"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bounded.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Push suits many readers with modest followers; here reads are cheap anyway with few followees.",
+        "b": "Hybrid exists for social graphs with celebrities, which this small app does not have.",
+        "c": "Rare posts make writes cheap, not expensive, so this reasoning is backwards.",
+        "d": "Correct — the notes' table says pull is best for rare posts and small follow lists, since its read cost only hurts users following thousands."
       },
       "tags": [
-        "News Feed Design"
+        "fan-out",
+        "trade-offs"
       ]
     },
     {
       "id": "M9-L04-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Define fan-out on write vs fan-out on read.",
-      "modelAnswer": "Write: update each follower feed on post. Read: merge followees' posts at request time.",
+      "question": "Explain the difference between fan-out on write (push) and fan-out on read (pull), including which operation each makes expensive.",
+      "modelAnswer": "With push, when someone posts, workers add the post id to every follower's cached feed, so writing is expensive but reading a feed is cheap. With pull, nothing is done at post time; when a user opens the feed, the system loads who they follow, fetches their recent posts, and merges them by time. Pull keeps writes cheap but makes reads expensive, especially for users who follow thousands of accounts.",
       "rubric": [
-        "Both defined",
-        "Clear contrast"
+        "Push: post id added to each follower's cached feed at post time",
+        "Pull: posts of followees fetched and merged at read time",
+        "Push makes writes costly and reads cheap; pull is the reverse"
       ],
       "tags": [
-        "News Feed Design"
-      ]
-    },
-    {
-      "id": "M9-L04-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why separate post service and feed service?",
-      "modelAnswer": "Different scaling profiles: writes/posts vs read-heavy timeline assembly and caching.",
-      "rubric": [
-        "Different concerns",
-        "Scale/caching"
-      ],
-      "tags": [
-        "News Feed Design"
+        "fan-out"
       ]
     },
     {
       "id": "M9-L04-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Explain hybrid model for a user following 3 celebrities and 200 normal friends.",
-      "modelAnswer": "Push posts from normals into cache; at read merge cached ids with fresh pulls from celebrity post indices.",
+      "question": "Describe the celebrity problem and explain how the hybrid model solves it.",
+      "modelAnswer": "Under push, one post by an account with 50 million followers would need 50 million feed-cache updates, which is impractical. The hybrid model uses push for normal users but only stores the posts of high-follower accounts. When a user opens their feed, the system reads their cached push feed and merges in recent posts pulled from the celebrities they follow.",
       "rubric": [
-        "Push for normals",
-        "Pull for celebrities",
-        "Merge at read"
+        "Push for a huge follower count means millions of writes per post",
+        "Hybrid: push for normal users, celebrity posts are only stored",
+        "At read time the cached feed is merged with pulled celebrity posts"
       ],
       "tags": [
-        "News Feed Design"
-      ]
-    },
-    {
-      "id": "M9-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why cursor-based pagination for feeds?",
-      "modelAnswer": "New posts shift offsets; cursors on (score,id) give stable pages.",
-      "rubric": [
-        "Offset problem",
-        "Cursor benefit"
-      ],
-      "tags": [
-        "News Feed Design"
-      ]
-    },
-    {
-      "id": "M9-L04-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A user with 5k followees — problems with pure pull and mitigations.",
-      "modelAnswer": "Read merges 5k sources — slow; mitigate caps, precomputed slices, ranking filters, caching recent per-followee posts.",
-      "rubric": [
-        "Identifies cost",
-        "Mitigation"
-      ],
-      "tags": [
-        "News Feed Design"
-      ]
-    },
-    {
-      "id": "M9-L04-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design fan-out worker failure handling.",
-      "modelAnswer": "Post already durable; worker retries from bus with idempotent cache prepend; dead-letter + monitoring; lag acceptable briefly.",
-      "rubric": [
-        "Idempotent fan-out",
-        "Retry/DLQ",
-        "Post durable first"
-      ],
-      "tags": [
-        "News Feed Design"
+        "celebrity-problem",
+        "hybrid"
       ]
     }
   ]

@@ -1,1086 +1,933 @@
 {
   "id": "M9-exam",
   "title": "Module 9 Exam — Capstone",
-  "description": "Full design rubrics across streaming, URL shortener, chat, news feed, and rate limiting: requirements, estimates, HLD, deep dives, and trade-offs.",
+  "description": "Covers the five case studies: the video's upload-and-stream design, URL shortener, chat, news feed, and rate limiter — requirements, estimates, high-level design, and the main trade-offs of each.",
   "scope": "M9",
   "questions": [
     {
       "id": "M9-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In adaptive bitrate streaming (player on Auto), what happens when network throughput drops below the bitrate of the segments being downloaded?",
+      "question": "In the streaming video's pipeline, where do the segments go right after the transformation service creates them?",
       "options": [
         {
           "id": "a",
-          "text": "The player fetches the next segments at a lower resolution"
+          "text": "Straight to the viewer's browser"
         },
         {
           "id": "b",
-          "text": "The player re-downloads the whole video in 4K"
+          "text": "Into a priority queue for the workers"
         },
         {
           "id": "c",
-          "text": "The server deletes the higher resolutions"
+          "text": "Into the regional CDN servers"
         },
         {
           "id": "d",
-          "text": "Playback stops until the network fully recovers"
+          "text": "Back to the original upload server for storage"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — throughput below segment bitrate means step down (e.g. 4K to 480p); throughput above it means step back up.",
-        "b": "Higher quality needs more bandwidth, making buffering worse.",
-        "c": "All renditions stay stored; the client just chooses a different one per segment.",
-        "d": "Avoiding that stall is the whole point of ABR; already-buffered segments keep playing while lower-quality ones load."
+        "a": "Viewers receive segments only at the end of the pipeline, from the CDN.",
+        "b": "Correct — the video sends segments from the transformation service into a priority queue, which feeds the workers.",
+        "c": "Segments reach the CDN only after the workers and the second priority queue.",
+        "d": "The upload server is the source; segments move forward, not back."
       },
       "tags": [
-        "M9"
+        "streaming",
+        "pipeline"
       ]
     },
     {
       "id": "M9-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "URL shortener peak risk is",
+      "question": "Why does the streaming design store each segment at several resolutions?",
       "options": [
         {
           "id": "a",
-          "text": "Hot code on read path"
+          "text": "So slow networks or small screens can get smaller segments"
         },
         {
           "id": "b",
-          "text": "Too many fonts"
+          "text": "So the video has a spare copy if one resolution is lost"
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "So that every viewer downloads all the resolutions at once"
         },
         {
           "id": "d",
-          "text": "No reads"
+          "text": "So the upload server can delete the original video"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Partial.",
-        "d": "Wrong."
+        "a": "Correct — the video says network speed and screen size both change the best resolution, and a lower resolution means a smaller, faster segment.",
+        "b": "The resolutions exist for adaptivity, not as backups.",
+        "c": "A viewer fetches one resolution per segment, not all of them.",
+        "d": "Keeping or deleting the original is not why the video makes several resolutions."
       },
       "tags": [
-        "M9"
+        "streaming",
+        "resolution"
       ]
     },
     {
       "id": "M9-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Chat ACK after",
+      "question": "In the URL shortener, which request is the redirect, the hottest path in the system?",
       "options": [
         {
           "id": "a",
-          "text": "Persist message"
+          "text": "POST /urls"
         },
         {
           "id": "b",
-          "text": "Random delay"
+          "text": "DELETE /urls/{code}"
         },
         {
           "id": "c",
-          "text": "Never store"
+          "text": "GET /{code}"
         },
         {
           "id": "d",
-          "text": "CDN only"
+          "text": "PUT /{code}"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Bad.",
-        "d": "No."
+        "a": "POST /urls is the create path, which is about 100 times rarer.",
+        "b": "The notes do not define a delete endpoint, and it would not be the hottest path.",
+        "c": "Correct — the notes name GET /{code} → 301/302 as the redirect, the hottest path.",
+        "d": "PUT is for updating a resource; the redirect is a read."
       },
       "tags": [
-        "M9"
+        "url-shortener",
+        "api"
       ]
     },
     {
       "id": "M9-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "News feed celebrity problem solved by",
+      "question": "In the URL shortener, why is the system described as read-heavy?",
       "options": [
         {
           "id": "a",
-          "text": "Hybrid push/pull"
+          "text": "Each link is created once but opened about 100 times"
         },
         {
           "id": "b",
-          "text": "Delete followers"
+          "text": "Each redirect has to read the whole target page"
         },
         {
           "id": "c",
-          "text": "Offset only pagination"
+          "text": "Links are deleted and created again every single day"
         },
         {
           "id": "d",
-          "text": "No posts"
+          "text": "Creating a link requires reading every existing link"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Weak.",
-        "d": "No."
+        "a": "Correct — the notes assume a 100:1 redirect:create ratio, which makes reads dominate.",
+        "b": "The service only looks up the long URL; it never reads the target page.",
+        "c": "Links are permanent unless a TTL is set.",
+        "d": "Creating checks only the code's uniqueness through an index, not every link."
       },
       "tags": [
-        "M9"
+        "url-shortener",
+        "read-heavy"
       ]
     },
     {
       "id": "M9-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Rate limit atomicity via",
+      "question": "The chat design promises something about every message the sender has seen acknowledged (ACKed). What is it?",
       "options": [
         {
           "id": "a",
-          "text": "Redis Lua/INCR scripts"
+          "text": "It has already been read by the recipient"
         },
         {
           "id": "b",
-          "text": "Two separate GETs"
+          "text": "It has been delivered to every device of the recipient"
         },
         {
           "id": "c",
-          "text": "Browser only"
+          "text": "It will be deleted from the server after delivery"
         },
         {
           "id": "d",
-          "text": "Fax"
+          "text": "It will never be lost, because it was saved before the ACK"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Races.",
-        "c": "No.",
-        "d": "No."
+        "a": "Read receipts are optional and separate from the ACK.",
+        "b": "The recipient may be offline; the ACK only confirms the message was stored.",
+        "c": "Messages are kept as history so clients can scroll back and sync.",
+        "d": "Correct — the notes require that messages are never lost once ACKed, so the service persists first."
       },
       "tags": [
-        "M9"
+        "chat",
+        "durability"
       ]
     },
     {
       "id": "M9-exam-mcq-e6",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "HLS segments are cached primarily at",
+      "question": "In the chat design, what is the job of a WebSocket gateway?",
       "options": [
         {
           "id": "a",
-          "text": "CDN edge"
+          "text": "It stores all chat history for the users connected to it"
         },
         {
           "id": "b",
-          "text": "Client DNS only"
+          "text": "It holds users' open connections and relays their messages"
         },
         {
           "id": "c",
-          "text": "SMTP"
+          "text": "It decides the order of messages across all conversations"
         },
         {
           "id": "d",
-          "text": "Ledger DB"
+          "text": "It stores the photos and videos that users send in chats"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "History lives in the message store, not in gateways.",
+        "b": "Correct — the notes describe gateways as the session layer holding connections, forwarding to the messaging service and receiving from the router.",
+        "c": "Ordering is per conversation, handled through the conversation_id key in the log.",
+        "d": "Media goes to object storage."
       },
       "tags": [
-        "M9"
+        "chat",
+        "websockets"
       ]
     },
     {
       "id": "M9-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "301 redirect caching helps shorteners by",
+      "question": "In the news feed design, which components turn a 'new post' event into entries in followers' feed caches?",
       "options": [
         {
           "id": "a",
-          "text": "Reducing origin hits"
+          "text": "The ranking service that scores posts"
         },
         {
           "id": "b",
-          "text": "Eliminating DB"
+          "text": "The graph database of follow links"
         },
         {
           "id": "c",
-          "text": "Blocking HTTPS"
+          "text": "The fan-out workers fed by the event bus"
         },
         {
           "id": "d",
-          "text": "Removing keys"
+          "text": "The load balancer in front of the API"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Ranking scores posts when a feed is read; it does not fill caches.",
+        "b": "The graph database answers who follows whom; workers use it but it does not write feeds.",
+        "c": "Correct — in the notes' diagram the post service publishes to the event bus, and fan-out workers write to the feed cache.",
+        "d": "The load balancer only spreads incoming client requests."
       },
       "tags": [
-        "M9"
+        "news-feed",
+        "fan-out"
       ]
     },
     {
       "id": "M9-exam-mcq-e8",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "WebSocket gateways are",
+      "question": "In a token bucket rate limiter, what sets the largest burst of requests a client can send at once?",
       "options": [
         {
           "id": "a",
-          "text": "Stateful"
+          "text": "The bucket's capacity"
         },
         {
           "id": "b",
-          "text": "Stateless always"
+          "text": "The number of backend servers"
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "The length of the Retry-After value"
         },
         {
           "id": "d",
-          "text": "Batch only"
+          "text": "The size of each request body"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes say tokens refill up to a capacity ('burst'), so a full bucket allows at most that many requests at once.",
+        "b": "Server count does not change the bucket's rules.",
+        "c": "Retry-After tells a rejected client when to try again; it does not set the burst.",
+        "d": "The bucket counts requests, not bytes."
       },
       "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-mcq-e9",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Fan-out on write prepends",
-      "options": [
-        {
-          "id": "a",
-          "text": "Post ids to follower feed cache"
-        },
-        {
-          "id": "b",
-          "text": "DNS records"
-        },
-        {
-          "id": "c",
-          "text": "TLS certs"
-        },
-        {
-          "id": "d",
-          "text": "GPU shaders"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-mcq-e10",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Token bucket burst is capped by",
-      "options": [
-        {
-          "id": "a",
-          "text": "Bucket capacity"
-        },
-        {
-          "id": "b",
-          "text": "DNS TTL"
-        },
-        {
-          "id": "c",
-          "text": "Logo size"
-        },
-        {
-          "id": "d",
-          "text": "Git branches"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M9"
+        "rate-limiter",
+        "token-bucket"
       ]
     },
     {
       "id": "M9-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "2M viewers × 2.5 Mbps is approximately",
+      "question": "Why does the streaming design send segments to regional CDN servers (India, US, and others) instead of serving everyone from one server?",
       "options": [
         {
           "id": "a",
-          "text": "5 Tbps aggregate"
+          "text": "Each region needs its own encoding of the video"
         },
         {
           "id": "b",
-          "text": "5 bps"
+          "text": "Viewers read from a nearby server, and the load is spread out"
         },
         {
           "id": "c",
-          "text": "5 KB/day"
+          "text": "Regional servers let players skip adaptive bitrate switching"
         },
         {
           "id": "d",
-          "text": "Zero"
+          "text": "It reduces the total storage needed for the video"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The workers encode once; the CDN copies the same segments to each region.",
+        "b": "Correct — the video has viewers read from their region's server, and growing from 100 to 100,000 viewers needs more servers and caching rather than one machine.",
+        "c": "Players still switch quality per segment wherever the segments come from.",
+        "d": "Copies in several regions use more storage, not less."
       },
       "tags": [
-        "M9"
+        "streaming",
+        "cdn"
       ]
     },
     {
       "id": "M9-exam-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "100:1 R/W with 40 creates/s → reads ~",
+      "question": "A TV and a phone stream the same video over the same fast Wi-Fi. Based on the video, why might they still get different resolutions?",
       "options": [
         {
           "id": "a",
-          "text": "4k/s"
+          "text": "Screen size matters too: 4K suits a TV, HD suits a phone"
         },
         {
           "id": "b",
-          "text": "40/s"
+          "text": "Phones cannot play segments, so they get one full file instead"
         },
         {
           "id": "c",
-          "text": "400k/s creates"
+          "text": "The TV is always served from a different region"
         },
         {
           "id": "d",
-          "text": "0"
+          "text": "The phone's frame rate is fixed at 30 FPS, so it needs 480p"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video says resolution depends on screen size as well as network: TV needs 4K, phones work well with HD.",
+        "b": "Phones play segments like any other client.",
+        "c": "Region depends on where the viewer is, not the device type.",
+        "d": "The video links device choice to screen size, not to a fixed frame rate."
       },
       "tags": [
-        "M9"
+        "streaming",
+        "devices"
       ]
     },
     {
       "id": "M9-exam-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Group chat shared log reduces",
+      "question": "Why does the 'counter + base62' method never need to check a new code for a collision?",
       "options": [
         {
           "id": "a",
-          "text": "Per-member duplicate message rows on write"
+          "text": "Base62 codes are always 7 characters, so they cannot clash"
         },
         {
           "id": "b",
-          "text": "All persistence"
+          "text": "The long URL itself is built into every code"
         },
         {
           "id": "c",
-          "text": "TLS"
+          "text": "Each counter number is used only once, so codes never repeat"
         },
         {
           "id": "d",
-          "text": "IDs"
+          "text": "The cache removes any duplicate codes automatically"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Fixed length alone does not prevent clashes; random 7-character codes can collide.",
+        "b": "Building codes from the long URL is the hash approach, which can collide.",
+        "c": "Correct — the notes say counter + base62 gives dense codes with no collision checks, because each counter number is unique.",
+        "d": "Caches hold copies; they do not fix duplicates in the database."
       },
       "tags": [
-        "M9"
+        "url-shortener",
+        "id-generation"
       ]
     },
     {
       "id": "M9-exam-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Feed cursor uses",
+      "question": "Why does the chat design use conversation_id as the key for ordering and storing messages?",
       "options": [
         {
           "id": "a",
-          "text": "(score, post_id)"
+          "text": "Only the order inside each conversation matters to users"
         },
         {
           "id": "b",
-          "text": "Random page number only"
+          "text": "It gives every message on the platform one global order"
         },
         {
           "id": "c",
-          "text": "MAC address"
+          "text": "It lets the router find the recipient's gateway"
         },
         {
           "id": "d",
-          "text": "Only offsets forever"
+          "text": "It removes the need for a separate message_id"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes keep a total order per conversation via conversation_id and say order across conversations is irrelevant.",
+        "b": "The design deliberately avoids a global order.",
+        "c": "The router looks up users' gateways from presence data, not conversation_id.",
+        "d": "message_id is still needed to identify messages and drop duplicates."
       },
       "tags": [
-        "M9"
+        "chat",
+        "ordering"
       ]
     },
     {
       "id": "M9-exam-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Local approximate counters are",
+      "question": "For a large group chat, why is saving each message once in a shared conversation log better than copying it into every member's inbox?",
       "options": [
         {
           "id": "a",
-          "text": "More permissive but faster"
+          "text": "A shared log lets members read messages without connecting to a gateway"
         },
         {
           "id": "b",
-          "text": "Always exact"
+          "text": "Per-member copies cannot be stored in any database at all"
         },
         {
           "id": "c",
-          "text": "Illegal"
+          "text": "A shared log delivers messages before they are saved"
         },
         {
           "id": "d",
-          "text": "Only for SQL"
+          "text": "Copies multiply with members; the log is written once"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Members still receive live messages through their gateways.",
+        "b": "Per-member copies can be stored; they are just expensive for big groups.",
+        "c": "The design always persists first.",
+        "d": "Correct — the notes say fan-out on write explodes for large groups, so they prefer one write to a shared log that members read."
       },
       "tags": [
-        "M9"
+        "chat",
+        "fan-out"
       ]
     },
     {
       "id": "M9-exam-mcq-m6",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Transcode ladder exists to support",
+      "question": "In the news feed's push model, which operation is cheap and which is expensive?",
       "options": [
         {
           "id": "a",
-          "text": "ABR playback"
+          "text": "Posting is cheap and reading the feed is expensive"
         },
         {
           "id": "b",
-          "text": "Only audio podcasts"
+          "text": "Reading the feed is cheap and posting is expensive"
         },
         {
           "id": "c",
-          "text": "DNSSEC"
+          "text": "Both posting and reading are expensive"
         },
         {
           "id": "d",
-          "text": "Git merge"
+          "text": "Both posting and reading are cheap at any follower count"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "That describes the pull model.",
+        "b": "Correct — the notes' table gives push a high write cost on post and a low read cost.",
+        "c": "Push makes reading cheap, since the feed is ready in the cache.",
+        "d": "Posting gets very expensive with many followers, which is the celebrity problem."
       },
       "tags": [
-        "M9"
+        "news-feed",
+        "trade-offs"
       ]
     },
     {
       "id": "M9-exam-mcq-m7",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "SSRF in shortener relates to",
+      "question": "A feed uses offset paging with 20 posts per page. A user reads page 1, then 5 new posts arrive at the top before they ask for page 2 (offset 20). What do they see?",
       "options": [
         {
           "id": "a",
-          "text": "Server-side URL fetches"
+          "text": "Exactly the next 20 posts, with nothing repeated"
         },
         {
           "id": "b",
-          "text": "Emoji"
+          "text": "Only the 5 new posts that just arrived"
         },
         {
           "id": "c",
-          "text": "CSS"
+          "text": "The last 5 posts of page 1 again"
         },
         {
           "id": "d",
-          "text": "Print drivers"
+          "text": "An error, because the offset is no longer valid"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "That is what a cursor would give; an offset counts from the new top.",
+        "b": "Offset 20 skips the first 20 items of the new list, which include the 5 new posts.",
+        "c": "Correct — the new posts push old items down, so offset 20 starts 5 posts too early; the notes use a (score, post_id) cursor because it is stable under inserts.",
+        "d": "The offset still works; it just points to the wrong items."
       },
       "tags": [
-        "M9"
+        "news-feed",
+        "pagination"
       ]
     },
     {
       "id": "M9-exam-mcq-m8",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Presence TTL expires to mark",
+      "question": "What does a central Redis counter give a rate limiter that local per-server counters do not, and at what cost?",
       "options": [
         {
           "id": "a",
-          "text": "Offline"
+          "text": "Accurate global counts, but added latency and hot keys"
         },
         {
           "id": "b",
-          "text": "Premium"
+          "text": "Faster checks, at the cost of lower accuracy"
         },
         {
           "id": "c",
-          "text": "Encoded"
+          "text": "No need for an identity, but more memory per counter"
         },
         {
           "id": "d",
-          "text": "Sharded"
+          "text": "Automatic 429 responses, at the cost of losing Retry-After"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes' trade-off table lists central Redis as accurate globally but with latency and hot-key cons.",
+        "b": "Faster but less accurate describes local counters.",
+        "c": "Every limiter still needs an identity to count against.",
+        "d": "The 429 and Retry-After response is the same whichever counter is used."
       },
       "tags": [
-        "M9"
+        "rate-limiter",
+        "distributed"
       ]
     },
     {
       "id": "M9-exam-mcq-m9",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Async fan-out workers read from",
+      "question": "Why does the rate limiter include a Retry-After header with its 429 response?",
       "options": [
         {
           "id": "a",
-          "text": "Event bus"
+          "text": "It tells the backend how long to wait before processing the request"
         },
         {
           "id": "b",
-          "text": "Only stderr"
+          "text": "It tells the client when it may try again"
         },
         {
           "id": "c",
-          "text": "Fax"
+          "text": "It raises the client's limit for the next minute"
         },
         {
           "id": "d",
-          "text": "Client cookies"
+          "text": "It marks the client as blocked permanently"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The rejected request never reaches the backend.",
+        "b": "Correct — the notes pair 429 with Retry-After, and earlier lessons taught that Retry-After guides when a client should retry.",
+        "c": "The header gives timing only; limits are set in the rules config.",
+        "d": "Retry-After implies the client may try again later."
       },
       "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-mcq-m10",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Retry-After supports",
-      "options": [
-        {
-          "id": "a",
-          "text": "Client backoff"
-        },
-        {
-          "id": "b",
-          "text": "Deleting quotas"
-        },
-        {
-          "id": "c",
-          "text": "DNS"
-        },
-        {
-          "id": "d",
-          "text": "Binlog purge"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M9"
+        "rate-limiter",
+        "http-status"
       ]
     },
     {
       "id": "M9-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "WebRTC mass concert vs HLS:",
+      "question": "In the video's sizing, the 1080p copy of a 20-minute video is 20 GB. A 10-minute video at the same 1080p rate is cut into 1-second segments. How many segments are there, and how big is each 1080p segment?",
       "options": [
         {
           "id": "a",
-          "text": "HLS+CDN for millions"
+          "text": "1,200 segments of about 8.3 MB"
         },
         {
           "id": "b",
-          "text": "WebRTC default to 2M passive viewers"
+          "text": "600 segments of about 33 MB"
         },
         {
           "id": "c",
-          "text": "Neither works"
+          "text": "10 segments of about 1 GB"
         },
         {
           "id": "d",
-          "text": "FTP"
+          "text": "600 segments of about 16.7 MB"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "1,200 is the segment count for 20 minutes, not 10.",
+        "b": "The count is right, but the size uses the 20-minute total instead of half of it.",
+        "c": "This makes one segment per minute, not per second.",
+        "d": "Correct — 10 × 60 = 600 segments, half the video is 10 GB, and 10,000 MB ÷ 600 ≈ 16.7 MB, the same per-segment size as in the video's table."
       },
       "tags": [
-        "M9"
+        "streaming",
+        "estimation"
       ]
     },
     {
       "id": "M9-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region short code without central counter:",
+      "question": "A shortener expects 50 million new links per month, a 100:1 redirect:create ratio, and peaks of 10× the average. Using the notes' method (a month is about 2.6 million seconds), what are the average and peak redirect rates?",
       "options": [
         {
           "id": "a",
-          "text": "Snowflake IDs"
+          "text": "About 20,000/s average and 200,000/s peak"
         },
         {
           "id": "b",
-          "text": "Hope"
+          "text": "About 2,000/s average and 20,000/s peak"
         },
         {
           "id": "c",
-          "text": "Duplicate codes OK"
+          "text": "About 20/s average and 200/s peak"
         },
         {
           "id": "d",
-          "text": "No DB"
+          "text": "About 4,000/s average and 40,000/s peak"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "This multiplies by 10 one extra time.",
+        "b": "Correct — 50M ÷ 2.6M s ≈ 20 creates/s, × 100 ≈ 2,000 redirects/s, × 10 ≈ 20,000/s at peak.",
+        "c": "About 20/s is the create rate, not the redirect rate.",
+        "d": "These are the notes' figures for 100M links per month, twice this app's volume."
       },
       "tags": [
-        "M9"
+        "url-shortener",
+        "estimation"
       ]
     },
     {
       "id": "M9-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Megagroup chat uses",
+      "question": "A shortener must let owners change a link's destination later and must count every click in the redirect service. Which redirect status fits, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Broadcast/channel read model"
+          "text": "302, since it is cached less, so clicks and edits reach the service"
         },
         {
           "id": "b",
-          "text": "500k duplicate inserts per msg always"
+          "text": "301, because permanent redirects are counted again by the browser on every click"
         },
         {
           "id": "c",
-          "text": "No storage"
+          "text": "301, because CDNs refuse to cache it"
         },
         {
           "id": "d",
-          "text": "Email only"
+          "text": "200, because returning the page directly makes counting easier"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes list 302 as easier for URL updates and better for stats, while 301 is cached and harder to change.",
+        "b": "A cached 301 may skip the service entirely, so clicks are missed.",
+        "c": "301 is the cache-friendly status, so CDNs and browsers do cache it.",
+        "d": "A shortener redirects; it does not serve destination pages."
       },
       "tags": [
-        "M9"
+        "url-shortener",
+        "http-status"
       ]
     },
     {
       "id": "M9-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Celebrity post synchronous push to 50M:",
+      "question": "Asha's phone stopped sending heartbeats an hour ago, so her presence entry expired. Ravi now sends her a chat message. What does the design do?",
       "options": [
         {
           "id": "a",
-          "text": "Impractical — use hybrid"
+          "text": "The router forwards it to her last known gateway and waits for a reply"
         },
         {
           "id": "b",
-          "text": "Best practice always"
+          "text": "The message is rejected and Ravi is asked to resend it later"
         },
         {
           "id": "c",
-          "text": "Free"
+          "text": "It is saved, Asha gets a push notification, and her app syncs later"
         },
         {
           "id": "d",
-          "text": "Required for SQL"
+          "text": "It waits only in Ravi's app until Asha's heartbeat entry comes back"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "With the entry expired there is no gateway to forward to; she is treated as offline.",
+        "b": "Messages are never rejected for an offline recipient; they are stored.",
+        "c": "Correct — combining presence (expired entry means offline) with the offline flow: persist, push notification, then sync since cursor.",
+        "d": "The server stores the message and ACKs Ravi; it does not depend on his app."
       },
       "tags": [
-        "M9"
+        "chat",
+        "presence",
+        "offline-delivery"
       ]
     },
     {
       "id": "M9-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Limiter fail-open risks",
+      "question": "A feed uses the hybrid model. Meera follows 300 accounts, 3 of which are celebrities. When she opens her feed, what work happens at read time?",
       "options": [
         {
           "id": "a",
-          "text": "Abuse spike"
+          "text": "Recent posts are pulled from all 300 accounts and merged"
         },
         {
           "id": "b",
-          "text": "Perfect safety"
+          "text": "Her cached feed is merged with recent posts pulled from the 3 celebrities"
         },
         {
           "id": "c",
-          "text": "Lower traffic always"
+          "text": "Only the 3 celebrities' posts are shown, since the cache holds nothing"
         },
         {
           "id": "d",
-          "text": "DNS"
+          "text": "Workers push the 297 normal accounts' posts into her cache before the feed loads"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Pulling everyone is the pure pull model; hybrid already has normal posts in her cache.",
+        "b": "Correct — hybrid pushes posts from normal accounts ahead of time and pulls only the celebrity slice at read time, then merges.",
+        "c": "The cache holds pushed posts from the 297 normal accounts.",
+        "d": "Pushing happens when the posts are created, not when she opens the feed."
       },
       "tags": [
-        "M9"
+        "news-feed",
+        "hybrid"
       ]
     },
     {
       "id": "M9-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Chat router needs",
+      "question": "The notes size the push feed cache as 100M users × 500 post ids × 8 bytes ≈ 400 GB. If the cache keeps only 200 post ids per user instead, about how much memory is needed?",
       "options": [
         {
           "id": "a",
-          "text": "Live connection map"
+          "text": "About 40 GB"
         },
         {
           "id": "b",
-          "text": "Only cron"
+          "text": "About 1.6 TB"
         },
         {
           "id": "c",
-          "text": "No IDs"
+          "text": "About 160 GB"
         },
         {
           "id": "d",
-          "text": "Static file"
+          "text": "About 400 GB, since the user count is the same"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "This is the result of keeping only 50 ids, not 200.",
+        "b": "This multiplies instead of reducing; fewer ids means less memory.",
+        "c": "Correct — 100,000,000 × 200 × 8 bytes = 160 × 10^9 bytes ≈ 160 GB, showing how capping the cached feed length saves memory.",
+        "d": "Memory scales with ids kept per user, so it falls when the cap falls."
       },
       "tags": [
-        "M9"
+        "news-feed",
+        "estimation"
       ]
     },
     {
       "id": "M9-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Origin overload fix",
+      "question": "A token bucket has capacity 5 and refills 1 token per second. It starts full. At time 0 the client sends 5 requests; at 2 seconds it sends 3 more. How many of the 3 later requests are allowed?",
       "options": [
         {
           "id": "a",
-          "text": "CDN affinity + multi-origin"
+          "text": "3, because the bucket started full"
         },
         {
           "id": "b",
-          "text": "One server"
+          "text": "0, because the first burst used all the capacity"
         },
         {
           "id": "c",
-          "text": "Disable video"
+          "text": "1, because only one second counts"
         },
         {
           "id": "d",
-          "text": "Remove auth"
+          "text": "2"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The 5 requests at time 0 emptied the bucket.",
+        "b": "Tokens refill over time, so the bucket is not empty at 2 seconds.",
+        "c": "Both seconds count toward refilling.",
+        "d": "Correct — the first burst uses all 5 tokens, 2 seconds × 1 token/s refills 2, so 2 of the 3 are allowed."
       },
       "tags": [
-        "M9"
+        "rate-limiter",
+        "token-bucket"
       ]
     },
     {
       "id": "M9-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hot API key limiter fix",
+      "question": "The limiter's Redis goes down. One API serves a public product catalogue (read-only); another takes payments. Following the notes, how should each behave?",
       "options": [
         {
           "id": "a",
-          "text": "Shard/subkeys"
+          "text": "Both block all traffic until Redis returns"
         },
         {
           "id": "b",
-          "text": "Ignore"
+          "text": "Both allow all traffic, since blocking would hurt users"
         },
         {
           "id": "c",
-          "text": "Shutdown product"
+          "text": "The catalogue fails open with an alert; payments fail closed"
         },
         {
           "id": "d",
-          "text": "Remove HTTP"
+          "text": "The catalogue fails closed; payments fail open with an alert"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Blocking a harmless public read API hurts users for little gain.",
+        "b": "Letting unlimited payment traffic through is the risk the notes avoid with fail-closed.",
+        "c": "Correct — the notes say public read APIs often fail open with an alert, while payments often fail closed.",
+        "d": "This reverses the notes' guidance."
       },
       "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-mcq-h9",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Push feed cache cap K means",
-      "options": [
-        {
-          "id": "a",
-          "text": "Trim old ids"
-        },
-        {
-          "id": "b",
-          "text": "Infinite RAM"
-        },
-        {
-          "id": "c",
-          "text": "No posts"
-        },
-        {
-          "id": "d",
-          "text": "No graph"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-mcq-h10",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Sliding window log is",
-      "options": [
-        {
-          "id": "a",
-          "text": "Precise but heavier memory"
-        },
-        {
-          "id": "b",
-          "text": "Always free"
-        },
-        {
-          "id": "c",
-          "text": "Only for TCP"
-        },
-        {
-          "id": "d",
-          "text": "Same as fixed always"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M9"
+        "rate-limiter",
+        "failure-policy"
       ]
     },
     {
       "id": "M9-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List the five case studies in Module 9 and one primary scaling challenge for each.",
-      "modelAnswer": "Streaming: egress/CDN. URL shortener: read-heavy hot keys. Chat: connection fan-out. News feed: fan-out/celebrities. Rate limiter: distributed atomic counters.",
+      "question": "In the URL shortener, describe what happens when someone opens a short link whose code is not yet in the CDN or the cache.",
+      "modelAnswer": "The request GET /{code} misses the CDN and the cache, so the redirect service reads the code's long URL from the database. It puts the mapping into the cache so the next request is fast, and returns a 301 or 302 redirect to the long URL. A click event is sent to a queue so analytics do not slow the redirect.",
       "rubric": [
-        "All five systems",
-        "One challenge each"
+        "Cache miss leads the redirect service to read the database",
+        "The result is put into the cache for later requests",
+        "Returns a 301/302 redirect, with click analytics sent asynchronously"
       ],
       "tags": [
-        "M9"
+        "url-shortener",
+        "caching"
       ]
     },
     {
       "id": "M9-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Draw the interview flow you use for any capstone (requirements → estimate → HLD → deep dive → trade-offs).",
-      "modelAnswer": "Clarify users/actions; FR/NFR with numbers; scope assumptions; BOE QPS/storage; boxes+arrows HLD; pick bottleneck; alternatives table; summarize risks.",
+      "question": "Both group chat and news feeds must get one piece of content to many people. Compare how the chat design handles a large group with how the news feed handles a celebrity post.",
+      "modelAnswer": "Both avoid writing a copy for every recipient when the audience is large. In chat, a message is saved once in the conversation's shared log and members read that same stream, instead of copying it into each member's inbox. In the news feed, the hybrid model pushes posts from normal users into followers' caches, but celebrity posts are only stored once and pulled by followers when they open their feed. In both, per-recipient copies (fan-out on write) are kept for small audiences, where they make reading fast.",
       "rubric": [
-        "Requirements with NFR numbers",
-        "BOE or HLD",
-        "Deep dive + trade-offs"
+        "Chat: large groups use one shared log that members read",
+        "Feed: celebrity posts are stored once and pulled at read time (hybrid)",
+        "Both avoid per-recipient writes when the audience is very large"
       ],
       "tags": [
-        "M9"
+        "fan-out",
+        "chat",
+        "news-feed"
       ]
     },
     {
       "id": "M9-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Design URL shortener + rate limiter together: where does limiter sit and what keys/rules?",
-      "modelAnswer": "Gateway limits creates per API key (e.g. 10/min) and redirects per IP (higher); redirect service trusts edge; 429 with Retry-After; Redis token bucket; analytics async.",
+      "question": "Sketch how you would add a rate limiter to the URL shortener's create endpoint (POST /urls) so one user cannot flood it. Say where it sits, what it counts by, which algorithm it uses, where counters live, and what a blocked client receives.",
+      "modelAnswer": "The limiter runs as middleware after the load balancer and before the write API, so blocked requests never reach the database. It counts per API key (or per IP for anonymous users), with a rule such as 100 creates per minute. A token bucket allows small bursts while bounding the average, and its counters live in Redis and are updated atomically so several limiter servers do not double-allow. A client over the limit gets 429 with a Retry-After header, and the team chooses whether the limiter fails open or closed if Redis is down.",
       "rubric": [
-        "Placement at gateway",
-        "Distinct rules create vs redirect",
-        "429 contract"
+        "Placed before the write API (after the gateway/load balancer)",
+        "Counts by an identity such as API key or IP, with a stated rule",
+        "Token bucket (or another named algorithm) with atomic updates in a shared store",
+        "Returns 429 with Retry-After; mentions fail-open or fail-closed"
       ],
       "tags": [
-        "M9"
-      ]
-    },
-    {
-      "id": "M9-exam-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Pick streaming OR news feed: give BOE, HLD components, and two production trade-offs.",
-      "modelAnswer": "Example streaming: 2M×2.5Mbps egress; ingest/transcode/origin/CDN/chat bus; trade HLS latency vs scale, chat degrade before video. Or feed: 6k posts/s; push+pull hybrid; trade write amp vs read latency, eventual fan-out lag.",
-      "rubric": [
-        "BOE with numbers",
-        "≥4 components",
-        "Two trade-offs"
-      ],
-      "tags": [
-        "M9"
+        "url-shortener",
+        "rate-limiter"
       ]
     }
   ]

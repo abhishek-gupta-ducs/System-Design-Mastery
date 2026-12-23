@@ -6,597 +6,551 @@
       "id": "M9-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "URL shorteners are typically:",
+      "question": "What is the core job of a URL shortener?",
       "options": [
         {
           "id": "a",
-          "text": "Write-heavy"
+          "text": "Compress the web page behind a long link so it loads faster"
         },
         {
           "id": "b",
-          "text": "Read-heavy"
+          "text": "Map a short code to a long URL and redirect visitors there"
         },
         {
           "id": "c",
-          "text": "Neither"
+          "text": "Store a copy of every page a user links to"
         },
         {
           "id": "d",
-          "text": "Only batch jobs"
+          "text": "Give each website a shorter domain name through DNS"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Creates are fewer.",
-        "b": "Correct — redirects dominate.",
-        "c": "Skews read.",
-        "d": "No."
+        "a": "The shortener never changes the target page; it only sends the visitor there.",
+        "b": "Correct — the notes define a URL shortener as mapping a short code to a long URL, with create and redirect as the core operations.",
+        "c": "The design stores only the code and the long URL, not the page content.",
+        "d": "DNS maps names to IP addresses; the shortener maps its own short codes to long URLs."
       },
       "tags": [
-        "URL Shortener Design"
+        "requirements"
       ]
     },
     {
       "id": "M9-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "HTTP 301 on redirect usually means:",
+      "question": "A premium user asks for the custom short code 'sale2026'. What extra step does the design need before saving it?",
       "options": [
         {
           "id": "a",
-          "text": "Permanent — more cacheable"
+          "text": "Generate the next counter value and ignore the requested code"
         },
         {
           "id": "b",
-          "text": "Server error"
+          "text": "Hash the long URL and use the hash instead"
         },
         {
           "id": "c",
-          "text": "Payment required"
+          "text": "Send the request to the analytics queue first"
         },
         {
           "id": "d",
-          "text": "WebSocket upgrade"
+          "text": "Check separately that no other link already uses that code"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "That's 5xx.",
-        "c": "402.",
-        "d": "Different."
+        "a": "Ignoring the requested code would defeat the purpose of a custom alias.",
+        "b": "Hashing produces a generated code, not the name the user asked for.",
+        "c": "Analytics is about clicks after creation and does not decide whether the alias is free.",
+        "d": "Correct — the notes say custom aliases need a separate uniqueness check so the chosen code is not already taken."
       },
       "tags": [
-        "URL Shortener Design"
+        "custom-alias"
       ]
     },
     {
       "id": "M9-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Short codes are commonly generated via:",
+      "question": "What redirect-to-create ratio does the worked example assume for the URL shortener?",
       "options": [
         {
           "id": "a",
-          "text": "Counter encoded in base62"
+          "text": "About 100 redirects for every 1 link created"
         },
         {
           "id": "b",
-          "text": "UUID in plain text only"
+          "text": "About 1 redirect for every 1 link created"
         },
         {
           "id": "c",
-          "text": "MD5 displayed raw 32 chars always"
+          "text": "About 1 redirect for every 100 links created"
         },
         {
           "id": "d",
-          "text": "Random emojis only"
+          "text": "About 10 redirects for every 1 link created"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Classic interview pattern.",
-        "b": "Long.",
-        "c": "Possible but not default story.",
-        "d": "No."
+        "a": "Correct — the notes assume a 100:1 redirect:create ratio, which makes the system read-heavy.",
+        "b": "An equal ratio would not make the redirect path the hottest path, as the notes say it is.",
+        "c": "This reverses the ratio; links are read far more often than they are created.",
+        "d": "10× appears in the notes as the peak-over-average factor, not the read/write ratio."
       },
       "tags": [
-        "URL Shortener Design"
+        "estimation",
+        "read-heavy"
       ]
     },
     {
       "id": "M9-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Analytics clicks should usually be:",
+      "question": "When a visitor opens a short link, what kind of HTTP response does the redirect service send back?",
       "options": [
         {
           "id": "a",
-          "text": "Recorded synchronously before redirect returns"
+          "text": "A 200 response containing the full target page"
         },
         {
           "id": "b",
-          "text": "Recorded asynchronously off the redirect hot path"
+          "text": "A 201 response saying a new link was created"
         },
         {
           "id": "c",
-          "text": "Never recorded"
+          "text": "A 301 or 302 redirect pointing to the long URL"
         },
         {
           "id": "d",
-          "text": "Stored only in browser cookies"
+          "text": "A 404 response that lists the long URL in the body"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Adds latency.",
-        "b": "Correct.",
-        "c": "Product may need stats.",
-        "d": "Not authoritative."
+        "a": "The service does not fetch and return the target page; it tells the browser where to go.",
+        "b": "201 Created belongs to the create path (POST /urls), not the redirect.",
+        "c": "Correct — the notes say GET /{code} returns a 301 or 302 redirect to the long URL.",
+        "d": "404 means not found; a valid code should redirect, not fail."
       },
       "tags": [
-        "URL Shortener Design"
+        "redirect",
+        "http-status"
       ]
     },
     {
       "id": "M9-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A unique index on short code prevents:",
+      "question": "The write path puts a unique index on the code column. What does this prevent?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate codes mapping to different URLs"
+          "text": "Two different users shortening the same long URL"
         },
         {
           "id": "b",
-          "text": "HTTPS"
+          "text": "Two long URLs being saved under one short code"
         },
         {
           "id": "c",
-          "text": "DNS"
+          "text": "Short codes longer than 7 characters"
         },
         {
           "id": "d",
-          "text": "Caching"
+          "text": "Redirects being served from the cache"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The index is on the code, not the long URL, so the same long URL can still get several codes.",
+        "b": "Correct — the notes add a unique index on code so one code can never point to two destinations.",
+        "c": "Code length is chosen by the generator, not enforced by a uniqueness index.",
+        "d": "Caching on the read path is unaffected by an index on the database table."
       },
       "tags": [
-        "URL Shortener Design"
+        "database",
+        "uniqueness"
       ]
     },
     {
       "id": "M9-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "100:1 read/write with 40 create/s implies about:",
+      "question": "Why does the design send click analytics to a queue instead of writing them to the database before redirecting?",
       "options": [
         {
           "id": "a",
-          "text": "4k redirect/s average"
+          "text": "Queues store click data more accurately than databases"
         },
         {
           "id": "b",
-          "text": "4 redirect/s"
+          "text": "The database cannot store timestamps or referrers"
         },
         {
           "id": "c",
-          "text": "400k create/s"
+          "text": "The redirect returns at once, keeping the hot path fast"
         },
         {
           "id": "d",
-          "text": "No reads"
+          "text": "It lets the CDN count clicks instead of the redirect service"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Math error.",
-        "c": "Inverted.",
-        "d": "Wrong."
+        "a": "The queue only carries the events; accuracy is not the reason given.",
+        "b": "The click events, with time and referrer, end up in an analytics database anyway.",
+        "c": "Correct — the notes say the redirect returns immediately and an async event goes to a queue, keeping analytics off the critical redirect path.",
+        "d": "The queue is fed by the redirect service; the CDN is not made responsible for counting."
       },
       "tags": [
-        "URL Shortener Design"
+        "analytics",
+        "message-queue"
       ]
     },
     {
       "id": "M9-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Viral short link handling emphasizes:",
+      "question": "How does the 'counter + base62' way of making codes differ from picking random codes?",
       "options": [
         {
           "id": "a",
-          "text": "CDN/edge cache of redirect responses"
+          "text": "Counter values never repeat, so no check; random codes need a check and retry"
         },
         {
           "id": "b",
-          "text": "Disabling cache"
+          "text": "Counter codes must be checked for clashes; random codes never clash"
         },
         {
           "id": "c",
-          "text": "One-row DB lock globally"
+          "text": "Counter codes always need 10 characters, while random codes need 7"
         },
         {
           "id": "d",
-          "text": "Email each click"
+          "text": "Counter codes depend on the long URL, so one URL always gets the same code each time"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — hot key.",
-        "b": "Wrong.",
-        "c": "Bottleneck.",
-        "d": "No."
+        "a": "Correct — the notes say counter + base62 is dense with no collision checks, while random codes need a uniqueness check on insert and a retry on conflict.",
+        "b": "It is the other way around; a counter never repeats, while random picks can collide.",
+        "c": "Both can fit in 7 base62 characters for this scale; length is not the difference.",
+        "d": "Depending on the long URL describes the hash-of-URL approach, not a counter."
       },
       "tags": [
-        "URL Shortener Design"
+        "id-generation"
       ]
     },
     {
       "id": "M9-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Custom aliases require:",
+      "question": "The team decides that if two users shorten the same long URL, both get the same code (deduplication). What downside do the notes point out?",
       "options": [
         {
           "id": "a",
-          "text": "Uniqueness check and abuse controls"
+          "text": "It uses more storage because each link is saved twice"
         },
         {
           "id": "b",
-          "text": "No storage"
+          "text": "The redirect becomes slower because two rows must be read"
         },
         {
           "id": "c",
-          "text": "Only UDP"
+          "text": "The unique index on code will reject the second user"
         },
         {
           "id": "d",
-          "text": "Deleting all 301s"
+          "text": "The two users cannot get separate click stats"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Need DB.",
-        "c": "HTTP uses TCP.",
-        "d": "No."
+        "a": "Deduplication saves storage; that is its benefit, not its cost.",
+        "b": "With one shared row, a redirect still reads a single entry.",
+        "c": "No second row is inserted, so the index has nothing to reject.",
+        "d": "Correct — the notes say dedup saves space, but the product may want distinct stats per link."
       },
       "tags": [
-        "URL Shortener Design"
+        "deduplication"
       ]
     },
     {
       "id": "M9-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Open redirect vulnerabilities are mitigated by:",
+      "question": "A redirect request arrives for a code that is not in the CDN or the cache. What does the redirect service do?",
       "options": [
         {
           "id": "a",
-          "text": "URL allowlists/blocklists and scheme validation"
+          "text": "Return 404, because the cache is the only source of truth for codes"
         },
         {
           "id": "b",
-          "text": "Longer passwords"
+          "text": "Read the database, fill the cache, and send the redirect"
         },
         {
           "id": "c",
-          "text": "Bigger logos"
+          "text": "Ask the write API to create a new code for the same URL"
         },
         {
           "id": "d",
-          "text": "Removing HTTPS"
+          "text": "Send the visitor to the home page and retry the cache later"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Worse."
+        "a": "The database is the source of truth; a cache miss does not mean the link does not exist.",
+        "b": "Correct — the notes say on a miss the redirect service reads the DB, populates the cache, and issues the redirect, as in the cache-aside pattern.",
+        "c": "The link already exists; creating another code would be wrong.",
+        "d": "The service can find the answer in the database right away, so there is no reason to misdirect the visitor."
       },
       "tags": [
-        "URL Shortener Design"
+        "caching",
+        "read-path"
       ]
     },
     {
       "id": "M9-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Deduping identical long URLs:",
+      "question": "A shop uses short links in campaigns and often changes where a link points. Which redirect status fits better, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Saves storage but changes per-link analytics semantics"
+          "text": "301, because permanent redirects are easier to change later"
         },
         {
           "id": "b",
-          "text": "Impossible"
+          "text": "301, because browsers and CDNs never cache a permanent redirect"
         },
         {
           "id": "c",
-          "text": "Requires no DB"
+          "text": "302, because it is cached less, so changes take effect"
         },
         {
           "id": "d",
-          "text": "Blocks CDN"
+          "text": "200, because the shortener can return the new page directly"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct product trade-off.",
-        "b": "Possible.",
-        "c": "Still need store.",
-        "d": "Unrelated."
+        "a": "The notes say 301 is cache friendly but harder to change, which is the opposite of what the shop needs.",
+        "b": "301 is the one browsers and CDNs cache readily.",
+        "c": "Correct — the notes list 302 as easier for URL updates because it is cached less.",
+        "d": "A shortener redirects; it does not serve the destination page itself."
       },
       "tags": [
-        "URL Shortener Design"
+        "http-status",
+        "redirect"
       ]
     },
     {
       "id": "M9-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region writers without single DB counter often use:",
+      "question": "Using the notes' method, a shortener expects 200 million new links per month, a 100:1 redirect:create ratio, and peaks of 10× the average. About what peak redirect rate should it plan for? (A month is about 2.6 million seconds.)",
       "options": [
         {
           "id": "a",
-          "text": "Snowflake-style distributed IDs"
+          "text": "About 8,000 redirects per second"
         },
         {
           "id": "b",
-          "text": "All pods share one thread"
+          "text": "About 80,000 redirects per second"
         },
         {
           "id": "c",
-          "text": "Only timestamps with no collision handling"
+          "text": "About 800,000 redirects per second"
         },
         {
           "id": "d",
-          "text": "Client-chosen sequential ints without check"
+          "text": "About 40,000 redirects per second"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not distributed.",
-        "c": "Collisions.",
-        "d": "Unsafe."
+        "a": "8,000/s is the average redirect rate; the question asks for the 10× peak.",
+        "b": "Correct — 200M ÷ 2.6M s ≈ 80 creates/s, × 100 ≈ 8,000 redirects/s on average, × 10 ≈ 80,000/s at peak.",
+        "c": "This multiplies by 10 one time too many.",
+        "d": "40,000/s is the notes' peak for 100M links per month; doubling the links doubles it."
       },
       "tags": [
-        "URL Shortener Design"
+        "estimation"
       ]
     },
     {
       "id": "M9-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "302 vs 301 for marketing campaigns that change destinations:",
+      "question": "Over 5 years a shortener expects about 6 billion links. Codes use base62 (digits plus lower- and upper-case letters). 62^5 ≈ 0.9 billion, 62^6 ≈ 57 billion, and 62^7 ≈ 3.5 trillion. What is the shortest code length that can give every link its own code?",
       "options": [
         {
           "id": "a",
-          "text": "302 allows easier target updates; 301 caches harder"
+          "text": "5 characters"
         },
         {
           "id": "b",
-          "text": "301 always better for rotating ads"
+          "text": "7 characters, the shortest that is ever safe"
         },
         {
           "id": "c",
-          "text": "No difference"
+          "text": "6 characters"
         },
         {
           "id": "d",
-          "text": "Only 404 works"
+          "text": "4 characters"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "301 sticks in caches.",
-        "c": "Different caching.",
-        "d": "No."
+        "a": "62^5 is only about 0.9 billion codes, fewer than the 6 billion links needed.",
+        "b": "7 characters is what the notes choose for plenty of room, but 6 already covers 6 billion.",
+        "c": "Correct — 62^6 ≈ 57 billion is more than 6 billion, while 62^5 is too small, following the notes' code-space reasoning.",
+        "d": "62^4 is only about 15 million codes, far too few."
       },
       "tags": [
-        "URL Shortener Design"
+        "id-generation",
+        "estimation"
       ]
     },
     {
       "id": "M9-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "SSRF risk in URL shorteners relates to:",
+      "question": "The notes estimate storage as 100M links/month × 60 months × about 500 bytes per row ≈ 3 TB. If each row were about 1 KB instead, about how much storage would 5 years need?",
       "options": [
         {
           "id": "a",
-          "text": "Server fetching internal URLs during preview/scan"
+          "text": "About 6 TB"
         },
         {
           "id": "b",
-          "text": "Font choice"
+          "text": "About 600 GB"
         },
         {
           "id": "c",
-          "text": "CSS"
+          "text": "About 60 TB"
         },
         {
           "id": "d",
-          "text": "Git hooks"
+          "text": "About 3 TB, since row size does not matter"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — 6 billion rows × 1,000 bytes = 6 × 10^12 bytes ≈ 6 TB, double the notes' figure because each row is twice as large.",
+        "b": "This is ten times too small; check the number of zeros.",
+        "c": "This is ten times too large; only the row size doubled.",
+        "d": "Total storage is rows × row size, so doubling the row size doubles storage."
       },
       "tags": [
-        "URL Shortener Design"
+        "estimation",
+        "storage"
       ]
     },
     {
       "id": "M9-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Read path DB access should be:",
+      "question": "One short link goes viral and receives a huge share of all redirect traffic. Which change from the notes best protects the system?",
       "options": [
         {
           "id": "a",
-          "text": "Rare — cache miss only"
+          "text": "Give the link a longer code so it spreads across more database rows"
         },
         {
           "id": "b",
-          "text": "Every request always"
+          "text": "Add a second unique index on the long URL"
         },
         {
           "id": "c",
-          "text": "Never — no DB"
+          "text": "Write each click into the database before redirecting, to keep counts exact"
         },
         {
           "id": "d",
-          "text": "Only on creates for redirects"
+          "text": "Let the CDN cache that redirect response and keep click counting asynchronous"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct layered design.",
-        "b": "Too slow.",
-        "c": "Need source of truth.",
-        "d": "Creates don't serve redirects."
+        "a": "One link is still one row; a longer code does not spread its traffic.",
+        "b": "An extra index helps uniqueness checks on writes, not a flood of reads for one code.",
+        "c": "Synchronous writes on every click would add load and slow the hottest path.",
+        "d": "Correct — for hot keys the notes say the CDN caches the redirect response, with analytics kept async so caching does not break counting."
       },
       "tags": [
-        "URL Shortener Design"
+        "hot-keys",
+        "cdn"
       ]
     },
     {
       "id": "M9-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sharding URL metadata by short code supports:",
+      "question": "A shortener uses 301 redirects and counts clicks only inside the redirect service. A user clicks the same short link five times in one day. What is likely to happen to the click count?",
       "options": [
         {
           "id": "a",
-          "text": "Horizontal scale of KV lookups"
+          "text": "Fewer than five, since repeat clicks can be served from cache"
         },
         {
           "id": "b",
-          "text": "Eliminating uniqueness"
+          "text": "It counts exactly five, because every click must reach the redirect service"
         },
         {
           "id": "c",
-          "text": "Removing CDN"
+          "text": "It counts more than five, because 301 makes the browser send each click twice"
         },
         {
           "id": "d",
-          "text": "Only analytics"
+          "text": "Zero, because 301 responses can never be counted by the service"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still unique per shard.",
-        "c": "CDN still helps.",
-        "d": "Partial."
+        "a": "Correct — the notes say 301 is cache friendly, so repeat visits may never reach the service; this is why 302 gives 'stats flexibility'.",
+        "b": "Cached 301 responses let the browser or CDN skip the service, so not every click reaches it.",
+        "c": "A redirect is sent once per click; caching reduces requests, it does not double them.",
+        "d": "The first click still reaches the service and is counted."
       },
       "tags": [
-        "URL Shortener Design"
+        "http-status",
+        "analytics"
       ]
     },
     {
       "id": "M9-L02-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List four components in a URL shortener architecture.",
-      "modelAnswer": "Write API, redirect/read service, primary KV/SQL store, Redis cache, CDN edge; optional analytics queue and warehouse.",
+      "question": "Describe the read path (opening a short link) and the write path (creating a short link) of the URL shortener.",
+      "modelAnswer": "On the read path, GET /{code} first hits the CDN or the cache, which holds code → long URL. On a miss, the redirect service reads the database, fills the cache, and returns a 301 or 302 redirect; a click event goes to a queue for analytics. On the write path, POST /urls validates the long URL, generates a code, and stores (code, long URL, user, created time) in the database with a unique index on the code.",
       "rubric": [
-        "At least four sensible components",
-        "Includes cache or CDN"
+        "Read path checks CDN/cache before the database",
+        "Read path ends in a 301 or 302 redirect, with analytics sent asynchronously",
+        "Write path validates the URL, generates a code, and stores it with a unique code"
       ],
       "tags": [
-        "URL Shortener Design"
-      ]
-    },
-    {
-      "id": "M9-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why is 301 often chosen for permanent short links?",
-      "modelAnswer": "Browsers and CDNs cache 301 targets, reducing origin load on repeat clicks.",
-      "rubric": [
-        "Mentions caching",
-        "Permanent mapping"
-      ],
-      "tags": [
-        "URL Shortener Design"
+        "read-path",
+        "write-path"
       ]
     },
     {
       "id": "M9-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "With 100M URLs/month and 100:1 read/write, estimate average and mention peak.",
-      "modelAnswer": "Creates ~40/s; reads ~4k/s avg; peak ~10× with CDN absorbing most.",
+      "question": "Compare the three ways the notes give for generating short codes: counter + base62, random codes, and a hash of the URL.",
+      "modelAnswer": "Counter + base62 takes the next number from a counter and encodes it in base62, so codes are dense and never collide, needing no collision check. Random codes pick characters at random, so each insert must check uniqueness and retry on a clash. A hash of the URL gives a fixed-length code and the same URL always gets the same code, but different URLs can collide, so collisions must be handled unless dedup is the product rule. The notes pick counter + base62 for simplicity.",
       "rubric": [
-        "Create QPS",
-        "Read QPS",
-        "Peak or CDN"
+        "Counter + base62: unique by construction, no collision check",
+        "Random: check uniqueness on insert and retry on conflict",
+        "Hash: same URL gives same code, but collisions must be handled"
       ],
       "tags": [
-        "URL Shortener Design"
-      ]
-    },
-    {
-      "id": "M9-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Describe create and redirect paths in 4–6 sentences.",
-      "modelAnswer": "Create validates URL, generates unique code, writes DB, returns short URL. Redirect checks CDN/cache, on miss loads DB, caches, returns 301/302; analytics async.",
-      "rubric": [
-        "Both paths",
-        "Cache layer",
-        "Async analytics"
-      ],
-      "tags": [
-        "URL Shortener Design"
-      ]
-    },
-    {
-      "id": "M9-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design collision handling for random 7-char base62 codes at 40 creates/s.",
-      "modelAnswer": "Insert with unique constraint; on conflict retry with new random; optional small retry budget; monitor collision rate; alternative counter encoding avoids retries.",
-      "rubric": [
-        "Unique constraint/retry",
-        "Alternative counter acceptable"
-      ],
-      "tags": [
-        "URL Shortener Design"
-      ]
-    },
-    {
-      "id": "M9-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "A link gets 1M redirects/minute. What breaks first and how do you fix it?",
-      "modelAnswer": "Hot key on cache/DB; fix with CDN caching redirect, local replicas, read-through Redis, possibly prewarm; separate analytics from redirect.",
-      "rubric": [
-        "Identifies hot key",
-        "CDN/cache",
-        "Analytics off path"
-      ],
-      "tags": [
-        "URL Shortener Design"
+        "id-generation"
       ]
     }
   ]

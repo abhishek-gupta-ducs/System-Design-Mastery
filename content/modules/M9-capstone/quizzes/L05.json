@@ -6,596 +6,545 @@
       "id": "M9-L05-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "HTTP status for throttled clients is commonly:",
+      "question": "What should a rate limiter send back when a client has gone over its limit?",
       "options": [
         {
           "id": "a",
-          "text": "429"
+          "text": "500 Internal Server Error with no extra details"
         },
         {
           "id": "b",
-          "text": "200"
+          "text": "429 Too Many Requests with a Retry-After header"
         },
         {
           "id": "c",
-          "text": "301"
+          "text": "404 Not Found so the client stops calling"
         },
         {
           "id": "d",
-          "text": "418 only"
+          "text": "200 OK with an empty body"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct Too Many Requests.",
-        "b": "Success.",
-        "c": "Redirect.",
-        "d": "Joke — not standard quota."
+        "a": "500 signals a server fault, not that the client sent too many requests.",
+        "b": "Correct — the notes say a limited request gets HTTP 429 with Retry-After and a consistent error body.",
+        "c": "404 would wrongly say the resource does not exist.",
+        "d": "200 hides the limit, so the client cannot tell it should slow down."
       },
       "tags": [
-        "Rate Limiter Design"
+        "http-status"
       ]
     },
     {
       "id": "M9-L05-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Token bucket allows:",
+      "question": "Which of these is one of the reasons the notes give for rate limiting an API?",
       "options": [
         {
           "id": "a",
-          "text": "Controlled bursts with average rate cap"
+          "text": "To make each allowed request run faster on the server"
         },
         {
           "id": "b",
-          "text": "Unlimited always"
+          "text": "To replace the need for user login"
         },
         {
           "id": "c",
-          "text": "No state"
+          "text": "To keep a backup copy of every request"
         },
         {
           "id": "d",
-          "text": "Only one request total"
+          "text": "To give free and paid plans different quotas"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Defeats purpose.",
-        "c": "Needs counters.",
-        "d": "Too strict."
+        "a": "A limiter decides whether a request may pass; it does not speed up the work itself.",
+        "b": "A limiter uses identity (such as an API key) but does not replace authentication.",
+        "c": "The limiter keeps counters, not copies of requests.",
+        "d": "Correct — the notes list protection from abuse, fair sharing, and tiered products (free vs paid quotas)."
       },
       "tags": [
-        "Rate Limiter Design"
+        "requirements"
       ]
     },
     {
       "id": "M9-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Rate limits are keyed typically by:",
+      "question": "A limiter must decide whose requests it is counting. Which of these is an identity the notes say it can count by?",
       "options": [
         {
           "id": "a",
-          "text": "API key or user id"
+          "text": "The client's API key"
         },
         {
           "id": "b",
-          "text": "Font family"
+          "text": "The size of the response body"
         },
         {
           "id": "c",
-          "text": "Git SHA only"
+          "text": "The backend server's CPU usage"
         },
         {
           "id": "d",
-          "text": "CPU serial only"
+          "text": "The time zone of the data center"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct identity.",
-        "b": "No.",
-        "c": "Optional tag.",
-        "d": "Not alone."
+        "a": "Correct — the notes list IP, API key, user id, or a combination as identities.",
+        "b": "Response size describes the request, not who sent it.",
+        "c": "CPU usage is a machine metric, not a client identity.",
+        "d": "The data center's time zone is the same for every client."
       },
       "tags": [
-        "Rate Limiter Design"
+        "identity"
       ]
     },
     {
       "id": "M9-L05-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Retry-After header suggests:",
+      "question": "How does the token bucket algorithm work?",
       "options": [
         {
           "id": "a",
-          "text": "When client may retry safely"
+          "text": "It counts requests in each fixed minute and resets the count at the start of every minute"
         },
         {
           "id": "b",
-          "text": "Delete account"
+          "text": "It stores the time of every request and counts those in the last minute"
         },
         {
           "id": "c",
-          "text": "Change DNS"
+          "text": "Tokens refill at a steady rate up to a capacity, and each allowed request uses one token"
         },
         {
           "id": "d",
-          "text": "Disable TLS"
+          "text": "It blocks a client permanently after the first request over the limit"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "This describes the fixed window algorithm.",
+        "b": "This describes the sliding window log.",
+        "c": "Correct — the notes say tokens refill at rate r up to a capacity, and a request is allowed if a token is available, which is then used.",
+        "d": "Token bucket lets the client continue once tokens refill; nothing is permanent."
       },
       "tags": [
-        "Rate Limiter Design"
+        "token-bucket"
       ]
     },
     {
       "id": "M9-L05-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Redis helps rate limiters because:",
+      "question": "Where does the rate limiter sit in the notes' high-level design?",
       "options": [
         {
           "id": "a",
-          "text": "Fast atomic counters/Lua across instances"
+          "text": "Inside the client app, before any requests are sent out"
         },
         {
           "id": "b",
-          "text": "It replaces APIs"
+          "text": "As middleware between the API gateway and the backends"
         },
         {
           "id": "c",
-          "text": "It is only cache for HTML"
+          "text": "After the backend services, checking responses"
         },
         {
           "id": "d",
-          "text": "It removes need for rules"
+          "text": "Inside the rules config database"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Too narrow.",
-        "d": "Rules still needed."
+        "a": "Client-side limits can be bypassed; the design enforces limits on the server side.",
+        "b": "Correct — the diagram goes client → API gateway/LB → rate limiter middleware → backend services.",
+        "c": "Checking after the backend would not protect it from the load.",
+        "d": "The config store holds the rules; the limiter reads them but runs separately."
       },
       "tags": [
-        "Rate Limiter Design"
+        "architecture"
       ]
     },
     {
       "id": "M9-L05-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fixed window weakness:",
+      "question": "What is the 'boundary spike' weakness of the fixed window algorithm?",
       "options": [
         {
           "id": "a",
-          "text": "Traffic spikes at window boundaries"
+          "text": "A full limit just before and just after a rollover doubles the burst"
         },
         {
           "id": "b",
-          "text": "Perfect accuracy always"
+          "text": "Its memory grows with every single request stored in the window"
         },
         {
           "id": "c",
-          "text": "Uses too little memory always"
+          "text": "It cannot count requests at all when traffic is high"
         },
         {
           "id": "d",
-          "text": "Only for DNS"
+          "text": "It never resets, so clients are blocked forever"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — double burst at edges.",
-        "b": "Sliding is stricter.",
-        "c": "Varies.",
-        "d": "No."
+        "a": "Correct — the notes say fixed window has a boundary spike at rollovers, since each minute's counter starts fresh.",
+        "b": "Growing memory per request is the drawback of the sliding window log.",
+        "c": "Counting with INCR is simple and works at high traffic.",
+        "d": "Each window has its own counter, so the count does reset."
       },
       "tags": [
-        "Rate Limiter Design"
+        "fixed-window"
       ]
     },
     {
       "id": "M9-L05-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "1M RPS global checks may need:",
+      "question": "The sliding window log is the most precise algorithm. Why do the notes keep it for low-volume strict limits only?",
       "options": [
         {
           "id": "a",
-          "text": "Local token cache + periodic Redis sync"
+          "text": "It allows bigger bursts than token bucket does at the edges"
         },
         {
           "id": "b",
-          "text": "Single Redis thread only always"
+          "text": "It cannot return 429 responses"
         },
         {
           "id": "c",
-          "text": "No approximation ever"
+          "text": "It stores each request's time, so memory grows per key"
         },
         {
           "id": "d",
-          "text": "Manual review each request"
+          "text": "It only works with one server"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct latency/scale trade.",
-        "b": "Hotspot risk.",
-        "c": "Often approximate OK.",
-        "d": "Impossible."
+        "a": "Precision means it does not allow extra bursts; that is not the problem.",
+        "b": "Any algorithm can lead to a 429; the response is separate from the algorithm.",
+        "c": "Correct — the notes say the log is precise but memory per key grows with the window, so it suits only low-volume strict limits.",
+        "d": "The notes' concern is memory, not the number of servers."
       },
       "tags": [
-        "Rate Limiter Design"
+        "sliding-window"
       ]
     },
     {
       "id": "M9-L05-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Lua scripts in Redis provide:",
+      "question": "Two limiter servers check the same API key at the same moment. Both read the count 99 (limit 100), both add one, and both allow the request. What do the notes use to prevent this?",
       "options": [
         {
           "id": "a",
-          "text": "Atomic read-modify-write for tokens"
+          "text": "A longer window so the count rises more slowly"
         },
         {
           "id": "b",
-          "text": "Slower non-atomic ops"
+          "text": "A separate cache on each server with no shared counter"
         },
         {
           "id": "c",
-          "text": "Only logging"
+          "text": "A 429 response sent to both requests just in case"
         },
         {
           "id": "d",
-          "text": "DNS updates"
+          "text": "An atomic Redis operation such as INCR"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct race safety.",
-        "b": "Opposite.",
-        "c": "Partial.",
-        "d": "No."
+        "a": "A longer window does not stop two servers reading the same value at once.",
+        "b": "Separate counters per server make the count less accurate, not more.",
+        "c": "Blocking both would wrongly reject a request that was within the limit.",
+        "d": "Correct — the notes run the check atomically in Redis (INCR + EXPIRE), so concurrent servers cannot both see 99."
       },
       "tags": [
-        "Rate Limiter Design"
+        "atomicity",
+        "redis"
       ]
     },
     {
       "id": "M9-L05-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Per-endpoint limits allow:",
+      "question": "The shared Redis behind the limiter goes down. According to the notes, what do payment APIs usually do, and what do public read APIs usually do?",
       "options": [
         {
           "id": "a",
-          "text": "Protecting expensive mutations separately"
+          "text": "Payments fail open (allow traffic); public reads fail closed (block traffic)"
         },
         {
           "id": "b",
-          "text": "Eliminating all limits"
+          "text": "Payments fail closed (block traffic); public reads fail open (allow traffic) with an alert"
         },
         {
           "id": "c",
-          "text": "Only cosmetic APIs"
+          "text": "Both fail open, because availability always comes first"
         },
         {
           "id": "d",
-          "text": "Removing auth"
+          "text": "Both fail closed, because safety always comes first"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Too narrow.",
-        "d": "Bad."
+        "a": "This is reversed from what the notes describe.",
+        "b": "Correct — the notes say payments often fail closed, while public read APIs often fail open with an alert.",
+        "c": "The notes say the choice depends on the API; payments usually fail closed.",
+        "d": "The notes say public read APIs usually fail open, so not both."
       },
       "tags": [
-        "Rate Limiter Design"
+        "failure-policy"
       ]
     },
     {
       "id": "M9-L05-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Whitelist internal services:",
+      "question": "Instead of one shared Redis, each limiter server keeps its own local counters and syncs them now and then. What is the effect on accuracy?",
       "options": [
         {
           "id": "a",
-          "text": "Prevents mesh-to-mesh false throttling"
+          "text": "It undercounts, letting extra requests through; fine for abuse"
         },
         {
           "id": "b",
-          "text": "Removes all security"
+          "text": "It overcounts, so clients are blocked well before reaching their limit"
         },
         {
           "id": "c",
-          "text": "Disables metrics"
+          "text": "It is perfectly accurate, because syncing fixes every count"
         },
         {
           "id": "d",
-          "text": "Blocks TLS"
+          "text": "It stops limiting completely until the next sync"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct ops need.",
-        "b": "Still authenticate.",
-        "c": "Should still metric.",
-        "d": "No."
+        "a": "Correct — the notes say local counters underestimate global usage (more permissive), fine for abuse protection, while stricter tiers use central Redis.",
+        "b": "Each server sees only part of the traffic, so it tends to undercount, not overcount.",
+        "c": "Between syncs each server misses the others' requests, so it is approximate.",
+        "d": "Each server still limits with its local count between syncs."
       },
       "tags": [
-        "Rate Limiter Design"
+        "distributed"
       ]
     },
     {
       "id": "M9-L05-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Fail-open vs fail-closed choice depends on:",
+      "question": "A token bucket has capacity 10 and refills 2 tokens per second. It is empty at time 0. At 3 seconds, the client sends 8 requests at once. How many are allowed?",
       "options": [
         {
           "id": "a",
-          "text": "Risk of outage vs abuse (product context)"
+          "text": "8, because the capacity is 10"
         },
         {
           "id": "b",
-          "text": "Logo color"
+          "text": "2, because the refill rate is 2 per second"
         },
         {
           "id": "c",
-          "text": "IDE theme"
+          "text": "6"
         },
         {
           "id": "d",
-          "text": "Git host only"
+          "text": "0, because the bucket was empty at time 0"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Capacity is only the upper limit; the bucket has not refilled that far yet.",
+        "b": "The refill rate applies per second, and 3 seconds have passed.",
+        "c": "Correct — tokens = min(10, 0 + 3 × 2) = 6, so 6 requests are allowed and 2 are rejected, using the notes' refill formula.",
+        "d": "Tokens refill over time, so the bucket is no longer empty at 3 seconds."
       },
       "tags": [
-        "Rate Limiter Design"
+        "token-bucket",
+        "calculation"
       ]
     },
     {
       "id": "M9-L05-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hot tenant key mitigation:",
+      "question": "A fixed window limiter allows 100 requests per minute, with windows starting on each full minute. A client sends 100 requests at 12:00:59 and 100 more at 12:01:00. How many are accepted?",
       "options": [
         {
           "id": "a",
-          "text": "Shard counters or dedicated quota with monitoring"
+          "text": "100, because no more than 100 can pass in any 60 seconds"
         },
         {
           "id": "b",
-          "text": "Ignore"
+          "text": "0, because 200 requests is twice the limit"
         },
         {
           "id": "c",
-          "text": "Global shutdown"
+          "text": "150, because the limiter averages the two windows"
         },
         {
           "id": "d",
-          "text": "Remove Redis"
+          "text": "200, because each burst falls in a different window"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Extreme.",
-        "d": "Worse."
+        "a": "That would be true for a sliding window, but a fixed window resets at 12:01:00.",
+        "b": "The first 100 fit the 12:00 window and the next 100 fit the 12:01 window.",
+        "c": "Averaging two windows is a mitigation the notes mention, not how a plain fixed window works.",
+        "d": "Correct — each minute has its own counter, so 200 requests pass in about one second; this is the boundary spike the notes warn about."
       },
       "tags": [
-        "Rate Limiter Design"
+        "fixed-window",
+        "calculation"
       ]
     },
     {
       "id": "M9-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sliding window log trade-off:",
+      "question": "The global limit for an API key is 100 requests per minute. Four limiter servers each enforce 100 per minute using only their own local counters, and they never sync. A client's requests are spread evenly across the four servers. Up to how many requests per minute could get through?",
       "options": [
         {
           "id": "a",
-          "text": "Accurate but memory-heavy per key"
+          "text": "100, because the limit is set to 100"
         },
         {
           "id": "b",
-          "text": "Free memory"
+          "text": "400, because each server allows 100 on its own"
         },
         {
           "id": "c",
-          "text": "No per-request cost"
+          "text": "25, because the limit is split four ways"
         },
         {
           "id": "d",
-          "text": "Only for static sites"
+          "text": "200, because the servers share half of the count"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Costly.",
-        "d": "No."
+        "a": "Each server only sees a quarter of the traffic, so none of them reaches 100 until much more has passed.",
+        "b": "Correct — with no syncing each server allows 100, so up to 4 × 100 = 400 pass; this is why the notes say local counters are more permissive.",
+        "c": "The servers each enforce the full 100, not a quarter of it.",
+        "d": "Without syncing nothing is shared between servers."
       },
       "tags": [
-        "Rate Limiter Design"
+        "distributed",
+        "calculation"
       ]
     },
     {
       "id": "M9-L05-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Gateway vs service-level limiting:",
+      "question": "One very busy customer sends so much traffic that the single Redis counter key for their API key becomes overloaded. Which fix do the notes suggest?",
       "options": [
         {
           "id": "a",
-          "text": "Gateway uniform; service fine-grained — often both"
+          "text": "Split its limit over several sub-keys, or give it a dedicated quota"
         },
         {
           "id": "b",
-          "text": "Only CSS"
+          "text": "Switch that customer to the sliding window log so every request is stored"
         },
         {
           "id": "c",
-          "text": "Mutually exclusive always"
+          "text": "Remove the limit for that customer, since they are the most active"
         },
         {
           "id": "d",
-          "text": "Neither works"
+          "text": "Move the limiter after the backend services so Redis sees less traffic"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct layered defense.",
-        "b": "No.",
-        "c": "Can combine.",
-        "d": "Both work."
+        "a": "Correct — for hot keys the notes say to shard the limit across internal sub-keys or give a dedicated higher quota with monitoring.",
+        "b": "Storing every request makes the key heavier, not lighter.",
+        "c": "Removing the limit gives up the protection the limiter exists for.",
+        "d": "The limiter would still count every request, and the backend would lose its protection."
       },
       "tags": [
-        "Rate Limiter Design"
+        "hot-keys"
       ]
     },
     {
       "id": "M9-L05-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Distributed race without atomicity causes:",
+      "question": "There are 10 million active API keys, each allowed 100 requests per minute. A sliding window log stores up to 100 timestamps of 8 bytes each per key. A token bucket stores 2 numbers of 8 bytes each per key. About how much memory does each need?",
       "options": [
         {
           "id": "a",
-          "text": "Over-admission beyond quota"
+          "text": "Log about 800 MB; token bucket about 16 MB"
         },
         {
           "id": "b",
-          "text": "Perfect enforcement"
+          "text": "Log about 8 GB; token bucket about 8 GB"
         },
         {
           "id": "c",
-          "text": "Fewer requests than allowed always"
+          "text": "Log about 8 GB; token bucket about 160 MB"
         },
         {
           "id": "d",
-          "text": "DNS failure"
+          "text": "Log about 80 GB; token bucket about 1.6 GB"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct lost updates.",
-        "b": "Need atomicity.",
-        "c": "Opposite problem.",
-        "d": "Unrelated."
+        "a": "Both figures are ten times too small.",
+        "b": "The log size is right, but the token bucket stores 2 numbers per key, not 100.",
+        "c": "Correct — 10M × 100 × 8 B = 8 GB for the log, and 10M × 2 × 8 B = 160 MB for the bucket, which is why the notes call token bucket about constant memory per key.",
+        "d": "Both figures are ten times too large."
       },
       "tags": [
-        "Rate Limiter Design"
+        "memory",
+        "calculation"
       ]
     },
     {
       "id": "M9-L05-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Describe token bucket in 2–3 sentences.",
-      "modelAnswer": "Tokens refill at rate r up to capacity B; each request consumes one; allows bursts up to B while bounding average rate.",
+      "question": "Explain how a token bucket decides whether to allow a request, and why it allows short bursts.",
+      "modelAnswer": "The bucket has a capacity and refills tokens at a steady rate r, never going above the capacity. When a request arrives, the tokens are topped up for the time passed; if at least one token is left, one is used and the request is allowed, otherwise it is rejected with 429. Because a full bucket can hold up to capacity tokens, a client that has been quiet can send a burst, while the refill rate still bounds the average.",
       "rubric": [
-        "Refill rate",
-        "Burst capacity",
-        "Consume per request"
+        "Tokens refill at a steady rate up to a capacity",
+        "A request uses one token if available; otherwise it is rejected (429)",
+        "Capacity allows bursts while the refill rate bounds the average"
       ],
       "tags": [
-        "Rate Limiter Design"
-      ]
-    },
-    {
-      "id": "M9-L05-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What should a 429 response include?",
-      "modelAnswer": "Clear error body, Retry-After or rate limit headers (X-RateLimit-*), correlation id for support.",
-      "rubric": [
-        "429 mentioned",
-        "Retry guidance"
-      ],
-      "tags": [
-        "Rate Limiter Design"
+        "token-bucket"
       ]
     },
     {
       "id": "M9-L05-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Compare fixed window and sliding window for 100 req/min.",
-      "modelAnswer": "Fixed: simple INCR per minute but edge spikes; sliding: smoother enforcement, more state or approximate counters.",
+      "question": "Compare a central Redis counter with local per-server counters for a distributed rate limiter, and say when each fits.",
+      "modelAnswer": "A central Redis counter gives an accurate global count, because every limiter server updates the same key atomically, but every request adds a trip to Redis and a busy key can become hot. Local counters on each server are very fast but approximate: each server sees only part of the traffic, so the system lets more requests through than the limit. The notes use local counters for abuse protection, and central Redis for stricter tiers where accuracy matters.",
       "rubric": [
-        "Fixed simplicity + edge spike",
-        "Sliding accuracy"
+        "Central Redis: accurate global count, but extra latency and hot keys",
+        "Local counters: fast but underestimate usage (more permissive)",
+        "Local fits abuse protection; central fits strict tiers"
       ],
       "tags": [
-        "Rate Limiter Design"
-      ]
-    },
-    {
-      "id": "M9-L05-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Where place limiter in architecture and why?",
-      "modelAnswer": "At API gateway for coarse protection close to edge; optional per-service for costly endpoints — minimizes backend load early.",
-      "rubric": [
-        "Gateway placement",
-        "Reason"
-      ],
-      "tags": [
-        "Rate Limiter Design"
-      ]
-    },
-    {
-      "id": "M9-L05-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design Redis token bucket Lua outline for 10k RPS per key.",
-      "modelAnswer": "Keys store tokens+timestamp; Lua computes refill, decrement if enough, else reject; INCR metrics; hash tag per tenant for cluster slot.",
-      "rubric": [
-        "Atomic Lua",
-        "State fields",
-        "Scale note"
-      ],
-      "tags": [
-        "Rate Limiter Design"
-      ]
-    },
-    {
-      "id": "M9-L05-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Limiter Redis down — payments API fail-open or closed? Justify.",
-      "modelAnswer": "Payments often fail-closed or strict degraded mode to prevent fraud/cost; document alert and bypass only for break-glass internal roles.",
-      "rubric": [
-        "Choice stated",
-        "Risk reasoning"
-      ],
-      "tags": [
-        "Rate Limiter Design"
+        "distributed"
       ]
     }
   ]

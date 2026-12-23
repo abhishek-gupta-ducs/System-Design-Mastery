@@ -6,597 +6,545 @@
       "id": "M9-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Real-time chat commonly uses:",
+      "question": "A chat system is split into a session layer, a messaging layer, and a sync layer. Which layer keeps track of which user is connected to which gateway?",
       "options": [
         {
           "id": "a",
-          "text": "WebSockets on gateway tier"
+          "text": "The sync layer"
         },
         {
           "id": "b",
-          "text": "SMTP only"
+          "text": "The messaging layer"
         },
         {
           "id": "c",
-          "text": "FTP"
+          "text": "The message store"
         },
         {
           "id": "d",
-          "text": "Batch files nightly"
+          "text": "The session layer"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not real-time chat.",
-        "c": "No.",
-        "d": "Too slow."
+        "a": "The sync layer helps clients catch up on history and missed messages.",
+        "b": "The messaging layer accepts, orders, stores, and fans out messages.",
+        "c": "The message store keeps message history, not live connection details.",
+        "d": "Correct — the notes describe the session layer as 'who is connected where' (the WebSocket gateways)."
       },
       "tags": [
-        "Chat Application Design"
+        "architecture"
       ]
     },
     {
       "id": "M9-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Messages should be persisted:",
+      "question": "In the worked example's requirements, how many members can a group chat have?",
       "options": [
         {
           "id": "a",
-          "text": "Before ACK to sender"
+          "text": "Up to 500 members"
         },
         {
           "id": "b",
-          "text": "Only if user online"
+          "text": "Up to 50 members"
         },
         {
           "id": "c",
-          "text": "Never"
+          "text": "Up to 10 million members"
         },
         {
           "id": "d",
-          "text": "Only in RAM"
+          "text": "Exactly 2 members"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct durability story.",
-        "b": "Loses offline history.",
-        "c": "Unacceptable.",
-        "d": "Volatile."
+        "a": "Correct — the notes' requirements table limits group chat to up to 500 members.",
+        "b": "The notes set the cap at 500, not 50.",
+        "c": "10 million is the peak number of concurrent connections, not a group size.",
+        "d": "Two members describes a 1:1 chat, not a group."
       },
       "tags": [
-        "Chat Application Design"
+        "requirements"
       ]
     },
     {
       "id": "M9-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Per-conversation ordering typically uses:",
+      "question": "A user sends a photo in a chat. Where does the design keep the photo itself?",
       "options": [
         {
           "id": "a",
-          "text": "Single partition key / ordered IDs"
+          "text": "Inside the message row in the message store"
         },
         {
           "id": "b",
-          "text": "Random order"
+          "text": "Only in the memory of the recipient's WebSocket gateway"
         },
         {
           "id": "c",
-          "text": "Alphabetical usernames global"
+          "text": "In object storage, with its URL kept in the message store"
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "In the presence cache next to the user's status"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad UX.",
-        "c": "Wrong scope.",
-        "d": "Unrelated."
+        "a": "The notes keep large media out of message rows.",
+        "b": "Gateway memory is temporary and would lose the photo.",
+        "c": "Correct — the notes put media in object storage, while the database stores the URL plus metadata.",
+        "d": "The presence cache only tracks who is online and where."
       },
       "tags": [
-        "Chat Application Design"
+        "storage"
       ]
     },
     {
       "id": "M9-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Offline users are notified via:",
+      "question": "A message is sent to someone whose phone is offline. What does the design do?",
       "options": [
         {
           "id": "a",
-          "text": "Push notifications after persist"
+          "text": "Drop the message and ask the sender to try later"
         },
         {
           "id": "b",
-          "text": "Only hope"
+          "text": "Save it, send a push notification, and sync when the app opens"
         },
         {
           "id": "c",
-          "text": "Deleting messages"
+          "text": "Keep the message only in the sender's app until the recipient comes online"
         },
         {
           "id": "d",
-          "text": "CDN purge"
+          "text": "Retry sending it to the recipient's gateway every second until it works"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Unrelated."
+        "a": "The notes require that messages are never lost once acknowledged.",
+        "b": "Correct — the notes say persist first, trigger a push notification, and the client syncs 'since cursor' when the app opens.",
+        "c": "The server stores the message, so the sender's device does not need to hold it.",
+        "d": "An offline user has no gateway connection; the design uses push plus sync instead."
       },
       "tags": [
-        "Chat Application Design"
+        "offline-delivery"
       ]
     },
     {
       "id": "M9-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Presence is often tracked in:",
+      "question": "Why do chat clients connect through WebSocket gateways?",
       "options": [
         {
           "id": "a",
-          "text": "Redis with TTL heartbeats"
+          "text": "It keeps a two-way connection open, so the server can push messages"
         },
         {
           "id": "b",
-          "text": "Static HTML"
+          "text": "A WebSocket stores the full chat history on the client permanently"
         },
         {
           "id": "c",
-          "text": "Spreadsheet"
+          "text": "A WebSocket closes after each message, which saves memory on the server"
         },
         {
           "id": "d",
-          "text": "Only client clock"
+          "text": "A WebSocket lets the client skip the messaging service"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Server must know."
+        "a": "Correct — as taught in the API types lesson, WebSockets give a persistent two-way channel, and the notes list them as full duplex and efficient for chat.",
+        "b": "History is kept in the message store and fetched by sync, not by the connection.",
+        "c": "A WebSocket stays open; that is what makes it stateful.",
+        "d": "Gateways pass messages to the messaging service; they do not bypass it."
       },
       "tags": [
-        "Chat Application Design"
+        "websockets"
       ]
     },
     {
       "id": "M9-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "10M concurrent connections implies:",
+      "question": "Why does the messaging service save a message before sending the acknowledgement (ACK) back to the sender?",
       "options": [
         {
           "id": "a",
-          "text": "Many stateful gateway instances"
+          "text": "Saving first makes delivery to the recipient's phone faster"
         },
         {
           "id": "b",
-          "text": "One monolith thread"
+          "text": "The ACK must include the recipient's gateway address"
         },
         {
           "id": "c",
-          "text": "No load balancer"
+          "text": "The database can only accept messages after an ACK"
         },
         {
           "id": "d",
-          "text": "UDP-only SQL"
+          "text": "So a message is never lost after the sender gets an ACK"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct scale-out.",
-        "b": "Impossible.",
-        "c": "Need LB.",
-        "d": "Nonsense."
+        "a": "Saving adds a step; the reason is safety, not speed.",
+        "b": "The ACK carries the message_id, not routing details.",
+        "c": "The order is the other way round: save first, then ACK.",
+        "d": "Correct — the notes require that messages are never lost once ACKed, so the design persists first and then sends the ACK."
       },
       "tags": [
-        "Chat Application Design"
+        "durability"
       ]
     },
     {
       "id": "M9-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Group fan-out on write for 500 members means:",
+      "question": "What does the router do in the 1:1 send flow?",
       "options": [
         {
           "id": "a",
-          "text": "500 delivery paths per message"
+          "text": "It saves the message into the message store"
         },
         {
           "id": "b",
-          "text": "Zero storage"
+          "text": "It finds the recipient's gateway and forwards the message there"
         },
         {
           "id": "c",
-          "text": "One email"
+          "text": "It checks that the sender is a member of the conversation"
         },
         {
           "id": "d",
-          "text": "No router"
+          "text": "It sends push notifications to phones that are currently offline"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — motivates shared log model.",
-        "b": "Still store once.",
-        "c": "No.",
-        "d": "Need routing."
+        "a": "Saving is done by the messaging service before routing.",
+        "b": "Correct — the notes say the router looks up which gateway holds the recipient's connection and forwards the payload.",
+        "c": "Membership is validated by the messaging service.",
+        "d": "Push notifications come from the push notification service."
       },
       "tags": [
-        "Chat Application Design"
+        "routing"
       ]
     },
     {
       "id": "M9-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Sticky load balancing helps because:",
+      "question": "Compared with long polling, what extra need do WebSocket gateways bring?",
       "options": [
         {
           "id": "a",
-          "text": "WebSocket connections are long-lived to a gateway"
+          "text": "They send more requests per message than long polling, adding load"
         },
         {
           "id": "b",
-          "text": "SQL requires it always"
+          "text": "They cannot carry messages from server to client"
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "They keep connections open, so they need a sticky load balancer"
         },
         {
           "id": "d",
-          "text": "Shorter URLs"
+          "text": "They need a separate database for each user"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not primary reason.",
-        "c": "Partial.",
-        "d": "No."
+        "a": "Long polling is the one the notes say causes more load; WebSockets are more efficient.",
+        "b": "WebSockets are full duplex, so the server can send to the client.",
+        "c": "Correct — the notes' trade-off table says WebSockets mean stateful gateways and a sticky load balancer, while long polling has simpler infrastructure.",
+        "d": "Messages share one store; nothing in the design needs a database per user."
       },
       "tags": [
-        "Chat Application Design"
+        "websockets",
+        "load-balancing"
       ]
     },
     {
       "id": "M9-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Idempotent message_id handles:",
+      "question": "The design keeps messages in order within each conversation by using conversation_id as the key. Why is ordering across different conversations not needed?",
       "options": [
         {
           "id": "a",
-          "text": "Client retries without duplicates"
+          "text": "Users read one chat at a time, so only in-chat order matters"
         },
         {
           "id": "b",
-          "text": "CSS bugs"
+          "text": "Messages in different conversations are always sent at the same time"
         },
         {
           "id": "c",
-          "text": "Video encoding"
+          "text": "The database sorts all messages globally anyway"
         },
         {
           "id": "d",
-          "text": "CDN certs"
+          "text": "Cross-conversation order is handled by the push notification service"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Different system.",
-        "d": "No."
+        "a": "Correct — the notes give each conversation its own total order and say cross-conversation order is irrelevant.",
+        "b": "Messages in different chats are sent at all sorts of times; that is not the reason.",
+        "c": "The design orders by conversation key, not one global sort.",
+        "d": "Push notifications only alert offline users; they do not order messages."
       },
       "tags": [
-        "Chat Application Design"
+        "ordering"
       ]
     },
     {
       "id": "M9-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Media in chat is usually stored in:",
+      "question": "Presence works by each app sending small 'I am still here' messages (heartbeats), which keep an entry user → gateway with an expiry time. A phone loses signal without logging out. How does the user end up shown as offline?",
       "options": [
         {
           "id": "a",
-          "text": "Object storage with URL in metadata"
+          "text": "The phone sends a logout message at the moment the signal drops"
         },
         {
           "id": "b",
-          "text": "Inside each websocket frame permanently"
+          "text": "The sender's app marks them offline after an unread message"
         },
         {
           "id": "c",
-          "text": "DNS"
+          "text": "The message store deletes the user's conversations"
         },
         {
           "id": "d",
-          "text": "Only localStorage authoritative"
+          "text": "Heartbeats stop, so the entry expires and they show as offline"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not durable.",
-        "c": "No.",
-        "d": "Untrusted."
+        "a": "With no signal the phone cannot send anything, which is why expiry is used.",
+        "b": "Presence is tracked by the server, not guessed by other users' apps.",
+        "c": "Going offline never deletes conversation history.",
+        "d": "Correct — the notes say heartbeats refresh a user → gateway entry with an expiry, and the expiry (TTL) marks the user offline."
       },
       "tags": [
-        "Chat Application Design"
+        "presence"
       ]
     },
     {
       "id": "M9-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Megagroup >100k members often shifts to:",
+      "question": "A sender's app gets no ACK in time and resends a message, but the first copy had already been saved. Delivery is at-least-once. How does the design stop the recipient from seeing the message twice?",
       "options": [
         {
           "id": "a",
-          "text": "Channel/broadcast read model vs full fan-out write"
+          "text": "The router sends each message to two gateways so one copy is always lost"
         },
         {
           "id": "b",
-          "text": "No persistence"
+          "text": "The design switches to at-most-once delivery, so retries never happen"
         },
         {
           "id": "c",
-          "text": "Single socket broadcast without infra"
+          "text": "Both copies share one message_id, so the client drops the copy"
         },
         {
           "id": "d",
-          "text": "Email BCC all"
+          "text": "The sender's app deletes the first copy before resending"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Won't work.",
-        "d": "Not chat UX."
+        "a": "Sending to extra gateways would create more duplicates, not fewer.",
+        "b": "At-most-once could lose messages, which breaks the durability requirement.",
+        "c": "Correct — the notes pair at-least-once delivery with client dedup using an idempotent message_id.",
+        "d": "The sender cannot delete a message stored on the server; it does not know the first one arrived."
       },
       "tags": [
-        "Chat Application Design"
+        "delivery-guarantees",
+        "idempotency"
       ]
     },
     {
       "id": "M9-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sync API role for mobile reconnect:",
+      "question": "The notes estimate 10 billion messages a day × about 200 bytes ≈ 2 TB a day. If the average message grew to about 500 bytes, about how much new storage would be needed per day?",
       "options": [
         {
           "id": "a",
-          "text": "Fetch messages after cursor"
+          "text": "About 2 TB, since message count did not change"
         },
         {
           "id": "b",
-          "text": "Replace WebSockets entirely"
+          "text": "About 5 TB"
         },
         {
           "id": "c",
-          "text": "Delete history"
+          "text": "About 50 TB"
         },
         {
           "id": "d",
-          "text": "Only analytics"
+          "text": "About 500 GB"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Live still needs WS.",
-        "c": "Bad.",
-        "d": "Partial."
+        "a": "Storage is count × size, so a bigger average message means more storage.",
+        "b": "Correct — 10 × 10^9 messages × 500 bytes = 5 × 10^12 bytes ≈ 5 TB per day, using the notes' count × size method.",
+        "c": "This is ten times too large.",
+        "d": "This is ten times too small."
       },
       "tags": [
-        "Chat Application Design"
+        "estimation"
       ]
     },
     {
       "id": "M9-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Router service needs:",
+      "question": "At peak there are 10 million open chat connections. If one gateway server can hold about 25,000 connections, about how many gateway servers are needed?",
       "options": [
         {
           "id": "a",
-          "text": "user_id → gateway mapping from presence store"
+          "text": "About 40"
         },
         {
           "id": "b",
-          "text": "Only static config"
+          "text": "About 4,000"
         },
         {
           "id": "c",
-          "text": "No message IDs"
+          "text": "About 25"
         },
         {
           "id": "d",
-          "text": "Global lock per message forever"
+          "text": "About 400"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Dynamic.",
-        "c": "IDs required.",
-        "d": "Too coarse."
+        "a": "This is ten times too few; 40 × 25,000 is only 1 million connections.",
+        "b": "This is ten times too many; 4,000 × 25,000 is 100 million connections.",
+        "c": "25 confuses the per-gateway figure (in thousands) with the answer.",
+        "d": "Correct — 10,000,000 ÷ 25,000 = 400 gateways, within the notes' range of 10–50k connections per gateway."
       },
       "tags": [
-        "Chat Application Design"
+        "estimation",
+        "gateways"
       ]
     },
     {
       "id": "M9-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "At-least-once delivery implies clients:",
+      "question": "A group has 500 members. Approach X writes a copy (or pointer) of each message into all 500 members' inboxes. Approach Y saves the message once in the conversation's shared log, and members read that log. Which do the notes prefer for large groups, and why?",
       "options": [
         {
           "id": "a",
-          "text": "Deduplicate by message_id"
+          "text": "Y, because it writes once instead of 500 times"
         },
         {
           "id": "b",
-          "text": "Show duplicates always"
+          "text": "X, because per-member copies make every write cheaper"
         },
         {
           "id": "c",
-          "text": "Never ACK"
+          "text": "X, because a shared log cannot keep messages in order"
         },
         {
           "id": "d",
-          "text": "Skip storage"
+          "text": "Y, because it removes the need to store messages at all"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad UX.",
-        "c": "Wrong.",
-        "d": "No."
+        "a": "Correct — the notes say persist once and prefer reading from the shared conversation log for large groups, since per-member copies explode with member count.",
+        "b": "Per-member copies make writes more expensive, not cheaper; they make reads fast.",
+        "c": "A log keyed by conversation_id is exactly how the design keeps order.",
+        "d": "The shared log is the stored copy; messages are still persisted."
       },
       "tags": [
-        "Chat Application Design"
+        "fan-out",
+        "group-chat"
       ]
     },
     {
       "id": "M9-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "10B messages/day storage favors:",
+      "question": "A user was offline for two days and 300 new messages arrived in one conversation. Using the sync API GET /conversations/{id}/messages?after={cursor}&limit=50, how does the app catch up?",
       "options": [
         {
           "id": "a",
-          "text": "Time-partitioned wide-column or sharded SQL"
+          "text": "The gateway replays all 300 messages it kept in memory while the user was away"
         },
         {
           "id": "b",
-          "text": "One CSV file"
+          "text": "It pages forward from its last cursor, 50 messages at a time"
         },
         {
           "id": "c",
-          "text": "Only cache"
+          "text": "The push notification carries all 300 messages to the phone"
         },
         {
           "id": "d",
-          "text": "No indexes ever"
+          "text": "It downloads the whole conversation from the start and drops what it already has"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Not durable alone.",
-        "d": "Need query patterns."
+        "a": "An offline user has no gateway connection, and gateways do not keep history.",
+        "b": "Correct — the notes use cursor-based backfill (after={cursor}, limit=50), so the app pages forward from its last seen message.",
+        "c": "A push notification only alerts the user; the app then syncs the messages.",
+        "d": "Downloading everything wastes bandwidth; the cursor lets the app fetch only what is new."
       },
       "tags": [
-        "Chat Application Design"
+        "sync",
+        "pagination"
       ]
     },
     {
       "id": "M9-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Name gateway, messaging service, and one data store in chat architecture.",
-      "modelAnswer": "Gateways terminate WebSockets; messaging validates, assigns IDs, persists; store: Cassandra/Dynamo/SQL partition by conversation.",
+      "question": "Explain how the chat design delivers a message differently when the recipient is online versus offline.",
+      "modelAnswer": "In both cases the messaging service saves the message first. If the recipient is online, the router looks up which gateway holds their connection and forwards the message over their WebSocket. If the recipient is offline, a push notification is sent to their phone, and when they open the app it syncs the missed messages using a cursor. The sender gets an ACK with the message_id once the message is saved.",
       "rubric": [
-        "Three layers",
-        "Storage named"
+        "Message is persisted before delivery in both cases",
+        "Online: router finds the recipient's gateway and forwards over WebSocket",
+        "Offline: push notification, then sync since a cursor when the app opens"
       ],
       "tags": [
-        "Chat Application Design"
-      ]
-    },
-    {
-      "id": "M9-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why persist before ACK?",
-      "modelAnswer": "Ensures durability for offline sync and crash recovery; ACK promises message won't be lost.",
-      "rubric": [
-        "Persist before ACK",
-        "Offline/history"
-      ],
-      "tags": [
-        "Chat Application Design"
+        "delivery"
       ]
     },
     {
       "id": "M9-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Walk through 1:1 send in 5 steps.",
-      "modelAnswer": "WS to gateway → messaging validate → assign ID → DB append → route to recipient gateway → ACK sender; push if offline.",
+      "question": "Walk through the 1:1 send flow, from the sender's app to the recipient's app, naming each component the message passes through.",
+      "modelAnswer": "The sender's app sends the message over its WebSocket to a gateway. The gateway passes it to the messaging service, which checks the sender is a member of the conversation, gives the message a message_id, and saves it in the append-only message store. It then hands the message to the router with the recipient's user id; the router finds the gateway holding the recipient's connection and forwards it. The sender receives an ACK with the message_id.",
       "rubric": [
-        "≥5 steps",
-        "Routing",
-        "ACK"
+        "Sender → WebSocket gateway → messaging service",
+        "Messaging service validates membership, assigns message_id, and persists",
+        "Router finds the recipient's gateway and forwards; sender gets an ACK"
       ],
       "tags": [
-        "Chat Application Design"
-      ]
-    },
-    {
-      "id": "M9-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Compare fan-out on write vs shared conversation log for 200-member group.",
-      "modelAnswer": "Write fan-out: 200 deliveries per message, fast inbox read. Shared log: one write, readers pull — better as N grows.",
-      "rubric": [
-        "Both models",
-        "Trade-off vs N"
-      ],
-      "tags": [
-        "Chat Application Design"
-      ]
-    },
-    {
-      "id": "M9-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design presence at 10M connections with acceptable staleness.",
-      "modelAnswer": "Heartbeats to gateway; aggregate to Redis with TTL; router reads mapping; tolerate few-second lag on 'last seen'.",
-      "rubric": [
-        "Heartbeats",
-        "TTL store",
-        "Router use"
-      ],
-      "tags": [
-        "Chat Application Design"
-      ]
-    },
-    {
-      "id": "M9-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "How handle gateway crash mid-conversation?",
-      "modelAnswer": "Clients reconnect to another gateway via LB; sync from cursor after reconnect; messages already persisted remain; presence TTL expires and refreshes.",
-      "rubric": [
-        "Reconnect + sync",
-        "Persistence survives",
-        "Presence refresh"
-      ],
-      "tags": [
-        "Chat Application Design"
+        "send-flow"
       ]
     }
   ]
