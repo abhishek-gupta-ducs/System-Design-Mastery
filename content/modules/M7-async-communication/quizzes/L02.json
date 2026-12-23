@@ -6,542 +6,529 @@
       "id": "M7-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Pub-sub fan-out means:",
+      "question": "In the pub-sub model, what does fan-out mean?",
       "options": [
         {
           "id": "a",
-          "text": "One subscriber deletes others messages"
+          "text": "One message is split into smaller parts, with one part sent to each subscriber."
         },
         {
           "id": "b",
-          "text": "Multiple subscribers each receive a copy of the same event"
+          "text": "One message goes to just one subscriber, chosen at random."
         },
         {
           "id": "c",
-          "text": "Only one topic per system"
+          "text": "Each subscriber to the topic receives its own copy of the message."
         },
         {
           "id": "d",
-          "text": "Producers consume topics"
+          "text": "Subscribers send their results back to the publisher together."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Opposite.",
-        "b": "Correct — broadcast semantics.",
-        "c": "Many topics common.",
-        "d": "Consumers subscribe, producers publish."
+        "a": "Subscribers get the whole message, not pieces of it.",
+        "b": "One message to one worker describes a point-to-point queue, not fan-out.",
+        "c": "Correct — the notes define fan-out as multiple subscribers each receiving a copy of the same message.",
+        "d": "Pub-sub carries messages from publisher to subscribers; results are not gathered back this way."
       },
       "tags": [
-        "pub-sub"
+        "pub-sub",
+        "fan-out"
       ]
     },
     {
       "id": "M7-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A topic is best described as:",
+      "question": "What is a topic in pub-sub?",
       "options": [
         {
           "id": "a",
-          "text": "A single worker process"
+          "text": "A named stream of events, like user.signup, that subscribers bind to"
         },
         {
           "id": "b",
-          "text": "A named channel where publishers send events"
+          "text": "A single subscriber that handles every event in the system"
         },
         {
           "id": "c",
-          "text": "A SQL table"
+          "text": "A database table where finished messages are kept as a permanent archive"
         },
         {
           "id": "d",
-          "text": "A TLS certificate"
+          "text": "The failure report that the broker sends back to the publisher"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Workers are consumers.",
-        "b": "Correct — logical event stream.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — the notes define a topic as a named stream of events, and a subscription as a consumer's binding to it.",
+        "b": "A topic can have many subscribers; it is not itself a subscriber.",
+        "c": "A topic carries events to subscribers; it is not described as an archive table.",
+        "d": "Failure reports come from DLQ handling, not from the topic itself."
       },
       "tags": [
-        "pub-sub"
+        "pub-sub",
+        "topic"
       ]
     },
     {
       "id": "M7-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Compared to a job queue, pub-sub fits when:",
+      "question": "According to the video, what is a poison message?",
       "options": [
         {
           "id": "a",
-          "text": "Exactly one service must react"
+          "text": "A message carrying a virus that an attacker sent into the queue"
         },
         {
           "id": "b",
-          "text": "Many independent services react to the same event"
+          "text": "A message that has the highest priority number in the whole queue"
         },
         {
           "id": "c",
-          "text": "You never need events"
+          "text": "A message the subscriber can never process, like a bad request"
         },
         {
           "id": "d",
-          "text": "You need no schema"
+          "text": "A message that was processed by two subscribers at once"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Use queue.",
-        "b": "Correct — multiple listeners.",
-        "c": "Events are core.",
-        "d": "Schemas still help."
+        "a": "The video's poison messages are about messages that cannot be processed, not about attacks.",
+        "b": "Priority decides order; it has nothing to do with being a poison message.",
+        "c": "Correct — the video says poison messages are ones subscribers cannot process, because they are bad or invalid or keep failing, yet they keep using resources.",
+        "d": "Being processed twice is the 'process once' (idempotency) problem, a different factor in the video."
       },
       "tags": [
-        "pub-sub"
+        "poison-message"
       ]
     },
     {
       "id": "M7-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A 'poison message' is:",
+      "question": "What does the dead-letter queue (DLQ) hold?",
       "options": [
         {
           "id": "a",
-          "text": "A message encrypted with the wrong key only"
+          "text": "Messages that failed, kept for a later retry or as a failure record"
         },
         {
           "id": "b",
-          "text": "A message consumers can never successfully process, which burns resources on every retry"
+          "text": "Messages sent by publishers that have since stopped running entirely"
         },
         {
           "id": "c",
-          "text": "Any message with high priority"
+          "text": "Messages that are still waiting because their priority number is low"
         },
         {
           "id": "d",
-          "text": "A message the publisher deleted"
+          "text": "Copies of every successful message, kept for future reference"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Bad encryption could cause it, but the term is about un-processable messages in general.",
-        "b": "Correct — invalid or bad requests that keep failing; they belong in a dead-letter queue after capped retries.",
-        "c": "Priority is unrelated.",
-        "d": "Deleted messages are not delivered at all."
+        "a": "Correct — the video says a failed request goes to a different queue, the DLQ, either for retry or to record that it failed.",
+        "b": "The DLQ is about messages that fail, not about publishers that stop.",
+        "c": "Low-priority messages wait in the normal queue; they have not failed.",
+        "d": "Successful messages are deleted after processing; the DLQ holds failures."
       },
       "tags": [
-        "pub-sub",
-        "poison-message",
-        "video"
+        "dlq"
       ]
     },
     {
       "id": "M7-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Consumer group in Kafka-like systems allows:",
+      "question": "The video describes adding products to a catalog all day and making them live in the evening. Which use of a message queue is this?",
       "options": [
         {
           "id": "a",
-          "text": "Only one consumer in the entire cluster ever"
+          "text": "Real-time processing"
         },
         {
           "id": "b",
-          "text": "Competing consumers within a group while other groups read full stream separately"
+          "text": "Decoupling analytics and logging"
         },
         {
           "id": "c",
-          "text": "Pub-sub without partitions"
+          "text": "Deferred or scheduled work"
         },
         {
           "id": "d",
-          "text": "Deleting topics automatically"
+          "text": "Tracking subscriber health"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Many consumers in group.",
-        "b": "Correct — hybrid queue within group, pub-sub across groups.",
-        "c": "Partitions common.",
-        "d": "Retention policies differ."
+        "a": "The video says real-time work is a case to avoid queues, not a use of them.",
+        "b": "Analytics and logging is a different use the video lists, such as capturing where users land.",
+        "c": "Correct — the video lists deferred systems, like daily reports or making products live in the evening, as a good use of queues.",
+        "d": "Tracking subscriber health is one of the broker's jobs, not a use case for the business."
       },
       "tags": [
-        "pub-sub"
+        "use-cases"
       ]
     },
     {
       "id": "M7-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "order.created should fan out to inventory, analytics, and email. Architecture:",
+      "question": "When an order is placed, the fraud service, analytics, and the email worker must each react to the same order.created event. Which setup fits?",
       "options": [
         {
           "id": "a",
-          "text": "One shared competing queue"
+          "text": "One shared queue where the three services compete for each message"
         },
         {
           "id": "b",
-          "text": "Pub-sub topic (or event bus) with separate subscriptions"
+          "text": "A topic with one subscription per service, so each gets its own copy"
         },
         {
           "id": "c",
-          "text": "Single cron polling DB only forever"
+          "text": "A priority queue that sends the event to the most important service"
         },
         {
           "id": "d",
-          "text": "Email drives inventory"
+          "text": "A direct call from checkout to whichever one of the services is free"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Only one consumer gets message.",
-        "b": "Correct.",
-        "c": "Misses real-time decoupling.",
-        "d": "Wrong direction."
+        "a": "With competing consumers, only one of the three services would see each event.",
+        "b": "Correct — the notes show order.created on a topic fanning out to fraud, analytics, and email, each with its own copy.",
+        "c": "Priority decides order between messages; it would still deliver each event to only one place.",
+        "d": "Sending to only one free service means the other two never react to the order."
       },
       "tags": [
-        "pub-sub"
+        "pub-sub",
+        "fan-out"
       ]
     },
     {
       "id": "M7-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Partition key orderId on a topic ensures:",
+      "question": "In the video's 'process once' factor, what should happen after subscriber 1 has processed a message?",
       "options": [
         {
           "id": "a",
-          "text": "Global order across all orders in cluster"
+          "text": "The broker should also send it to subscriber 2 as a backup copy, just in case."
         },
         {
           "id": "b",
-          "text": "Ordering of events with same key on one partition"
+          "text": "The message should be moved to the DLQ so the publisher can see it."
         },
         {
           "id": "c",
-          "text": "No duplicates"
+          "text": "The message should go back to the front of the queue to be checked."
         },
         {
           "id": "d",
-          "text": "Exactly-once globally without code"
+          "text": "It should be deleted, and the broker may record that S1 handled it."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Different keys can interleave.",
-        "b": "Correct — per-key order.",
-        "c": "Duplicates still possible.",
-        "d": "Need idempotency."
+        "a": "The video says a processed message must not travel to subscriber 2, because it must not be processed again.",
+        "b": "The DLQ is for failed messages; this one succeeded.",
+        "c": "Putting it back in the queue risks processing it again, which the video warns against.",
+        "d": "Correct — the video says a processed message should be deleted from the queue, and if configured the queue can track that P1's message was handled by S1."
       },
       "tags": [
-        "pub-sub"
+        "idempotency"
       ]
     },
     {
       "id": "M7-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Subscriber does heavy PDF generation. Good pattern:",
+      "question": "A publisher fires messages and forgets about them. According to the video, how can it still learn that some of them failed?",
       "options": [
         {
           "id": "a",
-          "text": "Block pub-sub callback for 10 minutes"
+          "text": "It waits on each message until the subscriber sends back its reply."
         },
         {
           "id": "b",
-          "text": "Quickly hand off to dedicated worker queue for PDF jobs"
+          "text": "It cannot learn about failures once a message has been sent."
         },
         {
           "id": "c",
-          "text": "Disable all other subscribers"
+          "text": "Through logs, or an async report such as 'N passed, M failed, and why'."
         },
         {
           "id": "d",
-          "text": "Put PDF bytes in every event"
+          "text": "The broker keeps retrying every failed message until it finally succeeds."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Blocks fan-out.",
-        "b": "Correct — fast subscriber, async heavy work.",
-        "c": "Bad coupling.",
-        "d": "Huge events."
+        "a": "Waiting on every reply would undo the point of fire-and-forget.",
+        "b": "The video says the publisher will eventually have to know about failures.",
+        "c": "Correct — the video says failed requests can be seen through logs, or sent to the publisher asynchronously as a report with pass/fail counts and reasons.",
+        "d": "Retrying forever wastes resources on poison messages; the video moves failures to the DLQ instead."
       },
       "tags": [
-        "pub-sub"
+        "dlq"
       ]
     },
     {
       "id": "M7-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Schema versioning for events helps because:",
+      "question": "A login page must tell the user right away whether the password is correct. Why does the video say a message queue is a poor fit here?",
       "options": [
         {
           "id": "a",
-          "text": "Subscribers never change"
+          "text": "Because queues are not able to carry passwords safely inside their payload."
         },
         {
           "id": "b",
-          "text": "Evolve producers without breaking all consumers at once"
+          "text": "Because login traffic is always too low to justify using a queue."
         },
         {
           "id": "c",
-          "text": "Eliminates DLQ"
+          "text": "Because messages in a queue are always processed in random order."
         },
         {
           "id": "d",
-          "text": "Removes need for idempotency"
+          "text": "Because the caller needs the result now, and a queue does not return it."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Subscribers evolve too.",
-        "b": "Correct — compatibility contracts.",
-        "c": "DLQ still needed.",
-        "d": "Retries still duplicate."
+        "a": "The video's reason is about timing of the response, not about what a payload can hold.",
+        "b": "Low volume is a separate reason in the video, and login traffic is not always low.",
+        "c": "Order is not the issue here; the user needs a single immediate answer.",
+        "d": "Correct — the video says to avoid queues for real-time needs or when the caller needs a response, because the request may take time and the result is not sent back synchronously."
       },
       "tags": [
-        "pub-sub"
+        "use-cases"
       ]
     },
     {
       "id": "M7-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Which scenario is the weakest fit for putting a message broker in the path?",
+      "question": "In the video, the broker checks subscriber health and sends each message to one healthy subscriber, moving work away from a subscriber that is down. According to the notes, which pattern does this behaviour actually describe?",
       "options": [
         {
           "id": "a",
-          "text": "Sending order-confirmation emails"
+          "text": "A competing-consumer queue, where each message goes to one worker"
         },
         {
           "id": "b",
-          "text": "Nightly report generation"
+          "text": "Fan-out, where every single subscriber receives its own copy of it"
         },
         {
           "id": "c",
-          "text": "A real-time call where the user must see the downstream result immediately"
+          "text": "A dead-letter queue, where messages that failed are stored for later"
         },
         {
           "id": "d",
-          "text": "Capturing user analytics events"
+          "text": "A strict-order FIFO queue, where one failure blocks the rest"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanations": {
-        "a": "Classic fire-and-forget async work.",
-        "b": "Deferred/scheduled work is a stated use case.",
-        "c": "Correct — the video says to avoid queues for real-time paths and when the caller needs the response; use a sync call or request-reply.",
-        "d": "Decoupled analytics/logging is a stated use case."
+        "a": "Correct — the notes point out that sending each message to one healthy subscriber describes a competing-consumer queue.",
+        "b": "In fan-out every subscriber gets a copy, so there is nothing to redirect.",
+        "c": "The DLQ holds failed messages; it does not choose among healthy subscribers.",
+        "d": "Strict-order FIFO is about blocking on a failed message, not about picking subscribers."
       },
       "tags": [
         "pub-sub",
-        "when-to-use",
-        "video"
+        "video-correction"
       ]
     },
     {
       "id": "M7-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Ten new services need order events without editing checkout code each time. Prefer:",
+      "question": "A topic stores order events. Consumer group A (analytics) has 3 consumers, and consumer group B (email) has 2 consumers. One new event is written to the topic. How many consumers process that event in total?",
       "options": [
         {
           "id": "a",
-          "text": "Checkout calls ten HTTP endpoints synchronously"
+          "text": "1"
         },
         {
           "id": "b",
-          "text": "Checkout publishes to order topic; new services add subscriptions"
+          "text": "2"
         },
         {
           "id": "c",
-          "text": "Shared mutable global array in monolith"
+          "text": "3"
         },
         {
           "id": "d",
-          "text": "One queue with one consumer"
+          "text": "5"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Coupling nightmare.",
-        "b": "Correct — open-closed via pub-sub.",
-        "c": "Not scalable org pattern.",
-        "d": "No fan-out."
+        "a": "That would mean the groups compete with each other, but different groups each read the full stream.",
+        "b": "Correct — consumers compete within a group, so one consumer in A and one in B each handle it: 2 in total.",
+        "c": "That counts every consumer in group A, but consumers in the same group compete for each event.",
+        "d": "That would mean every consumer gets a copy, but inside a group only one consumer takes each event."
       },
       "tags": [
-        "pub-sub"
+        "consumer-groups"
       ]
     },
     {
       "id": "M7-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Analytics needs full replay; fraud needs near-real-time only latest. Kafka-style approach:",
+      "question": "A friend repeats the video's claim that 'a priority queue is the only way to keep message order.' Based on the notes, what is the best reply?",
       "options": [
         {
           "id": "a",
-          "text": "Separate consumer groups with independent offsets on same log"
+          "text": "That is right: priority numbers are the usual way to keep arrival order."
         },
         {
           "id": "b",
-          "text": "Same group sharing offsets"
+          "text": "Order can never be kept in a message queue, so there is really no point in trying."
         },
         {
           "id": "c",
-          "text": "Delete log after read"
+          "text": "Priority queues reorder; FIFO queues, partition keys, or sequence numbers keep order."
         },
         {
           "id": "d",
-          "text": "HTTP polling only"
+          "text": "Only a DLQ can keep order, because failed messages get retried one by one in sequence."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — groups read independently.",
-        "b": "Would share progress.",
-        "c": "Loses replay.",
-        "d": "Misses log benefits."
+        "a": "Priority numbers move important messages ahead, which changes arrival order rather than keeping it.",
+        "b": "The notes describe practical ways to keep order for related messages.",
+        "c": "Correct — the notes correct the video: priority queues reorder, and per-item order comes from FIFO queues, partition keys, or sequence numbers.",
+        "d": "The DLQ holds failed messages; it is not a tool for ordering."
       },
       "tags": [
-        "pub-sub"
+        "ordering",
+        "video-correction"
       ]
     },
     {
       "id": "M7-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Risk of unchecked event proliferation (event spaghetti):",
+      "question": "A topic is split into several partitions to spread the load. Order 42 produces three events: created, paid, then shipped. Which choice keeps these three in order without forcing one global order on every order in the system?",
       "options": [
         {
           "id": "a",
-          "text": "Too few topics"
+          "text": "Send each event to a random partition."
         },
         {
           "id": "b",
-          "text": "Unclear ownership, cyclic dependencies, hard debugging without governance"
+          "text": "Put every event of every order on one single partition."
         },
         {
           "id": "c",
-          "text": "Guaranteed lower latency"
+          "text": "Choose the partition by the time each event was created."
         },
         {
           "id": "d",
-          "text": "Automatic idempotency"
+          "text": "Use order_id as the partition key."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Opposite problem.",
-        "b": "Correct — governance needed.",
-        "c": "Often adds complexity.",
-        "d": "Still design idempotency."
+        "a": "Random partitions can split order 42's events apart, so they may be read out of order.",
+        "b": "One partition keeps order but forces a global order, which the notes call expensive.",
+        "c": "Events created at different times could land on different partitions and be read out of order.",
+        "d": "Correct — the notes say a partition key such as order_id keeps related events on one partition, so their order is kept while other orders spread out."
       },
       "tags": [
-        "pub-sub"
+        "ordering",
+        "partitioning"
       ]
     },
     {
       "id": "M7-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A teammate (echoing the video) says: 'A priority queue is the only way to maintain message order.' Best response?",
+      "question": "A message is missing a required field, so the subscriber fails on it every time. The broker keeps retrying it forever. What problem does this cause, and what fits the lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Agree — nothing else can order messages"
+          "text": "It wastes consumer and broker resources; cap retries, then dead-letter and report it."
         },
         {
           "id": "b",
-          "text": "Agree, but only for Kafka"
+          "text": "There is no real problem, because retrying forever means it will eventually succeed one day."
         },
         {
           "id": "c",
-          "text": "Order is impossible in any distributed system"
+          "text": "It wastes resources; delete the message quietly so that nobody has to deal with it later on."
         },
         {
           "id": "d",
-          "text": "Disagree — priority queues reorder by importance; preserve order with FIFO queues/partition keys per entity, or sequence numbers consumers check"
+          "text": "It blocks nothing important; just add more subscribers so one of them succeeds."
         }
       ],
-      "answer": "d",
+      "answer": "a",
       "explanations": {
-        "a": "Priority reorders, so it is the opposite of preserving arrival order.",
-        "b": "Kafka preserves order within a partition without priorities.",
-        "c": "Per-key ordering is routinely achieved in practice.",
-        "d": "Correct — this is the industry approach; the video's claim is an oversimplification."
+        "a": "Correct — the video says poison messages consume resources without ever succeeding; the notes say cap retries, then dead-letter it, and report failures through logs or reports.",
+        "b": "A message missing a required field will fail every time, no matter how often it is retried.",
+        "c": "The video says the publisher must eventually learn about failures, so silently deleting it hides the problem.",
+        "d": "Every subscriber will fail on the same bad message, so more subscribers do not help."
       },
       "tags": [
-        "pub-sub",
-        "ordering",
-        "video-correction"
+        "poison-message",
+        "dlq"
       ]
     },
     {
       "id": "M7-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choosing queue vs pub-sub for payment.settled:",
+      "question": "A small internal tool sends about 20 emails a day, and the admin wants to see right away whether the email service accepted each one. Based on the video's 'when to avoid' list, what fits best?",
       "options": [
         {
           "id": "a",
-          "text": "Queue if many services must each act on same settlement"
+          "text": "A pub-sub topic with several email subscribers for extra safety"
         },
         {
           "id": "b",
-          "text": "Pub-sub if many services must each act; queue if one settlement job competes among workers"
+          "text": "Calling the email service directly; volume is low and each result is needed"
         },
         {
           "id": "c",
-          "text": "Always UDP"
+          "text": "A queue with a DLQ, so that failed emails show up later in a daily report"
         },
         {
           "id": "d",
-          "text": "Always batch file SFTP"
+          "text": "A priority queue, so that the admin's emails are always sent first"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Queue delivers to one competitor.",
-        "b": "Correct — match fan-out vs job.",
-        "c": "No durability story.",
-        "d": "Too slow for events."
+        "a": "Adding a broker and several subscribers is extra cost for 20 emails, and still gives no immediate result.",
+        "b": "Correct — the video says to avoid queues when request volume is low and when you need a response for each request.",
+        "c": "A later report does not give the admin an answer right away for each email.",
+        "d": "Priority changes order but still does not return each result synchronously."
       },
       "tags": [
-        "pub-sub"
+        "use-cases"
       ]
     },
     {
       "id": "M7-L02-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 3–5 sentences, contrast pub-sub with a point-to-point message queue.",
-      "modelAnswer": "Pub-sub delivers a copy of each event to every subscriber on a topic (fan-out). A point-to-point queue delivers each message to one competing consumer. Use pub-sub for domain events with many listeners; use queues for job processing.",
+      "question": "Contrast pub-sub with a point-to-point message queue, and give one example where each fits.",
+      "modelAnswer": "In a point-to-point queue, each message is usually handled by one consumer from a pool of workers, which suits jobs such as sending one email. In pub-sub, a publisher sends a message to a topic and every subscriber gets its own copy, which is called fan-out. Pub-sub suits events that many services react to, such as order.created going to fraud, analytics, and email.",
       "rubric": [
-        "Fan-out vs single consumer",
-        "When to use each",
-        "Clear contrast"
-      ],
-      "tags": [
-        "pub-sub"
-      ]
-    },
-    {
-      "id": "M7-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Give two examples of subscribers that might listen to user.signup.",
-      "modelAnswer": "Email welcome worker, analytics pipeline, CRM sync, fraud device fingerprinting, internal Slack bot. Any two distinct downstream reactions.",
-      "rubric": [
-        "Two distinct subscribers",
-        "Tied to signup event"
+        "Queue: one consumer handles each message",
+        "Pub-sub: each subscriber gets its own copy (fan-out)",
+        "Gives a sensible example for each pattern"
       ],
       "tags": [
         "pub-sub"
@@ -551,59 +538,15 @@
       "id": "M7-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Checkout emits order.created. Name three subscribers and what each should do quickly vs defer to a queue.",
-      "modelAnswer": "Inventory: reserve stock quickly or enqueue reservation job if slow. Analytics: enqueue or fire-and-forget lightweight event. Email: enqueue notification job; do not block checkout.",
+      "question": "List two situations where the video says a message queue or pub-sub is a good fit, and two where it says to avoid one, with a reason for each avoid case.",
+      "modelAnswer": "Good fits include async operations, decoupling side work such as user analytics and logging, spreading work across consumers, and deferred or scheduled jobs like daily reports. One case to avoid is low request volume, because the broker adds cost and extra work when a direct call would do. Another is real-time work, or any case where the caller needs a response for each request, because a queue does not hand the consumer's result back right away.",
       "rubric": [
-        "Three subscribers",
-        "Mentions fast path or handoff to queue",
-        "Reasonable responsibilities"
+        "Names two valid use cases from the video (async, decoupling analytics/logging, spreading work, deferred jobs)",
+        "Names two avoid cases (low volume, real-time, needing a per-request response)",
+        "Gives a correct reason for each avoid case"
       ],
       "tags": [
-        "pub-sub"
-      ]
-    },
-    {
-      "id": "M7-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why use a partition key on high-volume topics?",
-      "modelAnswer": "Events sharing a key go to the same partition so order is preserved for that entity (e.g., all updates for order 42). Different keys process in parallel across partitions.",
-      "rubric": [
-        "Per-key ordering",
-        "Parallelism across keys"
-      ],
-      "tags": [
-        "pub-sub"
-      ]
-    },
-    {
-      "id": "M7-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design event flow for order.created: topic choice, subscriber list, and how you prevent one slow subscriber from breaking checkout.",
-      "modelAnswer": "Single order.created topic after DB commit; subscribers: inventory, payments, analytics, notifications. Checkout publisher only writes to broker; subscribers ACK quickly or write to their own queues for heavy work; monitor lag per subscription.",
-      "rubric": [
-        "Topic after commit",
-        "Multiple subscribers",
-        "Slow work isolated"
-      ],
-      "tags": [
-        "pub-sub"
-      ]
-    },
-    {
-      "id": "M7-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Explain how two consumer groups read the same Kafka topic differently.",
-      "modelAnswer": "Each group maintains its own offset per partition. Both groups consume all messages independently—one for real-time fraud, one for batch analytics replay. Within a group, partitions assign to competing members like a queue.",
-      "rubric": [
-        "Independent offsets per group",
-        "Both read full stream",
-        "Within-group competition"
-      ],
-      "tags": [
-        "pub-sub"
+        "use-cases"
       ]
     }
   ]

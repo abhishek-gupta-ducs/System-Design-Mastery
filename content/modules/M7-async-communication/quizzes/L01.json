@@ -6,65 +6,65 @@
       "id": "M7-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A message queue primarily:",
+      "question": "In the video, what makes a request synchronous (sync)?",
       "options": [
         {
           "id": "a",
-          "text": "Executes SQL joins faster"
+          "text": "The request is placed in a queue and handled later in the background."
         },
         {
           "id": "b",
-          "text": "Decouples producers and consumers in time and scale"
+          "text": "The request is always sent to a third-party service such as an email provider."
         },
         {
           "id": "c",
-          "text": "Replaces DNS"
+          "text": "The caller needs a response right away for the system to keep working correctly."
         },
         {
           "id": "d",
-          "text": "Guarantees synchronous RPC latency"
+          "text": "The request can be answered whenever the server is free, or not answered at all."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Queues buffer async work, not SQL.",
-        "b": "Correct — async decoupling.",
-        "c": "Unrelated.",
-        "d": "Queues add async latency tolerance, not sync speed."
+        "a": "Being queued and handled in the background is what the video calls async.",
+        "b": "Using a third-party service is the video's example of async work, not the definition of sync.",
+        "c": "Correct — the video defines sync requests as ones where an output must be given immediately for the system to keep working.",
+        "d": "Having no hurry, or giving no response at all, is how the video describes async requests."
       },
       "tags": [
-        "message-queue"
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In a classic point-to-point queue with competing consumers, each message is usually:",
+      "question": "How does the instructor describe a message queue sitting between the e-commerce app and the email service?",
       "options": [
         {
           "id": "a",
-          "text": "Processed by every consumer"
+          "text": "As a buffer or broker that holds requests between the two services"
         },
         {
           "id": "b",
-          "text": "Processed by exactly one consumer in the pool"
+          "text": "As a database table that stores the final copy of each order"
         },
         {
           "id": "c",
-          "text": "Never persisted"
+          "text": "As a load balancer that splits web traffic across email servers"
         },
         {
           "id": "d",
-          "text": "Only read by publishers"
+          "text": "As a cache that keeps copies of recent emails so they can open faster"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "That is pub-sub fan-out.",
-        "b": "Correct — competing consumers.",
-        "c": "Brokers often persist for durability.",
-        "d": "Publishers send, not consume."
+        "a": "Correct — the video calls the message queue a buffer or broker between two apps or services; the app dumps email requests into it.",
+        "b": "The queue holds requests until they are handled; it is not the permanent store for orders.",
+        "c": "A load balancer spreads incoming web requests across servers (Module 5); that is not how the video introduces the queue.",
+        "d": "A cache keeps copies of data for fast reads (Module 4); the queue holds work waiting to be done."
       },
       "tags": [
         "message-queue"
@@ -74,169 +74,168 @@
       "id": "M7-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Producer in queue terminology means:",
+      "question": "In queue terms, what is the e-commerce app called when it puts email requests into the queue?",
       "options": [
         {
           "id": "a",
-          "text": "The worker that processes jobs"
+          "text": "Consumer"
         },
         {
           "id": "b",
-          "text": "The component that sends messages"
+          "text": "Subscriber"
         },
         {
           "id": "c",
-          "text": "The database replica"
+          "text": "Producer"
         },
         {
           "id": "d",
-          "text": "The load balancer"
+          "text": "Broker"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "That is the consumer.",
-        "b": "Correct — publishes messages.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "A consumer takes requests out of the queue; here that is the email service.",
+        "b": "The video uses subscriber as another name for consumer, the side that takes requests.",
+        "c": "Correct — the video says whoever puts requests into the queue is a producer (also called a publisher).",
+        "d": "The video calls the queue itself the buffer or broker, not the app that sends to it."
       },
       "tags": [
-        "message-queue"
+        "message-queue",
+        "terminology"
       ]
     },
     {
       "id": "M7-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In a pull-based queue, who decides when the next message is taken?",
+      "question": "According to the video, what is the golden rule for deciding that a request can be async?",
       "options": [
         {
           "id": "a",
-          "text": "The producer"
+          "text": "If the request involves money, make it async so it runs safely in the background."
         },
         {
           "id": "b",
-          "text": "The consumer, when it is free"
+          "text": "If you can fire the request and then forget about it, make it async."
         },
         {
           "id": "c",
-          "text": "The DNS resolver"
+          "text": "If the request is the first step of a flow, make it async so the flow starts fast."
         },
         {
           "id": "d",
-          "text": "The load balancer health check"
+          "text": "If the user is waiting on the screen for it, make it async so the page loads."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "The producer only enqueues; it does not control consumption timing.",
-        "b": "Correct — in pull mode the consumer fetches work at its own pace (push mode is the reverse: the broker sends).",
-        "c": "DNS is unrelated to message consumption.",
-        "d": "Health checks do not schedule queue consumption."
+        "a": "The video says financial work should stay sync, not async.",
+        "b": "Correct — the instructor's golden rule is that fire-and-forget requests can move to async calls.",
+        "c": "The video says dependent steps that others rely on should stay sync.",
+        "d": "If the user is waiting for the result, the video treats it as sync work."
       },
       "tags": [
-        "message-queue",
-        "pull-push",
-        "video"
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "ACK in message processing means:",
+      "question": "What do the lesson notes advise about the size of a message's payload?",
       "options": [
         {
           "id": "a",
-          "text": "Reject forever"
+          "text": "Put the whole file inside the message so the worker has everything it needs."
         },
         {
           "id": "b",
-          "text": "Confirm successful handling so broker can remove or commit offset"
+          "text": "Split each large file into thousands of tiny messages, one per piece."
         },
         {
           "id": "c",
-          "text": "Encrypt the payload"
+          "text": "Compress the large file and place it inside the message's metadata."
         },
         {
           "id": "d",
-          "text": "Duplicate the message"
+          "text": "Keep it small; store large data elsewhere and pass a reference id."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "That is NACK/reject path.",
-        "b": "Correct — completion signal.",
-        "c": "Unrelated.",
-        "d": "Duplicates come from retries."
+        "a": "The notes say to keep payloads small, not to carry whole files.",
+        "b": "The notes do not suggest splitting files into many messages; they suggest passing a reference.",
+        "c": "Metadata is for things like timestamps and retry counts, not for file data.",
+        "d": "Correct — the notes say to keep payloads small, store large blobs separately, and pass a reference id in the message."
       },
       "tags": [
-        "message-queue"
+        "message-format"
       ]
     },
     {
       "id": "M7-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why enqueue email send instead of SMTP in the request path?",
+      "question": "In the video's online store example, why must the inventory update stay synchronous?",
       "options": [
         {
           "id": "a",
-          "text": "SMTP is always faster than queues"
+          "text": "Because the email service needs the stock count before it can send anything."
         },
         {
           "id": "b",
-          "text": "API latency should not depend on third-party email SLA and spikes are absorbed"
+          "text": "Because the last unit must go out of stock at once, or someone else may buy it."
         },
         {
           "id": "c",
-          "text": "Queues guarantee exactly-once email delivery globally"
+          "text": "Because the delivery partner reads stock levels to plan its packaging."
         },
         {
           "id": "d",
-          "text": "Email cannot fail"
+          "text": "Because inventory updates are too large to fit inside a single queue message."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "SMTP adds variable latency.",
-        "b": "Correct — async side effect.",
-        "c": "Email still needs idempotency.",
-        "d": "Email fails often."
+        "a": "The email does not need the stock count; the video treats the email as async.",
+        "b": "Correct — the video says if only one product is left it must immediately go out of stock, otherwise it can cause blunders.",
+        "c": "The video hands delivery to a delivery service asynchronously; it is not why inventory is sync.",
+        "d": "Message size is not the reason; the reason is that stock must be correct immediately."
       },
       "tags": [
-        "message-queue"
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Traffic spike: API 5k RPS, workers handle 1k jobs/s sustainably. Without a queue:",
+      "question": "Why does the video prefer a queue between the store and the email service instead of the store calling the email service directly?",
       "options": [
         {
           "id": "a",
-          "text": "API must slow producers or drop/sync-block on overload"
+          "text": "The queue makes the email service send each email much faster than before."
         },
         {
           "id": "b",
-          "text": "DB automatically scales to infinite"
+          "text": "The queue sends the email service's reply straight back to the buyer's screen."
         },
         {
           "id": "c",
-          "text": "Workers speed up automatically without limits"
+          "text": "If the email server is down, handling the failed call becomes the queue's job."
         },
         {
           "id": "d",
-          "text": "Spikes never happen"
+          "text": "The queue removes the need for having a separate email service at all."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — sync path couples spike to callers.",
-        "b": "DB does not auto-infinite scale.",
-        "c": "Workers have limits.",
-        "d": "Spikes are common."
+        "a": "The queue does not speed up the email service; it decouples the store from it.",
+        "b": "The store does not get the email service's reply through the queue; that is the point of fire-and-forget.",
+        "c": "Correct — the video says with a direct call the store must handle failures itself, but with a queue the queue takes care of failed requests.",
+        "d": "The email service still does the sending; the queue only sits between the two."
       },
       "tags": [
         "message-queue"
@@ -246,366 +245,306 @@
       "id": "M7-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Four queued messages have priorities 10, 3, 8, 1 (1 = most important), arriving in order 1→4. In what order does a priority queue deliver them?",
+      "question": "Four messages arrive in the order 1, 2, 3, 4 with priorities 10, 3, 8, 1, where 1 means most important. In what order does a priority queue hand them out?",
       "options": [
         {
           "id": "a",
-          "text": "1 → 2 → 3 → 4 (arrival order)"
+          "text": "4, 2, 3, 1"
         },
         {
           "id": "b",
-          "text": "1 → 3 → 2 → 4"
+          "text": "1, 2, 3, 4"
         },
         {
           "id": "c",
-          "text": "4 → 2 → 3 → 1"
+          "text": "1, 3, 2, 4"
         },
         {
           "id": "d",
-          "text": "Random order"
+          "text": "4, 3, 2, 1"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanations": {
-        "a": "That is plain FIFO; priority overrides arrival order.",
-        "b": "That sorts by descending number, but here a lower number means higher priority.",
-        "c": "Correct — priorities 1, 3, 8, 10 map to messages 4, 2, 3, 1 (the instructor's example).",
-        "d": "Priority queues are deterministic given the priorities."
+        "a": "Correct — this is the video's example: priority 1 (message 4) first, then 3 (message 2), then 8 (message 3), then 10 (message 1).",
+        "b": "That is plain FIFO arrival order, which a priority queue does not follow.",
+        "c": "That treats larger numbers as more important, the opposite of the rule in this question.",
+        "d": "That simply reverses the arrival order instead of sorting by priority."
       },
       "tags": [
-        "message-queue",
-        "priority-queue",
-        "video"
+        "priority-queue"
       ]
     },
     {
       "id": "M7-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Competing consumers on one queue improve:",
+      "question": "A report worker often spends several minutes on one job and should only take a new message once it has finished. Which delivery style from the video fits best?",
       "options": [
         {
           "id": "a",
-          "text": "Fan-out to ten independent microservices per message"
+          "text": "Push, because the queue starts the communication and sends work over."
         },
         {
           "id": "b",
-          "text": "Parallel throughput of the same job type"
+          "text": "Priority, because long-running jobs should always be handled first."
         },
         {
           "id": "c",
-          "text": "Global ordering across all keys without keys"
+          "text": "Strict-order FIFO, because it never moves on until a job is complete."
         },
         {
           "id": "d",
-          "text": "Synchronous user latency for read path"
+          "text": "Pull, because the consumer decides when to fetch the next message."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Fan-out is pub-sub.",
-        "b": "Correct — horizontal scale of workers.",
-        "c": "Ordering needs partition/key design.",
-        "d": "Queues defer work; reads differ."
+        "a": "In push delivery the queue sends work when it has some, not when the worker is free.",
+        "b": "Priority changes which message goes first; it does not let the worker choose when to take work.",
+        "c": "Strict-order FIFO is about what happens when a message fails, not about who starts delivery.",
+        "d": "Correct — the video says in pull-based delivery the consumer picks a request the moment it gets free."
       },
       "tags": [
-        "message-queue"
+        "pull-vs-push"
       ]
     },
     {
       "id": "M7-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "After worker crash mid-processing with ACK-after-success policy:",
+      "question": "The video says OTP timers are around 30 seconds because OTP sending is async. What do the lesson notes say about this?",
       "options": [
         {
           "id": "a",
-          "text": "Message may be redelivered (at-least-once)"
+          "text": "They agree fully: the timer length is decided only by how long the queue takes."
         },
         {
           "id": "b",
-          "text": "Message can never return"
+          "text": "They say OTPs must never be queued, because anything security-related is sync."
         },
         {
           "id": "c",
-          "text": "Broker deletes all queues"
+          "text": "They say the timer is mostly for security, yet OTP sending can be queued."
         },
         {
           "id": "d",
-          "text": "Producer auto-ACKs"
+          "text": "They say OTP timers exist only to give a slow consumer time to recover."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — no ACK means retry.",
-        "b": "Redelivery is expected.",
-        "c": "Brokers do not wipe all.",
-        "d": "Producer does not consumer-ACK."
+        "a": "The notes add a correction: the validity window is mainly about security, not queue delay.",
+        "b": "The notes keep the point that OTP sending can be queued; only the timer reason is corrected.",
+        "c": "Correct — the notes say OTP validity windows are mainly a security choice, while the sending itself can still go through a queue.",
+        "d": "The notes do not link OTP timers to consumer recovery."
       },
       "tags": [
-        "message-queue"
+        "sync-vs-async",
+        "video-correction"
       ]
     },
     {
       "id": "M7-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Transfer API commits ledger then publishes event. Consumer double-charges if:",
+      "question": "A ticket app's priority queue uses the rule that a LARGER number means more important. Messages arrive in the order 1, 2, 3, 4 with priorities 6, 2, 9, 4. In what order are they handed out?",
       "options": [
         {
           "id": "a",
-          "text": "Consumer is idempotent on transfer id"
+          "text": "2, 4, 1, 3"
         },
         {
           "id": "b",
-          "text": "Consumer is not idempotent and message redelivers"
+          "text": "1, 2, 3, 4"
         },
         {
           "id": "c",
-          "text": "Queue has retention"
+          "text": "4, 2, 3, 1"
         },
         {
           "id": "d",
-          "text": "Correlation id exists"
+          "text": "3, 1, 4, 2"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Idempotency prevents double effect.",
-        "b": "Correct — duplicate processing risk.",
-        "c": "Retention unrelated.",
-        "d": "Correlation helps trace, not alone."
+        "a": "That puts the smallest number first, which is the opposite of this app's rule.",
+        "b": "That is arrival (FIFO) order, which ignores the priorities.",
+        "c": "That is the order from the video's own example, not the result for these numbers.",
+        "d": "Correct — sorting largest first gives 9 (message 3), 6 (message 1), 4 (message 4), 2 (message 2); the video notes the convention can be reversed."
       },
       "tags": [
-        "message-queue"
+        "priority-queue"
       ]
     },
     {
       "id": "M7-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You need strict single-handler exclusivity for financial reconciliation jobs. Prefer:",
+      "question": "A strict-order FIFO queue holds messages 1 to 6. Messages 1 and 2 succeed. Message 3 has a bad payload and fails every time it is tried. The consumer is restarted and is healthy again. What happens next?",
       "options": [
         {
           "id": "a",
-          "text": "Pub-sub topic with ten subscribers"
+          "text": "Messages 4, 5, and 6 are processed, and message 3 is set aside for a retry."
         },
         {
           "id": "b",
-          "text": "Point-to-point queue with competing consumers and idempotency"
+          "text": "Message 3 is silently deleted, and then messages 4, 5, and 6 are processed."
         },
         {
           "id": "c",
-          "text": "Broadcast to all pods via UDP"
+          "text": "Messages 4, 5, and 6 keep waiting; the queue will not move past message 3."
         },
         {
           "id": "d",
-          "text": "HTTP fan-out to random services"
+          "text": "The queue switches to priority order and processes message 6 before the others."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Every subscriber gets copy — wrong.",
-        "b": "Correct — one job one worker (with idempotency for retries).",
-        "c": "No durability guarantees.",
-        "d": "Tight coupling."
+        "a": "That describes an unordered queue, which moves on and handles the failed message separately.",
+        "b": "A strict-order queue does not drop the failing message and continue; it stays stuck on it.",
+        "c": "Correct — the video says with strict order the queue will not proceed, and the consumer cannot process request 4 even after it starts working again.",
+        "d": "A queue does not change into a priority queue on its own; priority must be attached to each message."
       },
       "tags": [
-        "message-queue"
+        "fifo",
+        "head-of-line-blocking"
       ]
     },
     {
       "id": "M7-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A strict-order FIFO queue hits a message that always fails. Messages behind it stall even after the consumer recovers. What is the best production fix if per-customer order still matters?",
+      "question": "When someone books the last free seat for a movie, a ticket app must mark the seat as taken, email the ticket, and tell a snack-counter app to show a combo offer. Using the lesson's rules, which split is right?",
       "options": [
         {
           "id": "a",
-          "text": "Keep strict global FIFO and retry the bad message forever"
+          "text": "Mark the seat sync; email the ticket and notify the snack counter async."
         },
         {
           "id": "b",
-          "text": "Drop ordering entirely and accept random processing for all customers"
+          "text": "Email the ticket sync; mark the seat and notify the snack counter async."
         },
         {
           "id": "c",
-          "text": "Disable acknowledgements so the broker forgets failures"
+          "text": "Make all three async, because the buyer has already picked and paid for the seat."
         },
         {
           "id": "d",
-          "text": "Order per key (FIFO groups/partitions) and move the poison message to a DLQ after capped retries so only its key is affected"
+          "text": "Make all three sync, because every step belongs to the same booking."
         }
       ],
-      "answer": "d",
+      "answer": "a",
       "explanations": {
-        "a": "Infinite retry is exactly the head-of-line blocking the video warns about.",
-        "b": "Unordered queues fix blocking, but break correctness when per-entity order is required.",
-        "c": "Disabling ACKs leads to loss or redelivery chaos, not a fix.",
-        "d": "Correct — this keeps the video's point (don't let one failure stop the queue) while preserving the order that matters."
+        "a": "Correct — like inventory in the video, the last seat must be marked taken at once; the email and the offer are fire-and-forget.",
+        "b": "The email can be a little late, but the seat must be marked immediately or two people could book it.",
+        "c": "If marking the seat is async, another person could book the same last seat in the meantime.",
+        "d": "The video keeps only critical or dependent steps sync; making everything sync wastes the main flow's time."
       },
       "tags": [
-        "message-queue",
-        "ordering",
-        "dlq",
-        "video"
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Metrics triage: depth rising, consumer CPU low, error rate flat. Likely cause:",
+      "question": "A queue pushes each new message to a consumer the moment it arrives, but this consumer is slow, and messages arrive faster than it can handle them. What does the lesson say about this situation?",
       "options": [
         {
           "id": "a",
-          "text": "Consumers throttled / not scaling / insufficient workers"
+          "text": "Nothing goes wrong, because in push delivery the consumer still asks the queue for each message first."
         },
         {
           "id": "b",
-          "text": "Poison messages only"
+          "text": "The consumer can be swamped; push needs a cap on how much is sent, but pull lets it set its pace."
         },
         {
           "id": "c",
-          "text": "Producer stopped"
+          "text": "The queue turns itself into a priority queue so the slow consumer gets only the important messages."
         },
         {
           "id": "d",
-          "text": "Perfect health"
+          "text": "The producer slows down by itself, because it waits for the consumer to reply to every message."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — insufficient drain capacity.",
-        "b": "Errors usually show in error rate.",
-        "c": "Depth would fall.",
-        "d": "Rising depth is unhealthy."
+        "a": "Asking for each message is pull delivery; in push the queue starts the communication.",
+        "b": "Correct — the notes say push needs flow control (limits) so slow consumers are not overwhelmed, while pull lets consumers control their own pace.",
+        "c": "Priority must be attached to messages; it is not switched on automatically for slow consumers.",
+        "d": "With a queue in between, the producer fires and forgets; it does not wait for the consumer's reply."
       },
       "tags": [
-        "message-queue"
+        "pull-vs-push"
       ]
     },
     {
       "id": "M7-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Synchronous chain A→B→C vs A enqueues for B and C. Main architectural win of queue:",
+      "question": "During a 10-second flash sale, a store puts 5,000 email requests per second into a queue. The email service can take only 1,000 per second. If the queue holds them all, how many are still waiting when the sale ends, and how long does that backlog take to clear if no new requests arrive?",
       "options": [
         {
           "id": "a",
-          "text": "Eliminates need for databases"
+          "text": "50,000 waiting; 50 seconds to clear"
         },
         {
           "id": "b",
-          "text": "Isolates A availability/latency from B/C slowness and outages"
+          "text": "40,000 waiting; 8 seconds to clear"
         },
         {
           "id": "c",
-          "text": "Removes need for monitoring"
+          "text": "4,000 waiting; 4 seconds to clear"
         },
         {
           "id": "d",
-          "text": "Forces strong consistency everywhere"
+          "text": "40,000 waiting; 40 seconds to clear"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "DB still needed.",
-        "b": "Correct — failure isolation.",
-        "c": "More monitoring needed.",
-        "d": "Async implies eventual downstream."
+        "a": "50,000 arrived in total, but 10,000 were already sent during the sale.",
+        "b": "The backlog drains at the email service's rate of 1,000 per second, not at the 5,000 arrival rate.",
+        "c": "That forgets to multiply the per-second gap of 4,000 by the 10 seconds of the sale.",
+        "d": "Correct — 50,000 arrive and 10,000 are sent, leaving 40,000; at 1,000 per second that takes 40 seconds. The queue absorbs the burst so the email service is not flooded."
       },
       "tags": [
-        "message-queue"
+        "load-handling",
+        "estimation"
       ]
     },
     {
       "id": "M7-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–4 sentences, why use a message queue instead of synchronous HTTP between two services?",
-      "modelAnswer": "Queues let the producer return without waiting for slow or unavailable consumers, absorb traffic spikes in the buffer, and scale workers independently. The trade-off is eventual consistency downstream and more operational complexity (depth, retries, DLQ).",
+      "question": "Using the video's online store example, explain which of the three purchase tasks should be sync and which should be async, and why.",
+      "modelAnswer": "Updating the inventory should be sync, because if only one unit is left it must go out of stock immediately or another buyer may purchase it. Sending the order-confirmation email can be async, since a minute's delay is fine and an email service can handle it. Notifying the delivery partner is also async, because it is not urgent and the delivery service owns that work. This follows the golden rule: work you can fire and forget goes async.",
       "rubric": [
-        "Names decoupling in time/availability",
-        "Mentions spike buffering or independent scaling",
-        "Notes a real trade-off"
+        "Says inventory update is sync and explains the last-unit / overselling reason",
+        "Says the email and the delivery-partner notification are async",
+        "Gives the fire-and-forget idea (or 'a little late is fine') as the reason for async"
       ],
       "tags": [
-        "message-queue"
-      ]
-    },
-    {
-      "id": "M7-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Define producer, consumer, and message in a queue-based system.",
-      "modelAnswer": "The producer sends messages to the broker/queue. The consumer receives and processes messages. A message is the unit of work (payload plus metadata such as ids and timestamps).",
-      "rubric": [
-        "Defines all three roles",
-        "Message includes payload/metadata"
-      ],
-      "tags": [
-        "message-queue"
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Alien Bank post-transfer: list three async side effects suitable for a queue and one that should stay synchronous in the critical path.",
-      "modelAnswer": "Async: fraud scoring update, push notification, statement cache refresh, analytics. Synchronous in critical path: ledger balance commit / transfer authorization response to user.",
+      "question": "Compare a strict-order FIFO queue, an unordered queue, and a priority queue. Say what each one does when a message fails or when some messages matter more than others.",
+      "modelAnswer": "A strict-order FIFO queue hands out messages in arrival order and will not move past a message that fails, so the messages behind it wait even after the consumer recovers. An unordered queue also starts in arrival order, but if a message fails the consumer moves on to the next one and the failed message is handled separately, so the system keeps flowing. A priority queue attaches a priority number to each message and hands out the most important ones first, regardless of arrival order.",
       "rubric": [
-        "At least three valid async side effects",
-        "One synchronous critical-path item",
-        "Reasonable for banking"
+        "Strict FIFO: one failing message blocks those behind it",
+        "Unordered: skips the failed message and keeps going, handling it separately",
+        "Priority: delivers by priority number rather than arrival order"
       ],
       "tags": [
-        "message-queue"
-      ]
-    },
-    {
-      "id": "M7-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Compare enqueue-before-commit vs enqueue-after-commit for order.created events.",
-      "modelAnswer": "Before-commit risks emitting events for rolled-back orders (ghost orders downstream). After-commit ensures only committed orders generate events; slight latency after commit acceptable.",
-      "rubric": [
-        "Explains ghost event risk before commit",
-        "Recommends after-commit",
-        "Connects to transaction boundary"
-      ],
-      "tags": [
-        "message-queue"
-      ]
-    },
-    {
-      "id": "M7-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design queue integration for image thumbnail generation after photo upload (S3 + API). Include when you enqueue, payload shape, and failure handling outline.",
-      "modelAnswer": "After metadata row committed in DB, enqueue photoId, s3Key, and target sizes. Workers pull, fetch from S3, write derivatives, update DB. ACK after success; retries with backoff; DLQ after max attempts; idempotent on photoId+size.",
-      "rubric": [
-        "Enqueue after durable metadata",
-        "Small reference payload not raw image",
-        "ACK/retry/DLQ or idempotency mentioned"
-      ],
-      "tags": [
-        "message-queue"
-      ]
-    },
-    {
-      "id": "M7-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When would you avoid a message queue and keep synchronous RPC? Give two scenarios and why.",
-      "modelAnswer": "User needs immediate answer in same request (e.g., is username available?). Strong cross-service invariant required in one transaction without compensations. Low volume admin tools where async ops cost outweighs benefit.",
-      "rubric": [
-        "Two distinct scenarios",
-        "Ties to latency or consistency need",
-        "Not generic \"queues bad\""
-      ],
-      "tags": [
-        "message-queue"
+        "fifo",
+        "priority-queue"
       ]
     }
   ]

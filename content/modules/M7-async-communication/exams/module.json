@@ -1,919 +1,934 @@
 {
   "id": "M7-exam",
   "title": "Module 7 Exam — Async Communication",
-  "description": "Covers message queues, pub-sub fan-out, delivery guarantees, backpressure, idempotency, and dead-letter queues.",
+  "description": "Covers sync vs async work, message queues (FIFO, priority, pull/push), pub-sub fan-out and consumer groups, dead-letter queues, delivery guarantees, idempotent consumers, and backpressure.",
   "scope": "M7",
   "questions": [
     {
       "id": "M7-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Message queues mainly decouple:",
+      "question": "In the video's online store example, which task is handled asynchronously?",
       "options": [
         {
           "id": "a",
-          "text": "DNS and TLS"
+          "text": "Updating the inventory count"
         },
         {
           "id": "b",
-          "text": "Producers and consumers"
+          "text": "Notifying the delivery partner"
         },
         {
           "id": "c",
-          "text": "Git branches"
+          "text": "Confirming the order itself"
         },
         {
           "id": "d",
-          "text": "UI themes"
+          "text": "Charging the buyer's card payment"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "No.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video says inventory must update immediately, so it is sync.",
+        "b": "Correct — the video passes delivery to a delivery service asynchronously, since there is no hurry.",
+        "c": "The order is a step others depend on (the email needs it), so the video keeps it sync.",
+        "d": "The video says financial operations should stay sync."
       },
       "tags": [
-        "exam"
+        "exam",
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Pub-sub delivers:",
+      "question": "What is a consumer in a message-queue system?",
       "options": [
         {
           "id": "a",
-          "text": "Each message to one random consumer only"
+          "text": "The app that puts requests into the queue"
         },
         {
           "id": "b",
-          "text": "Copies to multiple subscribers"
+          "text": "The queue itself, which stores the requests"
         },
         {
           "id": "c",
-          "text": "Only to DLQ"
+          "text": "The service that takes requests out of the queue"
         },
         {
           "id": "d",
-          "text": "Without topics"
+          "text": "The shopper who buys the product in the online store"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Queue.",
-        "b": "Correct.",
-        "c": "DLQ on failure.",
-        "d": "Topics exist."
+        "a": "The app that puts requests in is the producer.",
+        "b": "The video calls the queue a buffer or broker between the two sides.",
+        "c": "Correct — the video says whichever service takes requests from the queue is the consumer (also called a subscriber).",
+        "d": "In queue terms, consumer means a service, not a shopper."
       },
       "tags": [
-        "exam"
+        "exam",
+        "message-queue"
       ]
     },
     {
       "id": "M7-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "At-least-once may produce:",
+      "question": "In an unordered queue, what happens when message 3 fails?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicates"
+          "text": "The consumer moves on to message 4; message 3 is handled separately."
         },
         {
           "id": "b",
-          "text": "Guaranteed loss"
+          "text": "All the later messages wait until message 3 finally succeeds on a retry."
         },
         {
           "id": "c",
-          "text": "No retries"
+          "text": "Message 3 is moved to the front of the queue with top priority."
         },
         {
           "id": "d",
-          "text": "Only UDP"
+          "text": "The queue stops and asks the producer to resend everything."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Loss is at-most-once.",
-        "c": "Retries enabled.",
-        "d": "Unrelated."
+        "a": "Correct — the video says in an unordered queue the system jumps to the next request and does not break.",
+        "b": "Waiting on the failed message is strict-order FIFO behaviour.",
+        "c": "Failure does not give a message higher priority.",
+        "d": "The producer is not asked to resend; the queue keeps working."
       },
       "tags": [
-        "exam"
+        "exam",
+        "fifo"
       ]
     },
     {
       "id": "M7-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "DLQ is for:",
+      "question": "A publisher sends one event to a topic that has four subscribers. In standard pub-sub, how many copies are delivered?",
       "options": [
         {
           "id": "a",
-          "text": "Successful messages"
+          "text": "One copy, to a single subscriber"
         },
         {
           "id": "b",
-          "text": "Failed messages after retries"
+          "text": "Two copies, to the two fastest subscribers"
         },
         {
           "id": "c",
-          "text": "Caching"
+          "text": "Four copies, one per subscriber"
         },
         {
           "id": "d",
-          "text": "Load balancing"
+          "text": "No copies until a subscriber asks the publisher"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "No.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "No."
+        "a": "One copy to one worker describes a point-to-point queue.",
+        "b": "Pub-sub does not pick a subset based on speed; every subscription gets a copy.",
+        "c": "Correct — in pub-sub each subscriber receives its own copy of the message (fan-out).",
+        "d": "Subscribers read from the broker, not from the publisher directly."
       },
       "tags": [
-        "exam"
+        "exam",
+        "pub-sub"
       ]
     },
     {
       "id": "M7-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Enqueue after commit avoids:",
+      "question": "The video expands DLQ as 'dead later queue'. What is its correct name, as given in the notes?",
       "options": [
         {
           "id": "a",
-          "text": "Ghost events for rolled-back writes"
+          "text": "Delayed-later queue"
         },
         {
           "id": "b",
-          "text": "All latency"
+          "text": "Data-load queue"
         },
         {
           "id": "c",
-          "text": "Consumers"
+          "text": "Duplicate-list queue"
         },
         {
           "id": "d",
-          "text": "Brokers"
+          "text": "Dead-letter queue"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The DLQ is not about delaying messages; it holds failed ones.",
+        "b": "DLQ does not stand for data load.",
+        "c": "DLQ does not stand for duplicates.",
+        "d": "Correct — the notes correct the video: DLQ stands for dead-letter queue."
       },
       "tags": [
-        "exam"
+        "exam",
+        "dlq",
+        "video-correction"
       ]
     },
     {
       "id": "M7-exam-mcq-e6",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Consumer ACK typically signals:",
+      "question": "Which of these does the video give as a decoupling use for a message queue?",
       "options": [
         {
           "id": "a",
-          "text": "Message processed successfully"
+          "text": "Capturing user analytics and logs, such as where users land"
         },
         {
           "id": "b",
-          "text": "Broker shutdown"
+          "text": "Checking whether the password is correct when a user logs in to the site"
         },
         {
           "id": "c",
-          "text": "Schema delete"
+          "text": "Marking the last unit of a product as out of stock"
         },
         {
           "id": "d",
-          "text": "Producer crash"
+          "text": "Returning search results to the user instantly"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video lists decoupling side work like user analytics and logging (where users land, why orders fail).",
+        "b": "A login check needs an immediate answer, which the video says is a case to avoid queues.",
+        "c": "The video keeps the inventory update sync.",
+        "d": "Instant results are real-time work, which the video says to keep off queues."
       },
       "tags": [
-        "exam"
+        "exam",
+        "use-cases"
       ]
     },
     {
       "id": "M7-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Competing consumers suit:",
+      "question": "Which delivery guarantee never loses a message under retries but can deliver duplicates?",
       "options": [
         {
           "id": "a",
-          "text": "Fan-out to ten services"
+          "text": "At-most-once"
         },
         {
           "id": "b",
-          "text": "Parallel job processing"
+          "text": "At-least-once"
         },
         {
           "id": "c",
-          "text": "DNS"
+          "text": "Exactly-once"
         },
         {
           "id": "d",
-          "text": "CDN cache"
+          "text": "Fire-and-forget"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Pub-sub.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "No."
+        "a": "At-most-once can lose messages but never duplicates them.",
+        "b": "Correct — at-least-once means no loss under retries, with duplicates possible.",
+        "c": "Exactly-once aims to avoid duplicates too.",
+        "d": "Fire-and-forget with no retry is at-most-once, which can lose messages."
       },
       "tags": [
-        "exam"
+        "exam",
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-exam-mcq-e8",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Backpressure means:",
+      "question": "Which of these does the backpressure lesson list as something to monitor?",
       "options": [
         {
           "id": "a",
-          "text": "Ignore queue depth"
+          "text": "The number of subscribers on each topic"
         },
         {
           "id": "b",
-          "text": "Flow control when consumers lag"
+          "text": "The age of the oldest message in the queue"
         },
         {
           "id": "c",
-          "text": "Delete all messages"
+          "text": "The size of the publisher's main database tables"
         },
         {
           "id": "d",
-          "text": "Disable idempotency"
+          "text": "How many priority levels the queue has"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Bad.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "No."
+        "a": "Subscriber count is not in the lesson's monitoring list.",
+        "b": "Correct — the lesson lists queue depth, consumer lag, processing time, and age of the oldest message.",
+        "c": "The publisher's database size does not show whether consumers are keeping up.",
+        "d": "The number of priority levels is a design choice, not a health signal."
       },
       "tags": [
-        "exam"
+        "exam",
+        "backpressure"
       ]
     },
     {
       "id": "M7-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "order.created → inventory + email: use:",
+      "question": "Why does the video say the order must be processed synchronously before the confirmation email is sent?",
       "options": [
         {
           "id": "a",
-          "text": "Single competing queue"
+          "text": "Because emails are financial operations and must always be sync."
         },
         {
           "id": "b",
-          "text": "Pub-sub or event bus"
+          "text": "Because async steps must always run before any sync steps."
         },
         {
           "id": "c",
-          "text": "Only cron"
+          "text": "Because the email service cannot accept requests from a queue."
         },
         {
           "id": "d",
-          "text": "Synchronous chain only"
+          "text": "Because the email depends on the order being confirmed first."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "One consumer.",
-        "b": "Correct.",
-        "c": "Weak.",
-        "d": "Coupling."
+        "a": "An email is not a financial operation; the video makes the email itself async.",
+        "b": "There is no such rule; dependent steps are what must come first.",
+        "c": "The video's whole example puts email requests into a queue.",
+        "d": "Correct — the video says dependent tasks must be done synchronously: you cannot send order emails before the order is processed and confirmed."
       },
       "tags": [
-        "exam"
+        "exam",
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-exam-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Large file in job message should be:",
+      "question": "A third-party SMS provider can only take a limited number of requests at a time. How does a queue help, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Inline 5GB"
+          "text": "It holds requests and passes them on so the provider isn't flooded."
         },
         {
           "id": "b",
-          "text": "Object storage reference"
+          "text": "It sends every request at once so that they all finish much sooner."
         },
         {
           "id": "c",
-          "text": "Email attachment in JSON"
+          "text": "It returns the provider's result to the user immediately."
         },
         {
           "id": "d",
-          "text": "In DLQ only"
+          "text": "It drops the requests that the provider is too slow to handle."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Bad.",
-        "b": "Correct.",
-        "c": "Bad.",
-        "d": "DLQ for failures."
+        "a": "Correct — the video says one major reason for a queue is that it handles the load given to the third-party service.",
+        "b": "Sending everything at once would flood the provider, which the queue is there to prevent.",
+        "c": "A queue does not hand results back synchronously.",
+        "d": "The queue holds requests; it does not throw them away for being slow."
       },
       "tags": [
-        "exam"
+        "exam",
+        "message-queue"
       ]
     },
     {
       "id": "M7-exam-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Idempotency keys prevent:",
+      "question": "What is the key difference between push-based and pull-based delivery?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate side effects"
+          "text": "Push: the producer waits for a reply; pull: the producer never waits for one."
         },
         {
           "id": "b",
-          "text": "All lag"
+          "text": "Push: the queue starts sending; pull: the consumer fetches when it is free."
         },
         {
           "id": "c",
-          "text": "Brokers"
+          "text": "Push keeps arrival order, while pull always follows priority order."
         },
         {
           "id": "d",
-          "text": "Partitioning"
+          "text": "Push sends to every subscriber, while pull sends to only one of them."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Lag separate.",
-        "c": "No.",
-        "d": "No."
+        "a": "Both styles are about queue-to-consumer delivery; neither makes the producer wait.",
+        "b": "Correct — the video says in push the communication starts from the queue, and in pull it starts from the consumer.",
+        "c": "Ordering (FIFO or priority) is a separate choice from push or pull.",
+        "d": "Copy-to-everyone is fan-out, which is unrelated to who starts delivery."
       },
       "tags": [
-        "exam"
+        "exam",
+        "pull-vs-push"
       ]
     },
     {
       "id": "M7-exam-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Partition key preserves order for:",
+      "question": "The notes say some work does need order, such as the events of one bank account. Which approach do they describe for this?",
       "options": [
         {
           "id": "a",
-          "text": "All messages globally"
+          "text": "Use one strict-order FIFO queue for every message in the system."
         },
         {
           "id": "b",
-          "text": "Same key on a partition"
+          "text": "Use a priority queue so that the bank account's events are always handled first."
         },
         {
           "id": "c",
-          "text": "DLQ only"
+          "text": "Ignore order, because async work never needs to be in order."
         },
         {
           "id": "d",
-          "text": "Producers only"
+          "text": "Keep order per key, and move a failing message aside so it blocks only its key."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "No."
+        "a": "One strict queue for everything means a single bad message blocks all work.",
+        "b": "Priority reorders messages by importance; it does not keep their sequence.",
+        "c": "The notes say some workloads, like one account's events, do need order.",
+        "d": "Correct — the notes say the usual approach is to keep order per key and move a poison message aside so it blocks only its own key."
       },
       "tags": [
-        "exam"
+        "exam",
+        "ordering"
       ]
     },
     {
       "id": "M7-exam-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Rising depth, low consumer CPU:",
+      "question": "In the video, what does the broker do when it notices that a subscriber is down?",
       "options": [
         {
           "id": "a",
-          "text": "Under-scaled consumers"
+          "text": "It keeps sending, so messages pile up there until the subscriber recovers."
         },
         {
           "id": "b",
-          "text": "Producer stopped"
+          "text": "It stops sending to that subscriber and redirects work to another one."
         },
         {
           "id": "c",
-          "text": "Perfect health"
+          "text": "It deletes all messages that were meant for that subscriber."
         },
         {
           "id": "d",
-          "text": "Only poison"
+          "text": "It asks the publisher to stop sending any new messages."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Depth falls.",
-        "c": "No.",
-        "d": "Errors often rise."
+        "a": "The video says the broker checks health precisely so it does not send to a dead subscriber.",
+        "b": "Correct — the video says if a subscriber is not working the broker will not send to it and redirects the request to another subscriber.",
+        "c": "The broker holds request state; it does not throw messages away.",
+        "d": "Publishers keep firing and forgetting; the broker handles subscriber health itself."
       },
       "tags": [
-        "exam"
+        "exam",
+        "pub-sub"
       ]
     },
     {
       "id": "M7-exam-mcq-m6",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Two Kafka consumer groups on same topic:",
+      "question": "A small shop receives a handful of orders a day. Why does the video suggest it may skip the message queue for its emails?",
       "options": [
         {
           "id": "a",
-          "text": "Share one offset"
+          "text": "A message queue is not able to handle order emails of any kind."
         },
         {
           "id": "b",
-          "text": "Independent read progress"
+          "text": "Queues only work when a topic has many subscribers attached to it."
         },
         {
           "id": "c",
-          "text": "Cannot both read"
+          "text": "At low volume a broker's cost isn't worth it; a direct call is simpler."
         },
         {
           "id": "d",
-          "text": "Delete topic"
+          "text": "Low-volume messages are usually lost somewhere inside a queue."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "No.",
-        "b": "Correct.",
-        "c": "They can.",
-        "d": "No."
+        "a": "Order emails are the video's main example of queue work.",
+        "b": "A queue works with a single consumer, as in the email example.",
+        "c": "Correct — the video calls queues a costly service and says with a low request count you can call the email service directly.",
+        "d": "Low volume does not cause loss; the issue is cost and complexity."
       },
       "tags": [
-        "exam"
+        "exam",
+        "use-cases"
       ]
     },
     {
       "id": "M7-exam-mcq-m7",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ACK before finish causes:",
+      "question": "In a log-based system with consumer groups, which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text": "At-most-once loss risk"
+          "text": "Every consumer in every group receives every message."
         },
         {
           "id": "b",
-          "text": "More duplicates only"
+          "text": "Only one group in total can read each message."
         },
         {
           "id": "c",
-          "text": "DLQ delete"
+          "text": "Consumers in one group compete; each different group reads the full stream."
         },
         {
           "id": "d",
-          "text": "Exactly-once free"
+          "text": "Groups compete with each other, but consumers inside a group each get a copy."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite profile.",
-        "c": "No.",
-        "d": "No."
+        "a": "Inside one group, consumers share the work instead of each getting everything.",
+        "b": "Different groups each read the full stream independently.",
+        "c": "Correct — the notes say consumers compete within a group, like a queue, while different groups each read the full stream.",
+        "d": "This is the reverse of how consumer groups work."
       },
       "tags": [
-        "exam"
+        "exam",
+        "consumer-groups"
       ]
     },
     {
       "id": "M7-exam-mcq-m8",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Heavy subscriber work should:",
+      "question": "A worker ACKs only after it has finished the work. It crashes halfway through a message. What happens to that message?",
       "options": [
         {
           "id": "a",
-          "text": "Block publisher"
+          "text": "It is lost, because the worker crashed before finishing."
         },
         {
           "id": "b",
-          "text": "Hand off to dedicated queue"
+          "text": "The broker treats it as done, because it was delivered."
         },
         {
           "id": "c",
-          "text": "Run 30 min in callback"
+          "text": "It goes straight to the DLQ after this single crash."
         },
         {
           "id": "d",
-          "text": "Skip ACK"
+          "text": "It is delivered again, because no ACK was ever sent."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Bad.",
-        "b": "Correct.",
-        "c": "Bad.",
-        "d": "Bad."
+        "a": "Loss happens when you ACK before the work; here no ACK was sent.",
+        "b": "Delivery is not the same as an ACK; the broker waits for the ACK.",
+        "c": "The DLQ is used after the maximum number of retries, not after one crash.",
+        "d": "Correct — with ACK-after-work, a crash before the ACK leads to redelivery (at-least-once)."
       },
       "tags": [
-        "exam"
+        "exam",
+        "ack"
       ]
     },
     {
       "id": "M7-exam-mcq-m9",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Producer rate limit on depth is:",
+      "question": "A queue is given a maximum size. When it is full, it rejects new messages and producers must retry later. Why does the lesson suggest this?",
       "options": [
         {
           "id": "a",
-          "text": "Backpressure"
+          "text": "It guarantees that every single message is processed exactly one time."
         },
         {
           "id": "b",
-          "text": "CAP theorem"
+          "text": "It protects the broker from running out of memory or disk."
         },
         {
           "id": "c",
-          "text": "Consistent hashing"
+          "text": "It makes each consumer process its messages faster."
         },
         {
           "id": "d",
-          "text": "Cache stampede"
+          "text": "It keeps every message in strict arrival order."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "A size limit does nothing about duplicates.",
+        "b": "Correct — the lesson lists bounded queues with rejection as a backpressure tactic that protects the broker and forces callers to retry.",
+        "c": "Consumers work at the same speed; the limit acts on producers.",
+        "d": "Ordering is a separate concern from queue size."
       },
       "tags": [
-        "exam"
+        "exam",
+        "backpressure"
       ]
     },
     {
       "id": "M7-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Payment posting with at-least-once transport needs:",
+      "question": "Checkout must reduce the stock count before confirming an order, because the item may be the last one in stock. Someone suggests moving the stock update onto the queue along with the emails. What is the best call?",
       "options": [
         {
           "id": "a",
-          "text": "Idempotent ledger writes"
+          "text": "Agree, because every step after checkout should be async."
         },
         {
           "id": "b",
-          "text": "At-most-once only"
+          "text": "Queue it, but use push delivery so the update arrives instantly."
         },
         {
           "id": "c",
-          "text": "No message ids"
+          "text": "Keep the stock update sync; queue the email and delivery notifications."
         },
         {
           "id": "d",
-          "text": "ACK before DB"
+          "text": "Queue it in a priority queue so the stock update is always handled first."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Loss bad.",
-        "c": "Ids help dedup.",
-        "d": "Loss risk."
+        "a": "Async stock updates risk selling the last unit twice, which the video warns about.",
+        "b": "Push still delivers later in the background; checkout would not get a result before confirming.",
+        "c": "Correct — the video marks the inventory update as sync and the email and delivery notices as fire-and-forget.",
+        "d": "Priority changes the order of queued work, but checkout still cannot wait on a queued result."
       },
       "tags": [
-        "exam"
+        "exam",
+        "sync-vs-async"
       ]
     },
     {
       "id": "M7-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Poison pill best handled by:",
+      "question": "A strict-order FIFO queue and an unordered queue each receive messages 1 to 8. In both, message 3 has a bad payload and always fails; everything else is fine. How many messages succeed in each queue?",
       "options": [
         {
           "id": "a",
-          "text": "Infinite retry"
+          "text": "Strict: 7, unordered: 7"
         },
         {
           "id": "b",
-          "text": "Max retries + DLQ"
+          "text": "Strict: 2, unordered: 2"
         },
         {
           "id": "c",
-          "text": "Delete broker"
+          "text": "Strict: 0, unordered: 8"
         },
         {
           "id": "d",
-          "text": "Disable monitoring"
+          "text": "Strict: 2, unordered: 7"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Stalls.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "Bad."
+        "a": "The strict queue cannot move past message 3, so messages 4–8 never run.",
+        "b": "The unordered queue skips message 3 and keeps going, so 4–8 still succeed.",
+        "c": "Messages 1 and 2 succeed in both, and message 3 fails in both.",
+        "d": "Correct — the strict queue stops at message 3 (only 1 and 2 succeed), while the unordered queue sets 3 aside and finishes the other 7."
       },
       "tags": [
-        "exam"
+        "exam",
+        "fifo"
       ]
     },
     {
       "id": "M7-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Cannot scale lag away when:",
+      "question": "Someone says, 'A message queue does everything a load balancer does, so let's send the website's page requests through a queue instead.' Based on the notes, what is the problem?",
       "options": [
         {
           "id": "a",
-          "text": "Parallel partitions available"
+          "text": "Nothing; queues and load balancers are the same kind of component."
         },
         {
           "id": "b",
-          "text": "Serial global bottleneck"
+          "text": "Queues are only able to carry email requests, not page requests."
         },
         {
           "id": "c",
-          "text": "CPU low"
+          "text": "A queue spreads work asynchronously; page requests need an immediate response."
         },
         {
           "id": "d",
-          "text": "Idempotent"
+          "text": "Load balancers are async too, so either choice would add exactly the same delay."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Scale helps.",
-        "b": "Correct.",
-        "c": "Hint underprovision.",
-        "d": "Unrelated."
+        "a": "The notes say a queue does not replace a load balancer for synchronous traffic.",
+        "b": "Queues can carry many kinds of work; the issue is timing, not content.",
+        "c": "Correct — the notes say a queue spreads work but is async and pull-based, so it does not replace a load balancer for requests that need an answer now.",
+        "d": "A load balancer forwards each request directly to a server and the response comes straight back."
       },
       "tags": [
-        "exam"
+        "exam",
+        "use-cases",
+        "video-correction"
       ]
     },
     {
       "id": "M7-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Honest exactly-once across microservices:",
+      "question": "A developer puts order.created on one shared queue that the fraud, analytics, and email workers all read from as competing consumers. What happens to each event?",
       "options": [
         {
           "id": "a",
-          "text": "Default in all clouds"
+          "text": "All three workers receive the event, and each one processes its copy."
         },
         {
           "id": "b",
-          "text": "Effective-once via idempotency + dedup"
+          "text": "Only one of the three workers processes it; the other two miss it."
         },
         {
           "id": "c",
-          "text": "UDP"
+          "text": "It goes to the DLQ, because three workers cannot share a queue."
         },
         {
           "id": "d",
-          "text": "No retries ever"
+          "text": "The workers take turns, and each processes its own copy in order."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Overclaim.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "At-most-once."
+        "a": "Getting a copy each is pub-sub fan-out, not competing consumers.",
+        "b": "Correct — on a competing-consumer queue each message goes to one worker, so the other services never see it; a topic with a subscription per service is needed.",
+        "c": "Many workers can share a queue; they just compete for messages.",
+        "d": "Taking turns means different events go to different workers, not that each worker gets every event."
       },
       "tags": [
-        "exam"
+        "exam",
+        "pub-sub"
       ]
     },
     {
       "id": "M7-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Alien Bank transfer: async fraud scan after:",
+      "question": "A topic receives 1,000 events. Three consumer groups read it: group A has 4 consumers, group B has 2, and group C has 1. Work spreads evenly inside each group. How many times is each event processed in total, and about how many events does each consumer in group A handle?",
       "options": [
         {
           "id": "a",
-          "text": "Before ledger commit"
+          "text": "3 times; about 250 each"
         },
         {
           "id": "b",
-          "text": "After ledger commit via queue/event"
+          "text": "7 times; about 1,000 each"
         },
         {
           "id": "c",
-          "text": "Never"
+          "text": "1 time; about 143 each"
         },
         {
           "id": "d",
-          "text": "Only synchronous HTTP to user"
+          "text": "3 times; about 1,000 each"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Ghost risk.",
-        "b": "Correct.",
-        "c": "Misses risk.",
-        "d": "User path separate."
+        "a": "Correct — each of the 3 groups reads the full stream once, and group A's 4 consumers split 1,000 events, about 250 each.",
+        "b": "That gives every consumer every event, but consumers in a group compete.",
+        "c": "That treats all 7 consumers as one competing pool, but different groups each read everything.",
+        "d": "The total is right, but group A's 4 consumers share the 1,000 events instead of each reading all of them."
       },
       "tags": [
-        "exam"
+        "exam",
+        "consumer-groups"
       ]
     },
     {
       "id": "M7-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Prefetch too high on slow handlers causes:",
+      "question": "A coupon service texts a coupon code for each signup message. The broker gives at-least-once delivery. Which risk must the design plan for, and what handles it?",
       "options": [
         {
           "id": "a",
-          "text": "Fairness/memory issues; stalled unacked slots"
+          "text": "Lost signups; ACK before sending the text so it is never lost."
         },
         {
           "id": "b",
-          "text": "Zero lag always"
+          "text": "Out-of-order messages; use a priority queue for every one of the signups."
         },
         {
           "id": "c",
-          "text": "DLQ auto empty"
+          "text": "Duplicate deliveries; skip any message whose id was already processed."
         },
         {
           "id": "d",
-          "text": "Loss of partitions"
+          "text": "Messages that never arrive; switch the broker to at-most-once."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "At-least-once does not lose messages, and ACKing first would make loss possible.",
+        "b": "Order is not the risk here, and priority would reorder rather than prevent repeats.",
+        "c": "Correct — at-least-once can deliver duplicates, so an idempotent consumer that dedupes by message id stops a second coupon.",
+        "d": "At-most-once can lose messages, which makes things worse, not better."
       },
       "tags": [
-        "exam"
+        "exam",
+        "idempotency"
       ]
     },
     {
       "id": "M7-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Checkout must decrement inventory before confirming the order (last unit in stock). A teammate proposes moving the inventory update onto the queue with the emails. Best call?",
+      "question": "Producers outpace consumers, more consumers cannot be added because the work cannot be split further, and the queue grows without limit. Which change pushes the slowness back upstream as the lesson describes?",
       "options": [
         {
           "id": "a",
-          "text": "Agree — everything after checkout should be async"
+          "text": "Raise each consumer's prefetch so more messages are in flight at once."
         },
         {
           "id": "b",
-          "text": "Keep the inventory update synchronous in the checkout path; queue the email and delivery notifications"
+          "text": "Bound the queue and reject new messages when full, so producers retry later."
         },
         {
           "id": "c",
-          "text": "Queue it but use push delivery so it is instant"
+          "text": "Let the queue keep growing, since the memory and disk will absorb the extra."
         },
         {
           "id": "d",
-          "text": "Use a priority queue so inventory is processed first"
+          "text": "Retry failed messages forever so that none of them reach the DLQ."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Async inventory risks overselling the last unit.",
-        "b": "Correct — the video marks inventory as sync (dependent, correctness-critical) and email/delivery as fire-and-forget.",
-        "c": "Push still does not give checkout a synchronous result.",
-        "d": "Priority changes order, not the fact that checkout cannot wait for the result."
+        "a": "Larger prefetch moves more messages onto consumers but does not slow producers.",
+        "b": "Correct — the lesson lists bounded queues with rejection, which force callers to slow down and retry, as a way to push slowness upstream.",
+        "c": "The lesson warns that an unbounded backlog can exhaust memory or disk.",
+        "d": "Infinite retries make the backlog worse and let poison messages loop."
       },
       "tags": [
         "exam",
-        "sync-vs-async",
-        "video"
+        "backpressure"
       ]
     },
     {
       "id": "M7-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Monitor triad for async pipelines:",
+      "question": "Two messages fail. Message A failed because a partner service was briefly unavailable. Message B is missing a required field and can never succeed. Which handling matches the lessons?",
       "options": [
         {
           "id": "a",
-          "text": "Depth, age of oldest, consumer error rate"
+          "text": "Send both to the DLQ right after the first failure, with no retries at all."
         },
         {
           "id": "b",
-          "text": "Only CPU"
+          "text": "Retry both forever until each one eventually succeeds."
         },
         {
           "id": "c",
-          "text": "Git stars"
+          "text": "ACK and quietly delete B; send A straight back to the producer."
         },
         {
           "id": "d",
-          "text": "Font size"
+          "text": "Retry A with growing delays; let B reach the DLQ after capped retries."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Incomplete.",
-        "c": "No.",
-        "d": "No."
+        "a": "A temporary outage often clears, so retrying A with delays gives it a chance to succeed.",
+        "b": "B can never succeed, so retrying it forever wastes resources as a poison message.",
+        "c": "Quietly deleting B hides the failure, and the producer should not have to resend.",
+        "d": "Correct — the lessons use delayed retries (backoff) for temporary errors and send poison messages to the DLQ after capped retries for inspection."
       },
       "tags": [
-        "exam"
+        "exam",
+        "dlq",
+        "poison-message"
       ]
     },
     {
       "id": "M7-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain producer, consumer, and how a queue decouples them (3–5 sentences).",
-      "modelAnswer": "Producers send work messages; consumers process them. The broker buffers in between so producers need not wait for consumer speed or uptime. Teams scale and deploy sides independently at the cost of eventual downstream consistency.",
+      "question": "Explain the difference between sync and async requests, using the video's online store example, and state the instructor's golden rule.",
+      "modelAnswer": "A sync request needs an answer right away for the system to keep working, while an async request can be handled in the background with no hurry, sometimes with no response at all. In the store example, updating inventory is sync so the last unit goes out of stock immediately, while the confirmation email and the delivery-partner notice are async. The golden rule is that if you can fire a request and forget about it, it can be async.",
       "rubric": [
-        "Producer/consumer defined",
-        "Decoupling in time/availability",
-        "Trade-off mentioned"
+        "Correct definitions of sync and async",
+        "Inventory as sync; email and/or delivery notice as async",
+        "States the fire-and-forget golden rule"
       ],
       "tags": [
-        "exam"
+        "exam",
+        "sync-vs-async"
       ]
     },
     {
-      "id": "M7-exam-desc-m2",
+      "id": "M7-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Compare when to use a job queue vs pub-sub for domain events.",
-      "modelAnswer": "Job queue: one competing worker per message (thumbnails, emails). Pub-sub: many subscribers each react to the same event (order.created). Often combine: pub-sub for fan-out, each subscriber enqueues its own heavy jobs.",
+      "question": "Explain when you would use a point-to-point queue and when you would use pub-sub, and what goes wrong if you use a single shared queue for an event that several services must see.",
+      "modelAnswer": "A point-to-point queue fits jobs that should be done once by one worker, such as sending one email; workers compete for messages. Pub-sub fits events that many services must react to, because each subscriber gets its own copy (fan-out). If several services read one shared queue as competing consumers, each event reaches only one of them, so the others silently miss it.",
       "rubric": [
-        "Queue = one worker pool",
-        "Pub-sub = fan-out",
-        "May combine patterns"
+        "Queue for one-worker jobs (competing consumers)",
+        "Pub-sub for events many services react to (each gets a copy)",
+        "Explains that a shared queue delivers each event to only one service"
       ],
       "tags": [
-        "exam"
+        "exam",
+        "pub-sub"
       ]
     },
     {
-      "id": "M7-exam-desc-h3",
+      "id": "M7-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Design at-least-once webhook processing with idempotency, retries, DLQ, and backpressure signals.",
-      "modelAnswer": "Persist webhook_event_id; ACK after DB apply; retry transient errors with backoff; DLQ after N tries; scale consumers on depth; rate-limit ingress; alert on lag and DLQ depth; replay DLQ after fix.",
+      "question": "A food delivery app takes an order. Sketch how it should handle: reserving the order, sending a confirmation SMS, and telling the restaurant. Say what is sync and what goes through a broker, how failed messages are handled, and how a consumer avoids acting twice on a repeated message.",
+      "modelAnswer": "Saving and confirming the order is sync, because later steps depend on it. The confirmation SMS and the restaurant notice are fire-and-forget, so after the order is confirmed the app publishes an event that both an SMS consumer and a restaurant consumer receive. Messages that keep failing are retried a capped number of times and then moved to a dead-letter queue, where they are reported, fixed, and replayed. Because the broker gives at-least-once delivery, each consumer ACKs only after its work and records the message id so a redelivered message is skipped.",
       "rubric": [
-        "At-least-once + idempotency",
-        "Retry vs DLQ",
-        "Backpressure/monitoring"
+        "Order confirmation sync; SMS and restaurant notice async through a broker",
+        "Uses fan-out (or one queue per consumer) so both consumers get the event",
+        "Capped retries then a DLQ, with failures reported",
+        "ACK after work plus dedupe by message id to handle duplicates"
       ],
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M7-exam-desc-h4",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Checkout publishes order.created. One subscriber is slow (analytics). How do you protect checkout and other subscribers?",
-      "modelAnswer": "Keep publisher fire-and-forget to broker only; analytics subscriber ACKs quickly after writing to its own queue or spool; scale analytics workers separately; monitor per-subscription lag; consider sampling or async batch for analytics without blocking topic.",
-      "rubric": [
-        "Publisher not blocked",
-        "Slow path isolated",
-        "Lag monitoring"
-      ],
-      "tags": [
-        "exam"
+        "exam",
+        "design"
       ]
     }
   ]

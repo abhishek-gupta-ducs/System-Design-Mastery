@@ -1,140 +1,138 @@
 {
   "lessonId": "M7-L03",
-  "title": "Delivery Guarantees & Backpressure \u2014 Quiz",
+  "title": "Delivery Guarantees & Backpressure — Quiz",
   "questions": [
     {
       "id": "M7-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "At-least-once delivery means:",
+      "question": "What does at-least-once delivery mean?",
       "options": [
         {
           "id": "a",
-          "text": "Messages may be lost but never duplicated"
+          "text": "A message is not lost under retries, but may be delivered more than once."
         },
         {
           "id": "b",
-          "text": "Messages may be redelivered but are not lost under retry"
+          "text": "A message may sometimes be lost, but it is never delivered more than once."
         },
         {
           "id": "c",
-          "text": "Exactly one processing globally always"
+          "text": "Every message is processed exactly one time across all services."
         },
         {
           "id": "d",
-          "text": "No ACKs needed"
+          "text": "A message is delivered once and then copied to every subscriber."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "That is at-most-once.",
-        "b": "Correct \u2014 duplicates possible.",
-        "c": "Exactly-once is harder.",
-        "d": "ACKs central."
+        "a": "Correct — the lesson defines at-least-once as no loss under retries, with duplicates possible.",
+        "b": "That describes at-most-once delivery.",
+        "c": "That is the goal of exactly-once, which the lesson says is rare end to end.",
+        "d": "Copying to every subscriber is pub-sub fan-out, not a delivery guarantee."
       },
       "tags": [
-        "delivery",
-        "at-least-once"
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "At-most-once delivery implies:",
+      "question": "Which delivery guarantee can lose a message but never duplicates it?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicates common"
+          "text": "Exactly-once"
         },
         {
           "id": "b",
-          "text": "Loss possible; duplicates unlikely"
+          "text": "At-least-once"
         },
         {
           "id": "c",
-          "text": "Infinite retries"
+          "text": "At-most-once"
         },
         {
           "id": "d",
-          "text": "DLQ required"
+          "text": "Effectively-once"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Opposite.",
-        "b": "Correct \u2014 may drop on failure.",
-        "c": "Few/no retries.",
-        "d": "DLQ optional."
+        "a": "Exactly-once aims for no loss and no duplicates.",
+        "b": "At-least-once avoids loss but may duplicate.",
+        "c": "Correct — the lesson says at-most-once may lose a message but never duplicates it.",
+        "d": "The lesson uses effectively-once to mean at-least-once plus idempotent writes, which does not lose messages."
       },
       "tags": [
-        "delivery",
-        "at-most-once"
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Idempotent consumer means:",
+      "question": "What is backpressure?",
       "options": [
         {
           "id": "a",
-          "text": "Processing the same message twice has the same effect as once"
+          "text": "Retrying a failed message again with longer and longer waits between tries"
         },
         {
           "id": "b",
-          "text": "Consumer never ACKs"
+          "text": "Pushing slowness back upstream when producers outpace consumers"
         },
         {
           "id": "c",
-          "text": "Consumer deletes the topic"
+          "text": "Moving failed messages into a separate queue to look at them later"
         },
         {
           "id": "d",
-          "text": "Producer cannot retry"
+          "text": "Sending each consumer's results back to the producer"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 safe duplicates.",
-        "b": "Would cause redelivery.",
-        "c": "Destructive.",
-        "d": "Retries still happen."
+        "a": "Growing waits between retries is exponential backoff, a different idea.",
+        "b": "Correct — the lesson defines backpressure as pushing slowness upstream so the system fails gracefully instead of catastrophically.",
+        "c": "That describes a dead-letter queue.",
+        "d": "Backpressure slows producers down; it is not about returning results."
       },
       "tags": [
-        "idempotency"
+        "backpressure"
       ]
     },
     {
       "id": "M7-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Dead-letter queue (DLQ) holds:",
+      "question": "When does the lesson say a message should be moved to the dead-letter queue?",
       "options": [
         {
           "id": "a",
-          "text": "Successfully processed messages only"
+          "text": "As soon as it is delivered to a consumer for the first time"
         },
         {
           "id": "b",
-          "text": "Messages that failed processing beyond max retries"
+          "text": "When its priority number is the lowest one in the queue"
         },
         {
           "id": "c",
-          "text": "All duplicates automatically"
+          "text": "When the consumer is too busy to pull it at this moment"
         },
         {
           "id": "d",
-          "text": "TLS keys"
+          "text": "After it has failed the maximum number of retries"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Main queue removes on success.",
-        "b": "Correct \u2014 poison / failed messages.",
-        "c": "Not automatic definition.",
-        "d": "Security artifact."
+        "a": "A first delivery has not failed yet, so there is no reason to dead-letter it.",
+        "b": "Low-priority messages wait their turn; they have not failed.",
+        "c": "A busy consumer will pull it later; the message has not failed.",
+        "d": "Correct — the lesson says after max retries, poison messages move to a DLQ instead of being redelivered forever."
       },
       "tags": [
         "dlq"
@@ -144,167 +142,171 @@
       "id": "M7-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Backpressure in messaging systems refers to:",
+      "question": "According to the lesson, what do production systems usually rely on?",
       "options": [
         {
           "id": "a",
-          "text": "Increasing queue depth without response"
+          "text": "Exactly-once delivery from end to end across all services"
         },
         {
           "id": "b",
-          "text": "Signaling upstream or limiting flow when consumers cannot keep up"
+          "text": "At-most-once delivery with retries turned off"
         },
         {
           "id": "c",
-          "text": "Disabling consumers"
+          "text": "At-least-once delivery with idempotent consumers"
         },
         {
           "id": "d",
-          "text": "Removing ACK requirements"
+          "text": "At-most-once delivery combined with a dead-letter queue"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Unchecked depth is failure mode.",
-        "b": "Correct \u2014 flow control.",
-        "c": "Opposite of healthy drain.",
-        "d": "ACKs matter more under load."
+        "a": "The lesson says true end-to-end exactly-once across services is rare.",
+        "b": "At-most-once can silently lose messages, so it is not the usual default.",
+        "c": "Correct — the lesson says production usually uses at-least-once delivery plus idempotent consumers that make duplicates safe.",
+        "d": "A DLQ handles failures, but at-most-once can still lose messages on a crash."
       },
       "tags": [
-        "backpressure"
+        "delivery-guarantees",
+        "idempotency"
       ]
     },
     {
       "id": "M7-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ACK before processing completes leads to:",
+      "question": "A worker ACKs a message as soon as it receives it, then crashes before finishing the work. What happens to that message?",
       "options": [
         {
           "id": "a",
-          "text": "At-most-once risk if worker crashes after ACK"
+          "text": "The queue redelivers it, so the work happens later."
         },
         {
           "id": "b",
-          "text": "Guaranteed exactly-once everywhere"
+          "text": "It is lost, which is at-most-once behaviour."
         },
         {
           "id": "c",
-          "text": "No duplicates ever"
+          "text": "It moves to the DLQ automatically after the crash."
         },
         {
           "id": "d",
-          "text": "Automatic DLQ"
+          "text": "The work is done twice, which is at-least-once behaviour."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct \u2014 work may be lost.",
-        "b": "Not guaranteed.",
-        "c": "Opposite risk profile.",
-        "d": "DLQ separate policy."
+        "a": "The queue already got the ACK, so it thinks the message is done and will not redeliver it.",
+        "b": "Correct — the lesson says ACKing before finishing gives at-most-once: the message is lost on a crash.",
+        "c": "The DLQ is for messages that fail repeatedly; an ACKed message is simply gone.",
+        "d": "Duplicates come from ACKing after the work; here the work never finished at all."
       },
       "tags": [
-        "delivery"
+        "ack",
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Practical exactly-once user-visible effect often achieved by:",
+      "question": "A worker finishes the work for a message but crashes just before sending the ACK. What happens next?",
       "options": [
         {
           "id": "a",
-          "text": "Hope"
+          "text": "The message is lost, because the worker crashed."
         },
         {
           "id": "b",
-          "text": "At-least-once delivery plus idempotent writes/dedup store"
+          "text": "The broker marks it done, because the work was finished."
         },
         {
           "id": "c",
-          "text": "Never retrying"
+          "text": "The message is redelivered, so the work may run a second time."
         },
         {
           "id": "d",
-          "text": "UDP broadcast"
+          "text": "The message goes straight to the DLQ, since it is now a poison message."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Not a strategy.",
-        "b": "Correct \u2014 effective-once.",
-        "c": "At-most-once loss.",
-        "d": "No durability."
+        "a": "With ACK-after-work, an unACKed message is not lost; the broker still has it.",
+        "b": "The broker only knows a message is done when it gets the ACK.",
+        "c": "Correct — the lesson says if you ACK after the work, a crash before the ACK leads to redelivery (at-least-once), so duplicates are possible.",
+        "d": "The message itself is fine; one crash does not make it a poison message."
       },
       "tags": [
-        "idempotency"
+        "ack",
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Queue depth growing while consumer p99 latency stable suggests:",
+      "question": "What problem does a prefetch / max in-flight limit solve?",
       "options": [
         {
           "id": "a",
-          "text": "Producer rate exceeds consumer throughput"
+          "text": "It stops one consumer from grabbing a large pile of unACKed messages."
         },
         {
           "id": "b",
-          "text": "Producer stopped"
+          "text": "It guarantees that every single message is processed exactly one time."
         },
         {
           "id": "c",
-          "text": "DLQ empty so broken"
+          "text": "It raises how many messages the producers are allowed to send."
         },
         {
           "id": "d",
-          "text": "Automatic exactly-once"
+          "text": "It removes poison messages before they ever reach consumers."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 arrival > departure.",
-        "b": "Depth would shrink.",
-        "c": "Unrelated inference.",
-        "d": "Unrelated."
+        "a": "Correct — the lesson says prefetch / max in-flight limits stop one consumer hoarding unACKed work.",
+        "b": "Prefetch limits control how much work a consumer holds; they do not remove duplicates.",
+        "c": "Prefetch is about consumers, not about producer send rates.",
+        "d": "Poison messages are handled with capped retries and a DLQ."
       },
       "tags": [
-        "backpressure"
+        "backpressure",
+        "prefetch"
       ]
     },
     {
       "id": "M7-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Prefetch / max in-flight limits help because:",
+      "question": "Producers keep sending messages faster than consumers can process them. Which outcome does the lesson warn about?",
       "options": [
         {
           "id": "a",
-          "text": "They increase broker memory without bound"
+          "text": "Messages begin reaching consumers noticeably faster than they did before."
         },
         {
           "id": "b",
-          "text": "They prevent one consumer hoarding unbounded unacked work"
+          "text": "The queue automatically changes to at-most-once delivery."
         },
         {
           "id": "c",
-          "text": "They delete DLQ"
+          "text": "Producers are blocked because the DLQ fills up with messages."
         },
         {
           "id": "d",
-          "text": "They remove partitions"
+          "text": "Enqueue-to-processing delay grows, and memory or disk can run out."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Opposite goal.",
-        "b": "Correct \u2014 flow control per consumer.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Consumers are already at their limit, so messages wait longer, not shorter.",
+        "b": "Delivery guarantees do not switch on their own when the queue grows.",
+        "c": "The DLQ holds failed messages; a growing backlog is a different problem.",
+        "d": "Correct — the lesson says queue depth grows, enqueue-to-process latency rises, and memory or disk can be exhausted."
       },
       "tags": [
         "backpressure"
@@ -314,31 +316,31 @@
       "id": "M7-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Dedup table on message_id prevents:",
+      "question": "A worker keeps a processed_messages table. A message arrives whose id is already in that table. What should the worker do?",
       "options": [
         {
           "id": "a",
-          "text": "Lost messages"
+          "text": "Apply the business effect again, then ACK it."
         },
         {
           "id": "b",
-          "text": "Duplicate side effects from redelivery"
+          "text": "NACK it so the broker retries it later on."
         },
         {
           "id": "c",
-          "text": "All backpressure"
+          "text": "Move it to the DLQ as a poison message."
         },
         {
           "id": "d",
-          "text": "Broker persistence"
+          "text": "Skip the business effect, then ACK it."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Dedup does not stop loss.",
-        "b": "Correct \u2014 idempotency.",
-        "c": "Scaling issue separate.",
-        "d": "Broker still persists."
+        "a": "Applying it again is exactly the duplicate effect the table is meant to prevent.",
+        "b": "A retry would bring the same duplicate back again; it is already done.",
+        "c": "The message is not broken; it is just a repeat delivery.",
+        "d": "Correct — the lesson's diagram shows that when the id was already seen, the worker skips the work and still ACKs so it is not redelivered."
       },
       "tags": [
         "idempotency"
@@ -348,257 +350,201 @@
       "id": "M7-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Poison message: malformed payload causes infinite crash loop. Best containment:",
+      "question": "A rewards worker adds 100 points for each order.delivered message and ACKs after the work. It crashes after adding the points but before the ACK, so the message is redelivered. Which change loses no messages and stops the user from getting 200 points?",
       "options": [
         {
           "id": "a",
-          "text": "Infinite immediate retry on same worker"
+          "text": "ACK as soon as the message arrives, before adding any points."
         },
         {
           "id": "b",
-          "text": "Retry limit then move to DLQ; alert ops"
+          "text": "Turn off retries so the message is never delivered a second time."
         },
         {
           "id": "c",
-          "text": "Disable ACK"
+          "text": "Keep ACK-after-work, and record the message id so a repeat is skipped."
         },
         {
           "id": "d",
-          "text": "Increase prefetch without fix"
+          "text": "Raise the retry limit so the broker keeps on trying until the work succeeds."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Stalls throughput.",
-        "b": "Correct \u2014 DLQ pattern.",
-        "c": "Worse redelivery.",
-        "d": "More hoarding."
+        "a": "ACKing first turns this into at-most-once, so a crash before adding points would lose the reward.",
+        "b": "Without retries, a crash before the work is done would lose the message.",
+        "c": "Correct — the lesson pairs at-least-once (ACK after work) with an idempotent consumer that dedupes by message id, so duplicates become harmless.",
+        "d": "More retries mean more chances for repeat deliveries; it does not stop double points."
       },
       "tags": [
-        "dlq"
+        "idempotency",
+        "ack"
       ]
     },
     {
       "id": "M7-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Producer rate limit when queue depth > threshold implements:",
+      "question": "Producers add 1,200 messages per minute. Each consumer handles 200 per minute, and 4 consumers are running, so a backlog of 6,000 messages has built up. If you scale to 8 consumers and producers keep the same rate, about how long until the backlog is cleared?",
       "options": [
         {
           "id": "a",
-          "text": "Backpressure on producers"
+          "text": "15 minutes"
         },
         {
           "id": "b",
-          "text": "Exactly-once broker magic"
+          "text": "3.75 minutes"
         },
         {
           "id": "c",
-          "text": "Pub-sub fan-out"
+          "text": "5 minutes"
         },
         {
           "id": "d",
-          "text": "Cache stampede"
+          "text": "30 minutes"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 push back upstream.",
-        "b": "Unrelated.",
-        "c": "Pattern unrelated.",
-        "d": "Caching concept."
+        "a": "Correct — 8 consumers handle 1,600 per minute, 400 more than the 1,200 arriving, so 6,000 ÷ 400 = 15 minutes.",
+        "b": "That divides 6,000 by 1,600 and forgets that 1,200 new messages keep arriving every minute.",
+        "c": "That divides 6,000 by the producer rate, which is not the rate the backlog shrinks at.",
+        "d": "That divides 6,000 by a single consumer's rate of 200 per minute."
       },
       "tags": [
-        "backpressure"
+        "backpressure",
+        "estimation"
       ]
     },
     {
       "id": "M7-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Webhook at-least-once + unique event_id in DB means:",
+      "question": "A broker's website promises 'exactly-once' delivery. According to the lesson, what does this usually mean in practice?",
       "options": [
         {
           "id": "a",
-          "text": "Second delivery can be ignored or no-op update"
+          "text": "Duplicates can never happen anywhere, so consumers no longer need any checks."
         },
         {
           "id": "b",
-          "text": "Must charge twice"
+          "text": "It is at-most-once under a new name, so messages may be quietly lost."
         },
         {
           "id": "c",
-          "text": "DLQ impossible"
+          "text": "The producer sends each message once and never retries it."
         },
         {
           "id": "d",
-          "text": "ACK before parse"
+          "text": "Usually it is scoped, or means at-least-once plus idempotent writes."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct \u2014 idempotent handling.",
-        "b": "Would be bug.",
-        "c": "DLQ still for errors.",
-        "d": "Risky ACK timing."
+        "a": "The lesson says true end-to-end exactly-once across services is rare, so consumers still need to handle duplicates.",
+        "b": "At-most-once allows loss; the lesson does not say exactly-once claims mean this.",
+        "c": "Never retrying would risk losing messages; it is not how exactly-once is achieved.",
+        "d": "Correct — the lesson says 'exactly-once' claims often mean exactly-once on a stream partition, or effectively-once: at-least-once plus idempotent writes."
       },
       "tags": [
-        "idempotency"
+        "delivery-guarantees"
       ]
     },
     {
       "id": "M7-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Horizontal scale consumers fails to reduce lag when:",
+      "question": "During a sale, checkout messages and marketing-email messages share one pipeline. Consumers are already at their maximum, and the queue keeps growing. Which tactic from the lesson most directly keeps checkout messages flowing?",
       "options": [
         {
           "id": "a",
-          "text": "Work is fully parallelizable with enough partitions"
+          "text": "Raise each consumer's prefetch limit so it grabs more messages at once."
         },
         {
           "id": "b",
-          "text": "Jobs are strictly single-threaded global bottleneck or ordered serial shard"
+          "text": "Use priority queues so checkout messages are handled before marketing ones."
         },
         {
           "id": "c",
-          "text": "CPU is low"
+          "text": "Rate-limit all producers equally, checkout included, to shrink the queue."
         },
         {
           "id": "d",
-          "text": "Idempotency keys exist"
+          "text": "Randomly drop a sample of all messages until the queue becomes smaller again."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Would help lag.",
-        "b": "Correct \u2014 serial bottleneck.",
-        "c": "Low CPU hints under-scaling maybe.",
-        "d": "Keys unrelated to parallelism."
+        "a": "Bigger prefetch lets consumers hoard more work; it does not favour checkout.",
+        "b": "Correct — the lesson lists priority queues as the backpressure tactic that protects critical traffic.",
+        "c": "Limiting every producer equally slows checkout down along with marketing.",
+        "d": "Random dropping would also lose checkout messages, and the lesson says dropping needs explicit product consent."
       },
       "tags": [
-        "backpressure"
+        "backpressure",
+        "priority-queue"
       ]
     },
     {
       "id": "M7-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Interview: We need exactly-once payment posting. Strongest honest answer:",
+      "question": "A partner API was down for an hour, so 500 messages reached the DLQ after max retries. The partner is now back, and the messages themselves are fine. What does the lesson's DLQ playbook suggest?",
       "options": [
         {
           "id": "a",
-          "text": "SQS guarantees it always"
+          "text": "Delete them with an audit record, since they count as toxic messages."
         },
         {
           "id": "b",
-          "text": "At-least-once transport with idempotent ledger posting keyed by payment id"
+          "text": "Leave them in the DLQ, because messages there are never processed again."
         },
         {
           "id": "c",
-          "text": "At-most-once is fine for money"
+          "text": "Replay them to the main queue now that the cause has been fixed."
         },
         {
           "id": "d",
-          "text": "Disable retries"
+          "text": "Set retries to unlimited so messages never reach the DLQ again."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Overclaim.",
-        "b": "Correct \u2014 practical pattern.",
-        "c": "Loss unacceptable.",
-        "d": "Duplicates or loss."
+        "a": "Discarding with an audit record is for truly toxic messages; these are fine.",
+        "b": "The playbook includes replaying messages once the problem is fixed.",
+        "c": "Correct — the playbook says to fix the cause, then replay the messages to the main queue.",
+        "d": "Unlimited retries let poison messages loop forever, which the DLQ exists to prevent."
       },
       "tags": [
-        "delivery",
-        "idempotency"
+        "dlq"
       ]
     },
     {
       "id": "M7-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Define at-most-once, at-least-once, and idempotent consumer in plain language.",
-      "modelAnswer": "At-most-once: message might be lost, not retried. At-least-once: retries until ACK, duplicates possible. Idempotent consumer: duplicate deliveries do not double-apply business effect.",
+      "question": "Explain at-most-once and at-least-once delivery, and say how the timing of the consumer's ACK leads to each.",
+      "modelAnswer": "At-most-once means a message may be lost but is never duplicated. It happens when the consumer ACKs before finishing the work: if it crashes after the ACK, the message is gone. At-least-once means no message is lost under retries, but duplicates are possible. It happens when the consumer ACKs only after the work, so a crash before the ACK leads to redelivery.",
       "rubric": [
-        "All three defined",
-        "Duplicates vs loss clear",
-        "Idempotency meaning"
+        "At-most-once: may lose, never duplicates",
+        "At-least-once: no loss, but duplicates possible",
+        "Links ACK-before-work to loss and ACK-after-work to redelivery"
       ],
       "tags": [
-        "delivery"
-      ]
-    },
-    {
-      "id": "M7-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What is a dead-letter queue and when should a message land there?",
-      "modelAnswer": "DLQ stores messages that failed processing after maximum retries or unrecoverable errors, so they do not block the main queue. Ops inspects, fixes, and replays or discards with audit.",
-      "rubric": [
-        "DLQ purpose",
-        "After retries/max attempts",
-        "Ops/replay mention"
-      ],
-      "tags": [
-        "dlq"
+        "delivery-guarantees",
+        "ack"
       ]
     },
     {
       "id": "M7-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "List three backpressure tactics for a growing queue and what each protects.",
-      "modelAnswer": "Scale consumers (raise throughput), limit producer rate (protect broker), cap prefetch/in-flight (protect consumer memory/fairness), bounded queue with 503 (protect entire system), priority lanes (protect critical traffic).",
+      "question": "Name three backpressure tactics from the lesson and explain what each one does.",
+      "modelAnswer": "Scaling consumers horizontally raises the rate the queue is drained, when the work can be split up. A prefetch or max in-flight limit stops one consumer from hoarding many unACKed messages. Producer rate limiting sheds load before the broker is overloaded, and a bounded queue rejects new messages when full so callers retry later. Priority queues protect critical traffic when not everything can be handled.",
       "rubric": [
-        "Three tactics",
-        "Each tied to what is protected"
-      ],
-      "tags": [
-        "backpressure"
-      ]
-    },
-    {
-      "id": "M7-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When should consumer ACK relative to processing for at-least-once? Explain crash behavior.",
-      "modelAnswer": "ACK after successful processing: crash before ACK yields redelivery (duplicate risk, fix with idempotency). ACK before finish yields at-most-once loss risk. Production usually ACK after success plus idempotent handler.",
-      "rubric": [
-        "ACK after success recommended",
-        "Crash before ACK \u2192 redelivery",
-        "Mentions idempotency"
-      ],
-      "tags": [
-        "delivery"
-      ]
-    },
-    {
-      "id": "M7-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design DLQ + retry policy for third-party API consumer (transient 503 vs permanent 400).",
-      "modelAnswer": "Retry 503 with exponential backoff and visibility timeout; max attempts then DLQ with alert. 400 validation errors fast-fail to DLQ after one or few attempts; separate metrics; replay DLQ after fix.",
-      "rubric": [
-        "Distinguishes transient vs permanent",
-        "Backoff + max retries",
-        "DLQ and replay/alert"
-      ],
-      "tags": [
-        "dlq"
-      ]
-    },
-    {
-      "id": "M7-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Queue lag SLO breached: depth 2M, consumers at max replicas, p95 process time doubled. Diagnostic steps and mitigations (at least four).",
-      "modelAnswer": "Check downstream dependency latency, deploy regression, poison message/DLQ rate, partition hot spots. Mitigate: fix dependency, scale DB, increase partitions if Kafka, shed load rate-limit producers, temporary extra workers, disable noncritical consumers, replay after fix.",
-      "rubric": [
-        "Multiple diagnostics",
-        "Multiple mitigations",
-        "Realistic ops"
+        "Names three valid tactics (scale consumers, prefetch limits, producer rate limits, bounded queues, priority queues)",
+        "Gives a correct effect for each tactic named",
+        "Connects the tactics to producers outpacing consumers"
       ],
       "tags": [
         "backpressure"
