@@ -6,602 +6,544 @@
       "id": "M5-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Round robin sends traffic by:",
+      "question": "With round robin over servers S1, S2 and S3, request 1 goes to S1, request 2 to S2 and request 3 to S3. Where does request 4 go?",
       "options": [
         {
           "id": "a",
-          "text": "Random forever"
+          "text": "S1"
         },
         {
           "id": "b",
-          "text": "Cycling through backends in order"
+          "text": "S2"
         },
         {
           "id": "c",
-          "text": "Always to lowest CPU"
+          "text": "S3"
         },
         {
           "id": "d",
-          "text": "Hashing username"
+          "text": "Whichever server is least busy"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Not RR.",
-        "b": "Correct.",
-        "c": "Different algo.",
-        "d": "Custom hash."
+        "a": "Correct — the video says round robin cycles in order, so after S3 the fourth request goes back to S1.",
+        "b": "S2 gets requests 2 and 5; request 4 starts the cycle again at S1.",
+        "c": "S3 just handled request 3; round robin moves on to the next server in the list, which is S1.",
+        "d": "Round robin does not check how busy servers are; it just follows the order."
       },
       "tags": [
-        "algorithms"
+        "round-robin"
       ]
     },
     {
       "id": "M5-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Weighted round robin differs by:",
+      "question": "In the video's least connections example, S1 has 30 open connections and S2 has 50. Where does the next request go?",
       "options": [
         {
           "id": "a",
-          "text": "Ignoring weights"
+          "text": "S2, because it is clearly the more popular server"
         },
         {
           "id": "b",
-          "text": "Giving more requests to higher-weight servers"
+          "text": "Either server, picked at random"
         },
         {
           "id": "c",
-          "text": "Only UDP"
+          "text": "S2, because it is next in the list"
         },
         {
           "id": "d",
-          "text": "No health checks"
+          "text": "S1, because it has fewer connections"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Weights matter.",
-        "b": "Correct.",
-        "c": "Protocol agnostic.",
-        "d": "Health separate."
+        "a": "Least connections sends work to the server with the fewest connections, not the most.",
+        "b": "The choice is not random; the server with fewer connections wins.",
+        "c": "Following list order is round robin; least connections looks at connection counts.",
+        "d": "Correct — the video says the next request goes to S1 because it currently has the least connections."
       },
       "tags": [
-        "algorithms"
+        "least-connections"
       ]
     },
     {
       "id": "M5-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Least connections picks:",
+      "question": "In the video's least time example, S1 has an average response time of 50 ms and S2 has 10 ms. Which server gets the next request?",
       "options": [
         {
           "id": "a",
-          "text": "Highest connection count"
+          "text": "S1"
         },
         {
           "id": "b",
-          "text": "Backend with fewest active connections"
+          "text": "Both servers get half of the request"
         },
         {
           "id": "c",
-          "text": "Alphabetically first host"
+          "text": "S2"
         },
         {
           "id": "d",
-          "text": "Random with seed 0"
+          "text": "Neither, until both have the same response time"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Opposite.",
-        "b": "Correct.",
-        "c": "No.",
-        "d": "Not LC."
+        "a": "S1 is slower on average (50 ms), so least time would not pick it.",
+        "b": "A single request goes to one server; least time picks the faster one.",
+        "c": "Correct — the video says the next request goes to S2 because its average response time is lower.",
+        "d": "The load balancer does not wait; it sends the request to the faster server now."
       },
       "tags": [
-        "algorithms"
+        "least-time"
       ]
     },
     {
       "id": "M5-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The least response time (least time) algorithm sends the next request to:",
+      "question": "What two pieces of information does the video say a geo-based load balancer keeps track of?",
       "options": [
         {
           "id": "a",
-          "text": "The server with the lowest average response time"
+          "text": "How many connections and how much RAM each server has"
         },
         {
           "id": "b",
-          "text": "The server that responded most recently"
+          "text": "Where each server is and where each user's request comes from"
         },
         {
           "id": "c",
-          "text": "The server with the most RAM"
+          "text": "Each server's average response time and CPU cores"
         },
         {
           "id": "d",
-          "text": "The next server in a fixed cycle"
+          "text": "The user's IP hash value and the server's hash range"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — video example: S2 at 10 ms beats S1 at 50 ms.",
-        "b": "No — it uses measured response time, not recency.",
-        "c": "No — capacity weights are weighted round robin.",
-        "d": "No — that is round robin."
+        "a": "Those are not what geo-based routing uses; it looks at locations.",
+        "b": "Correct — the video says geo-based routing tracks the server location and the user location.",
+        "c": "Response time is used by least time; geo-based routing uses locations.",
+        "d": "Hash values belong to the IP hash algorithm, not geo-based routing."
       },
       "tags": [
-        "algorithms",
-        "video"
+        "geo-routing"
       ]
     },
     {
       "id": "M5-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Default for homogeneous stateless HTTP APIs is often:",
+      "question": "According to the video, how do real load balancers usually choose servers in practice?",
       "options": [
         {
           "id": "a",
-          "text": "Weighted least files"
+          "text": "They always use plain round robin because it is simplest"
         },
         {
           "id": "b",
-          "text": "Round robin"
+          "text": "They let each user pick which server to use"
         },
         {
           "id": "c",
-          "text": "IP hash always"
+          "text": "They combine several algorithms in a hybrid approach"
         },
         {
           "id": "d",
-          "text": "No algorithm"
+          "text": "They pick a new algorithm at random for every request"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Uncommon.",
-        "b": "Correct.",
-        "c": "Only if stickiness needed.",
-        "d": "Must choose one."
+        "a": "Round robin is simple, but the video says real systems combine algorithms.",
+        "b": "Users only reach the load balancer; the load balancer chooses using its algorithms.",
+        "c": "Correct — the video says no single algorithm usually works alone and real load balancers use hybrid combinations.",
+        "d": "The video describes deliberate combinations, such as least connections with least time, not random choice."
       },
       "tags": [
-        "algorithms"
+        "hybrid"
       ]
     },
     {
       "id": "M5-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Long-lived WebSocket connections skew load under pure round robin because:",
+      "question": "In the video, S1 has 4 GB RAM and 16 cores, S2 has 8 GB and 32 cores, and S3 has 16 GB and 64 cores. Why is plain round robin unfair here?",
       "options": [
         {
           "id": "a",
-          "text": "Connections are short"
+          "text": "Each server gets an equal share, so S1 struggles while S3 sits idle"
         },
         {
           "id": "b",
-          "text": "One server may hold many persistent connections while others look idle"
+          "text": "It sends every request to S3 because S3 is the most powerful server"
         },
         {
           "id": "c",
-          "text": "WebSocket bans LB"
+          "text": "It sends more requests to S1 because S1 is listed first"
         },
         {
           "id": "d",
-          "text": "RR counts bytes only"
+          "text": "It stops sending requests to S1 once S1's RAM is full"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "False for WS.",
-        "b": "Correct.",
-        "c": "False.",
-        "d": "RR is per assignment not bytes."
+        "a": "Correct — the video explains round robin ignores server configuration, so the small server is overloaded while the big one is under-used.",
+        "b": "Round robin does not look at power; it gives each server an equal share.",
+        "c": "Round robin cycles evenly; S1 only gets one in every three requests.",
+        "d": "Round robin checks nothing about servers, including RAM; it just keeps cycling."
       },
       "tags": [
-        "algorithms"
+        "round-robin"
       ]
     },
     {
       "id": "M5-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Weighted round robin with S3 weight 3, S2 weight 2, S1 weight 1. Over 6 requests, how are they distributed?",
+      "question": "With weighted round robin, S3 has weight 3, S2 has weight 2 and S1 has weight 1. Out of every 6 requests, how many go to S3?",
       "options": [
         {
           "id": "a",
-          "text": "All 6 go to S3 because it has the highest weight"
+          "text": "6, because S3 has the highest weight"
         },
         {
           "id": "b",
-          "text": "S3 gets 3, S2 gets 2, S1 gets 1"
+          "text": "2, because each server gets an equal share"
         },
         {
           "id": "c",
-          "text": "2 each, weights only matter during failover"
+          "text": "1, because weights only matter after a server fails"
         },
         {
           "id": "d",
-          "text": "S1 gets 3 because low weight means more traffic"
+          "text": "3"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — weights set proportions; the heaviest server does not get every request.",
-        "b": "Correct — traffic is proportional to weight (3:2:1).",
-        "c": "No — weights apply during normal routing.",
-        "d": "No — higher weight means more traffic."
+        "a": "The notes correct this reading: the heaviest server gets the biggest share, not every request.",
+        "b": "Equal shares would be plain round robin; weights change the split to 3:2:1.",
+        "c": "Weights apply all the time; they decide each server's share of requests.",
+        "d": "Correct — the notes explain that weights set the share of traffic: with 3:2:1, S3 gets 3 of every 6 requests (the video's \"goes to the most weight\" wording is clarified this way)."
       },
       "tags": [
-        "algorithms",
-        "video"
+        "weighted-round-robin"
       ]
     },
     {
       "id": "M5-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "IP hash behind carrier-grade NAT can cause:",
+      "question": "S1 has 30 open connections, all slow AI calls. S2 has 50 open connections, all quick chat calls. Under least connections, where does the next request go and why?",
       "options": [
         {
           "id": "a",
-          "text": "Perfect balance"
+          "text": "To S2, because its quick calls will finish much sooner"
         },
         {
           "id": "b",
-          "text": "Many users share one IP → hot backend"
+          "text": "To S1, since only the number of connections is counted"
         },
         {
           "id": "c",
-          "text": "No stickiness"
+          "text": "To S2, because the load balancer knows AI calls are heavy"
         },
         {
           "id": "d",
-          "text": "Automatic sharding"
+          "text": "To S1, because S1 has the larger machine"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "NAT hurts balance.",
-        "b": "Correct.",
-        "c": "Stickiness increases.",
-        "d": "No."
+        "a": "Least connections does not look at how fast calls finish; it only counts them.",
+        "b": "Correct — the video gives exactly this weakness: heavy versus light requests are ignored, so S1 still gets the request.",
+        "c": "The video stresses the algorithm does not know request weight.",
+        "d": "Nothing says S1 is larger; the choice is purely by connection count."
       },
       "tags": [
-        "algorithms"
+        "least-connections"
       ]
     },
     {
       "id": "M5-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Variable request duration favors:",
+      "question": "Why does the video say IP hash helps when a server keeps a user's session data?",
       "options": [
         {
           "id": "a",
-          "text": "Least connections over naive round robin"
+          "text": "It copies the session data to every server automatically in the background"
         },
         {
           "id": "b",
-          "text": "Fixed TTL cache only"
+          "text": "It picks the server with the fewest sessions each time"
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "It sends each user to the server closest to their country"
         },
         {
           "id": "d",
-          "text": "Single server"
+          "text": "The same IP keeps going to the same server, which already has the data"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "DNS complements.",
-        "d": "No scale."
+        "a": "IP hash does not copy data; it avoids copying by sending the user back to the same server.",
+        "b": "Counting load is least connections; IP hash maps a user's IP to a fixed server.",
+        "c": "Routing by location is geo-based routing, not IP hash.",
+        "d": "Correct — the video says a user's IP normally stays the same during a session, so requests keep landing on the server that already has their data."
       },
       "tags": [
-        "algorithms"
+        "ip-hash",
+        "sessions"
       ]
     },
     {
       "id": "M5-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Consistent hashing helps when:",
+      "question": "A user in India turns on a VPN that makes them appear to be in the US. What does the video say can go wrong with geo-based routing?",
       "options": [
         {
           "id": "a",
-          "text": "Adding/removing nodes should minimize key remapping"
+          "text": "They are blocked because geo-based routing rejects VPN users"
         },
         {
           "id": "b",
-          "text": "All requests are stateless 5ms"
+          "text": "They may be sent to the US server and get slower responses"
         },
         {
           "id": "c",
-          "text": "You need JSON parsing"
+          "text": "They are sent to the server with the fewest connections instead"
         },
         {
           "id": "d",
-          "text": "TLS passthrough only"
+          "text": "Nothing, because geo-based routing reads the user's true location"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — ring hashing.",
-        "b": "RR fine there.",
-        "c": "L7.",
-        "d": "Unrelated."
+        "a": "The video does not say users are blocked; they are misrouted.",
+        "b": "Correct — the video lists VPNs and proxies misleading the traffic as a disadvantage of geo-based routing.",
+        "c": "Geo-based routing uses location, not connection counts.",
+        "d": "The video says VPNs can mislead geo-based routing about location."
       },
       "tags": [
-        "algorithms"
+        "geo-routing"
       ]
     },
     {
       "id": "M5-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "HTTP/2 multiplexing on one connection to LB complicates least connections because:",
+      "question": "Using weighted round robin with the video's weights (S1 = 1, S2 = 2, S3 = 3), how many of 60 requests go to S2?",
       "options": [
         {
           "id": "a",
-          "text": "Many streams share one TCP connection"
+          "text": "30"
         },
         {
           "id": "b",
-          "text": "HTTP/2 bans LB"
+          "text": "10"
         },
         {
           "id": "c",
-          "text": "Connections equal requests always"
+          "text": "20"
         },
         {
           "id": "d",
-          "text": "Weights illegal"
+          "text": "40"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — count semantics blur.",
-        "b": "False.",
-        "c": "Multiplex breaks 1:1.",
-        "d": "No."
+        "a": "30 is S3's share (3/6 of 60), not S2's.",
+        "b": "10 is S1's share (1/6 of 60).",
+        "c": "Correct — the weights add up to 6, so S2 gets 2/6 of 60 = 20 requests.",
+        "d": "This uses weight 2 out of 3 servers incorrectly; the weights total 6, so S2 gets 2/6."
       },
       "tags": [
-        "algorithms"
+        "weighted-round-robin",
+        "calculation"
       ]
     },
     {
       "id": "M5-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hot key on consistent hash ring:",
+      "question": "An app uses IP hash where S1 owns hash values 1–10 and S2 owns 11–20, and session data is kept only on each server. The team adds S3. What problem does the video predict?",
       "options": [
         {
           "id": "a",
-          "text": "Virtual nodes and key splitting may help; fundamental hotspot remains"
+          "text": "Ranges are reassigned, so many users move to a server without their session"
         },
         {
           "id": "b",
-          "text": "Always solved by RR"
+          "text": "Nothing changes, because each user's IP address stays exactly the same"
         },
         {
           "id": "c",
-          "text": "Requires L4 only"
+          "text": "Only brand-new users go to S3, so all existing sessions stay safe"
         },
         {
           "id": "d",
-          "text": "Eliminates need for cache"
+          "text": "S3 receives no traffic at all until S1 or S2 crashes and is removed"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "RR unrelated.",
-        "c": "Layer unrelated.",
-        "d": "Cache still helps."
+        "a": "Correct — the video says adding a server means reconfiguring the hash function and reassigning ranges, which is why IP hash is hard to scale.",
+        "b": "The IP stays the same, but the ranges change, so the same hash can now map to a different server.",
+        "c": "The video says all the values are reassigned across servers, not just new users'.",
+        "d": "After reconfiguring, S3 gets its own hash range and starts receiving users."
       },
       "tags": [
-        "algorithms"
+        "ip-hash",
+        "scaling"
       ]
     },
     {
       "id": "M5-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mixed instance sizes in one pool without weights:",
+      "question": "A chat app keeps long-lived open connections between users and servers, and all its servers are the same size. Which algorithm do the notes say fits this best?",
       "options": [
         {
           "id": "a",
-          "text": "Smaller nodes overloaded under round robin"
+          "text": "Round robin"
         },
         {
           "id": "b",
-          "text": "Automatic rightsizing"
+          "text": "Least connections"
         },
         {
           "id": "c",
-          "text": "LB upgrades hardware"
+          "text": "Geo-based routing"
         },
         {
           "id": "d",
-          "text": "DNS fixes"
+          "text": "IP hash"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — use weighted RR.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Partial."
+        "a": "Round robin ignores how many connections each server is already holding, so long-lived connections can pile up unevenly.",
+        "b": "Correct — the notes say least connections suits long-lived connections such as chat over WebSockets, because it balances the number of open connections.",
+        "c": "Geo-based routing helps distant users, but it does not balance open connections within a region.",
+        "d": "IP hash pins users by IP and is hard to scale; it does not balance open connections."
       },
       "tags": [
-        "algorithms"
+        "least-connections"
       ]
     },
     {
       "id": "M5-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Geo-based routing sends Indian users to India-A. India-A crashes. What must already be in place for a smooth failover?",
+      "question": "Under least connections, a small server S1 has 8 connections and a much larger server S2 has 16. What happens to the next request, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Nothing — users can simply be sent to India-B, which already has everything"
+          "text": "It goes to S2, because the algorithm accounts for its larger size"
         },
         {
           "id": "b",
-          "text": "India-B (or another region) must have the user's data/session via replication, and the router must detect the failure"
+          "text": "It goes to S2, because 16 is closer to its limit than 8"
         },
         {
           "id": "c",
-          "text": "Users must switch on a VPN to reach the US server"
+          "text": "It is split between S1 and S2 in a 1:2 ratio"
         },
         {
           "id": "d",
-          "text": "IP hash must replace geo routing"
+          "text": "It goes to S1, even though S2 could handle more work easily"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — India-B only works smoothly if the user's data and session were replicated there.",
-        "b": "Correct — the video notes that rerouting requires the backup server to have the data India-A held.",
-        "c": "No — VPNs actually confuse geo routing.",
-        "d": "No — IP hash has its own remapping problem on server loss."
+        "a": "Least connections only counts connections; it does not know S2 is bigger.",
+        "b": "The algorithm has no idea of limits; it simply picks the lower count.",
+        "c": "Splitting by capacity is what weights do; least connections sends it to S1.",
+        "d": "Correct — the video says least connections ignores server capacity, so the small server with fewer connections is still chosen."
       },
       "tags": [
-        "algorithms",
-        "video"
+        "least-connections"
       ]
     },
     {
       "id": "M5-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "hash % N vs consistent hash on node add:",
+      "question": "S2 normally answers in about 10 ms and S1 in about 50 ms, but S2 has a short burst of very slow responses. What does the video warn may happen under least time?",
       "options": [
         {
           "id": "a",
-          "text": "Modulo remaps most keys; consistent hash moves bounded fraction"
+          "text": "S2's average rises, so traffic may move to S1 though S2 is usually faster"
         },
         {
           "id": "b",
-          "text": "Identical behavior"
+          "text": "Nothing, because least time ignores response times"
         },
         {
           "id": "c",
-          "text": "Consistent hash remaps all keys always"
+          "text": "S2 keeps getting every request because its long-term average is fixed"
         },
         {
           "id": "d",
-          "text": "% N is for L7 only"
+          "text": "The load balancer switches to round robin automatically"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "Opposite.",
-        "d": "Both used in sharding."
+        "a": "Correct — the video warns that spikes affect the load balancer's average response time calculations.",
+        "b": "Least time is based on response times, so a spike directly affects its choice.",
+        "c": "The average is recalculated as responses come in, so a spike can change it.",
+        "d": "The video does not describe any automatic switch; it says spikes distort the averages."
       },
       "tags": [
-        "algorithms"
-      ]
-    },
-    {
-      "id": "M5-L02-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "List round robin, weighted round robin, and least connections in one sentence each.",
-      "modelAnswer": "RR cycles backends evenly. Weighted RR cycles with proportional shares by weight. Least connections sends to the server with the smallest active connection count.",
-      "rubric": [
-        "Three algorithms named",
-        "Correct one-liner each"
-      ],
-      "tags": [
-        "algorithms"
-      ]
-    },
-    {
-      "id": "M5-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What does IP hash provide without application cookies?",
-      "modelAnswer": "It maps client IP to a backend so the same IP tends to hit the same server—coarse stickiness.",
-      "rubric": [
-        "Mentions client IP",
-        "Stickiness effect",
-        "Coarse/NAT caveat optional"
-      ],
-      "tags": [
-        "algorithms"
+        "least-time"
       ]
     },
     {
       "id": "M5-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Choose an algorithm for a read-heavy REST API vs a WebSocket chat service.",
-      "modelAnswer": "REST: round robin (stateless). WebSocket/long-lived: least connections or connection-aware balancing; optional stickiness with shared presence store.",
+      "question": "Using the video's example servers of different sizes, explain why plain round robin is a problem and how weighted round robin fixes it.",
+      "modelAnswer": "In the video the servers have very different RAM and CPU, but round robin gives each one the same number of requests in turn. The small server gets overloaded while the big one sits partly idle. Weighted round robin gives each server a weight based on its capacity, such as 1, 2 and 3. Servers then get traffic in proportion to their weight, so with 3:2:1 the biggest server gets 3 of every 6 requests.",
       "rubric": [
-        "REST choice",
-        "WebSocket choice",
-        "Reason tied to duration/state"
+        "Says round robin sends equal requests regardless of server size",
+        "Says the small server struggles while the large one is under-used",
+        "Explains weights give bigger servers a larger share (e.g. 3:2:1 = 3 of 6)"
       ],
       "tags": [
-        "algorithms"
+        "round-robin",
+        "weighted-round-robin"
       ]
     },
     {
-      "id": "M5-L02-desc-m2",
+      "id": "M5-L02-desc-e1",
       "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Explain consistent hashing in plain language for a distributed cache ring.",
-      "modelAnswer": "Keys and nodes sit on a ring; key maps to next node clockwise. Adding a node only affects neighboring key ranges, not entire `% N` space.",
+      "difficulty": "easy",
+      "question": "Explain how least connections picks a server, using the video's 30 versus 50 connections example, and give one disadvantage the video mentions.",
+      "modelAnswer": "Least connections sends each new request to the server that currently has the fewest open connections. With S1 at 30 and S2 at 50, the next request goes to S1. One disadvantage is that it only counts connections, so 30 heavy requests still look lighter than 50 quick ones. Other disadvantages are that the load balancer must keep updating connection counts and that it ignores server size.",
       "rubric": [
-        "Ring metaphor",
-        "Minimal remapping on add/remove",
-        "Contrast modulo optional"
+        "States that the server with the fewest connections is chosen",
+        "Applies the example: the request goes to S1",
+        "Gives one video disadvantage (ignores request weight, tracking cost, or ignores server size)"
       ],
       "tags": [
-        "algorithms"
-      ]
-    },
-    {
-      "id": "M5-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "5% canary on new app version: describe weighted routing and one metric you watch.",
-      "modelAnswer": "Lower weight pool for canary; watch error rate, latency p99, saturation vs stable pool before raising weight.",
-      "rubric": [
-        "Weighted/canary pool",
-        "Metric(s)",
-        "Rollback trigger"
-      ],
-      "tags": [
-        "algorithms"
-      ]
-    },
-    {
-      "id": "M5-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Why might round robin look fair while CPU is uneven?",
-      "modelAnswer": "Requests differ in cost; keep-alive bundles work; one host may run expensive queries; need least connections, better autoscaling signals, or isolate heavy endpoints.",
-      "rubric": [
-        "Unequal work per request",
-        "At least one concrete cause",
-        "Mitigation hint"
-      ],
-      "tags": [
-        "algorithms"
+        "least-connections"
       ]
     }
   ]

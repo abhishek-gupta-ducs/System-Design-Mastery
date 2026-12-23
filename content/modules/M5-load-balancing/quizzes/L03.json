@@ -6,538 +6,537 @@
       "id": "M5-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Health checks let a load balancer:",
+      "question": "What does the load balancer do in the passive way of health checking, according to the video?",
       "options": [
         {
           "id": "a",
-          "text": "Skip TLS"
+          "text": "It sends its own extra test requests to every server regularly"
         },
         {
           "id": "b",
-          "text": "Stop sending traffic to failed backends"
+          "text": "It restarts each server on a fixed schedule"
         },
         {
           "id": "c",
-          "text": "Replace DNS"
+          "text": "It only watches how servers respond to real user requests"
         },
         {
           "id": "d",
-          "text": "Shard databases automatically"
+          "text": "It asks each user to report whether the app is slow"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Unrelated.",
-        "b": "Correct.",
-        "c": "DNS separate.",
-        "d": "No."
+        "a": "Sending extra requests is the active way, not the passive way.",
+        "b": "The video does not describe restarting servers as a health check.",
+        "c": "Correct — the video says the passive way adds no new requests and simply observes responses to actual traffic.",
+        "d": "The load balancer observes server responses itself; it does not ask users."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "passive"
       ]
     },
     {
       "id": "M5-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Active health check means:",
+      "question": "What does the load balancer do in the active way of health checking?",
       "options": [
         {
           "id": "a",
-          "text": "LB probes backends on a schedule"
+          "text": "It sends its own extra requests and judges the replies"
         },
         {
           "id": "b",
-          "text": "Only users trigger checks"
+          "text": "It only observes how servers respond to real user traffic"
         },
         {
           "id": "c",
-          "text": "No timeouts"
+          "text": "It copies each user request to every server at once"
         },
         {
           "id": "d",
-          "text": "Passive only"
+          "text": "It waits for a server to crash and then reports it"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "That's passive aspect.",
-        "c": "Timeouts exist.",
-        "d": "Opposite."
+        "a": "Correct — the video says the active way adds extra requests to servers and checks their responses.",
+        "b": "That describes the passive way.",
+        "c": "The active way sends its own check requests, not copies of every user request.",
+        "d": "Waiting for failures in real traffic is closer to the passive way; active checks probe on purpose."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "active"
       ]
     },
     {
       "id": "M5-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Readiness differs from liveness because readiness:",
+      "question": "In the video, what does the health check parameter \"interval\" mean?",
       "options": [
         {
           "id": "a",
-          "text": "Means process should receive new traffic"
+          "text": "How long to wait for a response before giving up on it"
         },
         {
           "id": "b",
-          "text": "Means delete data"
+          "text": "How often the server is checked, e.g. every 5 seconds"
         },
         {
           "id": "c",
-          "text": "Is only for databases"
+          "text": "How many failed calls are allowed before acting"
         },
         {
           "id": "d",
-          "text": "Disables metrics"
+          "text": "How many servers sit behind the load balancer"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "K8s uses both on apps.",
-        "d": "No."
+        "a": "That is the timeout parameter.",
+        "b": "Correct — the video defines interval as how often we check the server, with 5 seconds as the example.",
+        "c": "That is the unhealthy threshold.",
+        "d": "The number of servers is not a health check parameter."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "parameters"
       ]
     },
     {
       "id": "M5-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A passive health check:",
+      "question": "In the video's timeout example, a server normally takes between 50 ms and 5 seconds to answer. What does the instructor say a sudden 10-second response should mean?",
       "options": [
         {
           "id": "a",
-          "text": "Sends extra probe requests to each server"
+          "text": "It is normal, because anything under a minute is fine"
         },
         {
           "id": "b",
-          "text": "Observes responses to real user traffic without adding load"
+          "text": "The server should get more requests, since it is clearly idle"
         },
         {
           "id": "c",
-          "text": "Restarts servers on a fixed schedule"
+          "text": "The interval should be raised to 10 seconds to match"
         },
         {
           "id": "d",
-          "text": "Only runs during deployments"
+          "text": "It is an alarming sign that needs investigating"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — that is an active check.",
-        "b": "Correct — the video stresses that passive checks add no new requests.",
-        "c": "No — health checks detect problems; they don't schedule restarts.",
-        "d": "No — passive monitoring runs continuously."
+        "a": "The instructor treats 10 seconds as alarming because it is outside the server's usual range.",
+        "b": "A slow response suggests a problem, not spare capacity.",
+        "c": "The interval controls how often to check; it does not fix a slow server.",
+        "d": "Correct — the video says a jump to 10 seconds should be treated as alarming and investigated (code, configuration, or other work on the server)."
       },
       "tags": [
         "health-checks",
-        "video"
+        "parameters"
       ]
     },
     {
       "id": "M5-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Connection draining:",
+      "question": "What example unhealthy threshold does the video give?",
       "options": [
         {
           "id": "a",
-          "text": "Stops new requests; finishes in-flight"
+          "text": "About 100 successful calls before checking"
         },
         {
           "id": "b",
-          "text": "Kills all TCP instantly"
+          "text": "About 20 failed calls before raising an alarm"
         },
         {
           "id": "c",
-          "text": "Disables health checks"
+          "text": "About 5 seconds between checks"
         },
         {
           "id": "d",
-          "text": "Forces sticky sessions"
+          "text": "About 10 seconds of waiting for a reply"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Graceful drain opposite.",
-        "c": "Drain uses health/admin.",
-        "d": "Unrelated."
+        "a": "100 successful calls is the video's healthy threshold example.",
+        "b": "Correct — the video suggests setting an alarm after 20 failed calls.",
+        "c": "5 seconds is the interval example.",
+        "d": "10 seconds is the slow response in the timeout example."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "thresholds"
       ]
     },
     {
       "id": "M5-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "/health always 200 while DB down causes:",
+      "question": "What is a weakness of relying only on passive health checks, according to the notes?",
       "options": [
         {
           "id": "a",
-          "text": "False healthy in pool"
+          "text": "They add a lot of extra load to every server"
         },
         {
           "id": "b",
-          "text": "Better availability"
+          "text": "They cannot see any responses from the servers"
         },
         {
           "id": "c",
-          "text": "Automatic DB repair"
+          "text": "They need a special check address set up on every server"
         },
         {
           "id": "d",
-          "text": "Lower latency always"
+          "text": "Problems are noticed only after real users have hit failures"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — shallow probe.",
-        "b": "Users get errors.",
-        "c": "No.",
-        "d": "No."
+        "a": "Passive checks add no extra load; that is their advantage.",
+        "b": "Passive checks watch real responses; that is how they work.",
+        "c": "A special check address is used by active checks, not passive ones.",
+        "d": "Correct — the notes say passive checks react only after user traffic suffers unless combined with active checks."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "passive"
       ]
     },
     {
       "id": "M5-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Too aggressive unhealthy threshold may cause:",
+      "question": "The video's example app serves only India and is busy by day, busier in the evening and quiet at night. How does health information help here?",
       "options": [
         {
           "id": "a",
-          "text": "Flapping — node in/out repeatedly"
+          "text": "It lets you move India users to US servers at night"
         },
         {
           "id": "b",
-          "text": "Infinite capacity"
+          "text": "It makes the servers answer faster in the busy evening"
         },
         {
           "id": "c",
-          "text": "No deploys ever"
+          "text": "It shows the daily pattern, so you can scale up and down"
         },
         {
           "id": "d",
-          "text": "TLS errors only"
+          "text": "It tells DNS to stop answering requests at night"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Unrelated."
+        "a": "The video's point is scaling the India servers up or down, not moving users abroad.",
+        "b": "Health checks measure performance; they do not speed servers up.",
+        "c": "Correct — the video says health data gives the pattern for deciding when to scale up and when to scale down.",
+        "d": "The example is about scaling servers to save cost, not shutting off DNS."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "scaling"
       ]
     },
     {
       "id": "M5-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Passive health signals include:",
+      "question": "The video talks about thresholds mainly as alarms for people. What do the notes say happens on a load balancer when a server crosses the unhealthy threshold?",
       "options": [
         {
           "id": "a",
-          "text": "5xx rate and timeouts on real traffic"
+          "text": "It is automatically removed from the pool until it is healthy again"
         },
         {
           "id": "b",
-          "text": "Only ICMP ping"
+          "text": "Only an alarm is sent, and the server keeps receiving new requests"
         },
         {
           "id": "c",
-          "text": "Git commit hash"
+          "text": "The server is permanently deleted from the system"
         },
         {
           "id": "d",
-          "text": "CSS file size"
+          "text": "All servers are restarted to be safe"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Active probe.",
-        "c": "Deploy metadata.",
-        "d": "No."
+        "a": "Correct — the notes correct the video: on a load balancer, crossing the unhealthy threshold ejects the server from rotation, and the healthy threshold re-admits it.",
+        "b": "The notes say that on a load balancer the threshold drives routing, not just an alarm.",
+        "c": "The server is removed from rotation, and can rejoin after passing the healthy threshold.",
+        "d": "Only the failing server is affected; the others keep serving."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "thresholds"
       ]
     },
     {
       "id": "M5-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "/ready endpoint should fail when:",
+      "question": "The notes separate \"liveness\" (the process is running) from \"readiness\". Which one should decide whether the load balancer sends a server new traffic?",
       "options": [
         {
           "id": "a",
-          "text": "Critical dependency unavailable"
+          "text": "Liveness, because a running process can always handle requests"
         },
         {
           "id": "b",
-          "text": "Logging is verbose"
+          "text": "Neither, because only the number of connections matters"
         },
         {
           "id": "c",
-          "text": "CPU below 10%"
+          "text": "Both must fail before any traffic is stopped"
         },
         {
           "id": "d",
-          "text": "Cache hit ratio high"
+          "text": "Readiness, meaning it can accept new requests right now"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Noise.",
-        "c": "Idle OK.",
-        "d": "Good sign."
+        "a": "A running process may still be unable to serve, for example before its data is loaded.",
+        "b": "Connection counts are a routing algorithm input, not a health definition.",
+        "c": "The notes say readiness alone should decide pool membership.",
+        "d": "Correct — the notes say the load balancer should use readiness for pool membership."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "readiness"
       ]
     },
     {
       "id": "M5-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Rolling deploy aligns with:",
+      "question": "What is connection draining, as described in the notes?",
       "options": [
         {
           "id": "a",
-          "text": "Drain → health pass → traffic"
+          "text": "Close every open connection on a server immediately"
         },
         {
           "id": "b",
-          "text": "Kill -9 all instances"
+          "text": "Stop new requests to it, let current work finish, then remove it"
         },
         {
           "id": "c",
-          "text": "Skip probes"
+          "text": "Send all new requests to the server with the fewest connections"
         },
         {
           "id": "d",
-          "text": "Single server only"
+          "text": "Copy a server's open connections to a new server"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Outage.",
-        "c": "Unsafe.",
-        "d": "No scale."
+        "a": "Cutting connections at once would break in-flight requests; draining lets them finish.",
+        "b": "Correct — the notes define draining this way and say it enables updates with no downtime.",
+        "c": "That is the least connections algorithm, not draining.",
+        "d": "Draining lets existing work finish; it does not move connections."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "draining"
       ]
     },
     {
       "id": "M5-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Deep DB ping on every probe every second risks:",
+      "question": "A load balancer checks every 5 seconds and removes a server after 3 failed checks in a row. A server dies just after passing a check, and each later check fails right away. About how long until it is removed?",
       "options": [
         {
           "id": "a",
-          "text": "Load on DB and health endpoint stampede"
+          "text": "About 15 seconds"
         },
         {
           "id": "b",
-          "text": "Free infinite scale"
+          "text": "About 5 seconds"
         },
         {
           "id": "c",
-          "text": "Automatic sharding"
+          "text": "About 3 seconds"
         },
         {
           "id": "d",
-          "text": "Removing need for caching"
+          "text": "About 20 seconds"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — balance depth.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — three consecutive failed checks at a 5-second interval take about 3 × 5 = 15 seconds.",
+        "b": "One interval gives only one failed check; three in a row are needed.",
+        "c": "This confuses the number of checks with seconds.",
+        "d": "That would be four checks; the threshold here is three."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "calculation"
       ]
     },
     {
       "id": "M5-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Many backends rejoin healthy at once may cause:",
+      "question": "A removed server needs 3 successful checks in a row to rejoin. Its checks go: pass, fail, pass, pass, fail. Has it rejoined the pool?",
       "options": [
         {
           "id": "a",
-          "text": "Traffic surge / cold cache thundering herd"
+          "text": "Yes, because it passed 3 checks in total"
         },
         {
           "id": "b",
-          "text": "Zero requests"
+          "text": "Yes, because the last pair of passes is enough"
         },
         {
           "id": "c",
-          "text": "DNS deletion"
+          "text": "No, because it never had 3 passes in a row"
         },
         {
           "id": "d",
-          "text": "Guaranteed circuit open"
+          "text": "No, because one failure removes a server forever"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — warmup.",
-        "b": "Opposite.",
-        "c": "No.",
-        "d": "Maybe but not guaranteed."
+        "a": "The passes are not consecutive, and the threshold counts passes in a row.",
+        "b": "Two in a row is below the threshold of three.",
+        "c": "Correct — the notes say the healthy threshold counts consecutive successes, and the longest run here is two.",
+        "d": "A server can rejoin after meeting the healthy threshold; it is not removed forever."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "thresholds"
       ]
     },
     {
       "id": "M5-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video describes the unhealthy threshold as 'raise an alarm after ~20 failed calls.' On a load balancer, what does the unhealthy threshold actually do?",
+      "question": "A server's health check address always returns 200 OK as long as the process is running, but the server cannot reach its database. What do the notes say happens?",
       "options": [
         {
           "id": "a",
-          "text": "Only sends a notification; routing is unchanged"
+          "text": "The load balancer removes it, because 200 OK means failure"
         },
         {
           "id": "b",
-          "text": "After N consecutive failed probes, the LB removes the server from rotation automatically"
+          "text": "The database fixes the connection when health checks run"
         },
         {
           "id": "c",
-          "text": "Shuts down the server permanently"
+          "text": "Users are automatically sent to the database directly"
         },
         {
           "id": "d",
-          "text": "Counts total failures since the server first started"
+          "text": "It looks healthy, so it keeps getting requests that then fail"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — alerting is a separate monitoring concern.",
-        "b": "Correct — thresholds are routing rules (often N = 2–5); the healthy threshold re-admits the server after M consecutive successes.",
-        "c": "No — the server can rejoin once it passes the healthy threshold.",
-        "d": "No — thresholds count consecutive probe results."
+        "a": "200 OK means success, so the load balancer sees it as healthy.",
+        "b": "Health checks only observe; they do not repair the database link.",
+        "c": "Clients never go to the database directly; they keep hitting the broken server.",
+        "d": "Correct — the notes call this a false healthy and say checks should test critical dependencies, which is what readiness means."
       },
       "tags": [
         "health-checks",
-        "video"
+        "readiness"
       ]
     },
     {
       "id": "M5-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Instance passes TCP but app deadlocked. Mitigation:",
+      "question": "A load balancer's check timeout is set to 1 second, but healthy servers sometimes take about 2 seconds to answer checks when busy. What do the notes warn will happen?",
       "options": [
         {
           "id": "a",
-          "text": "HTTP/gRPC readiness with app-level checks"
+          "text": "Broken servers stay in the pool for too long"
         },
         {
           "id": "b",
-          "text": "Disable LB"
+          "text": "Healthy servers keep being removed and re-added (flapping)"
         },
         {
           "id": "c",
-          "text": "Use only DNS round robin"
+          "text": "Nothing, because the timeout only affects alarms for people"
         },
         {
           "id": "d",
-          "text": "Remove all thresholds"
+          "text": "The interval automatically grows to 2 seconds"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Worse.",
-        "d": "Bad."
+        "a": "That is the risk of a timeout that is too lenient, not too strict.",
+        "b": "Correct — the notes say aggressive timeouts cause flapping, while lenient ones keep bad servers in rotation too long.",
+        "c": "On a load balancer, failed checks drive removal, so a strict timeout causes needless removals.",
+        "d": "Interval and timeout are separate settings; neither changes the other automatically."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "parameters"
       ]
     },
     {
       "id": "M5-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Blip causes one failed probe. Good config often:",
+      "question": "A server passes every active check on its health address, but half of its real user requests return errors. Which kind of check is most likely to notice this?",
       "options": [
         {
           "id": "a",
-          "text": "Requires multiple consecutive failures before ejection"
+          "text": "Passive checks, since they watch real user responses"
         },
         {
           "id": "b",
-          "text": "Ejects on single packet"
+          "text": "Active checks, because they send more requests"
         },
         {
           "id": "c",
-          "text": "Never ejects"
+          "text": "Neither, because errors are not part of health"
         },
         {
           "id": "d",
-          "text": "Ejects entire region"
+          "text": "Only a longer check interval would reveal these errors"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — hysteresis.",
-        "b": "Flapping.",
-        "c": "Keeps bad nodes.",
-        "d": "Too broad."
+        "a": "Correct — the notes say passive checks catch failures that active probes miss, since they look at actual traffic.",
+        "b": "The active checks here keep passing, so they miss the problem.",
+        "c": "Error rates on real traffic are exactly what passive checks watch.",
+        "d": "Checking less often would not help; the active check simply does not exercise the failing path."
       },
       "tags": [
-        "health-checks"
+        "health-checks",
+        "passive"
       ]
     },
     {
       "id": "M5-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Define active and passive health checking.",
-      "modelAnswer": "Active: LB sends scheduled probes. Passive: infer health from real request outcomes like 5xx and timeouts.",
+      "question": "Compare the passive and active ways a load balancer checks server health, as explained in the video.",
+      "modelAnswer": "In the passive way, the load balancer adds no new requests; it just watches how servers respond to real user traffic and notices when one stops responding. In the active way, the load balancer sends extra requests of its own and judges each server's health from those responses. Passive adds no load, while active adds a little load but checks on purpose.",
       "rubric": [
-        "Both defined",
-        "Example each"
-      ],
-      "tags": [
-        "health-checks"
-      ]
-    },
-    {
-      "id": "M5-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What is connection draining during deploy?",
-      "modelAnswer": "Stop assigning new connections to an instance, let existing finish, then remove from pool.",
-      "rubric": [
-        "No new traffic",
-        "In-flight completes",
-        "Then remove"
+        "Passive = observes real traffic, adds no extra requests",
+        "Active = load balancer sends its own extra requests",
+        "Mentions the load difference between the two"
       ],
       "tags": [
         "health-checks"
@@ -547,60 +546,17 @@
       "id": "M5-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Design /health vs /ready for a service that needs DB and cache warm-up.",
-      "modelAnswer": "/live: process up. /ready: DB reachable and warm-up done; LB uses /ready for membership.",
+      "question": "Explain the three health check parameters from the video (interval, timeout, thresholds) and say what the notes add about what a load balancer does when a threshold is crossed.",
+      "modelAnswer": "Interval is how often a server is checked, such as every 5 seconds. Timeout is how long to wait for a reply before treating it as a problem; the video's example is a server that usually answers within 5 seconds suddenly taking 10. Thresholds are counts: the unhealthy one (e.g. 20 failed calls) and the healthy one (e.g. 100 good calls). The notes add that on a load balancer, crossing the unhealthy threshold removes the server from the pool and crossing the healthy threshold adds it back.",
       "rubric": [
-        "Separate live vs ready",
-        "LB uses readiness",
-        "Dependency check"
+        "Defines interval as how often to check",
+        "Defines timeout as how long to wait for a response",
+        "Describes unhealthy and healthy thresholds",
+        "States that crossing thresholds removes or re-adds the server"
       ],
       "tags": [
-        "health-checks"
-      ]
-    },
-    {
-      "id": "M5-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Tune intervals and thresholds when dependency is occasionally slow.",
-      "modelAnswer": "Longer timeout, higher unhealthy threshold, shorter interval cautiously; alert on passive 5xx; avoid DB on every probe.",
-      "rubric": [
-        "Mentions thresholds/timeout",
-        "Flapping concern",
-        "Depth trade-off"
-      ],
-      "tags": [
-        "health-checks"
-      ]
-    },
-    {
-      "id": "M5-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Region loses power; half of pool unhealthy. What should LB and ops do?",
-      "modelAnswer": "Shift traffic to healthy AZ/region if multi-region; scale survivors cautiously; alarms; avoid instant full weight to cold nodes; verify readiness.",
-      "rubric": [
-        "Failover/geo",
-        "Capacity caution",
-        "Readiness/warmup"
-      ],
-      "tags": [
-        "health-checks"
-      ]
-    },
-    {
-      "id": "M5-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "False negative: healthy app ejected. List two causes and fixes.",
-      "modelAnswer": "Causes: probe too strict, network ACL blip, overloaded health handler. Fixes: relax thresholds, dedicated lightweight health port, fix network, rate-limit probe cost.",
-      "rubric": [
-        "Two causes",
-        "Matching fixes",
-        "Production realistic"
-      ],
-      "tags": [
-        "health-checks"
+        "health-checks",
+        "parameters"
       ]
     }
   ]

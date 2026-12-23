@@ -6,66 +6,66 @@
       "id": "M5-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Once a load balancer is added, what IP address does DNS return to clients?",
+      "question": "In the video, once a load balancer is added, what IP address does DNS give back to the user's app?",
       "options": [
         {
           "id": "a",
-          "text": "The IP of the database"
+          "text": "The IP address of server 1, the first server"
         },
         {
           "id": "b",
-          "text": "The IP of the load balancer"
+          "text": "The IP address of the load balancer"
         },
         {
           "id": "c",
-          "text": "A list of every server IP for the client to choose from"
+          "text": "A list with the IP address of every server"
         },
         {
           "id": "d",
-          "text": "The IP of the least-loaded server, recalculated by DNS"
+          "text": "The IP address of the database server"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "No — clients never talk to the database directly.",
-        "b": "Correct — the video stresses DNS now points to the LB, which then picks a server.",
-        "c": "No — that pushes server choice onto clients, which the LB avoids.",
-        "d": "No — server choice is the LB's job, not DNS's."
+        "a": "Returning one server's IP would send everyone to that server; the video says DNS now returns the load balancer's IP.",
+        "b": "Correct — the video says DNS no longer returns an actual server's IP but the load balancer's IP.",
+        "c": "The client does not get every server's IP; it gets one address, the load balancer's.",
+        "d": "Clients never talk to the database directly; DNS returns the load balancer's IP."
       },
       "tags": [
         "load-balancer",
-        "video"
+        "dns"
       ]
     },
     {
       "id": "M5-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Horizontal scaling typically means:",
+      "question": "According to the video, what are the two main jobs of a load balancer?",
       "options": [
         {
           "id": "a",
-          "text": "Bigger single server only"
+          "text": "Caching responses and translating names into IP addresses"
         },
         {
           "id": "b",
-          "text": "Adding more servers behind a load balancer"
+          "text": "Storing user sessions and running database queries"
         },
         {
           "id": "c",
-          "text": "Deleting replicas"
+          "text": "Choosing a server for each request and checking server health"
         },
         {
           "id": "d",
-          "text": "Turning off caching"
+          "text": "Making servers bigger and adding more memory to them"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "That is vertical scaling.",
-        "b": "Correct — scale out with more instances.",
-        "c": "Reduces capacity.",
-        "d": "Unrelated."
+        "a": "Caching is the cache's job and name lookup is DNS's job, not the load balancer's two main tasks.",
+        "b": "The video does not list these; the two jobs are choosing a server and health checks.",
+        "c": "Correct — the instructor names choosing the server and maintaining health checks as the two tasks.",
+        "d": "That is vertical scaling of a machine, not something the load balancer does."
       },
       "tags": [
         "load-balancer"
@@ -75,31 +75,31 @@
       "id": "M5-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A reverse proxy load balancer sits:",
+      "question": "In the video's diagram with servers S1, S2 and S3, who decides which server a request goes to?",
       "options": [
         {
           "id": "a",
-          "text": "On each user's laptop only"
+          "text": "The load balancer"
         },
         {
           "id": "b",
-          "text": "Between clients and application servers"
+          "text": "The DNS server"
         },
         {
           "id": "c",
-          "text": "Inside the primary database only"
+          "text": "The user's mobile app"
         },
         {
           "id": "d",
-          "text": "Only on DNS root servers"
+          "text": "The database"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Client-side LB is different pattern.",
-        "b": "Correct — server-side entry point.",
-        "c": "DB has its own routing.",
-        "d": "DNS resolves names; LB routes connections."
+        "a": "Correct — the video says the load balancer decides whether the request should go to S1, S2 or S3.",
+        "b": "DNS only gives the client the load balancer's address; it does not pick S1, S2 or S3.",
+        "c": "The client only knows the load balancer's address, so it cannot pick a server itself.",
+        "d": "The database sits behind the servers and plays no part in choosing one."
       },
       "tags": [
         "load-balancer"
@@ -109,65 +109,65 @@
       "id": "M5-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "One hostname for many backends helps clients because:",
+      "question": "What do the lesson notes call adding more identical servers behind a load balancer instead of buying one bigger machine?",
       "options": [
         {
           "id": "a",
-          "text": "Clients must track every server IP"
+          "text": "Vertical scaling"
         },
         {
           "id": "b",
-          "text": "Clients use one stable endpoint while pools change"
+          "text": "Health checking"
         },
         {
           "id": "c",
-          "text": "HTTP is disabled"
+          "text": "Round robin"
         },
         {
           "id": "d",
-          "text": "TLS is impossible"
+          "text": "Horizontal scaling"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Opposite of LB benefit.",
-        "b": "Correct — stable DNS/LB front.",
-        "c": "HTTP remains.",
-        "d": "TLS commonly terminates at LB."
+        "a": "Vertical scaling means making one machine bigger, which is what the video says eventually runs out.",
+        "b": "Health checking is the load balancer's second job, not a way of adding capacity.",
+        "c": "Round robin is a way of choosing a server (next lesson), not a way of adding servers.",
+        "d": "Correct — the notes define horizontal scaling as adding more identical servers behind the load balancer."
       },
       "tags": [
-        "load-balancer"
+        "scaling"
       ]
     },
     {
       "id": "M5-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Load balancers are often deployed:",
+      "question": "Without a load balancer in front of several servers, what would every client need to know, according to the notes?",
       "options": [
         {
           "id": "a",
-          "text": "Single AZ only with no redundancy"
+          "text": "Only the IP address of the database"
         },
         {
           "id": "b",
-          "text": "Highly available pairs or managed multi-AZ services"
+          "text": "The IP address of every server"
         },
         {
           "id": "c",
-          "text": "Only on developer laptops"
+          "text": "Nothing at all, because DNS would pick a server"
         },
         {
           "id": "d",
-          "text": "Behind clients without internet"
+          "text": "The amount of RAM on each server"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Production needs HA.",
-        "b": "Correct — avoid LB as SPOF.",
-        "c": "Not production pattern.",
-        "d": "Public services face clients."
+        "a": "Clients do not connect to the database; they would need each server's address.",
+        "b": "Correct — the notes say that without a load balancer clients would need to know every server's IP.",
+        "c": "In the video, DNS only returns an address; something still has to choose among the servers.",
+        "d": "Clients never need server hardware details; the problem is knowing all the server addresses."
       },
       "tags": [
         "load-balancer"
@@ -177,134 +177,134 @@
       "id": "M5-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Sticky sessions are most often justified when:",
+      "question": "Why does the video say a load balancer must also keep track of how each server is performing?",
       "options": [
         {
           "id": "a",
-          "text": "All state is in a shared Redis cluster"
+          "text": "So it can make every server's hardware identical before sending requests"
         },
         {
           "id": "b",
-          "text": "Backends keep session state only in local memory"
+          "text": "So it can tell DNS to return a different server's IP each time"
         },
         {
           "id": "c",
-          "text": "API is fully stateless JWT"
+          "text": "So it can store each user's data on the fastest server"
         },
         {
           "id": "d",
-          "text": "You use CDN for static only"
+          "text": "So it sends requests only to servers that can handle them well"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Shared store removes stickiness need.",
-        "b": "Correct — legacy local session.",
-        "c": "Stateless needs no stickiness.",
-        "d": "CDN is separate concern."
+        "a": "A load balancer cannot change hardware; it uses health information to choose where to send work.",
+        "b": "In the video DNS always returns the load balancer's IP; the load balancer itself picks the server.",
+        "c": "Health checks are about sending requests to healthy servers, not about where user data is stored.",
+        "d": "Correct — the video links health checks to choosing a server so that no server is overheated or under-utilized."
       },
       "tags": [
-        "load-balancer"
+        "load-balancer",
+        "health-checks"
       ]
     },
     {
       "id": "M5-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Per the video, what are a load balancer's two main jobs?",
+      "question": "The video's app already uses a 128 GB server and traffic keeps growing from users across the globe. Which step does the instructor say comes next?",
       "options": [
         {
           "id": "a",
-          "text": "Encrypting the database and compressing images"
+          "text": "Run multiple servers instead of a single server"
         },
         {
           "id": "b",
-          "text": "Choosing a server for each request and health-checking servers"
+          "text": "Buy an even larger single server and keep scaling it forever"
         },
         {
           "id": "c",
-          "text": "Resolving domain names and issuing certificates"
+          "text": "Move all the work into the database so the server does less"
         },
         {
           "id": "d",
-          "text": "Caching responses and replicating the database"
+          "text": "Ask DNS to slow down how often users can reach the server"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "No — neither is a core LB responsibility.",
-        "b": "Correct — algorithms pick the server; health checks keep traffic away from unhealthy or overloaded servers.",
-        "c": "No — DNS resolves names; certificates are a separate concern.",
-        "d": "No — caching and replication are other components."
+        "a": "Correct — the video says a single server can only scale so far, so the first step is to have multiple servers.",
+        "b": "The video's point is that one machine can only scale up to certain limits.",
+        "c": "The video does not suggest this; it moves to multiple servers behind a load balancer.",
+        "d": "DNS only resolves names to IPs; the video's answer is more servers plus a load balancer."
       },
       "tags": [
-        "load-balancer",
-        "video"
+        "scaling"
       ]
     },
     {
       "id": "M5-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "TLS termination at the load balancer means:",
+      "question": "The video calls the picture of one load balancer in front of S1, S2 and S3 a \"microservice application\". What do the notes say this picture more precisely shows?",
       "options": [
         {
           "id": "a",
-          "text": "Clients never use HTTPS"
+          "text": "Vertical scaling: one server made bigger and split into three parts"
         },
         {
           "id": "b",
-          "text": "LB decrypts TLS and may forward plain HTTP to private backends"
+          "text": "A cache in front of the database with three copies of the data"
         },
         {
           "id": "c",
-          "text": "Backends must use self-signed certs for clients"
+          "text": "Horizontal scaling: copies of one server behind a load balancer"
         },
         {
           "id": "d",
-          "text": "DNSSEC is required"
+          "text": "Three different services, each doing a completely separate job"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Client link often still HTTPS to LB.",
-        "b": "Correct — common split-horizon security.",
-        "c": "Client cert is to LB, not self-signed to user.",
-        "d": "DNSSEC unrelated."
+        "a": "The picture has three separate servers, not one bigger machine.",
+        "b": "The servers in the picture are app servers, not caches.",
+        "c": "Correct — the notes correct the video: identical copies behind a load balancer is horizontal scaling of one service, while microservices means splitting the app into separate services.",
+        "d": "That is what microservices means; the picture shows copies of the same server, which the notes call horizontal scaling."
       },
       "tags": [
-        "load-balancer"
+        "scaling"
       ]
     },
     {
       "id": "M5-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "An undersized load balancer may cause:",
+      "question": "Why is giving clients a single load balancer address better than giving them a list of every server's address?",
       "options": [
         {
           "id": "a",
-          "text": "Automatic database sharding"
+          "text": "It makes each individual request run faster on the server"
         },
         {
           "id": "b",
-          "text": "Connection drops and latency spikes under peak"
+          "text": "Servers can change behind it without any change for clients"
         },
         {
           "id": "c",
-          "text": "Higher hit ratio in Redis"
+          "text": "It removes the need for DNS to look up any address"
         },
         {
           "id": "d",
-          "text": "Stronger CAP consistency"
+          "text": "It lets the database decide which client is allowed in"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Sharding is architecture choice.",
-        "b": "Correct — capacity limits at LB.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The load balancer adds a small hop; its benefit is spreading load behind one stable address, not speeding up each request.",
+        "b": "Correct — the notes stress one stable address in front of a pool, so the pool can change while clients keep using the same address.",
+        "c": "In the video DNS still runs; it simply returns the load balancer's IP.",
+        "d": "The database plays no role in this; the benefit is a stable address in front of a changing pool."
       },
       "tags": [
         "load-balancer"
@@ -314,294 +314,241 @@
       "id": "M5-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Stateless app tier behind LB implies:",
+      "question": "The notes prefer a shared session store (such as Redis) over sticky sessions when possible. What is the main reason?",
       "options": [
         {
           "id": "a",
-          "text": "Any healthy instance can handle any request"
+          "text": "A shared store makes each server use less memory than sticky sessions"
         },
         {
           "id": "b",
-          "text": "Same user must always hit server A"
+          "text": "Sticky sessions stop the load balancer from doing health checks"
         },
         {
           "id": "c",
-          "text": "No database is allowed"
+          "text": "Any server can then serve any user, so one failure loses no sessions"
         },
         {
           "id": "d",
-          "text": "Sessions must be in RAM only"
+          "text": "A shared store lets clients connect straight to the servers without a load balancer"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — ideal LB behavior.",
-        "b": "That is stickiness.",
-        "c": "DB still used for persistence.",
-        "d": "External session store is fine."
+        "a": "Memory use is not the reason the notes give; the point is that any server can serve any request.",
+        "b": "Sticky sessions do not disable health checks; they pin a user to one server.",
+        "c": "Correct — the notes say shared session stores let any server serve any request instead of pinning a user to one backend.",
+        "d": "The load balancer is still needed; the shared store just removes the need to pin users."
       },
       "tags": [
-        "load-balancer"
+        "sessions"
       ]
     },
     {
       "id": "M5-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You place LB in front of DB replicas for reads. Risk:",
+      "question": "A photo sharing app had one server. The team starts two more identical servers but leaves DNS pointing at server 1's IP and adds no load balancer. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "LB may not understand replication lag or read-your-writes without routing rules"
+          "text": "All users still reach server 1, and the two new servers sit mostly idle"
         },
         {
           "id": "b",
-          "text": "LB automatically fixes split brain"
+          "text": "Traffic is automatically split evenly across all three servers"
         },
         {
           "id": "c",
-          "text": "TCP round robin guarantees serializable transactions"
+          "text": "DNS starts returning the three servers' IPs in turn on its own"
         },
         {
           "id": "d",
-          "text": "DNS TTL must be zero"
+          "text": "Server 1 forwards extra requests to the other two when it is busy"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — need read routing awareness.",
-        "b": "LB does not fix consensus.",
-        "c": "Wrong layer semantics.",
-        "d": "DNS not core issue."
+        "a": "Correct — the video explains that clients go wherever DNS points them; without a load balancer, nothing spreads requests to the new servers.",
+        "b": "Nothing in this setup splits traffic; the video adds a load balancer exactly to do that.",
+        "c": "DNS returns the address it is configured with; here that is server 1's IP.",
+        "d": "Server 1 is an app server, not a load balancer; it has no rule for forwarding requests."
       },
       "tags": [
-        "load-balancer"
+        "load-balancer",
+        "dns"
       ]
     },
     {
       "id": "M5-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region active-active public API. LB/DNS concern:",
+      "question": "A load balancer spreads requests across three servers but has no health information. Server 2 stops responding. What is the most likely result?",
       "options": [
         {
           "id": "a",
-          "text": "Geo routing and health-driven failover between regional pools"
+          "text": "DNS notices the failure and returns server 1's IP instead"
         },
         {
           "id": "b",
-          "text": "Only round robin on one machine"
+          "text": "All requests automatically move over to server 1 and server 3 instead"
         },
         {
           "id": "c",
-          "text": "Eliminate all caches globally"
+          "text": "The database redirects server 2's requests to the other servers"
         },
         {
           "id": "d",
-          "text": "Use sticky sessions per planet"
+          "text": "Some requests still go to server 2, and those users see failures"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — global LB/DNS strategy.",
-        "b": "Insufficient at scale.",
-        "c": "Caches still useful.",
-        "d": "Not realistic stickiness scope."
+        "a": "DNS returns the load balancer's IP and does not track server health.",
+        "b": "Moving traffic away requires health checks, which this load balancer does not have.",
+        "c": "The database does not route requests; that is the load balancer's job, and it needs health information to do it.",
+        "d": "Correct — the video says the load balancer needs health checks to know which server can handle a request; without them it keeps choosing the broken one."
       },
       "tags": [
-        "load-balancer"
+        "load-balancer",
+        "health-checks"
       ]
     },
     {
       "id": "M5-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "LB becomes bottleneck. First scaling lever often:",
+      "question": "One server can handle at most 1,000 requests per second. Traffic grows to 2,500 requests per second. If you use identical servers behind a load balancer that spreads requests evenly, what is the smallest number of servers that can handle it?",
       "options": [
         {
           "id": "a",
-          "text": "Scale LB tier (bigger instances, more LB nodes, connection pooling)"
+          "text": "2"
         },
         {
           "id": "b",
-          "text": "Delete half the app servers"
+          "text": "3"
         },
         {
           "id": "c",
-          "text": "Remove TLS"
+          "text": "4"
         },
         {
           "id": "d",
-          "text": "Disable health checks permanently"
+          "text": "25"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — right-size or scale LB plane.",
-        "b": "Reduces app capacity.",
-        "c": "Security regression.",
-        "d": "Unsafe."
+        "a": "Two servers handle only 2,000 requests per second, which is less than 2,500.",
+        "b": "Correct — 2,500 ÷ 1,000 = 2.5, so you must round up to 3 identical servers when scaling horizontally.",
+        "c": "Four would work, but three already give 3,000 per second, so four is not the smallest number.",
+        "d": "This divides by 100 instead of 1,000; each server handles 1,000 requests per second."
       },
       "tags": [
-        "load-balancer"
+        "scaling",
+        "estimation"
       ]
     },
     {
       "id": "M5-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Interview: why not have mobile app call individual server IPs?",
+      "question": "A food delivery app runs S1, S2 and S3 behind a load balancer. The team adds S4 behind the same load balancer. What must change in the mobile app?",
       "options": [
         {
           "id": "a",
-          "text": "Ops cannot rotate/replace instances; no graceful drain; poor failover"
+          "text": "The app must be updated with S4's IP address before using S4"
         },
         {
           "id": "b",
-          "text": "HTTP forbids multiple IPs"
+          "text": "The app must now call DNS once for each of the four servers"
         },
         {
           "id": "c",
-          "text": "Mobile OS blocks TCP"
+          "text": "Nothing, since clients only ever use the load balancer's address"
         },
         {
           "id": "d",
-          "text": "JSON requires single host"
+          "text": "Users must log out and back in so the app can learn about S4"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — operability and HA.",
-        "b": "HTTP allows any host.",
-        "c": "False.",
-        "d": "False."
+        "a": "Clients never hold server IPs in this design; they only use the load balancer's address.",
+        "b": "DNS gives one address, the load balancer's; the app does not look up each server.",
+        "c": "Correct — the video shows clients only ever reach the load balancer's address, so new servers can join behind it without client changes.",
+        "d": "Adding a server behind the load balancer is invisible to the client."
       },
       "tags": [
-        "load-balancer"
+        "load-balancer",
+        "scaling"
       ]
     },
     {
       "id": "M5-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Central entry LB enables:",
+      "question": "Ten healthy servers sit behind a single load balancer, and that load balancer machine crashes. What do the notes say about this risk?",
       "options": [
         {
           "id": "a",
-          "text": "Rate limiting, WAF, and uniform TLS policy before app tier"
+          "text": "Users cannot reach any server, so load balancers are run in pairs"
         },
         {
           "id": "b",
-          "text": "Eliminating observability"
+          "text": "Nothing changes, because DNS will send users to the servers directly"
         },
         {
           "id": "c",
-          "text": "Guaranteed zero latency"
+          "text": "Only one tenth of users are affected, since one of eleven machines failed"
         },
         {
           "id": "d",
-          "text": "Removing need for authentication"
+          "text": "The servers take turns acting as the load balancer automatically"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — policy enforcement point.",
-        "b": "LB adds metrics instead.",
-        "c": "Extra hop adds small cost.",
-        "d": "Auth still required."
+        "a": "Correct — the notes say the load balancer itself must be highly available, which is why it is run in pairs or as a managed service.",
+        "b": "DNS returns the load balancer's IP, so with it down users cannot reach the servers.",
+        "c": "Every request passes through the load balancer, so its failure affects all users.",
+        "d": "App servers do not do this; the notes' answer is running load balancers in pairs."
       },
       "tags": [
-        "load-balancer"
+        "load-balancer",
+        "availability"
       ]
     },
     {
       "id": "M5-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–4 sentences, what problem does a load balancer solve for a web API?",
-      "modelAnswer": "It gives clients one endpoint while traffic spreads across many identical servers, improving capacity and availability. Backends can be added, removed, or updated behind the same hostname with draining and health checks.",
+      "question": "Describe how a user's request reaches an app server once a load balancer is added, as shown in the video.",
+      "modelAnswer": "The user's web or mobile app first asks DNS for the address. DNS returns the load balancer's IP address instead of a server's IP. The app sends its request to the load balancer, which chooses one of the servers (such as S1, S2 or S3) to handle it. That server may then talk to the database and send the response back.",
       "rubric": [
-        "Names distribution or scale",
-        "Stable endpoint for clients",
-        "Mentions HA or maintenance"
+        "States that DNS returns the load balancer's IP, not a server's",
+        "States that the request goes to the load balancer first",
+        "States that the load balancer picks which server handles it"
       ],
       "tags": [
-        "load-balancer"
-      ]
-    },
-    {
-      "id": "M5-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Differentiate vertical scaling from horizontal scaling in one paragraph.",
-      "modelAnswer": "Vertical scaling upgrades one machine (more CPU/RAM). Horizontal scaling adds more machines and usually requires a load balancer to share traffic.",
-      "rubric": [
-        "Defines vertical",
-        "Defines horizontal",
-        "LB tied to horizontal"
-      ],
-      "tags": [
-        "load-balancer"
+        "load-balancer",
+        "dns"
       ]
     },
     {
       "id": "M5-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Sketch where a load balancer sits in a three-tier web architecture (client, app, database).",
-      "modelAnswer": "Client → Internet → LB → multiple stateless app servers → primary/replica database. TLS often terminates at LB; DB not in generic HTTP round-robin pool.",
+      "question": "Name the two main jobs of a load balancer from the video and explain why the second job is needed to do the first one well.",
+      "modelAnswer": "The two jobs are choosing a server for each request and health-checking the servers. To choose well, the load balancer must know how each server is currently doing. Health checks give it that information, so it can avoid servers that are overloaded or not responding and avoid leaving others under-used.",
       "rubric": [
-        "LB between client and app",
-        "Multiple app instances",
-        "DB behind apps not naive RR LB"
+        "Names choosing a server and health checks",
+        "Explains that choosing well needs knowledge of each server's condition",
+        "Mentions avoiding overloaded or broken servers (or under-used ones)"
       ],
       "tags": [
-        "load-balancer"
-      ]
-    },
-    {
-      "id": "M5-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When would sticky sessions be a reasonable choice, and what is the better long-term alternative?",
-      "modelAnswer": "Reasonable for legacy in-memory sessions during migration. Better: externalize session to Redis/DB so any instance serves any user.",
-      "rubric": [
-        "Justifies stickiness scenario",
-        "Names shared session store",
-        "Stateless goal"
-      ],
-      "tags": [
-        "load-balancer"
-      ]
-    },
-    {
-      "id": "M5-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design the entry path for a banking API requiring TLS, multi-AZ, and zero-downtime deploys.",
-      "modelAnswer": "Multi-AZ managed LB or HA pair, TLS termination, health-checked app pool, rolling drain per instance, private subnets for backends, monitoring on LB 5xx/latency.",
-      "rubric": [
-        "Multi-AZ / HA",
-        "TLS + health checks",
-        "Drain / rolling deploy"
-      ],
-      "tags": [
-        "load-balancer"
-      ]
-    },
-    {
-      "id": "M5-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Argue against putting authoritative database writes behind a simple HTTP round-robin load balancer.",
-      "modelAnswer": "DB needs leader-aware routing, consistency, and connection semantics; blind RR can hit replicas for writes or wrong roles; use proxy/router designed for DB (or driver-level targeting).",
-      "rubric": [
-        "Leader/replica awareness",
-        "Write vs read routing",
-        "Specialized routing not generic LB"
-      ],
-      "tags": [
-        "load-balancer"
+        "load-balancer",
+        "health-checks"
       ]
     }
   ]

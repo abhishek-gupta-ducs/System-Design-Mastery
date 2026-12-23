@@ -8,916 +8,914 @@
       "id": "M5-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Load balancer primary benefit:",
+      "question": "After a load balancer is added, a user's app looks up the site's name in DNS. What does the app connect to next?",
       "options": [
         {
           "id": "a",
-          "text": "Single stable endpoint + distributed backends"
+          "text": "The load balancer"
         },
         {
           "id": "b",
-          "text": "Replace all databases"
+          "text": "Server 1 directly"
         },
         {
           "id": "c",
-          "text": "Compile code"
+          "text": "The database"
         },
         {
           "id": "d",
-          "text": "Disable HTTP"
+          "text": "Each server one after another"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video says DNS returns the load balancer's IP, so the app connects to the load balancer, which then picks a server.",
+        "b": "The app no longer gets a server's IP; it gets the load balancer's.",
+        "c": "Clients do not connect to the database; the servers do.",
+        "d": "The app makes one connection to the load balancer, which forwards the request."
       },
       "tags": [
-        "exam"
+        "load-balancer",
+        "dns"
       ]
     },
     {
       "id": "M5-exam-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Round robin:",
+      "question": "What is vertical scaling, which the video says eventually runs out?",
       "options": [
         {
           "id": "a",
-          "text": "Cycles backends in order"
+          "text": "Adding more identical servers behind a load balancer"
         },
         {
           "id": "b",
-          "text": "Always picks highest CPU"
+          "text": "Moving servers closer to users in other countries"
         },
         {
           "id": "c",
-          "text": "Uses JWT only"
+          "text": "Making a single server bigger, such as adding more RAM"
         },
         {
           "id": "d",
-          "text": "Ban multiple servers"
+          "text": "Checking servers more often for problems"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "That is horizontal scaling, the step the video takes next.",
+        "b": "That relates to geo-based routing, not vertical scaling.",
+        "c": "Correct — the video's 128 GB example shows a single machine can only grow so far, which is vertical scaling.",
+        "d": "That is a health check setting, not a way of scaling."
       },
       "tags": [
-        "exam"
+        "scaling"
       ]
     },
     {
       "id": "M5-exam-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Least connections targets:",
+      "question": "Why does the video say round robin is easy to implement?",
       "options": [
         {
           "id": "a",
-          "text": "Fewest active connections"
+          "text": "It measures each server's response time very cheaply"
         },
         {
           "id": "b",
-          "text": "Most memory free always"
+          "text": "It uses the user's location, which is always known"
         },
         {
           "id": "c",
-          "text": "Random shard"
+          "text": "It hashes each user's IP into a fixed range"
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "It only keeps a counter of which server is next"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not LC metric.",
-        "c": "No.",
-        "d": "No."
+        "a": "Measuring response times is least time, which the video calls complex.",
+        "b": "Location is used by geo-based routing.",
+        "c": "Hashing IPs is the IP hash algorithm.",
+        "d": "Correct — the video says round robin manages no server state, just a counter for the next server."
       },
       "tags": [
-        "exam"
+        "round-robin"
       ]
     },
     {
       "id": "M5-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "L4 routing key:",
+      "question": "The video mentions Google and Facebook sending your request to a server close to you. Which algorithm is this?",
       "options": [
         {
           "id": "a",
-          "text": "IP and port"
+          "text": "Least connections"
         },
         {
           "id": "b",
-          "text": "URL path only"
+          "text": "Geo-based routing"
         },
         {
           "id": "c",
-          "text": "Cookie value"
+          "text": "Weighted round robin"
         },
         {
           "id": "d",
-          "text": "SQL query"
+          "text": "IP hash"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "L7.",
-        "c": "L7.",
-        "d": "App."
+        "a": "Least connections picks by open connection count, not location.",
+        "b": "Correct — the video uses Google.com and Facebook.com as examples of routing to the closest server.",
+        "c": "Weighted round robin splits by server capacity, not location.",
+        "d": "IP hash maps an IP to a fixed hash range, not to the nearest server."
       },
       "tags": [
-        "exam"
+        "geo-routing"
       ]
     },
     {
       "id": "M5-exam-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Draining means:",
+      "question": "Which kinds of apps does the video say suit the least time algorithm?",
       "options": [
         {
           "id": "a",
-          "text": "No new traffic; finish in-flight"
+          "text": "Legacy apps that keep sessions on one server"
         },
         {
           "id": "b",
-          "text": "Instant kill"
+          "text": "Apps where all servers have identical hardware and short requests"
         },
         {
           "id": "c",
-          "text": "Disable TLS"
+          "text": "Apps whose users mostly use VPNs"
         },
         {
           "id": "d",
-          "text": "Delete DB"
+          "text": "Trading apps and search engines that need very fast responses"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video links legacy apps with IP hash.",
+        "b": "That simple case is where round robin works fine.",
+        "c": "VPNs are a problem the video raises for geo-based routing.",
+        "d": "Correct — the video names trading apps and search engines as latency-sensitive uses of least time."
       },
       "tags": [
-        "exam"
+        "least-time"
       ]
     },
     {
       "id": "M5-exam-mcq-e6",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Readiness probe should gate:",
+      "question": "Which health check parameter controls how often a server is checked?",
       "options": [
         {
           "id": "a",
-          "text": "Accepting new user traffic"
+          "text": "Timeout"
         },
         {
           "id": "b",
-          "text": "Writing git tags"
+          "text": "Interval"
         },
         {
           "id": "c",
-          "text": "CDN purge only"
+          "text": "Unhealthy threshold"
         },
         {
           "id": "d",
-          "text": "Kernel upgrades on laptops"
+          "text": "Healthy threshold"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Timeout is how long to wait for a response.",
+        "b": "Correct — the video defines interval as how often we check the server, e.g. every 5 seconds.",
+        "c": "This is the count of failures before acting.",
+        "d": "This is the count of successes before a server is trusted again."
       },
       "tags": [
-        "exam"
+        "health-checks",
+        "parameters"
       ]
     },
     {
       "id": "M5-exam-mcq-e7",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Horizontal scaling usually needs:",
+      "question": "Which way of health checking adds no extra load to the servers?",
       "options": [
         {
           "id": "a",
-          "text": "Load balancer in front of multiple app instances"
+          "text": "The active way"
         },
         {
           "id": "b",
-          "text": "One giant server only"
+          "text": "Both add the same extra load"
         },
         {
           "id": "c",
-          "text": "Disabling DNS"
+          "text": "The passive way"
         },
         {
           "id": "d",
-          "text": "Removing replicas"
+          "text": "Neither checks health at all"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The active way sends extra requests, which adds some load.",
+        "b": "Only the active way sends additional requests.",
+        "c": "Correct — the video says the passive way only observes real responses and adds no new requests.",
+        "d": "Both are ways of checking health; they differ in whether they send extra requests."
+      },
+      "tags": [
+        "health-checks"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which layer of load balancer can route by hostname, path, headers and cookies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layer 7"
+        },
+        {
+          "id": "b",
+          "text": "Layer 4"
+        },
+        {
+          "id": "c",
+          "text": "Both layers equally"
+        },
+        {
+          "id": "d",
+          "text": "Only DNS"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Vertical scale.",
-        "c": "DNS still used.",
-        "d": "Opposite."
+        "a": "Correct — the L4 vs L7 notes list hostname, path, headers and cookies as L7 routing keys.",
+        "b": "Layer 4 only uses IP address and port.",
+        "c": "Layer 4 does not read the HTTP request, so it cannot use these.",
+        "d": "DNS turns names into addresses; it does not route by path or headers."
       },
       "tags": [
-        "exam"
+        "l4-vs-l7"
       ]
     },
     {
       "id": "M5-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Weighted RR used for:",
+      "question": "How does having several servers behind one load balancer help when one server needs an update?",
       "options": [
         {
           "id": "a",
-          "text": "Heterogeneous capacity or canary %"
+          "text": "The update is copied to all servers at once by the load balancer"
         },
         {
           "id": "b",
-          "text": "Only databases"
+          "text": "It can be taken out while the others keep serving at the same address"
         },
         {
           "id": "c",
-          "text": "Removing health checks"
+          "text": "Users must switch to a different address until the update is done"
         },
         {
           "id": "d",
-          "text": "Static HTML only always"
+          "text": "DNS pauses all requests until the update is done"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Too narrow."
+        "a": "The load balancer routes traffic; it does not install updates.",
+        "b": "Correct — the notes list maintenance as a benefit: servers behind one stable address can be updated one at a time.",
+        "c": "The point is that users keep the same load balancer address.",
+        "d": "DNS keeps returning the load balancer's address; no pause is needed."
       },
       "tags": [
-        "exam"
+        "load-balancer"
       ]
     },
     {
       "id": "M5-exam-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "IP hash stickiness risk:",
+      "question": "An app stores each user's login session in one server's memory and uses sticky sessions. What do the notes suggest instead, and why?",
       "options": [
         {
           "id": "a",
-          "text": "NAT concentrates users on one backend"
+          "text": "A bigger server, so all sessions fit on one machine"
         },
         {
           "id": "b",
-          "text": "Perfect global balance"
+          "text": "Round robin, so the session follows the user automatically"
         },
         {
           "id": "c",
-          "text": "No sessions possible"
+          "text": "A shared session store, so any server can handle any user"
         },
         {
           "id": "d",
-          "text": "TLS impossible"
+          "text": "Turning off health checks, so sticky users are never moved"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "That is vertical scaling, which the video says eventually runs out.",
+        "b": "Round robin moves users between servers, which would lose in-memory sessions.",
+        "c": "Correct — the notes prefer shared session stores like Redis so requests are not tied to one server.",
+        "d": "Health checks protect users from broken servers; the notes do not suggest turning them off."
       },
       "tags": [
-        "exam"
+        "sessions"
       ]
     },
     {
       "id": "M5-exam-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Shallow TCP health check risk:",
+      "question": "Why does the video say most modern apps no longer need IP hash to keep a user's session?",
       "options": [
         {
           "id": "a",
-          "text": "App wedged but port open"
+          "text": "JWT tokens or a shared store like Redis let any server recognise them"
         },
         {
           "id": "b",
-          "text": "Too much DB load always"
+          "text": "Users' IP addresses now never change"
         },
         {
           "id": "c",
-          "text": "Automatic CAP proof"
+          "text": "Modern load balancers always use geo-based routing instead"
         },
         {
           "id": "d",
-          "text": "Free zero latency"
+          "text": "Modern servers are big enough that only one server is ever needed"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Deep checks do.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video says with JWT tokens or Redis, the session stays consistent even if the server changes.",
+        "b": "The notes point out mobile IPs change often; that is not the reason.",
+        "c": "Geo-based routing is about location, not keeping session data.",
+        "d": "Modern apps still use many servers; JWT or Redis removes the need to pin users."
       },
       "tags": [
-        "exam"
+        "ip-hash",
+        "sessions"
       ]
     },
     {
       "id": "M5-exam-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "L7 path routing enables:",
+      "question": "In the video's geo-based example, server India A fails and its users are sent to India B. What does India B need for this to work smoothly?",
       "options": [
         {
           "id": "a",
-          "text": "Different backend pools per URL prefix"
+          "text": "A copy of every user's VPN and proxy settings"
         },
         {
           "id": "b",
-          "text": "Only one backend forever"
+          "text": "The same IP address as India A"
         },
         {
           "id": "c",
-          "text": "UDP parsing always"
+          "text": "A larger hash range than India A"
         },
         {
           "id": "d",
-          "text": "No TLS"
+          "text": "The data India A was handling for those users"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "HTTP focus.",
-        "d": "TLS common."
+        "a": "VPN settings are unrelated; the issue is having the users' data.",
+        "b": "Rerouting is done by the load balancer; India B needs the data, not A's address.",
+        "c": "Hash ranges belong to IP hash, not geo-based routing.",
+        "d": "Correct — the video says India B needs all the information tracked by India A, so the data must be shared even before a crash."
       },
       "tags": [
-        "exam"
+        "geo-routing"
       ]
     },
     {
       "id": "M5-exam-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A known weakness of geo-based routing is:",
+      "question": "Why does the video say least connections puts extra work on the load balancer?",
       "options": [
         {
           "id": "a",
-          "text": "It ignores where the user is"
+          "text": "It must measure the average response time of every request"
         },
         {
           "id": "b",
-          "text": "VPNs/proxies can misreport location, and each region needs its own data with replication"
+          "text": "It must keep each server's connection count up to date"
         },
         {
           "id": "c",
-          "text": "It always increases latency"
+          "text": "It must track where every user and server is located"
         },
         {
           "id": "d",
-          "text": "It cannot work for Google-scale apps"
+          "text": "It must recompute hash ranges whenever a user connects"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "No — location is exactly what it uses.",
-        "b": "Correct — both are disadvantages the video lists.",
-        "c": "No — it reduces latency by serving users from nearby servers.",
-        "d": "No — global apps rely on it."
+        "a": "Averaging response times is the cost of least time.",
+        "b": "Correct — the video gives the example of a count dropping from 50 to 49 that must be updated again and again.",
+        "c": "Tracking locations is the cost of geo-based routing.",
+        "d": "Hash ranges belong to IP hash."
       },
       "tags": [
-        "exam",
-        "video"
+        "least-connections"
       ]
     },
     {
       "id": "M5-exam-mcq-m6",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Passive health uses:",
+      "question": "The video suggests combining least connections with least time. What does this combination help with?",
       "options": [
         {
           "id": "a",
-          "text": "Real traffic errors/timeouts"
+          "text": "It removes the need for health checks"
         },
         {
           "id": "b",
-          "text": "Only scheduled ICMP"
+          "text": "It routes each user to the nearest country"
         },
         {
           "id": "c",
-          "text": "Git SHA"
+          "text": "It guarantees each server gets exactly equal requests"
         },
         {
           "id": "d",
-          "text": "Compiler version"
+          "text": "It weighs both a server's connection count and its speed"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Active.",
-        "c": "Deploy.",
-        "d": "No."
+        "a": "Algorithms choose servers; health checks are still needed to know which servers work.",
+        "b": "That is geo-based routing.",
+        "c": "Equal requests is round robin's behaviour, not this combination's goal.",
+        "d": "Correct — the video says real load balancers combine algorithms; least connections ignores speed, and least time adds it."
       },
       "tags": [
-        "exam"
+        "hybrid"
       ]
     },
     {
       "id": "M5-exam-mcq-m7",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Consistent hashing benefit:",
+      "question": "What is the main trade-off between active and passive health checks?",
       "options": [
         {
           "id": "a",
-          "text": "Bounded key movement on node change"
+          "text": "Active adds load but probes on purpose; passive adds none but reacts late"
         },
         {
           "id": "b",
-          "text": "Requires L7 host header"
+          "text": "Active adds no load at all, while passive sends many extra requests"
         },
         {
           "id": "c",
-          "text": "Eliminates hot keys always"
+          "text": "Passive checks can only be used with Layer 4 load balancers"
         },
         {
           "id": "d",
-          "text": "Only for SMTP"
+          "text": "Active checks only work at night when traffic is low"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Hot keys remain.",
-        "d": "No."
+        "a": "Correct — the video and notes say active sends its own requests, while passive only watches real traffic and reacts after users are affected.",
+        "b": "This is reversed; passive adds no extra requests.",
+        "c": "The lessons do not tie passive checks to any layer.",
+        "d": "Active checks run at their interval at any time."
       },
       "tags": [
-        "exam"
+        "health-checks"
       ]
     },
     {
       "id": "M5-exam-mcq-m8",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "TLS terminate at LB:",
+      "question": "What does the healthy threshold control on a load balancer?",
       "options": [
         {
           "id": "a",
-          "text": "Central cert ops; private network to apps"
+          "text": "How many failed checks remove a server"
         },
         {
           "id": "b",
-          "text": "Clients must use HTTP only"
+          "text": "How long to wait for each check's reply"
         },
         {
           "id": "c",
-          "text": "Removes need for HTTPS ever"
+          "text": "Successful checks in a row needed before it gets traffic again"
         },
         {
           "id": "d",
-          "text": "Forbids WAF"
+          "text": "How many servers must be healthy before users can connect"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Client HTTPS to LB.",
-        "c": "Edge still TLS.",
-        "d": "WAF often at L7."
+        "a": "That is the unhealthy threshold.",
+        "b": "That is the timeout.",
+        "c": "Correct — the notes say the healthy threshold is the number of consecutive successes before a server is added back.",
+        "d": "The threshold is per server, not a count of servers."
       },
       "tags": [
-        "exam"
+        "health-checks",
+        "thresholds"
+      ]
+    },
+    {
+      "id": "M5-exam-mcq-m9",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which statement correctly compares L4 and L7 load balancers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L4 can route by path, while L7 can only route by port"
+        },
+        {
+          "id": "b",
+          "text": "L4 sees only bytes and connections; L7 sees paths and status codes"
+        },
+        {
+          "id": "c",
+          "text": "L7 uses less CPU per request because it skips reading the IP address"
+        },
+        {
+          "id": "d",
+          "text": "Both read the full HTTP request, but L4 ignores it"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "This is reversed; L7 routes by path, L4 by IP and port.",
+        "b": "Correct — the notes say L4 observes bytes and connections, and L7 sees status codes, paths and latency per route.",
+        "c": "L7 uses more CPU per request because it reads the request.",
+        "d": "L4 does not read the HTTP request at all."
+      },
+      "tags": [
+        "l4-vs-l7"
       ]
     },
     {
       "id": "M5-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "DB write pool behind naive HTTP LB:",
+      "question": "Three equal servers sit behind a round robin load balancer that receives 900 requests per minute. A health check removes one server. How many requests per minute does each remaining server now get?",
       "options": [
         {
           "id": "a",
-          "text": "Dangerous without leader-aware routing"
+          "text": "300"
         },
         {
           "id": "b",
-          "text": "Best practice always"
+          "text": "900"
         },
         {
           "id": "c",
-          "text": "Required for Redis"
+          "text": "600"
         },
         {
           "id": "d",
-          "text": "Fixes replication lag automatically"
+          "text": "450"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Unrelated.",
-        "d": "No."
+        "a": "300 was each server's share with three servers in the pool.",
+        "b": "Each server would get 900 only if just one server were left.",
+        "c": "This adds the removed server's 300 to just one server instead of splitting it.",
+        "d": "Correct — round robin splits evenly among the servers in the pool; with two left, 900 ÷ 2 = 450."
       },
       "tags": [
-        "exam"
+        "round-robin",
+        "health-checks",
+        "calculation"
       ]
     },
     {
       "id": "M5-exam-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "HTTP/2 multiplexing affects:",
+      "question": "With weighted round robin, S1 has weight 1, S2 weight 2 and S3 weight 3. How many of 120 requests go to S1?",
       "options": [
         {
           "id": "a",
-          "text": "Connection-based balancing metrics"
+          "text": "40"
         },
         {
           "id": "b",
-          "text": "DNS only"
+          "text": "60"
         },
         {
           "id": "c",
-          "text": "UDP gaming"
+          "text": "20"
         },
         {
           "id": "d",
-          "text": "Batch ETL only"
+          "text": "120"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "40 is S2's share (2/6 of 120).",
+        "b": "60 is S3's share (3/6 of 120).",
+        "c": "Correct — the weights total 6, so S1 gets 1/6 of 120 = 20.",
+        "d": "S1 has the lowest weight, so it gets the smallest share, not every request."
       },
       "tags": [
-        "exam"
+        "weighted-round-robin",
+        "calculation"
       ]
     },
     {
       "id": "M5-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Many nodes rejoin after outage:",
+      "question": "Under least connections, S1 has 30 open connections and S2 has 50. New requests keep arriving and none finish. After how many new requests will the two servers first have equal counts?",
       "options": [
         {
           "id": "a",
-          "text": "Warmup/ramp weights to avoid herd"
+          "text": "20"
         },
         {
           "id": "b",
-          "text": "Instant 100% traffic always safe"
+          "text": "10"
         },
         {
           "id": "c",
-          "text": "Disable readiness"
+          "text": "40"
         },
         {
           "id": "d",
-          "text": "Remove LB"
+          "text": "80"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Risky.",
-        "c": "Bad.",
-        "d": "Bad."
+        "a": "Correct — each new request goes to the server with fewer connections, so S1 takes all of them until it reaches 50, which takes 20 requests.",
+        "b": "After 10 requests S1 has 40, still fewer than S2's 50.",
+        "c": "After 20 requests they are already equal at 50 each.",
+        "d": "80 is the total of the two counts, not the number of new requests needed."
       },
       "tags": [
-        "exam"
+        "least-connections",
+        "calculation"
       ]
     },
     {
       "id": "M5-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "End-to-end TLS + client cert to app:",
+      "question": "With IP hash, S1 owns hash values 1–10 and S2 owns 11–20, and sessions live only on each server. S1 crashes while a user whose IP hashes to 5 is mid-session. What does the video say happens?",
       "options": [
         {
           "id": "a",
-          "text": "Often passthrough or careful cert forwarding"
+          "text": "The user waits until S1 comes back, then carries on"
         },
         {
           "id": "b",
-          "text": "Must terminate at L7 always"
+          "text": "It goes to S2, which lacks their session data"
         },
         {
           "id": "c",
-          "text": "Impossible"
+          "text": "S2 already has the session because IP hash copies it"
         },
         {
           "id": "d",
-          "text": "UDP only"
+          "text": "The user's IP changes so they hash into S2's range"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "May break cert.",
-        "c": "Possible.",
-        "d": "No."
+        "a": "The load balancer sends the request to another server; it does not wait for S1.",
+        "b": "Correct — the video says if the connection breaks, the request moves to S2 and the session data is missing unless it was copied over.",
+        "c": "IP hash does not copy data; that is why the video warns about this case.",
+        "d": "The IP stays the same; the request moves because S1 is down."
       },
       "tags": [
-        "exam",
-        "l4-l7"
+        "ip-hash",
+        "sessions"
       ]
     },
     {
       "id": "M5-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "S1 has 30 heavy AI-call connections; S2 has 50 lightweight REST connections. Least connections sends the next request to:",
+      "question": "A round robin load balancer sends 300 requests per second evenly to 3 servers. Checks run every 10 seconds and a server is removed after 3 failed checks in a row. A server dies just after passing a check. About how many requests reach the dead server before it is removed?",
       "options": [
         {
           "id": "a",
-          "text": "S2, because it is doing less real work"
+          "text": "About 300"
         },
         {
           "id": "b",
-          "text": "S1, because it has fewer connections — even though it may be the busier server"
+          "text": "About 9,000"
         },
         {
           "id": "c",
-          "text": "Whichever has more RAM"
+          "text": "About 1,000"
         },
         {
           "id": "d",
-          "text": "Both, alternately"
+          "text": "About 3,000"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "No — least connections only counts connections, not their cost.",
-        "b": "Correct — this is the video's main criticism; least response time or weighted variants address it.",
-        "c": "No — capacity is not considered.",
-        "d": "No — that would be round robin."
+        "a": "This counts only one second of total traffic, not the dead server's share over 30 seconds.",
+        "b": "This uses all 300 requests per second, but the dead server gets only a third of them.",
+        "c": "This uses one 10-second interval instead of the three needed to reach the threshold.",
+        "d": "Correct — it gets 100 requests per second, and removal takes about 3 × 10 = 30 seconds, so about 100 × 30 = 3,000 requests hit it."
       },
       "tags": [
-        "exam",
-        "video"
+        "health-checks",
+        "round-robin",
+        "calculation"
       ]
     },
     {
       "id": "M5-exam-mcq-h6",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "L7 buffering for large streaming:",
+      "question": "A newly started server's process is running, but it is still loading data it needs before it can answer requests. Should the load balancer send it traffic yet?",
       "options": [
         {
           "id": "a",
-          "text": "Can break/lag streams if misconfigured"
+          "text": "Yes, because a running process is all a health check needs"
         },
         {
           "id": "b",
-          "text": "Always improves streaming"
+          "text": "Yes, but only through least connections since it has zero connections"
         },
         {
           "id": "c",
-          "text": "Only L4 issue"
+          "text": "No, because it is live but not yet ready to accept new requests"
         },
         {
           "id": "d",
-          "text": "Removes WebSockets"
+          "text": "No, because new servers must wait for 100 failed calls first"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "L7 concern.",
-        "d": "No."
+        "a": "That only shows liveness; the notes say pool membership should use readiness.",
+        "b": "Zero connections would attract traffic under least connections, which is exactly why readiness must be checked first.",
+        "c": "Correct — the notes say the load balancer should use readiness, meaning the server can actually accept new traffic, not just that the process is up.",
+        "d": "Failed calls relate to the unhealthy threshold, not to a server warming up."
       },
       "tags": [
-        "exam",
-        "l4-l7"
+        "health-checks",
+        "readiness"
       ]
     },
     {
       "id": "M5-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Multi-region API failover needs:",
+      "question": "A video app wants /upload requests to go to large servers and /menu requests to small servers, all behind one public address. Which setup works?",
       "options": [
         {
           "id": "a",
-          "text": "Health-checked regional pools + DNS/GSLB"
+          "text": "An L7 load balancer with path-based rules"
         },
         {
           "id": "b",
-          "text": "Single VM"
+          "text": "An L4 load balancer using weighted round robin"
         },
         {
           "id": "c",
-          "text": "Sticky sessions globally only"
+          "text": "An L4 load balancer with least connections"
         },
         {
           "id": "d",
-          "text": "No probes"
+          "text": "Geo-based routing at the load balancer"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Insufficient.",
-        "d": "Unsafe."
+        "a": "Correct — the L4 vs L7 notes say L7 can route by path prefix, while L4 only sees IP and port.",
+        "b": "Weights split traffic by share, but L4 still cannot tell /upload from /menu.",
+        "c": "Least connections balances by count and L4 cannot see paths.",
+        "d": "Geo routing picks by user location, not by URL path."
       },
       "tags": [
-        "exam"
+        "l4-vs-l7",
+        "routing"
       ]
     },
     {
       "id": "M5-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Canary via header is:",
+      "question": "A site wants each user to keep landing on the same server. It has only an L4 load balancer. Which approach from this module can work at L4?",
       "options": [
         {
           "id": "a",
-          "text": "L7 routing rule"
+          "text": "Routing by a session cookie in each request"
         },
         {
           "id": "b",
-          "text": "Pure L4 default"
+          "text": "IP hash, since it only needs the client's IP"
         },
         {
           "id": "c",
-          "text": "DB index"
+          "text": "Routing by the path of each request"
         },
         {
           "id": "d",
-          "text": "Cache eviction"
+          "text": "Routing by a special header that the app adds to requests"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Cookies are inside the HTTP request, which only L7 reads.",
+        "b": "Correct — L4 sees IP and port, which is exactly what IP hash uses; cookie-based stickiness would need L7.",
+        "c": "L4 cannot read paths.",
+        "d": "Headers are part of the HTTP request, so this needs L7."
       },
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M5-exam-mcq-h9",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "False healthy /health with broken dependency:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Use readiness checking critical deps"
-        },
-        {
-          "id": "b",
-          "text": "Remove all probes"
-        },
-        {
-          "id": "c",
-          "text": "Use TCP only forever"
-        },
-        {
-          "id": "d",
-          "text": "Disable drain"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Insufficient.",
-        "d": "Bad."
-      },
-      "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M5-exam-mcq-h10",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "NLB front + L7 gateway pattern reason:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Scale connections; apply HTTP policy at L7"
-        },
-        {
-          "id": "b",
-          "text": "Remove observability"
-        },
-        {
-          "id": "c",
-          "text": "Ban TLS"
-        },
-        {
-          "id": "d",
-          "text": "Single layer only"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "exam",
-        "l4-l7"
+        "l4-vs-l7",
+        "ip-hash"
       ]
     },
     {
       "id": "M5-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain why load balancers help availability during deploys.",
-      "modelAnswer": "Drain instances, remove from pool, deploy, pass health checks, rejoin—users keep using same endpoint.",
+      "question": "Explain why a single server eventually stops being enough, and how a load balancer lets an app use several servers, using the video's example.",
+      "modelAnswer": "A single server can only scale so far; the video's app is already on a 128 GB machine and traffic keeps growing from around the world. The fix is to run several servers, but then clients would not know which one to call. With a load balancer, DNS returns the load balancer's IP, clients send all requests there, and the load balancer chooses a server for each one and checks their health.",
       "rubric": [
-        "Drain/remove",
-        "Health check rejoin",
-        "Stable endpoint"
+        "Explains the single server's limit (vertical scaling runs out)",
+        "States that DNS returns the load balancer's IP",
+        "States that the load balancer picks a server for each request"
       ],
       "tags": [
-        "exam"
+        "load-balancer",
+        "scaling"
       ]
     },
     {
-      "id": "M5-exam-desc-m2",
+      "id": "M5-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Compare round robin, least connections, and weighted RR for a mixed workload API.",
-      "modelAnswer": "RR for uniform short requests; LC when durations vary; weighted RR for canaries or different instance sizes.",
+      "question": "A pool has three servers of very different sizes. Compare how round robin, weighted round robin and least connections would treat them, using points from the video.",
+      "modelAnswer": "Round robin gives each server the same number of requests in turn, so the small server struggles while the big one sits partly idle. Weighted round robin gives bigger servers bigger weights (for example 1, 2 and 3), so they get a larger share of requests. Least connections sends each request to the server with the fewest open connections, but it ignores server size, so a small server with few connections can still be chosen over a big one.",
       "rubric": [
-        "Three algorithms",
-        "Scenario fit",
-        "At least one concrete case"
+        "Round robin: equal shares regardless of size",
+        "Weighted round robin: share in proportion to weights/capacity",
+        "Least connections: picks fewest connections but ignores server size"
       ],
       "tags": [
-        "exam"
+        "round-robin",
+        "weighted-round-robin",
+        "least-connections"
       ]
     },
     {
-      "id": "M5-exam-desc-h3",
+      "id": "M5-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Design health checks + deploy for service depending on DB and Redis.",
-      "modelAnswer": "Separate liveness/readiness; readiness fails if DB/Redis unreachable; rolling drain; avoid heavy DB ping every second; passive 5xx alerts.",
+      "question": "A photo sharing app has many users in India and some in the US, with two equal servers in each country. Sketch how requests should be routed and how failing servers are handled, using only ideas from this module.",
+      "modelAnswer": "Use geo-based routing so users in India reach the India servers and US users reach the US servers, which cuts latency; note that VPNs can misroute some users. Within each country, a load balancer spreads requests across the two servers, for example with round robin since they are equal in size. Health checks with an interval, timeout and unhealthy threshold remove a failing server from the pool, and the healthy threshold adds it back once it recovers. Each region needs the users' data available on both of its servers so traffic can move when one fails.",
       "rubric": [
-        "Live vs ready",
-        "Dependencies",
-        "Drain + threshold tuning"
+        "Uses geo-based routing by user location and mentions a limitation (e.g. VPNs or per-region data)",
+        "Picks a reasonable algorithm for equal servers within a region",
+        "Uses health check parameters to remove and re-add failing servers",
+        "Notes the backup server needs the users' data"
       ],
       "tags": [
-        "exam"
-      ]
-    },
-    {
-      "id": "M5-exam-desc-h4",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Choose L4 vs L7 for: (a) public REST API with path routing (b) TLS passthrough to backend (c) UDP game server.",
-      "modelAnswer": "(a) L7 ALB/gateway (b) L4 passthrough NLB (c) L4 UDP NLB.",
-      "rubric": [
-        "Three cases answered",
-        "Correct layer per case",
-        "Brief justification each"
-      ],
-      "tags": [
-        "exam",
-        "l4-l7"
+        "geo-routing",
+        "health-checks"
       ]
     }
   ]
