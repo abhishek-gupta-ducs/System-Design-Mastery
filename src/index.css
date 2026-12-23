@@ -591,6 +591,23 @@ kbd {
   margin-bottom: 0.5rem;
 }
 
+.guest-reset {
+  display: block;
+  margin: 0.55rem auto 0;
+  padding: 0.2rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.guest-reset:hover {
+  color: var(--text);
+}
+
 .account-menu {
   position: relative;
 }

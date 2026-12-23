@@ -4,7 +4,7 @@ import { getAllModules } from "../lib/content";
 import { useProgress } from "../hooks/useProgress";
 import { useTheme } from "../hooks/useTheme";
 import { getLessonProgress } from "../lib/progress";
-import { AccountControl } from "./AccountControl";
+import { AccountControl, GuestReset } from "./AccountControl";
 
 type SidebarProps = {
   onNavigate?: () => void;
@@ -172,6 +172,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
           {theme === "dark" ? "Light theme" : "Dark theme"}
         </button>
+        <GuestReset />
       </div>
     </nav>
   );

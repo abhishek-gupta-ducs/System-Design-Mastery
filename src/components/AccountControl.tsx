@@ -42,6 +42,36 @@ export async function startSignIn() {
   }
 }
 
+function confirmReset(resetAllProgress: () => void, signedIn: boolean) {
+  const where = signedIn
+    ? " from your account on every device"
+    : " from this browser";
+  if (
+    window.confirm(
+      `Reset all course progress? Quiz scores, video positions, and exam results will be cleared${where}. This cannot be undone.`
+    )
+  ) {
+    resetAllProgress();
+    writeAllReviews({});
+    clearAllExamAttempts();
+  }
+}
+
+export function GuestReset() {
+  const auth = useAuth();
+  const { resetAllProgress } = useProgress();
+  if (auth.status === "signedIn" || auth.status === "loading") return null;
+  return (
+    <button
+      type="button"
+      className="guest-reset"
+      onClick={() => confirmReset(resetAllProgress, false)}
+    >
+      Reset progress
+    </button>
+  );
+}
+
 export function AccountControl({ placement }: { placement: "topbar" | "sidebar" }) {
   const auth = useAuth();
   const { resetAllProgress } = useProgress();
@@ -80,18 +110,7 @@ export function AccountControl({ placement }: { placement: "topbar" | "sidebar" 
   }
 
   const { user, sync } = auth;
-
-  const handleReset = () => {
-    if (
-      window.confirm(
-        "Reset all course progress? Quiz scores, video positions, and exam results will be cleared from your account on every device. This cannot be undone."
-      )
-    ) {
-      resetAllProgress();
-      writeAllReviews({});
-      clearAllExamAttempts();
-    }
-  };
+  const handleReset = () => confirmReset(resetAllProgress, true);
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
   const avatar = user.photoURL ? (
     <img className="account-avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
