@@ -68,15 +68,15 @@ export function weakAreas(progress: CourseProgress): WeakArea[] {
             pct: mcq.correct / mcq.total,
           });
         }
-        const desc = lp.descriptiveSelfScores[diff];
-        if (desc && desc.total > 0) {
+        const desc = lp.descriptiveScores?.[diff];
+        if (desc && desc.max > 0) {
           areas.push({
             lessonId: lesson.id,
             lessonTitle: lesson.title,
             moduleTitle: mod.title,
             kind: "descriptive",
             difficulty: diff,
-            pct: desc.checked / desc.total,
+            pct: desc.score / desc.max,
           });
         }
       }

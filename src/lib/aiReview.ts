@@ -286,23 +286,9 @@ export function readStore(): Record<string, ReviewReport> {
   }
 }
 
+/** Reviews saved before attempts stored their own; read only to carry old exam results over. */
 export function loadReview(sheetId: string): ReviewReport | undefined {
   return readStore()[sheetId];
-}
-
-export function saveReview(report: ReviewReport): void {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ ...readStore(), [report.sheetId]: report }));
-  } catch {
-    // Storage full or disabled; the report still shows for this visit.
-  }
-  notifyLocalChange();
-}
-
-export function deleteReview(sheetId: string): void {
-  const reviews = readStore();
-  delete reviews[sheetId];
-  writeAllReviews(reviews);
 }
 
 export function downloadText(filename: string, text: string): void {

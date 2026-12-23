@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { getAllModules, getFinalExam } from "../lib/content";
-import { ExamRunner } from "../components/ExamRunner";
+import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";
 import { Arrow } from "../components/Arrow";
 import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
 import { isFinalExamUnlocked } from "../lib/stats";
 
 export function FinalExamPage() {
-  const { progress, setUnlockOverride } = useProgress();
+  const { progress, setProgress, setUnlockOverride } = useProgress();
   const exam = getFinalExam();
   const unlocked = isFinalExamUnlocked(progress);
 
@@ -57,7 +57,17 @@ export function FinalExamPage() {
           )}
         </div>
       ) : (
-        <ExamRunner exam={exam} storageKey="final" />
+        <>
+          <p className="exam-desc">{exam.description}</p>
+          <AssessmentRunner
+            attemptKey={`exam:${exam.id}`}
+            legacyKey={exam.id}
+            title={exam.title}
+            questions={exam.questions}
+            examTools
+            onFinish={(summary) => setProgress({ ...progress, finalExam: toExamScore(summary) })}
+          />
+        </>
       )}
     </div>
   );

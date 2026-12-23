@@ -82,33 +82,19 @@ export function recordMcqScore(
   });
 }
 
-export function recordDescriptiveSelfScore(
+export function recordDescriptiveScore(
   progress: CourseProgress,
   lessonId: string,
   difficulty: Difficulty,
-  checked: number,
-  total: number,
-  rubricChecks?: Record<string, boolean[]>
+  score: number,
+  max: number
 ): CourseProgress {
   const lp = getLessonProgress(progress, lessonId);
   return updateLessonProgress(progress, lessonId, {
-    descriptiveSelfScores: {
-      ...lp.descriptiveSelfScores,
-      [difficulty]: { checked, total, at: new Date().toISOString() },
+    descriptiveScores: {
+      ...lp.descriptiveScores,
+      [difficulty]: { score, max, at: new Date().toISOString() },
     },
-    ...(rubricChecks ? { rubricChecks } : {}),
-  });
-}
-
-export function saveQuizDraft(
-  progress: CourseProgress,
-  lessonId: string,
-  questionId: string,
-  text: string
-): CourseProgress {
-  const lp = getLessonProgress(progress, lessonId);
-  return updateLessonProgress(progress, lessonId, {
-    quizDrafts: { ...lp.quizDrafts, [questionId]: text },
   });
 }
 

@@ -1,7 +1,7 @@
 import type { CourseProgress } from "../types";
 import { reloadProgress } from "../hooks/useProgress";
 import { readStore, writeAllReviews, type ReviewReport } from "./aiReview";
-import { readAllExamAttempts, writeAllExamAttempts, type ExamAttempt } from "./examAttempt";
+import { readAllAttempts, writeAllAttempts } from "./attempts";
 import { isFirebaseConfigured } from "./firebase";
 import type { CloudUser, UserDoc } from "./firebaseClient";
 import { loadProgress, normalizeProgress, resetProgress, saveProgress } from "./progress";
@@ -21,7 +21,7 @@ export type AuthState =
 type Snapshot = {
   progress: CourseProgress;
   aiReviews: Record<string, ReviewReport>;
-  examAttempts: Record<string, ExamAttempt>;
+  examAttempts: Record<string, unknown>;
 };
 
 /** Which account this browser's data belongs to, and whether it has unsent changes. */
@@ -85,7 +85,7 @@ function writeMeta(meta: SyncMeta | null) {
 }
 
 function readLocal(): Snapshot {
-  return { progress: loadProgress(), aiReviews: readStore(), examAttempts: readAllExamAttempts() };
+  return { progress: loadProgress(), aiReviews: readStore(), examAttempts: readAllAttempts() };
 }
 
 function emptySnapshot(): Snapshot {
@@ -96,7 +96,7 @@ function applyLocal(snapshot: Snapshot) {
   withoutNotify(() => {
     saveProgress(snapshot.progress);
     writeAllReviews(snapshot.aiReviews);
-    writeAllExamAttempts(snapshot.examAttempts);
+    writeAllAttempts(snapshot.examAttempts);
   });
   reloadProgress();
   dataVersion += 1;
@@ -235,7 +235,7 @@ function clearLocal() {
   withoutNotify(() => {
     resetProgress();
     writeAllReviews({});
-    writeAllExamAttempts({});
+    writeAllAttempts({});
   });
   writeMeta(null);
   reloadProgress();

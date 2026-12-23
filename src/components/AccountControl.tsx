@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { useProgress } from "../hooks/useProgress";
 import { writeAllReviews } from "../lib/aiReview";
-import { clearAllExamAttempts } from "../lib/examAttempt";
+import { clearAllAttempts } from "../lib/attempts";
 import { signIn, signOut, type SyncStatus } from "../lib/cloudSync";
 
 export function GoogleIcon() {
@@ -53,7 +53,7 @@ function confirmReset(resetAllProgress: () => void, signedIn: boolean) {
   ) {
     resetAllProgress();
     writeAllReviews({});
-    clearAllExamAttempts();
+    clearAllAttempts();
   }
 }
 

@@ -5,14 +5,14 @@ import {
   getModuleExamBySlug,
 } from "../lib/content";
 import { transcriptContext } from "../lib/aiReview";
-import { ExamRunner } from "../components/ExamRunner";
+import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";
 import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
 import { isModuleExamUnlocked } from "../lib/stats";
 
 export function ModuleExamPage() {
   const { moduleSlug } = useParams<{ moduleSlug: string }>();
-  const { progress, setUnlockOverride } = useProgress();
+  const { progress, setProgress, setUnlockOverride } = useProgress();
 
   if (!moduleSlug) return <p>Missing module.</p>;
 
@@ -65,11 +65,21 @@ export function ModuleExamPage() {
           )}
         </div>
       ) : (
-        <ExamRunner
+        <>
+        <p className="exam-desc">{exam.description}</p>
+        <AssessmentRunner
           key={mod.id}
-          exam={exam}
-          storageKey="module"
-          moduleId={mod.id}
+          attemptKey={`exam:${exam.id}`}
+          legacyKey={exam.id}
+          title={exam.title}
+          questions={exam.questions}
+          examTools
+          onFinish={(summary) =>
+            setProgress({
+              ...progress,
+              moduleExams: { ...progress.moduleExams, [mod.id]: toExamScore(summary) },
+            })
+          }
           getContext={() =>
             [...mod.lessons]
               .sort((a, b) => a.order - b.order)
@@ -84,6 +94,7 @@ export function ModuleExamPage() {
               .join("\n\n")
           }
         />
+        </>
       )}
     </div>
   );

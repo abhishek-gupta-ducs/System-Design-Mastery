@@ -58,7 +58,7 @@ export interface DescriptiveQuestion {
   difficulty: Difficulty;
   question: string;
   modelAnswer: string;
-  /** checklist items for self-grading */
+  /** Key points a good answer covers; the AI grader marks against these. */
   rubric: string[];
   tags?: string[];
 }
@@ -104,14 +104,24 @@ export interface LessonProgress {
   videoPositionSec: number;
   clips?: Record<string, ClipProgress>;
   quizScores: Partial<Record<Difficulty, { correct: number; total: number; at: string }>>;
-  descriptiveSelfScores: Partial<
-    Record<Difficulty, { checked: number; total: number; at: string }>
-  >;
-  /** Draft answers for descriptive questions (questionId -> text) */
-  quizDrafts?: Record<string, string>;
-  /** Ticked self-check rubric items (questionId -> one flag per rubric item) */
-  rubricChecks?: Record<string, boolean[]>;
+  /** AI-graded descriptive points per difficulty from the latest quiz attempt */
+  descriptiveScores?: Partial<Record<Difficulty, DescriptiveScore>>;
   completed: boolean;
+}
+
+export interface DescriptiveScore {
+  score: number;
+  max: number;
+  at: string;
+}
+
+export interface ExamScore {
+  mcqCorrect: number;
+  mcqTotal: number;
+  /** Absent when the attempt skipped the AI check */
+  descriptiveScore?: number;
+  descriptiveMax?: number;
+  at: string;
 }
 
 export interface LastVisited {
@@ -127,17 +137,8 @@ export interface CourseProgress {
   /** v1 = original; v2 = lastVisited, drafts, videoSpeed, settings */
   version: 1 | 2;
   lessons: Record<string, LessonProgress>;
-  moduleExams: Record<
-    string,
-    { mcqCorrect: number; mcqTotal: number; descriptiveChecked: number; descriptiveTotal: number; at: string }
-  >;
-  finalExam?: {
-    mcqCorrect: number;
-    mcqTotal: number;
-    descriptiveChecked: number;
-    descriptiveTotal: number;
-    at: string;
-  };
+  moduleExams: Record<string, ExamScore>;
+  finalExam?: ExamScore;
   unlockOverride?: boolean;
   lastVisited?: LastVisited;
   /** Global playback rate remembered across clips */
@@ -149,8 +150,6 @@ export function emptyLessonProgress(): LessonProgress {
     watched: false,
     videoPositionSec: 0,
     quizScores: {},
-    descriptiveSelfScores: {},
-    quizDrafts: {},
     completed: false,
   };
 }

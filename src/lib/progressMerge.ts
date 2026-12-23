@@ -34,20 +34,14 @@ function mergeClips(
 }
 
 function mergeLesson(a: LessonProgress, b: LessonProgress): LessonProgress {
-  const drafts = { ...(a.quizDrafts ?? {}) };
-  for (const [id, text] of Object.entries(b.quizDrafts ?? {})) {
-    if (text.trim()) drafts[id] = text;
-  }
   const clips = mergeClips(a.clips, b.clips);
-  const rubricChecks = { ...(a.rubricChecks ?? {}), ...(b.rubricChecks ?? {}) };
+  const descriptiveScores = mergeScores(a.descriptiveScores ?? {}, b.descriptiveScores ?? {});
   return {
     watched: a.watched || b.watched,
     videoPositionSec: Math.max(a.videoPositionSec, b.videoPositionSec),
     ...(Object.keys(clips).length > 0 ? { clips } : {}),
     quizScores: mergeScores(a.quizScores, b.quizScores),
-    descriptiveSelfScores: mergeScores(a.descriptiveSelfScores, b.descriptiveSelfScores),
-    quizDrafts: drafts,
-    ...(Object.keys(rubricChecks).length > 0 ? { rubricChecks } : {}),
+    ...(Object.keys(descriptiveScores).length > 0 ? { descriptiveScores } : {}),
     completed: a.completed || b.completed,
   };
 }
