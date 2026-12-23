@@ -6,601 +6,541 @@
       "id": "M3-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "What is the primary role of a database in most backend architectures?",
+      "question": "In the video's client–server picture, why do we need a database instead of keeping user data only in the server's memory?",
       "options": [
         {
           "id": "a",
-          "text": "Temporary in-memory cache only"
+          "text": "Because the server's memory can only hold text, not numbers or dates."
         },
         {
           "id": "b",
-          "text": "Durable system of record for application state"
+          "text": "Because a restart clears everything held in the server's memory."
         },
         {
           "id": "c",
-          "text": "CDN for static assets"
+          "text": "Because clients are not allowed to send data to a server directly."
         },
         {
           "id": "d",
-          "text": "Load balancer configuration store"
+          "text": "Because a server can only handle one user at a time without a database."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Caches are ephemeral optimizations.",
-        "b": "Correct — durable storage underpins correctness.",
-        "c": "CDNs serve static content.",
-        "d": "LB config is not the core data plane."
+        "a": "The video never says memory is limited to text; the problem is that memory is wiped on restart.",
+        "b": "Correct — the video explains that a restart clears the server's data, so anything users need next time must be stored in a database.",
+        "c": "Clients do send data to the server in the video's picture; the issue is where the server keeps it.",
+        "d": "The video does not tie the number of users to having a database; it focuses on data being lost on restart."
       },
       "tags": [
-        "database-intro"
+        "database-basics"
       ]
     },
     {
       "id": "M3-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which path is the typical write path for user-created data?",
+      "question": "According to the video, what are the two broad approaches for storing an application's data?",
       "options": [
         {
           "id": "a",
-          "text": "Client → API → Database"
+          "text": "Vertical storage and horizontal storage."
         },
         {
           "id": "b",
-          "text": "Client → Database directly"
+          "text": "Client storage and server storage."
         },
         {
           "id": "c",
-          "text": "Database → Client → API"
+          "text": "The SQL approach and the NoSQL approach."
         },
         {
           "id": "d",
-          "text": "CDN → Database"
+          "text": "Cache storage and cookie storage."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — APIs enforce auth and business rules before persistence.",
-        "b": "Clients rarely talk to DB directly in production.",
-        "c": "Wrong direction.",
-        "d": "CDN does not write OLTP data."
+        "a": "Vertical and horizontal are ways to scale, not the two storage approaches named in this video.",
+        "b": "The video moves data off the server into a database; it does not split approaches into client and server storage.",
+        "c": "Correct — the video says there are two approaches to storing data: SQL (relational) and NoSQL.",
+        "d": "Caches and cookies are not presented as the two broad ways to store an application's main data."
       },
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Data that must survive server restarts belongs in:",
+      "question": "The instructor says that saying \"SQL vs NoSQL\" is like saying \"Java vs no-Java\". What point is he making?",
       "options": [
         {
           "id": "a",
-          "text": "Process heap memory"
+          "text": "NoSQL is simply an older version of SQL that is no longer used."
         },
         {
           "id": "b",
-          "text": "A thread-local variable"
+          "text": "NoSQL databases can only be used from programs written in Java."
         },
         {
           "id": "c",
-          "text": "Durable storage such as a database"
+          "text": "SQL and NoSQL are two names for exactly the same kind of database."
         },
         {
           "id": "d",
-          "text": "Browser localStorage only"
+          "text": "NoSQL is not one thing; it covers many different options."
         }
       ],
-      "answer": "c",
+      "answer": "d",
       "explanations": {
-        "a": "Lost on restart.",
-        "b": "Lost on restart.",
-        "c": "Correct — durability is the point of a DB.",
-        "d": "Not authoritative for server-side truth."
+        "a": "The analogy is about variety, not about age; the video presents NoSQL as a current option.",
+        "b": "The analogy has nothing to do with the programming language your app uses.",
+        "c": "The analogy shows they are different: one is a single approach and the other is many approaches.",
+        "d": "Correct — just as \"no-Java\" could mean many other languages, NoSQL covers many storage styles such as key-value, column, graph, and document."
       },
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which pair lists one SQL database and one NoSQL database?",
+      "question": "Which pair of databases did the video give as examples of the NoSQL approach?",
       "options": [
         {
           "id": "a",
-          "text": "PostgreSQL and MongoDB"
+          "text": "Cassandra and MongoDB."
         },
         {
           "id": "b",
-          "text": "MySQL and PostgreSQL"
+          "text": "PostgreSQL and MySQL."
         },
         {
           "id": "c",
-          "text": "Cassandra and MongoDB"
+          "text": "MySQL and MongoDB."
         },
         {
           "id": "d",
-          "text": "Nginx and Redis Sentinel"
+          "text": "PostgreSQL and Cassandra."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — PostgreSQL is relational (SQL); MongoDB is a document (NoSQL) store.",
-        "b": "Both are relational SQL databases.",
-        "c": "Both are NoSQL (wide-column and document).",
-        "d": "Nginx is a web server/proxy; Sentinel is Redis high-availability tooling."
+        "a": "Correct — the video lists Cassandra and MongoDB as options on the NoSQL side.",
+        "b": "The video gives PostgreSQL and MySQL as examples of the SQL (relational) approach.",
+        "c": "MongoDB is a NoSQL example, but MySQL is one of the video's SQL examples.",
+        "d": "Cassandra is a NoSQL example, but PostgreSQL is one of the video's SQL examples."
       },
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "OLTP workloads are characterized by:",
+      "question": "The video lists several ways NoSQL can hold data. Which description belongs to the SQL approach instead?",
       "options": [
         {
           "id": "a",
-          "text": "Rare, huge batch analytics scans"
+          "text": "Data stored as pairs of a unique key and a value."
         },
         {
           "id": "b",
-          "text": "Many small transactional operations serving live users"
+          "text": "Data stored as nodes connected to each other in a graph."
         },
         {
           "id": "c",
-          "text": "Only image rendering"
+          "text": "Data stored in related tables of rows and columns."
         },
         {
           "id": "d",
-          "text": "Storing only DNS records"
+          "text": "Data stored as documents."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "That describes OLAP/analytics.",
-        "b": "Correct — online transaction processing.",
-        "c": "Unrelated.",
-        "d": "Too narrow."
+        "a": "Key-value is one of the NoSQL forms the video lists.",
+        "b": "Graphs of nodes are one of the NoSQL forms the video lists.",
+        "c": "Correct — the video describes SQL (RDBMS) as tables, rows, and columns, with tables connected by relationships.",
+        "d": "Documents are one of the NoSQL forms the video lists."
       },
       "tags": [
-        "database-intro"
-      ]
-    },
-    {
-      "id": "M3-L01-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "In 3–5 sentences, explain why the database is called the “system of record.”",
-      "modelAnswer": "The system of record is the authoritative place where committed data lives after APIs and caches are gone. Clients and caches may be stale or empty, but the database defines ground truth for accounts, orders, and audit history. That is why outages and data corruption at the DB layer are severe incidents.",
-      "rubric": [
-        "Defines system of record as authoritative truth",
-        "Contrasts with ephemeral layers (cache/memory)",
-        "Links to production impact"
-      ],
-      "tags": [
-        "database-intro"
-      ]
-    },
-    {
-      "id": "M3-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name two clarifying questions you would ask about data before drawing a system diagram.",
-      "modelAnswer": "Examples: expected read vs write ratio; total data size and growth; consistency requirements; retention/compliance; peak QPS; geographic distribution. Good answers show data drives architecture.",
-      "rubric": [
-        "At least two distinct data-focused questions",
-        "Includes scale or access pattern",
-        "Interview-style clarification"
-      ],
-      "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Your API returns 200 but the process crashes before the DB commit finishes. What property do you need from the database layer?",
+      "question": "A photo-sharing app gets each photo uploaded once but viewed thousands of times. Using the lesson's terms, how is this workload best described?",
       "options": [
         {
           "id": "a",
-          "text": "Durability after acknowledged commit"
+          "text": "Write-heavy, because uploads are the most important action."
         },
         {
           "id": "b",
-          "text": "Faster CSS"
+          "text": "Read-heavy, because data is read far more often than it is written."
         },
         {
           "id": "c",
-          "text": "More DNS TTL"
+          "text": "Analytical, because photos are large files."
         },
         {
           "id": "d",
-          "text": "Client-side sorting only"
+          "text": "Append-mostly, because old photos are never viewed again."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — committed work must survive crashes.",
-        "b": "UI concern.",
-        "c": "Networking.",
-        "d": "Not persistence."
+        "a": "Uploads happen once per photo while views happen thousands of times, so writes are the minority.",
+        "b": "Correct — the notes describe social feeds and content as read-heavy, meaning reads far outnumber writes.",
+        "c": "Large files do not make a workload analytical; analytics means studying large amounts of past data.",
+        "d": "The scenario says photos are viewed many times, so they are clearly read again."
       },
       "tags": [
-        "database-intro"
+        "workload-types"
       ]
     },
     {
       "id": "M3-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "You add Redis in front of PostgreSQL. Redis is best described as:",
+      "question": "A company runs a report over three years of past orders to find yearly sales trends. Which label from the notes fits this kind of work?",
       "options": [
         {
           "id": "a",
-          "text": "Replacement for all relational data"
+          "text": "OLTP, because it reads orders."
         },
         {
           "id": "b",
-          "text": "Optimization layer; PostgreSQL remains source of truth"
+          "text": "Point reads, because each order has an id."
         },
         {
           "id": "c",
-          "text": "Only for email delivery"
+          "text": "OLAP, because it is analysis over a large historical dataset."
         },
         {
           "id": "d",
-          "text": "A graph database"
+          "text": "Write-heavy, because the report creates a new result."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Caches rarely replace authoritative ledgers.",
-        "b": "Correct — cache-aside pattern.",
-        "c": "Unrelated.",
-        "d": "Redis is KV/in-memory store."
+        "a": "OLTP is many small reads and writes serving live users, not a big study of years of history.",
+        "b": "Point reads fetch one record at a time; this report scans years of records.",
+        "c": "Correct — the notes define OLAP as analytics over large historical datasets, which is exactly a multi-year sales trend report.",
+        "d": "Producing one report is mostly reading lots of data, not writing heavily."
       },
       "tags": [
-        "database-intro"
+        "workload-types"
       ]
     },
     {
       "id": "M3-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "The instructor says comparing “SQL vs NoSQL” is like comparing “Java vs no-Java.” What is the point of the analogy?",
+      "question": "Which piece of data must be stored in the database rather than only in the server's memory?",
       "options": [
         {
           "id": "a",
-          "text": "NoSQL is an older version of SQL"
+          "text": "A temporary value calculated halfway through handling one request."
         },
         {
           "id": "b",
-          "text": "NoSQL is a single product that competes with SQL"
+          "text": "A count of how many requests this server is handling right now."
         },
         {
           "id": "c",
-          "text": "NoSQL covers many different models (key-value, column, graph, document), just as “no-Java” covers many languages"
+          "text": "A page being assembled in memory just before it is sent to the browser."
         },
         {
           "id": "d",
-          "text": "NoSQL databases are written in Java"
+          "text": "The list of orders a customer has placed."
         }
       ],
-      "answer": "c",
+      "answer": "d",
       "explanations": {
-        "a": "NoSQL is not a version of SQL; the models differ.",
-        "b": "There is no single NoSQL product; it is a family.",
-        "c": "Correct — NoSQL is everything non-relational, with very different strengths per family.",
-        "d": "Implementation language is irrelevant to the analogy."
+        "a": "Short-lived working values only matter during the request, so losing them on restart is fine.",
+        "b": "This changes every moment and is not something a user needs the next time they log in.",
+        "c": "Once the page is sent it is no longer needed, so it does not have to survive a restart.",
+        "d": "Correct — the lesson says data a user needs next time, like orders and accounts, must be durable, so it belongs in the database."
       },
       "tags": [
-        "database-intro"
+        "database-basics"
       ]
     },
     {
       "id": "M3-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Alien Bank transfers must not leave money half-moved. Which component enforces that at persistence time?",
+      "question": "Why does the video say the choice between the SQL way and the NoSQL way deserves careful thought?",
       "options": [
         {
           "id": "a",
-          "text": "CDN cache headers"
+          "text": "Because it becomes the foundation for how the app's important data is stored."
         },
         {
           "id": "b",
-          "text": "Transactional database updates"
+          "text": "Because NoSQL databases are not able to store any important data."
         },
         {
           "id": "c",
-          "text": "Client animation frame rate"
+          "text": "Because SQL databases only work for web apps and never for mobile apps."
         },
         {
           "id": "d",
-          "text": "DNS round-robin"
+          "text": "Because the choice decides which programming language the server code must use."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "CDN irrelevant.",
-        "b": "Correct — atomic transactions on the ledger.",
-        "c": "UI.",
-        "d": "Routing."
+        "a": "Correct — the video says the whole foundation of how important data is stored is built on this selection.",
+        "b": "The video presents both approaches as ways to store important data.",
+        "c": "The video's client can be a web or mobile app; nothing ties SQL to one of them.",
+        "d": "The Java vs no-Java comparison is only an analogy; the choice does not fix your server's language."
       },
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A single primary database architecture’s main downside at scale is:",
+      "question": "The notes say even \"compute-heavy\" services usually still need a database. Why?",
       "options": [
         {
           "id": "a",
-          "text": "Too many join types"
+          "text": "Because computing cannot start until a database has been installed."
         },
         {
           "id": "b",
-          "text": "Vertical scale ceiling and failure blast radius"
+          "text": "Because they still save results, job status, or user details durably."
         },
         {
           "id": "c",
-          "text": "Cannot store integers"
+          "text": "Because databases do the heavy calculations faster than servers."
         },
         {
           "id": "d",
-          "text": "Forbids backups"
+          "text": "Because a database is the only way for a client to reach the server at all."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Joins are a SQL feature.",
-        "b": "Correct — scaling up hits limits; outage affects all data.",
-        "c": "False.",
-        "d": "Backups are standard."
+        "a": "Computation can run without a database; the need comes from keeping the results.",
+        "b": "Correct — the notes explain that compute-heavy services still persist results, job status, or user metadata.",
+        "c": "The lesson describes databases as durable storage, not as the place where heavy calculations run.",
+        "d": "Clients reach the server directly in the video's picture; the database sits behind the server."
       },
       "tags": [
-        "database-intro"
-      ]
-    },
-    {
-      "id": "M3-L01-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "A teammate wants every microservice to query one shared PostgreSQL for all entities. Give two benefits and two risks.",
-      "modelAnswer": "Benefits: simpler joins and transactions across entities; one operational skill set; easier reporting. Risks: coupling and schema change contention; blast radius on outage; hard to scale hot services independently; team autonomy suffers.",
-      "rubric": [
-        "One benefit about integrity or simplicity",
-        "One benefit about ops or querying",
-        "One risk about scale or coupling",
-        "One risk about availability or autonomy"
-      ],
-      "tags": [
-        "database-intro"
-      ]
-    },
-    {
-      "id": "M3-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Compare caching reads vs serving all reads from the primary database for a read-heavy app.",
-      "modelAnswer": "Caching lowers latency and primary load but introduces staleness and invalidation complexity. Primary-only gives fresh reads but limits scale and raises cost. Choice depends on SLO on freshness and tolerance for cache miss latency.",
-      "rubric": [
-        "Mentions staleness or invalidation",
-        "Mentions primary load/latency",
-        "States trade-off depends on freshness SLO"
-      ],
-      "tags": [
-        "database-intro"
+        "database-basics"
       ]
     },
     {
       "id": "M3-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Payment service uses PostgreSQL; metrics use Cassandra. This is:",
+      "question": "A to-do app keeps every user's tasks in a list inside the server's memory and has no database. The team restarts the server to release a new version. What happens to the tasks?",
       "options": [
         {
           "id": "a",
-          "text": "Polyglot persistence by access pattern"
+          "text": "They are kept, because the server saves its memory automatically before a restart."
         },
         {
           "id": "b",
-          "text": "Illegal in cloud"
+          "text": "Only tasks added in the last minute are lost."
         },
         {
           "id": "c",
-          "text": "Proof SQL is dead"
+          "text": "All tasks are lost, because the restart clears everything held in memory."
         },
         {
           "id": "d",
-          "text": "A DNS failure mode"
+          "text": "They come back when each user logs in again, because the client re-creates them."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — different stores for different bounded contexts.",
-        "b": "Common and legal.",
-        "c": "SQL still holds payments.",
-        "d": "Unrelated."
+        "a": "The video says a restart clears the server's data; nothing is saved automatically.",
+        "b": "A restart clears all the data in memory, not just the newest part.",
+        "c": "Correct — the video explains that when the server restarts it clears all its data, which is why a database is needed.",
+        "d": "In the video's picture the client relies on the server for data; it does not rebuild lost tasks."
       },
       "tags": [
-        "database-intro"
+        "database-basics"
       ]
     },
     {
       "id": "M3-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "DB connection pool is exhausted while CPU is low. Likely cause?",
+      "question": "Someone says: \"We are not using SQL, we are using NoSQL — so you now know exactly how our data is laid out.\" Using the lesson's analogy, why is this statement incomplete?",
       "options": [
         {
           "id": "a",
-          "text": "Long-running queries or connection leaks holding slots"
+          "text": "Because NoSQL always stores data in tables, just without relationships."
         },
         {
           "id": "b",
-          "text": "Too many indexes on DNS"
+          "text": "Because NoSQL data cannot be stored on a server."
         },
         {
           "id": "c",
-          "text": "Mermaid diagrams in docs"
+          "text": "Because NoSQL and SQL store data in exactly the same way."
         },
         {
           "id": "d",
-          "text": "HTTP 404 on static files"
+          "text": "Because NoSQL could be key-value, column, graph, or document storage."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — pools saturate from slow/leaked connections.",
-        "b": "Nonsense.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video lists key-value, column, graph, and document forms, not tables without relationships.",
+        "b": "NoSQL databases like Cassandra and MongoDB store data on servers like any database.",
+        "c": "The video contrasts them: SQL uses related tables, while NoSQL uses other methods.",
+        "d": "Correct — like \"no-Java\", NoSQL names many options, so saying \"NoSQL\" alone does not tell you which storage style is used."
       },
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "You propose “no database—store everything in S3 JSON.” Best senior pushback?",
+      "question": "A ticket booking app serves live users buying seats (many small reads and writes), and once a month the company analyses all past bookings. How should the two workloads be labelled?",
       "options": [
         {
           "id": "a",
-          "text": "S3 cannot store JSON"
+          "text": "Live booking is OLTP, and the monthly analysis is OLAP."
         },
         {
           "id": "b",
-          "text": "OLTP queries, consistency, and indexed lookups suffer"
+          "text": "Live booking is OLAP, and the monthly analysis is OLTP."
         },
         {
           "id": "c",
-          "text": "S3 is too fast for reads"
+          "text": "Both are OLTP, because both touch the bookings data."
         },
         {
           "id": "d",
-          "text": "JSON is not a file format"
+          "text": "Both are OLAP, because both involve many bookings."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "S3 can store objects.",
-        "b": "Correct — wrong tool for transactional indexed workloads.",
-        "c": "S3 latency is not OLTP-class.",
-        "d": "JSON is common."
+        "a": "Correct — the notes define OLTP as many small transactional reads and writes for live traffic and OLAP as analytics over large historical data.",
+        "b": "This swaps the two: live small transactions are OLTP, and big historical analysis is OLAP.",
+        "c": "Touching the same data does not make the workloads the same; the monthly study is analytical.",
+        "d": "Serving live buyers one small transaction at a time is OLTP, not analytics."
       },
       "tags": [
-        "database-intro"
+        "workload-types"
       ]
     },
     {
       "id": "M3-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Read-heavy product with strict financial writes. Pragmatic split?",
+      "question": "In the lesson's diagram the API checks a cache before the database. Why is the database, not the cache, treated as the source of truth?",
       "options": [
         {
           "id": "a",
-          "text": "KV store for ledger; SQL for marketing copy only"
+          "text": "Because the cache is always slower than the database it sits in front of."
         },
         {
           "id": "b",
-          "text": "SQL for ledger; cache/replicas for read scaling where staleness is bounded"
+          "text": "Because the database keeps the durable data; the cache is only a speed-up."
         },
         {
           "id": "c",
-          "text": "No persistence layer"
+          "text": "Because the cache can only store data for one user at a time."
         },
         {
           "id": "d",
-          "text": "Only client-side storage"
+          "text": "Because clients send their requests straight to the database."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Inverted risk.",
-        "b": "Correct — correctness on writes, scale reads safely.",
-        "c": "Unrealistic.",
-        "d": "Not authoritative."
+        "a": "Caches are added to speed things up, so they are usually faster, not slower.",
+        "b": "Correct — the lesson calls the database the system of record and caches optimisations around it; on a cache miss the API reads the database.",
+        "c": "Nothing in the lesson limits a cache to a single user.",
+        "d": "In the diagram clients talk to the API, which then uses the cache and the database."
       },
       "tags": [
-        "database-intro"
+        "database-basics",
+        "cache"
       ]
     },
     {
       "id": "M3-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "When is the database *not* the first bottleneck you mention?",
+      "question": "A banking app records money transfers between accounts, with frequent writes and no room for mistakes. Based on how the notes describe payment ledgers, how is this workload characterised?",
       "options": [
         {
           "id": "a",
-          "text": "Tiny prototype with 10 users and 1 ms queries"
+          "text": "Read-heavy, with occasional mistakes being acceptable."
         },
         {
           "id": "b",
-          "text": "Every system always lists DB first"
+          "text": "Analytical, because money must be counted."
         },
         {
           "id": "c",
-          "text": "When data is never read"
+          "text": "Append-mostly with relaxed correctness, like audit logs."
         },
         {
           "id": "d",
-          "text": "Never; DB is always slow"
+          "text": "Write-heavy, with strict correctness."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — at negligible scale, other concerns may dominate first.",
-        "b": "Overgeneralization.",
-        "c": "Unrealistic product.",
-        "d": "False stereotype."
+        "a": "The notes describe social feeds as read-heavy; ledgers are the opposite and need correctness.",
+        "b": "Recording live transfers is transactional work, not analysis over history.",
+        "c": "Audit logs are append-mostly, but the notes stress strict correctness for payment ledgers.",
+        "d": "Correct — the notes say payment ledgers skew write-heavy with strict correctness requirements."
       },
       "tags": [
-        "database-intro"
+        "workload-types"
       ]
     },
     {
-      "id": "M3-L01-desc-h1",
+      "id": "M3-L01-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design the persistence layer for Alien Bank at a high level: what entities live in the DB, and what must never be only in cache?",
-      "modelAnswer": "Core entities: customers, accounts, transactions/transfers, audit entries. Balances and transfer records must be durable in the DB with transactional updates; caches may hold read projections but not be sole storage for balances. Mention backups and replication for availability.",
+      "difficulty": "easy",
+      "question": "Using the video's client–server picture, explain why most applications cannot live without a database.",
+      "modelAnswer": "A client (web or mobile app) talks to a server. If the server keeps user data only in its memory, that data is cleared every time the server restarts. Users expect their data to be there the next time they log in, so it must be stored somewhere durable. That durable place is the database, which is why most applications need one.",
       "rubric": [
-        "Names core financial entities",
-        "States atomic/transactional updates for transfers",
-        "Clarifies cache is not authoritative for balances"
+        "Describes the client talking to a server.",
+        "States that server memory is cleared on restart, so data would be lost.",
+        "Concludes that data users need later must be stored in a database."
       ],
       "tags": [
-        "database-intro"
+        "database-basics"
       ]
     },
     {
-      "id": "M3-L01-desc-h2",
+      "id": "M3-L01-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "An e-commerce site sees DB CPU spike every Black Friday though QPS only doubled. List three investigative angles.",
-      "modelAnswer": "Check new queries missing indexes; lock contention on hot rows; connection pool saturation; replica lag causing retry storms; batch jobs on primary. Senior answers tie to observability (slow query log, EXPLAIN).",
+      "difficulty": "medium",
+      "question": "Explain the instructor's \"SQL vs NoSQL is like Java vs no-Java\" analogy, and name the NoSQL forms the video mentions.",
+      "modelAnswer": "SQL refers to one approach: relational databases with tables, rows, and columns connected by relationships, such as PostgreSQL or MySQL. NoSQL is not one alternative; just as \"no-Java\" could mean many other languages, NoSQL covers many different storage styles. The video names key-value, column, graph (nodes), and document storage, with examples like Cassandra and MongoDB.",
       "rubric": [
-        "At least three distinct angles",
-        "Includes indexing or query regression",
-        "Mentions locks, pool, or replicas"
+        "Describes SQL as a single relational approach (tables, rows, columns, relationships).",
+        "Explains that NoSQL, like \"no-Java\", covers many different options.",
+        "Names at least three of: key-value, column, graph, document."
       ],
       "tags": [
-        "database-intro"
+        "sql-vs-nosql"
       ]
     }
   ]

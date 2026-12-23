@@ -6,597 +6,541 @@
       "id": "M3-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "PRIMARY KEY ensures:",
+      "question": "On Instagram, if the username abc is already taken, a new user cannot register abc. Which constraint does the video use to enforce this?",
       "options": [
         {
           "id": "a",
-          "text": "Unique identity per row"
+          "text": "NOT NULL"
         },
         {
           "id": "b",
-          "text": "Free CDN hosting"
+          "text": "DEFAULT"
         },
         {
           "id": "c",
-          "text": "Faster DNS"
+          "text": "UNIQUE"
         },
         {
           "id": "d",
-          "text": "No backups needed"
+          "text": "CHECK"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "NOT NULL only makes sure a value is present; it does not stop two users sharing it.",
+        "b": "DEFAULT fills in a value when none is given; it does not prevent duplicates.",
+        "c": "Correct — the video adds a UNIQUE constraint to username so no two users can have the same value.",
+        "d": "CHECK tests a rule on a value, like its length, but the video uses UNIQUE to stop duplicates."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "FOREIGN KEY enforces:",
+      "question": "The video wants every user to have a first name because the app addresses users by it. Which constraint makes first_name required?",
       "options": [
         {
           "id": "a",
-          "text": "Referential integrity"
+          "text": "NOT NULL"
         },
         {
           "id": "b",
-          "text": "Image compression"
+          "text": "UNIQUE"
         },
         {
           "id": "c",
-          "text": "TLS 1.3 only"
+          "text": "FOREIGN KEY"
         },
         {
           "id": "d",
-          "text": "UUID version"
+          "text": "DEFAULT"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video says first_name comes under NOT NULL because it is a required field.",
+        "b": "UNIQUE would stop two users from sharing a first name, which is not the goal.",
+        "c": "A foreign key links to another table; it does not make a value required.",
+        "d": "DEFAULT supplies a value when none is given; it is not what the video uses to make first name required."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "UNIQUE constraint prevents:",
+      "question": "On the video's learning platform, most new users are learners, so the role column is set to student unless something else is given. Which constraint is this?",
       "options": [
         {
           "id": "a",
-          "text": "Duplicate values in column(s)"
+          "text": "CHECK"
         },
         {
           "id": "b",
-          "text": "All SELECT queries"
+          "text": "PRIMARY KEY"
         },
         {
           "id": "c",
-          "text": "Indexes"
+          "text": "UNIQUE"
         },
         {
           "id": "d",
-          "text": "Transactions"
+          "text": "DEFAULT"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Unique often uses index.",
-        "d": "No."
+        "a": "CHECK validates a value against a rule; it does not fill in a value.",
+        "b": "A primary key uniquely identifies a row; it does not supply a starting role.",
+        "c": "UNIQUE would mean only one user could be a student, which is the opposite of the goal.",
+        "d": "Correct — the video uses DEFAULT so role is student for new users unless set otherwise."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "NOT NULL means:",
+      "question": "The video wants phone numbers to contain only digits and first names to be at least 2 characters long. Which constraint handles rules like these?",
       "options": [
         {
           "id": "a",
-          "text": "Column must have a value"
+          "text": "UNIQUE"
         },
         {
           "id": "b",
-          "text": "Table is read-only"
+          "text": "CHECK"
         },
         {
           "id": "c",
-          "text": "No indexes allowed"
+          "text": "DEFAULT"
         },
         {
           "id": "d",
-          "text": "Row auto-deletes"
+          "text": "NOT NULL"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "UNIQUE prevents duplicate values; it does not test length or allowed characters.",
+        "b": "Correct — the video uses CHECK for rules such as digits-only phone numbers and a minimum first-name length.",
+        "c": "DEFAULT supplies a missing value; it does not validate the value given.",
+        "d": "NOT NULL only requires that a value exists, not what it looks like."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "CHECK constraint can enforce:",
+      "question": "Which constraint guarantees that a query like WHERE id = 3 returns exactly one row, and is the value other tables store to point to that row?",
       "options": [
         {
           "id": "a",
-          "text": "Row predicates like balance >= 0"
+          "text": "DEFAULT"
         },
         {
           "id": "b",
-          "text": "HTTP status codes only"
+          "text": "CHECK"
         },
         {
           "id": "c",
-          "text": "CSS themes"
+          "text": "NOT NULL"
         },
         {
           "id": "d",
-          "text": "DNSSEC"
+          "text": "PRIMARY KEY"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "DEFAULT fills in values; it does not identify rows.",
+        "b": "CHECK validates values but does not make them identify a single row.",
+        "c": "NOT NULL only requires a value; many rows could share it.",
+        "d": "Correct — the video says the primary key uniquely identifies a record and is what other tables use as a foreign key."
       },
       "tags": [
-        "db-constraints"
-      ]
-    },
-    {
-      "id": "M3-L03-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name the six constraints covered in this lesson and give a one-line example of each.",
-      "modelAnswer": "UNIQUE: username cannot repeat (Instagram/Gmail). NOT NULL: first_name is required. PRIMARY KEY: id uniquely identifies a row. CHECK: phone digits only, or balance >= 0. FOREIGN KEY: posts.author_id references authors.id. DEFAULT: role defaults to 'student' or plan defaults to 'free'.",
-      "rubric": [
-        "Names at least five of the six constraints",
-        "Gives a concrete example for each named constraint",
-        "Includes DEFAULT and FOREIGN KEY correctly"
-      ],
-      "tags": [
-        "db-constraints"
-      ]
-    },
-    {
-      "id": "M3-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why FK beats app-only checks?",
-      "modelAnswer": "All writers enforced; races and scripts covered.",
-      "rubric": [
-        "All writers",
-        "Integrity"
-      ],
-      "tags": [
-        "db-constraints"
+        "primary-key"
       ]
     },
     {
       "id": "M3-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Idempotency key column should often be:",
+      "question": "In the video's blog example, why does each post store only author_id instead of copying the author's full details?",
       "options": [
         {
           "id": "a",
-          "text": "UNIQUE per scope"
+          "text": "Because posts are not allowed to contain any text."
         },
         {
           "id": "b",
-          "text": "Always NULL"
+          "text": "Because the author's primary key alone identifies the author."
         },
         {
           "id": "c",
-          "text": "Unindexed always"
+          "text": "Because author details can only be stored in a DEFAULT column."
         },
         {
           "id": "d",
-          "text": "Only in cache"
+          "text": "Because each author is allowed to write only one post."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — dedupe retries.",
-        "b": "Defeats purpose.",
-        "c": "Hurts lookups.",
-        "d": "Not durable dedupe."
+        "a": "Posts do store content; the question is about how author details are linked.",
+        "b": "Correct — the video says we don't write the author's details again; the primary key, used as a foreign key, identifies the author.",
+        "c": "DEFAULT has nothing to do with linking posts to authors.",
+        "d": "The video stresses that authors write many posts, which is why posts need a separate table."
       },
       "tags": [
-        "db-constraints"
+        "foreign-key"
       ]
     },
     {
       "id": "M3-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "ON DELETE CASCADE is risky because:",
+      "question": "A signup form already validates its fields. Why do the lesson notes still recommend constraints in the database?",
       "options": [
         {
           "id": "a",
-          "text": "Parent delete may wipe many children"
+          "text": "Because bad data can also come from scripts or buggy code, not just the form."
         },
         {
           "id": "b",
-          "text": "Speeds all reads"
+          "text": "Because forms are not able to validate any of the fields a user types in."
         },
         {
           "id": "c",
-          "text": "Removes need for PK"
+          "text": "Because constraints make the form show nicer error messages."
         },
         {
           "id": "d",
-          "text": "Blocks UNIQUE"
+          "text": "Because constraints remove the need to validate in the form at all."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes say constraints are enforced on every insert and update, protecting data from buggy code and other writers like batch jobs or admin scripts.",
+        "b": "Forms do validate; the notes call application validation the first line of defence.",
+        "c": "The notes say friendly error messages come from the application, not the database.",
+        "d": "The notes recommend both: validation in the app for good experience and constraints as the last line of defence."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "App-only FK checks fail when:",
+      "question": "According to the video, if a column has no constraint and an insert gives it no value, what does it hold?",
       "options": [
         {
           "id": "a",
-          "text": "New writer bypasses app (job, script)"
+          "text": "An empty string."
         },
         {
           "id": "b",
-          "text": "SQL exists"
+          "text": "Zero."
         },
         {
           "id": "c",
-          "text": "Using Postgres"
+          "text": "The same value as the previous row."
         },
         {
           "id": "d",
-          "text": "Using indexes"
+          "text": "NULL."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — defense in depth.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video says the default value is NULL, not an empty string.",
+        "b": "The video does not say columns default to zero.",
+        "c": "Databases do not copy values from other rows by default.",
+        "d": "Correct — the video says null is the default value, which is why NOT NULL is needed for required fields."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Adding FK on huge table concern:",
+      "question": "In the blog example, an authors table has id, first_name, and last_name, and a posts table has id, content, and author_id. Which column in posts is the foreign key?",
       "options": [
         {
           "id": "a",
-          "text": "Validation/migration time and locks"
+          "text": "posts.id"
         },
         {
           "id": "b",
-          "text": "Removes durability"
+          "text": "posts.content"
         },
         {
           "id": "c",
-          "text": "Forbids SELECT"
+          "text": "posts.author_id"
         },
         {
           "id": "d",
-          "text": "Deletes all data"
+          "text": "authors.id"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — plan migrations.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "posts.id is the primary key of the posts table.",
+        "b": "content holds the text of the post, not a link to an author.",
+        "c": "Correct — the video says the author's primary key is stored in posts as author_id, which acts as the foreign key.",
+        "d": "authors.id is the primary key that the foreign key points to; it lives in the authors table, not posts."
       },
       "tags": [
-        "db-constraints"
+        "foreign-key"
       ]
     },
     {
       "id": "M3-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "(tenant_id, external_id) UNIQUE supports:",
+      "question": "On the learning platform, a new user gets role = student by default. Later, that user is hired to teach. What does the video say happens?",
       "options": [
         {
           "id": "a",
-          "text": "Multi-tenant idempotency per customer"
+          "text": "The user must be deleted and then created again with the trainer role."
         },
         {
           "id": "b",
-          "text": "Global single-tenant only"
+          "text": "Their role is updated to trainer; DEFAULT only set the starting value."
         },
         {
           "id": "c",
-          "text": "CDN routing"
+          "text": "DEFAULT locks the role so it can never be changed after signup."
         },
         {
           "id": "d",
-          "text": "Graph traversal"
+          "text": "A separate trainers database must be created for them."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video simply updates the role; no re-creation is needed.",
+        "b": "Correct — the video says the default role is student and, when someone is hired, their role is updated to trainer.",
+        "c": "DEFAULT only supplies a value at insert time; it does not lock the value.",
+        "d": "The video keeps everyone in the same table and just changes the role value."
       },
       "tags": [
-        "db-constraints"
-      ]
-    },
-    {
-      "id": "M3-L03-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Design UNIQUE for idempotent payment API.",
-      "modelAnswer": "UNIQUE on (merchant_id, idempotency_key) or tenant scope; return same result on retry.",
-      "rubric": [
-        "Scope",
-        "Dedup on retry"
-      ],
-      "tags": [
-        "db-constraints"
-      ]
-    },
-    {
-      "id": "M3-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "CASCADE delete: when acceptable?",
-      "modelAnswer": "Rare; only if children meaningless without parent and product agrees; prefer soft delete.",
-      "rubric": [
-        "Risk named",
-        "Safer alternative"
-      ],
-      "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Shard relational DB: FK pain because:",
+      "question": "A role column is defined with DEFAULT 'student' but without NOT NULL. An insert explicitly sets role to NULL. According to the notes' correction of the video, what is stored?",
       "options": [
         {
           "id": "a",
-          "text": "Cross-shard references not enforced locally"
+          "text": "student, because DEFAULT never allows NULL."
         },
         {
           "id": "b",
-          "text": "FKs impossible in SQL"
+          "text": "The insert is rejected, because DEFAULT means NOT NULL."
         },
         {
           "id": "c",
-          "text": "PK illegal"
+          "text": "NULL, because DEFAULT only applies when the column is left out."
         },
         {
           "id": "d",
-          "text": "CHECK too fast"
+          "text": "An empty string, because DEFAULT replaces NULL with blank text."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "False.",
-        "d": "Silly."
+        "a": "The notes correct this: DEFAULT only applies when the column is left out of the insert.",
+        "b": "The notes say DEFAULT is not the same as NOT NULL, so nothing here rejects NULL.",
+        "c": "Correct — the notes explain that an explicit NULL is still accepted unless the column is also NOT NULL.",
+        "d": "DEFAULT does not convert NULL into anything; the explicit NULL is stored."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Duplicate emails slip through with:",
+      "question": "The video suggests using a CHECK constraint for password rules such as length and special characters. Why do the notes say this does not work in practice?",
       "options": [
         {
           "id": "a",
-          "text": "No UNIQUE on email + race without constraint"
+          "text": "Because CHECK constraints can only be used on number columns, not text."
         },
         {
           "id": "b",
-          "text": "Too many indexes"
+          "text": "Because CHECK constraints slow down every single query that reads the table."
         },
         {
           "id": "c",
-          "text": "CHECK on balance"
+          "text": "Because password rules belong in a UNIQUE constraint instead."
         },
         {
           "id": "d",
-          "text": "FK to users"
+          "text": "Because only a scrambled hash of the password is stored, so CHECK can't see it."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Would help integrity."
+        "a": "The video itself applies CHECK to text, such as first-name length; that is not the problem.",
+        "b": "The notes' objection is not about speed but about what the database can see.",
+        "c": "UNIQUE stops duplicates; it has nothing to do with password strength.",
+        "d": "Correct — the notes say passwords are stored as a hash, never as plain text, so password rules must be checked in the application before hashing."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "CHECK balance>=0 vs app validation:",
+      "question": "The authors table only has authors with id 1 and 2. Someone tries to insert a post with author_id = 5. With a foreign key in place, what happens?",
       "options": [
         {
           "id": "a",
-          "text": "Both; DB is last line of defense"
+          "text": "The insert is rejected, because author_id must refer to an author that exists."
         },
         {
           "id": "b",
-          "text": "App only is enough always"
+          "text": "The insert succeeds and an author with id 5 is created automatically."
         },
         {
           "id": "c",
-          "text": "DB only; skip app"
+          "text": "The insert succeeds and author_id is quietly changed to NULL."
         },
         {
           "id": "d",
-          "text": "Neither for money"
+          "text": "The insert is rejected by the UNIQUE constraint on author_id."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — UX + safety.",
-        "b": "Risky.",
-        "c": "Bad UX.",
-        "d": "Absurd."
+        "a": "Correct — a foreign key keeps references valid, so a post cannot point to an author that does not exist.",
+        "b": "Foreign keys do not create missing rows; they reject the bad reference.",
+        "c": "The database does not silently change values; it rejects the insert.",
+        "d": "author_id is not unique — one author writes many posts — so the rejection comes from the foreign key."
       },
       "tags": [
-        "db-constraints"
+        "foreign-key"
       ]
     },
     {
       "id": "M3-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Column `role TEXT DEFAULT 'student'` (no NOT NULL). An admin script runs `INSERT INTO users (name, role) VALUES ('Om', NULL)`. What is stored in role?",
+      "question": "On a signup form, every user must give an email address, and no two users may share the same email. Which pair of constraints should the email column have?",
       "options": [
         {
           "id": "a",
-          "text": "'student', because DEFAULT forbids NULL"
+          "text": "PRIMARY KEY and DEFAULT."
         },
         {
           "id": "b",
-          "text": "NULL, because DEFAULT only applies when the column is omitted"
+          "text": "CHECK and DEFAULT."
         },
         {
           "id": "c",
-          "text": "The insert fails with a constraint violation"
+          "text": "UNIQUE and NOT NULL."
         },
         {
           "id": "d",
-          "text": "An empty string"
+          "text": "FOREIGN KEY and UNIQUE."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "A common misconception (the video loosely implies it). DEFAULT does not reject NULL.",
-        "b": "Correct — an explicit NULL is stored; add NOT NULL alongside DEFAULT to forbid it.",
-        "c": "Nothing here rejects NULL; there is no NOT NULL constraint.",
-        "d": "SQL does not convert NULL to an empty string."
+        "a": "A DEFAULT email would give many users the same address, breaking the no-sharing rule.",
+        "b": "Neither CHECK nor DEFAULT stops two users from using the same email.",
+        "c": "Correct — UNIQUE stops two users sharing a value, and NOT NULL makes the value required — exactly the two rules asked for.",
+        "d": "A foreign key links to another table's primary key; email does not point to another table here."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
       "id": "M3-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A teammate proposes a CHECK constraint enforcing password length >= 8 and a special character, as suggested in the video. Best production response?",
+      "question": "A phone column has a CHECK that allows digits only. A user enters +919876543210, written in international format with a plus sign. What happens, and what do the notes point out?",
       "options": [
         {
           "id": "a",
-          "text": "Great idea; the DB should validate passwords"
+          "text": "It is accepted, because CHECK only looks at the length of the value."
         },
         {
           "id": "b",
-          "text": "The DB should store only a password hash, so enforce policy in the app before hashing"
+          "text": "It is rejected, since + is not a digit; the notes warn this blocks valid numbers."
         },
         {
           "id": "c",
-          "text": "Use a UNIQUE constraint on passwords instead"
+          "text": "It is accepted, but the plus sign is removed automatically."
         },
         {
           "id": "d",
-          "text": "Store passwords in plaintext so the CHECK can see them"
+          "text": "It is rejected because phone numbers must use the UNIQUE constraint instead of CHECK."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "The DB never sees the plaintext password if you hash correctly, so the CHECK cannot work.",
-        "b": "Correct — store bcrypt/argon2 hashes; password policy is application validation.",
-        "c": "Unique passwords would leak information and is meaningless with salted hashes.",
-        "d": "Plaintext password storage is a serious security failure."
+        "a": "The CHECK in the video is about allowed characters, so the plus sign matters.",
+        "b": "Correct — the notes say real numbers are often stored as +919876543210, so a digits-only CHECK would reject valid numbers.",
+        "c": "A CHECK constraint accepts or rejects a value; it does not edit it.",
+        "d": "Uniqueness is a separate question; the rejection comes from the digits-only CHECK."
       },
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
-      "id": "M3-L03-desc-h1",
+      "id": "M3-L03-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Alien Bank non-negative balance + transfer FKs.",
-      "modelAnswer": "CHECK balance>=0; FK from transfer to accounts; txn wraps debit/credit.",
+      "difficulty": "easy",
+      "question": "Name three database constraints from the video and give the video's example for each.",
+      "modelAnswer": "UNIQUE stops two users from having the same username, like on Instagram or Gmail. NOT NULL makes a field such as first_name required because we address users by it. DEFAULT fills in a value when none is given, such as a subscription plan of free or a role of student. Other valid answers include PRIMARY KEY (id = 3 returns one row), CHECK (phone digits only, name length at least 2), and FOREIGN KEY (posts.author_id pointing to authors).",
       "rubric": [
-        "CHECK",
-        "FK",
-        "Transaction"
+        "Names three valid constraints.",
+        "Gives a matching example from the video for each.",
+        "Each explanation states what the constraint prevents or does."
       ],
       "tags": [
-        "db-constraints"
+        "constraints"
       ]
     },
     {
-      "id": "M3-L03-desc-h2",
+      "id": "M3-L03-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Migrate add FK on 1B-row table safely.",
-      "modelAnswer": "Validate data first; online migration; concurrent index; backfill; monitor locks; possibly phased enforcement.",
+      "difficulty": "medium",
+      "question": "Using the video's authors and posts tables, explain how a primary key and a foreign key work together.",
+      "modelAnswer": "In the authors table, id is the primary key, so each author such as 1 Akshay or 2 Gaurav has a value no other row shares. The posts table stores author_id, which holds an author's primary key; there it acts as a foreign key. So a post about HTML stores author_id = 1 instead of copying Akshay's details, and the database can make sure author_id always points to an author that exists.",
       "rubric": [
-        "Validation",
-        "Online/phased",
-        "Ops monitoring"
+        "Identifies authors.id as the primary key that uniquely identifies an author.",
+        "Identifies posts.author_id as the foreign key holding that value.",
+        "Explains that this avoids copying author details and links each post to a real author."
       ],
       "tags": [
-        "db-constraints"
+        "foreign-key",
+        "primary-key"
       ]
     }
   ]

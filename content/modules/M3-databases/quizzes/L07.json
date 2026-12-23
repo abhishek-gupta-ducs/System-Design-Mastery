@@ -6,593 +6,540 @@
       "id": "M3-L07-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Indexes primarily speed up:",
+      "question": "What is a database index?",
       "options": [
         {
           "id": "a",
-          "text": "Reads (lookups/filters)"
+          "text": "A backup copy of the whole table kept on another server."
         },
         {
           "id": "b",
-          "text": "All writes with no cost"
+          "text": "An extra structure that helps find rows without scanning the whole table."
         },
         {
           "id": "c",
-          "text": "DNS"
+          "text": "A rule that stops two rows in the table from having the same value."
         },
         {
           "id": "d",
-          "text": "TLS only"
+          "text": "The first column of every table, which is always sorted by the database."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — trade write cost.",
-        "b": "Writes slower.",
-        "c": "No.",
-        "d": "No."
+        "a": "An index is not a backup; it is a structure for finding rows quickly.",
+        "b": "Correct — the notes define an index as an auxiliary structure that finds rows without a full table scan.",
+        "c": "That describes the UNIQUE constraint.",
+        "d": "An index is a separate structure, not a column of the table."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "B-tree index common in:",
+      "question": "According to the notes, which data structure do PostgreSQL and MySQL commonly use for indexes?",
       "options": [
         {
           "id": "a",
-          "text": "PostgreSQL / MySQL"
+          "text": "A B-tree"
         },
         {
           "id": "b",
-          "text": "Only CDNs"
+          "text": "A junction table"
         },
         {
           "id": "c",
-          "text": "Only browsers"
+          "text": "A graph of nodes and edges"
         },
         {
           "id": "d",
-          "text": "DNS root"
+          "text": "A JSON document"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes say indexes are commonly B-trees in Postgres and MySQL.",
+        "b": "Junction tables model many-to-many relationships, not indexes.",
+        "c": "That describes graph databases.",
+        "d": "That describes document databases."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Composite index (a,b) helps filter:",
+      "question": "If a query filters on a column that has no useful index, what does the database have to do?",
       "options": [
         {
           "id": "a",
-          "text": "a=? and a=? AND b=?"
+          "text": "Reject the query."
         },
         {
           "id": "b",
-          "text": "Only b=? alone usually"
+          "text": "Create an index automatically before answering."
         },
         {
           "id": "c",
-          "text": "No columns"
+          "text": "Ask the application which row to return."
         },
         {
           "id": "d",
-          "text": "DNS names"
+          "text": "Scan the full table, reading every row."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — prefix rule.",
-        "b": "Often no.",
-        "c": "No.",
-        "d": "No."
+        "a": "The query still runs; it is just slower.",
+        "b": "The notes do not describe indexes being created automatically.",
+        "c": "The database finds rows itself; it does not ask the app.",
+        "d": "Correct — the notes say without a matching index the database does a full table scan."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Full table scan means:",
+      "question": "What is the main cost of adding an index?",
       "options": [
         {
           "id": "a",
-          "text": "Reading all rows/pages"
+          "text": "Reads on that column become slower."
         },
         {
           "id": "b",
-          "text": "Index-only lookup"
+          "text": "The table can no longer have a primary key."
         },
         {
           "id": "c",
-          "text": "DNS query"
+          "text": "Slower inserts and updates, and more disk space."
         },
         {
           "id": "d",
-          "text": "Cache hit always"
+          "text": "The table can no longer be joined with others."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "No.",
-        "d": "Not necessarily DB."
+        "a": "Indexes make matching reads faster, not slower.",
+        "b": "Indexes and primary keys work together; adding an index does not remove the primary key.",
+        "c": "Correct — the notes' table says adding an index slows inserts and updates and uses more disk.",
+        "d": "Indexes do not stop joins."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Money ledger default store:",
+      "question": "In the notes' decision checklist, which choice fits data that needs transactions keeping several rows correct together?",
       "options": [
         {
           "id": "a",
-          "text": "Relational SQL with transactions"
+          "text": "Relational SQL"
         },
         {
           "id": "b",
-          "text": "Ephemeral cache only"
+          "text": "Graph"
         },
         {
           "id": "c",
-          "text": "DNS"
+          "text": "Key-value"
         },
         {
           "id": "d",
-          "text": "Client localStorage"
+          "text": "Document"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not authoritative.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the checklist says multi-row invariants and transactions point to relational SQL.",
+        "b": "Graph is chosen when relationship hops are the product.",
+        "c": "Key-value is chosen for fixed key lookups at huge scale.",
+        "d": "Document is chosen for nested records with rare cross-entity queries."
       },
       "tags": [
-        "indexing-sql-nosql"
-      ]
-    },
-    {
-      "id": "M3-L07-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "How do indexes trade read vs write?",
-      "modelAnswer": "Faster selective reads; more work on insert/update and more disk.",
-      "rubric": [
-        "Read benefit",
-        "Write cost"
-      ],
-      "tags": [
-        "indexing-sql-nosql"
-      ]
-    },
-    {
-      "id": "M3-L07-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "One reason pick SQL in interview.",
-      "modelAnswer": "Transactions/joins/ad-hoc queries on structured data.",
-      "rubric": [
-        "Concrete reason"
-      ],
-      "tags": [
-        "indexing-sql-nosql"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L07-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Too many indexes cause:",
+      "question": "A table has a composite index on (user_id, created_at). Which query can use this index well?",
       "options": [
         {
           "id": "a",
-          "text": "Write amplification and planner overhead"
+          "text": "WHERE created_at > '2026-01-01'"
         },
         {
           "id": "b",
-          "text": "Free reads always"
+          "text": "WHERE phone = '987654321'"
         },
         {
           "id": "c",
-          "text": "No disk use"
+          "text": "WHERE phone = '987654321' AND created_at > '2026-01-01'"
         },
         {
           "id": "d",
-          "text": "Removes FK"
+          "text": "WHERE user_id = 9 AND created_at > '2026-01-01'"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "This skips the first column of the index, so it generally does not help.",
+        "b": "phone is not part of this index at all.",
+        "c": "Without user_id, the first column of the index, this query cannot use the index well.",
+        "d": "Correct — the notes say a composite index supports filtering on its first column, and on the first column plus the next one."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "composite-index"
       ]
     },
     {
       "id": "M3-L07-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Covering index benefit:",
+      "question": "What makes an index a covering index?",
       "options": [
         {
           "id": "a",
-          "text": "Index-only scan avoids heap fetch"
+          "text": "It covers every table in the database at once."
         },
         {
           "id": "b",
-          "text": "Removes need for table"
+          "text": "It holds every column the query needs, so the index alone can answer it."
         },
         {
           "id": "c",
-          "text": "Disables SQL"
+          "text": "It is created on the primary key column only, never on other columns."
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "It automatically speeds up writes to the table as well as reads."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Table still exists.",
-        "c": "No.",
-        "d": "No."
+        "a": "An index belongs to one table; covering refers to the columns a query needs.",
+        "b": "Correct — the notes say a covering index includes every column the query uses, allowing an index-only read.",
+        "c": "A covering index is defined by the columns it contains, not by being on the primary key.",
+        "d": "Covering indexes still add write cost, as the notes point out."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fixed key lookup at 1M RPS might favor:",
+      "question": "Why is it a bad idea to add an index on every column of a table?",
       "options": [
         {
           "id": "a",
-          "text": "Sharded KV/wide-column"
+          "text": "Because a table is only allowed to have one index at any time."
         },
         {
           "id": "b",
-          "text": "Single SQLite on laptop"
+          "text": "Because every extra index makes reads on the table slower too."
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "Because each index adds work to every write and uses more disk."
         },
         {
           "id": "d",
-          "text": "No store"
+          "text": "Because adding indexes deletes some of the original table data."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct pattern.",
-        "b": "Insufficient.",
-        "c": "No.",
-        "d": "No."
+        "a": "Tables can have many indexes; the issue is their cost.",
+        "b": "Indexes speed up matching reads; the cost falls on writes and storage.",
+        "c": "Correct — the notes say too many indexes bring heavy maintenance, and each one slows inserts and updates.",
+        "d": "Indexes are extra structures; the table data stays."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Ad-hoc analyst SQL reports favor:",
+      "question": "Following the notes' flowchart, a dataset does not need multi-row transactions and is only ever looked up by its key. Which store does the flowchart point to?",
       "options": [
         {
           "id": "a",
-          "text": "Relational warehouse/SQL"
+          "text": "Key-value"
         },
         {
           "id": "b",
-          "text": "Pure KV"
+          "text": "Graph"
         },
         {
           "id": "c",
-          "text": "DNS logs only"
+          "text": "Relational SQL"
         },
         {
           "id": "d",
-          "text": "In-memory only"
+          "text": "Column-family"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Poor fit.",
-        "c": "No.",
-        "d": "Volatile."
+        "a": "Correct — the flowchart goes from \"no multi-row ACID\" to \"query by key only? yes\", which leads to key-value.",
+        "b": "Graph comes later in the flowchart, when traversal is the core need.",
+        "c": "SQL is chosen first when multi-row ACID is required, which is not the case here.",
+        "d": "Column-family is for massive writes per partition, reached only after the key-only question is answered no."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L07-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Selectivity means:",
+      "question": "What do the notes say about indexes in NoSQL databases?",
       "options": [
         {
           "id": "a",
-          "text": "Fraction of rows matched by predicate"
+          "text": "NoSQL databases cannot have indexes because they have no fixed schema."
         },
         {
           "id": "b",
-          "text": "CSS property"
+          "text": "NoSQL indexes are free and never slow down any writes to the data."
         },
         {
           "id": "c",
-          "text": "TLS cipher"
+          "text": "NoSQL indexes work exactly like junction tables."
         },
         {
           "id": "d",
-          "text": "DNS class"
+          "text": "They exist too, with the same trade-off: faster known queries at a cost."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — index usefulness.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The notes mention secondary indexes in DynamoDB and compound indexes in MongoDB.",
+        "b": "The notes say the trade-off is the same as in SQL.",
+        "c": "Junction tables are for many-to-many relationships, not indexing.",
+        "d": "Correct — the notes say NoSQL systems index differently, but the trade-off is the same: accelerate a known query shape."
       },
       "tags": [
-        "indexing-sql-nosql"
-      ]
-    },
-    {
-      "id": "M3-L07-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Index for WHERE tenant_id AND status ORDER BY created_at.",
-      "modelAnswer": "Composite (tenant_id, status, created_at) matching filter+sort.",
-      "rubric": [
-        "Column order",
-        "Matches query"
-      ],
-      "tags": [
-        "indexing-sql-nosql"
-      ]
-    },
-    {
-      "id": "M3-L07-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When Redis alone is wrong system of record.",
-      "modelAnswer": "Need durable queries, reporting, complex invariants — use SQL or durable store with clear model.",
-      "rubric": [
-        "Durability/query needs"
-      ],
-      "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "New deploy: p95 DB latency 10x; first step:",
+      "question": "A table has a composite index on (user_id, created_at). A new report runs WHERE created_at > '2026-01-01' with no user_id filter. What should you expect?",
       "options": [
         {
           "id": "a",
-          "text": "EXPLAIN slow queries / missing index"
+          "text": "The index helps fully, because created_at is in the index."
         },
         {
           "id": "b",
-          "text": "Delete production"
+          "text": "The query fails, because it does not mention user_id."
         },
         {
           "id": "c",
-          "text": "Remove all FKs"
+          "text": "It generally won't help, because the query skips the first column, user_id."
         },
         {
           "id": "d",
-          "text": "Disable HTTPS"
+          "text": "The database automatically reorders the index to (created_at, user_id)."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Bad.",
-        "d": "Unrelated."
+        "a": "Being in the index is not enough; the query skips the first column.",
+        "b": "The query still runs; it just cannot use the index well.",
+        "c": "Correct — the notes say a composite index generally does not help a filter on created_at alone, because order matters left to right.",
+        "d": "Indexes are not reordered automatically."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "composite-index"
       ]
     },
     {
       "id": "M3-L07-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Index (created_at) alone weak for:",
+      "question": "A recipe app stores recipes with nested lists of ingredients and steps. Recipes are rarely combined with other data, are not looked up only by key, and don't need multi-row transactions. Where does the notes' flowchart lead?",
       "options": [
         {
           "id": "a",
-          "text": "WHERE user_id=? ORDER BY created_at if user_id filters"
+          "text": "Relational SQL"
         },
         {
           "id": "b",
-          "text": "Nothing ever"
+          "text": "Key-value"
         },
         {
           "id": "c",
-          "text": "All queries"
+          "text": "Graph"
         },
         {
           "id": "d",
-          "text": "DNS"
+          "text": "Document"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — need user_id leading.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "SQL is the first branch, for multi-row ACID, which this data does not need.",
+        "b": "The data is not looked up only by key, so the flowchart moves past key-value.",
+        "c": "Graph is reached only after the nested-documents question is answered no.",
+        "d": "Correct — the flowchart goes: no multi-row ACID, not key-only, nested docs with few joins — yes, so document."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L07-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Hybrid SQL+Redis answer strength:",
+      "question": "An app adds an index on middle_name, but no query ever filters or sorts by middle_name. What is the effect?",
       "options": [
         {
           "id": "a",
-          "text": "Names which data is authoritative"
+          "text": "No read gets faster, but writes still pay to maintain the index."
         },
         {
           "id": "b",
-          "text": "Says cache is ledger"
+          "text": "All queries on the table become faster, even ones not using middle_name."
         },
         {
           "id": "c",
-          "text": "Avoids consistency topic"
+          "text": "Nothing at all, because unused indexes cost nothing."
         },
         {
           "id": "d",
-          "text": "DNS only"
+          "text": "The table becomes read-only."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Dangerous.",
-        "c": "Weak.",
-        "d": "No."
+        "a": "Correct — the notes' table says a wrong index gives no benefit while still paying the write cost.",
+        "b": "Only queries that use the indexed column can benefit.",
+        "c": "The index must still be updated on writes and takes disk space.",
+        "d": "Indexes never make a table read-only."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
       "id": "M3-L07-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Mongo compound index order rule similar to:",
+      "question": "A bank app often runs WHERE account_id = 7 ORDER BY created_at DESC to show recent transactions. Using the composite index rule from the notes, which index fits best?",
       "options": [
         {
           "id": "a",
-          "text": "SQL composite prefix rule"
+          "text": "An index on (created_at, account_id)."
         },
         {
           "id": "b",
-          "text": "No rules"
+          "text": "An index on (account_id, created_at)."
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "An index on created_at only."
         },
         {
           "id": "d",
-          "text": "Opposite always"
+          "text": "An index on balance only."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Has rules.",
-        "c": "No.",
-        "d": "No."
+        "a": "With created_at first, the filter on account_id cannot use the index well.",
+        "b": "Correct — account_id comes first to match the filter, and created_at comes next to match the sort, following the left-to-right rule.",
+        "c": "This does not help find the rows for account 7.",
+        "d": "The query never filters or sorts by balance."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "composite-index"
       ]
     },
     {
       "id": "M3-L07-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choose document over SQL when:",
+      "question": "A logging table receives a huge number of inserts every second and has six indexes, two of which no query uses. Inserts have become slow. Based on the notes, what is the most sensible first step?",
       "options": [
         {
           "id": "a",
-          "text": "Nested entities, rare cross-entity transactions"
+          "text": "Add more indexes so the inserts can find their place faster."
         },
         {
           "id": "b",
-          "text": "Core multi-row ledger"
+          "text": "Remove all indexes, including the ones that queries rely on."
         },
         {
           "id": "c",
-          "text": "Heavy ad-hoc joins"
+          "text": "Remove the two unused indexes, since they slow inserts and help no query."
         },
         {
           "id": "d",
-          "text": "Strict global reports only on normalized schema"
+          "text": "Convert the table into a graph database so inserts become cheaper."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "SQL.",
-        "c": "SQL.",
-        "d": "SQL often."
+        "a": "Each extra index adds work to every insert, making things worse.",
+        "b": "That would make the needed queries do full table scans.",
+        "c": "Correct — the notes say unused indexes give no benefit but still slow writes, so dropping them cuts write cost safely.",
+        "d": "The problem is index cost on writes, which a graph database would not address."
       },
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
-      "id": "M3-L07-desc-h1",
+      "id": "M3-L07-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Decision table: entity → store → consistency for notifications app.",
-      "modelAnswer": "Users SQL strong; device tokens KV; delivery log column/SQL; push queue async.",
+      "difficulty": "easy",
+      "question": "Explain what a database index is and describe the trade-off of adding one.",
+      "modelAnswer": "An index is an extra data structure, often a B-tree, that lets the database find matching rows without scanning the whole table. This makes queries that filter on the indexed column much faster. The cost is that every insert and update must also update the index, so writes get slower and more disk space is used.",
       "rubric": [
-        "Multiple entities",
-        "Consistency per path"
+        "Defines an index as a structure that avoids a full table scan.",
+        "States that it speeds up matching reads.",
+        "States the cost: slower writes and more storage."
       ],
       "tags": [
-        "indexing-sql-nosql"
+        "indexing"
       ]
     },
     {
-      "id": "M3-L07-desc-h2",
+      "id": "M3-L07-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Black Friday DB CPU spike plan (indexes + architecture).",
-      "modelAnswer": "Slow query log, index fixes, cache hot paths, read replicas, scale connection pool, move analytics off primary.",
+      "difficulty": "medium",
+      "question": "Using the notes' decision checklist, choose a store for (1) bank transfers between accounts and (2) user carts that are always looked up by user id only, and justify each choice.",
+      "modelAnswer": "Bank transfers change several rows that must stay correct together, so they need multi-row transactions, which points to relational SQL. Carts are always fetched by a single key, the user id, and do not need multi-row transactions, so the checklist points to a key-value store. The choice follows the data's needs, not a slogan.",
       "rubric": [
-        "Observability",
-        "Index/cache",
-        "Replica/analytics"
+        "Chooses relational SQL for transfers because of multi-row transactions.",
+        "Chooses key-value for carts because access is by key only.",
+        "Justifies each choice with the checklist."
       ],
       "tags": [
-        "indexing-sql-nosql"
+        "sql-vs-nosql"
       ]
     }
   ]

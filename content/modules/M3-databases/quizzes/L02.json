@@ -6,41 +6,109 @@
       "id": "M3-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the relational model, data is organized into:",
+      "question": "What does SQL stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Tables with rows and columns"
+          "text": "Simple Query Logic."
         },
         {
           "id": "b",
-          "text": "Only opaque key-value blobs"
+          "text": "Server Queue Language."
         },
         {
           "id": "c",
-          "text": "DNS zones"
+          "text": "Structured Query Language."
         },
         {
           "id": "d",
-          "text": "GPU registers"
+          "text": "Stored Question List."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "KV model.",
-        "c": "DNS.",
-        "d": "Hardware."
+        "a": "This is not the expansion given in the video.",
+        "b": "SQL has nothing to do with queues; the video gives a different expansion.",
+        "c": "Correct — the video opens by saying SQL stands for Structured Query Language.",
+        "d": "This is not the expansion given in the video."
       },
       "tags": [
-        "relational-sql"
+        "sql-basics"
       ]
     },
     {
       "id": "M3-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which table name follows the common convention recommended in the video?",
+      "question": "In the video's users table, what are id, first name, last name, and phone number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rows, each holding one user."
+        },
+        {
+          "id": "b",
+          "text": "Columns, each holding one attribute."
+        },
+        {
+          "id": "c",
+          "text": "Tables, each holding one entity."
+        },
+        {
+          "id": "d",
+          "text": "Relationships between two tables."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "A row is one complete record, such as all the details of Akshay.",
+        "b": "Correct — the video explains that an entity's properties are stored as columns (attributes) of the table.",
+        "c": "These are fields inside one table, the users table.",
+        "d": "Relationships connect separate tables; these are attributes inside one table."
+      },
+      "tags": [
+        "tables-rows-columns"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In the video, the record (1, Akshay, Agarwal, 987654321) is added to the users table. What is this complete record called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A row."
+        },
+        {
+          "id": "b",
+          "text": "A column."
+        },
+        {
+          "id": "c",
+          "text": "An entity type."
+        },
+        {
+          "id": "d",
+          "text": "A table."
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video calls one complete record a row, and fetching it gives all the information about that user.",
+        "b": "A column holds one attribute, such as first name, for every record.",
+        "c": "The entity is the whole users table; this is one record inside it.",
+        "d": "The table is users; this is a single record stored in it."
+      },
+      "tags": [
+        "tables-rows-columns"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-e4",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Following the naming convention in the video, what should the table that stores all users be called?",
       "options": [
         {
           "id": "a",
@@ -48,33 +116,169 @@
         },
         {
           "id": "b",
-          "text": "users"
+          "text": "user_record"
         },
         {
           "id": "c",
-          "text": "UserRecord"
+          "text": "person"
         },
         {
           "id": "d",
-          "text": "tbl_user_1"
+          "text": "users"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The video suggests plural names because the table holds many records.",
+        "b": "This is singular and does not follow the plural convention from the video.",
+        "c": "This is singular and does not follow the plural convention from the video.",
+        "d": "Correct — the video recommends plural table names like users, posts, comments, and videos."
+      },
+      "tags": [
+        "naming"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which SQL statement is used to read data from a table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "INSERT"
+        },
+        {
+          "id": "b",
+          "text": "SELECT"
+        },
+        {
+          "id": "c",
+          "text": "UPDATE"
+        },
+        {
+          "id": "d",
+          "text": "DELETE"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Singular works but the video recommends plural, since a table holds many records.",
-        "b": "Correct — plural names (users, posts, comments) signal the table stores many rows; it is a convention, not a DB rule.",
-        "c": "Class-style naming is not the convention discussed.",
-        "d": "Prefixes and numeric suffixes add noise and are not the convention discussed."
+        "a": "INSERT adds new rows; it does not read them.",
+        "b": "Correct — the notes say you query data with SELECT, as in SELECT balance FROM account WHERE id = 42.",
+        "c": "UPDATE changes existing rows rather than reading them.",
+        "d": "DELETE removes rows rather than reading them."
       },
       "tags": [
-        "relational-sql"
+        "sql-basics"
       ]
     },
     {
-      "id": "M3-L02-mcq-e3",
+      "id": "M3-L02-mcq-m1",
       "type": "mcq",
-      "difficulty": "easy",
-      "question": "The D in ACID stands for:",
+      "difficulty": "medium",
+      "question": "Why does the video recommend plural names like posts and comments for tables?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the database rejects singular table names."
+        },
+        {
+          "id": "b",
+          "text": "Because plural names make queries run faster."
+        },
+        {
+          "id": "c",
+          "text": "Because each table holds many records, not just one."
+        },
+        {
+          "id": "d",
+          "text": "Because each table may only have one column per record."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The notes point out the database does not enforce this; it is only a convention.",
+        "b": "The name of a table does not change how fast queries run.",
+        "c": "Correct — the video explains that a table contains many records, so a plural name makes that clear.",
+        "d": "Tables have many columns; the convention is about the table holding many rows."
+      },
+      "tags": [
+        "naming"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video loosely calls plural table names a \"constraint\". What do the lesson notes clarify about this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a convention the database does not enforce; consistency matters most."
+        },
+        {
+          "id": "b",
+          "text": "It is a strict rule, and a table named account will fail to be created."
+        },
+        {
+          "id": "c",
+          "text": "It only applies to tables that store users, not posts or comments."
+        },
+        {
+          "id": "d",
+          "text": "It means each table can hold only one record."
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the notes say plural naming is a convention the database does not enforce, and consistency across the schema is what matters.",
+        "b": "The notes say both styles work; some course snippets even use singular names like account.",
+        "c": "The video applies the convention to posts, comments, and videos too.",
+        "d": "The convention exists precisely because each table holds many records."
+      },
+      "tags": [
+        "naming"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "You are building a video app like YouTube. According to the video, what is the first modelling step in a relational database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put every kind of data into one big table with one row per app."
+        },
+        {
+          "id": "b",
+          "text": "Create a separate table for each individual user."
+        },
+        {
+          "id": "c",
+          "text": "Choose the column names first and decide what the entities are later."
+        },
+        {
+          "id": "d",
+          "text": "Separate the entities, like users, videos, and comments, then relate them."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The video separates data into entity tables rather than one table for everything.",
+        "b": "One users table holds all users as rows; you do not make a table per user.",
+        "c": "The video starts from entities; columns come from each entity's properties.",
+        "d": "Correct — the video says we first segregate the entities into tables and then build the relationships between them."
+      },
+      "tags": [
+        "relational-model"
+      ]
+    },
+    {
+      "id": "M3-L02-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A transfer removes 100 from account A and adds 100 to account B in one transaction. The step that adds to B fails, so the database undoes the step that removed money from A. Which ACID property is this?",
       "options": [
         {
           "id": "a",
@@ -82,327 +286,67 @@
         },
         {
           "id": "b",
-          "text": "Design"
+          "text": "Isolation"
         },
         {
           "id": "c",
-          "text": "Delivery"
-        },
-        {
-          "id": "d",
-          "text": "Debugging"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-e4",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "A row in a table represents:",
-      "options": [
-        {
-          "id": "a",
-          "text": "One record instance"
-        },
-        {
-          "id": "b",
-          "text": "The entire database"
-        },
-        {
-          "id": "c",
-          "text": "A TCP packet"
-        },
-        {
-          "id": "d",
-          "text": "A CPU thread"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Many rows per table.",
-        "c": "Networking.",
-        "d": "Hardware."
-      },
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-e5",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "PostgreSQL is primarily a:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Relational OLTP database"
-        },
-        {
-          "id": "b",
-          "text": "CDN"
-        },
-        {
-          "id": "c",
-          "text": "Message broker only"
-        },
-        {
-          "id": "d",
-          "text": "Browser engine"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Has extensions but core is RDBMS.",
-        "d": "No."
-      },
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Define table, row, and column briefly.",
-      "modelAnswer": "Table: named relation with schema. Row: one record. Column: typed attribute.",
-      "rubric": [
-        "Defines all three"
-      ],
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What does ACID stand for?",
-      "modelAnswer": "Atomicity, Consistency, Isolation, Durability — with plain meanings.",
-      "rubric": [
-        "Lists all four"
-      ],
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-m1",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Which ACID property makes a transfer debit+credit all-or-nothing?",
-      "options": [
-        {
-          "id": "a",
           "text": "Atomicity"
         },
         {
-          "id": "b",
-          "text": "Isolation only"
-        },
-        {
-          "id": "c",
-          "text": "JPEG quality"
-        },
-        {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "Consistency"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Isolation is concurrency.",
-        "c": "No.",
-        "d": "No."
+        "a": "Durability is about committed data surviving a crash; here the transaction never completed.",
+        "b": "Isolation is about transactions running at the same time not interfering with each other.",
+        "c": "Correct — the notes define atomicity as all statements in a transaction succeeding or none of them taking effect.",
+        "d": "Consistency is about rules (like balance never going negative) holding before and after; the key idea here is all-or-nothing."
       },
       "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-m2",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Why learn SQL when using an ORM?",
-      "options": [
-        {
-          "id": "a",
-          "text": "ORMs never query the DB"
-        },
-        {
-          "id": "b",
-          "text": "Production debugging needs EXPLAIN and raw SQL"
-        },
-        {
-          "id": "c",
-          "text": "SQL is banned"
-        },
-        {
-          "id": "d",
-          "text": "Indexes were removed"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "ORMs emit SQL.",
-        "b": "Correct.",
-        "c": "False.",
-        "d": "False."
-      },
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Normalization mainly reduces:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Redundant data and update anomalies"
-        },
-        {
-          "id": "b",
-          "text": "Need for backups"
-        },
-        {
-          "id": "c",
-          "text": "HTTPS"
-        },
-        {
-          "id": "d",
-          "text": "All joins forever"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Backups still needed.",
-        "c": "Unrelated.",
-        "d": "Joins still exist."
-      },
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-mcq-m4",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "You are modeling a YouTube-like app relationally. Which first step matches the video's approach?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Put all data in one table with a JSON column"
-        },
-        {
-          "id": "b",
-          "text": "Separate entities such as users, videos, and comments into their own tables, then define relationships"
-        },
-        {
-          "id": "c",
-          "text": "Create one table per user"
-        },
-        {
-          "id": "d",
-          "text": "Store each video's metadata as a column in the users table"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "That avoids relational modeling entirely.",
-        "b": "Correct — each table is loosely an entity; segregate entities, then relate them with keys.",
-        "c": "Tables model entity types, not individual records.",
-        "d": "One user has many videos; that is a separate table with a foreign key, not columns on users."
-      },
-      "tags": [
-        "relational-sql"
+        "acid"
       ]
     },
     {
       "id": "M3-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Foreign keys express:",
+      "question": "Which statement defines the structure of a table rather than changing the data stored in it?",
       "options": [
         {
           "id": "a",
-          "text": "Relationships between tables"
+          "text": "CREATE TABLE"
         },
         {
           "id": "b",
-          "text": "CSS colors"
+          "text": "INSERT"
         },
         {
           "id": "c",
-          "text": "TLS versions"
+          "text": "UPDATE"
         },
         {
           "id": "d",
-          "text": "GPU count"
+          "text": "DELETE"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes say you declare the schema with CREATE TABLE (DDL), while INSERT, UPDATE, and DELETE change data.",
+        "b": "INSERT adds rows of data to an existing table.",
+        "c": "UPDATE changes values in rows that already exist.",
+        "d": "DELETE removes rows of data from a table."
       },
       "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When denormalize relationally? Example?",
-      "modelAnswer": "When join-heavy reads hurt and controlled duplication is OK, e.g. cached order total updated in same txn.",
-      "rubric": [
-        "Read perf reason",
-        "Example",
-        "Update consistency note"
-      ],
-      "tags": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "M3-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Verify “wrong balance” SQL-first?",
-      "modelAnswer": "Query accounts and txns; reconcile sums; read primary; check duplicate txn ids.",
-      "rubric": [
-        "Query tables",
-        "Reconciliation",
-        "Replica lag"
-      ],
-      "tags": [
-        "relational-sql"
+        "sql-basics"
       ]
     },
     {
       "id": "M3-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Crash mid two-table update without transaction violates:",
+      "question": "A bank's database tells the app that a transfer has been committed. One second later, the database machine crashes. After restart, the transfer is still recorded. Which ACID property made this happen?",
       "options": [
         {
           "id": "a",
@@ -410,192 +354,192 @@
         },
         {
           "id": "b",
-          "text": "DNS"
+          "text": "Isolation"
         },
         {
           "id": "c",
-          "text": "OAuth scope"
+          "text": "Consistency"
         },
         {
           "id": "d",
-          "text": "UUID format"
+          "text": "Durability"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — partial writes.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Atomicity is about all-or-nothing inside a transaction; the question is about surviving a crash after commit.",
+        "b": "Isolation deals with concurrent transactions, not with surviving a crash.",
+        "c": "Consistency is about rules holding before and after a transaction, not about surviving a crash.",
+        "d": "Correct — the notes define durability as committed data surviving a crash once the commit has been acknowledged."
       },
       "tags": [
-        "relational-sql"
+        "acid"
       ]
     },
     {
       "id": "M3-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Balance UI reads async replica with 30s lag. Risk?",
+      "question": "A bank has a rule that an account balance must never go below zero. A transaction that would leave a balance at -50 is rejected, so the data stays valid. Which ACID property is about keeping rules like this true before and after every transaction?",
       "options": [
         {
           "id": "a",
-          "text": "Stale balances shown"
+          "text": "Consistency"
         },
         {
           "id": "b",
-          "text": "SQL disabled"
+          "text": "Durability"
         },
         {
           "id": "c",
-          "text": "Rows cannot store decimals"
+          "text": "Isolation"
         },
         {
           "id": "d",
-          "text": "Primary loses durability"
+          "text": "Atomicity"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes describe consistency as constraints holding before and after a transaction, with balances ≥ 0 as the example.",
+        "b": "Durability is about committed data surviving crashes, not about enforcing rules on values.",
+        "c": "Isolation is about concurrent transactions behaving predictably, not about value rules.",
+        "d": "Atomicity guarantees all-or-nothing, but the property that keeps rules like balance ≥ 0 true is consistency."
       },
       "tags": [
-        "relational-sql"
+        "acid"
       ]
     },
     {
       "id": "M3-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Deferring relational sharding often because:",
+      "question": "Two customers try to book the last seat on a flight at the same moment. The database makes sure their two transactions do not interfere with each other in unpredictable ways. Which ACID property is this?",
       "options": [
         {
           "id": "a",
-          "text": "Cross-shard transactions/joins are hard"
+          "text": "Atomicity"
         },
         {
           "id": "b",
-          "text": "SQL cannot scale"
+          "text": "Isolation"
         },
         {
           "id": "c",
-          "text": "Sharding removes schemas"
+          "text": "Durability"
         },
         {
           "id": "d",
-          "text": "It fixes every slow join"
+          "text": "Consistency"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Sharding is hard not impossible.",
-        "c": "False.",
-        "d": "Often worse."
+        "a": "Atomicity is about one transaction being all-or-nothing, not about two transactions running together.",
+        "b": "Correct — the notes define isolation as concurrent transactions behaving predictably.",
+        "c": "Durability is about committed data surviving a crash.",
+        "d": "Consistency is about rules holding before and after; the focus here is two transactions running at the same time."
       },
       "tags": [
-        "relational-sql"
+        "acid"
       ]
     },
     {
       "id": "M3-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Strong answer for “use SQL” in interview adds:",
+      "question": "A users table has the columns id, first_name, last_name, and phone, and three users have been added. How many rows and columns does the table have?",
       "options": [
         {
           "id": "a",
-          "text": "Schema, FKs, transactions for invariants"
+          "text": "4 rows and 3 columns."
         },
         {
           "id": "b",
-          "text": "Never index"
+          "text": "3 rows and 3 columns, because id does not count as a column."
         },
         {
           "id": "c",
-          "text": "One JSON blob only"
+          "text": "3 rows and 4 columns."
         },
         {
           "id": "d",
-          "text": "Skip migrations"
+          "text": "12 rows, one for each value."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Bad.",
-        "c": "Weak.",
-        "d": "Bad."
+        "a": "This swaps the two: each user is a row and each attribute is a column.",
+        "b": "id is an attribute stored in its own column, just like the others.",
+        "c": "Correct — each user is one row (3 users) and each attribute is one column (id, first_name, last_name, phone).",
+        "d": "A row is a complete record of one user, not a single value."
       },
       "tags": [
-        "relational-sql"
+        "tables-rows-columns"
       ]
     },
     {
       "id": "M3-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Core billing ledger fits relational SQL because:",
+      "question": "What does the statement UPDATE account SET balance = balance - 100 WHERE id = 42; do?",
       "options": [
         {
           "id": "a",
-          "text": "ACID multi-row invariants matter"
+          "text": "It reads and returns the balance of account 42."
         },
         {
           "id": "b",
-          "text": "Only apps <100 users"
+          "text": "It sets the balance of every account to -100."
         },
         {
           "id": "c",
-          "text": "No reporting ever"
+          "text": "It creates a new account with id 42 and balance 100."
         },
         {
           "id": "d",
-          "text": "CDNs require SQL"
+          "text": "It reduces the balance of account 42 by 100."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong scale claim.",
-        "c": "Billing reports exist.",
-        "d": "Unrelated."
+        "a": "Reading data is done with SELECT, not UPDATE.",
+        "b": "The WHERE id = 42 part limits the change to one account, and it subtracts 100 rather than setting -100.",
+        "c": "Creating rows is done with INSERT; UPDATE changes rows that already exist.",
+        "d": "Correct — UPDATE changes existing data, and this one subtracts 100 from the balance of the row whose id is 42, as in the notes' Alien Bank example."
       },
       "tags": [
-        "relational-sql"
+        "sql-basics"
       ]
     },
     {
-      "id": "M3-L02-desc-h1",
+      "id": "M3-L02-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Sketch users/accounts/txn tables with keys.",
-      "modelAnswer": "users PK; accounts FK user; transactions FK accounts, amount, timestamps.",
+      "difficulty": "easy",
+      "question": "Using the video's users table, explain what a table, a column, and a row are in a relational database.",
+      "modelAnswer": "A table loosely represents one entity, such as users. Each column stores one attribute of that entity, for example id, first name, last name, or phone number. A row is one complete record, such as (1, Akshay, Agarwal, 987654321), and fetching it gives all the information about that one user.",
       "rubric": [
-        "Users+accounts",
-        "FKs",
-        "Transactions"
+        "Says a table represents an entity (e.g. users).",
+        "Says a column holds one attribute/property (e.g. first name).",
+        "Says a row is one complete record of a single user."
       ],
       "tags": [
-        "relational-sql"
+        "tables-rows-columns"
       ]
     },
     {
-      "id": "M3-L02-desc-h2",
+      "id": "M3-L02-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "PostgreSQL vs document DB for billing (short).",
-      "modelAnswer": "Billing needs transactions, constraints, reports; SQL fits; document adds integrity burden.",
+      "difficulty": "medium",
+      "question": "A money transfer removes money from one account and adds it to another. Explain how atomicity and durability from ACID protect this transfer.",
+      "modelAnswer": "Atomicity means both steps of the transfer succeed together or neither takes effect, so money is never removed from one account without being added to the other. Durability means that once the database has confirmed the transfer as committed, it survives a crash. Together they keep the balances correct even when something fails.",
       "rubric": [
-        "ACID/constraints",
-        "Reporting/joins",
-        "Doc downside"
+        "Defines atomicity as all-or-nothing for the two steps.",
+        "Defines durability as committed data surviving a crash after the commit is confirmed.",
+        "Connects both to keeping the transfer's balances correct."
       ],
       "tags": [
-        "relational-sql"
+        "acid"
       ]
     }
   ]

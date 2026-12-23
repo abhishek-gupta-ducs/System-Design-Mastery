@@ -1,951 +1,907 @@
 {
   "id": "M3-exam",
   "title": "Module 3 Exam — Databases",
-  "description": "Covers relational SQL, constraints, joins, NoSQL families, indexing, and datastore choice.",
+  "description": "Covers why apps need databases, relational SQL and ACID, constraints, relationships and joins, NoSQL and its four families, indexing, and choosing SQL vs NoSQL.",
   "scope": "M3",
   "questions": [
     {
-      "id": "M3-exam-mcq-1",
+      "id": "M3-exam-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The system of record in most apps is the:",
+      "question": "A chat app keeps messages only in its server's memory. What happens to those messages when the server restarts?",
       "options": [
         {
           "id": "a",
-          "text": "Database"
+          "text": "They are moved to the client automatically."
         },
         {
           "id": "b",
-          "text": "Browser"
+          "text": "They are kept, because memory survives restarts."
         },
         {
           "id": "c",
-          "text": "CDN"
+          "text": "They are lost, because a restart clears the server's memory."
         },
         {
           "id": "d",
-          "text": "Load balancer config"
+          "text": "Only messages older than a day are lost."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Nothing moves data to the client on restart; the server simply loses it.",
+        "b": "The video says a restart clears the server's data.",
+        "c": "Correct — the database lesson explains that a server restart clears its data, which is why durable data needs a database.",
+        "d": "A restart clears everything in memory, not just old data."
+      },
+      "tags": [
+        "database-basics"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e2",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "MySQL is an example of which approach to storing data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph NoSQL"
+        },
+        {
+          "id": "b",
+          "text": "SQL (relational)"
+        },
+        {
+          "id": "c",
+          "text": "Document NoSQL"
+        },
+        {
+          "id": "d",
+          "text": "Key-value NoSQL"
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Graph databases store nodes and edges; MySQL is relational.",
+        "b": "Correct — the video lists PostgreSQL and MySQL as software for the SQL approach.",
+        "c": "The video's document examples are MongoDB and CouchDB.",
+        "d": "MySQL stores tables with rows and columns, not just keys and values."
+      },
+      "tags": [
+        "sql-vs-nosql"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e3",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "In a relational table, where are an entity's properties, such as a user's phone number, stored?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In columns"
+        },
+        {
+          "id": "b",
+          "text": "In separate databases"
+        },
+        {
+          "id": "c",
+          "text": "In junction tables"
+        },
+        {
+          "id": "d",
+          "text": "In edges"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not authoritative.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the relational SQL lesson says an entity's properties are stored as columns (attributes).",
+        "b": "Properties of one entity live in one table, not in separate databases.",
+        "c": "Junction tables link two tables in a many-to-many relationship.",
+        "d": "Edges are relationships in graph databases."
       },
       "tags": [
-        "M3-exam"
+        "tables-rows-columns"
       ]
     },
     {
-      "id": "M3-exam-mcq-2",
+      "id": "M3-exam-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A many-to-many relationship between students and courses is implemented with:",
+      "question": "Gmail suggests a different username when the one you want is already taken. Which database constraint enforces that no two users share a username?",
       "options": [
         {
           "id": "a",
-          "text": "A junction table holding student_id and course_id"
-        },
-        {
-          "id": "b",
-          "text": "A single foreign key on students"
-        },
-        {
-          "id": "c",
-          "text": "A CHECK constraint"
-        },
-        {
-          "id": "d",
-          "text": "A DEFAULT value"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — one row per enrollment.",
-        "b": "Allows only one course per student.",
-        "c": "CHECK validates values; it does not model relationships.",
-        "d": "DEFAULT fills omitted values."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-3",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "FOREIGN KEY prevents:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Orphan references"
-        },
-        {
-          "id": "b",
-          "text": "All indexes"
-        },
-        {
-          "id": "c",
-          "text": "Backups"
-        },
-        {
-          "id": "d",
-          "text": "HTTPS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-4",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "INNER JOIN keeps:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Matching rows only"
-        },
-        {
-          "id": "b",
-          "text": "All left rows always"
-        },
-        {
-          "id": "c",
-          "text": "DNS rows"
-        },
-        {
-          "id": "d",
-          "text": "No rows"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "LEFT join.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-5",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Redis is often used as:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Key-value cache/store"
-        },
-        {
-          "id": "b",
-          "text": "Graph analytics DB"
-        },
-        {
-          "id": "c",
-          "text": "DNS root"
-        },
-        {
-          "id": "d",
-          "text": "SMTP server"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Different class.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-6",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "On an LMS, most new users should get role 'student' unless specified. Which constraint does this?",
-      "options": [
-        {
-          "id": "a",
-          "text": "UNIQUE"
-        },
-        {
-          "id": "b",
           "text": "DEFAULT"
         },
         {
+          "id": "b",
+          "text": "CHECK"
+        },
+        {
           "id": "c",
-          "text": "FOREIGN KEY"
+          "text": "NOT NULL"
         },
         {
           "id": "d",
-          "text": "PRIMARY KEY"
+          "text": "UNIQUE"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "DEFAULT fills in a value when none is given.",
+        "b": "CHECK validates a value against a rule, such as length.",
+        "c": "NOT NULL requires a value but allows duplicates.",
+        "d": "Correct — the constraints lesson uses UNIQUE on username, just like Instagram and Gmail."
+      },
+      "tags": [
+        "constraints"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the table that sits between students and courses, holding student_id and course_id, called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A lookup cache"
+        },
+        {
+          "id": "b",
+          "text": "A columnar table"
+        },
+        {
+          "id": "c",
+          "text": "A junction table"
+        },
+        {
+          "id": "d",
+          "text": "A document table"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "A cache keeps frequently used data for speed; it does not model relationships.",
+        "b": "Columnar refers to reading data column by column.",
+        "c": "Correct — the joins lesson calls students_courses a junction table, needed for many-to-many relationships.",
+        "d": "Documents belong to NoSQL document databases."
+      },
+      "tags": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e6",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Spreading a database across more servers, instead of upgrading one server, is called what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Horizontal scaling"
+        },
+        {
+          "id": "b",
+          "text": "Vertical scaling"
+        },
+        {
+          "id": "c",
+          "text": "Schema-less design"
+        },
+        {
+          "id": "d",
+          "text": "Indexing"
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the NoSQL lesson describes horizontal scaling as using different servers across different places.",
+        "b": "Vertical scaling adds capacity to a single server.",
+        "c": "Schema-less refers to records having flexible fields.",
+        "d": "Indexing speeds up finding rows; it does not add servers."
+      },
+      "tags": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e7",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which NoSQL type does the video call the most famous, storing JSON of any length with no fixed schema?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph database"
+        },
+        {
+          "id": "b",
+          "text": "Columnar database"
+        },
+        {
+          "id": "c",
+          "text": "Key-value store"
+        },
+        {
+          "id": "d",
+          "text": "Document database"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Graph databases store nodes and edges with properties.",
+        "b": "Columnar databases read data column by column for analysis.",
+        "c": "Key-value stores pair unique keys with values.",
+        "d": "Correct — the video calls document databases the final and most famous NoSQL type, storing schema-less JSON."
+      },
+      "tags": [
+        "document"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-e8",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What is the main benefit of adding an index on a column that queries often filter by?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The table uses less disk space overall."
+        },
+        {
+          "id": "b",
+          "text": "Those queries avoid scanning the whole table."
+        },
+        {
+          "id": "c",
+          "text": "Inserts into the table become faster."
+        },
+        {
+          "id": "d",
+          "text": "Duplicate rows are removed automatically."
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "UNIQUE prevents duplicates; many users share the role.",
-        "b": "Correct — DEFAULT supplies the value when the insert omits it.",
-        "c": "FK references another table's key.",
-        "d": "PK identifies rows uniquely."
+        "a": "An index uses extra disk space.",
+        "b": "Correct — the indexing lesson says an index lets the database find rows without a full table scan.",
+        "c": "Indexes make inserts slower, because each index must be updated.",
+        "d": "Removing duplicates is not what an index does."
       },
       "tags": [
-        "M3-exam"
+        "indexing"
       ]
     },
     {
-      "id": "M3-exam-mcq-7",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Index on a column speeds:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Filtered lookups on that column"
-        },
-        {
-          "id": "b",
-          "text": "All writes with zero cost"
-        },
-        {
-          "id": "c",
-          "text": "DNS"
-        },
-        {
-          "id": "d",
-          "text": "Removing FK"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Write cost increases.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-8",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "ACID Atomicity means:",
-      "options": [
-        {
-          "id": "a",
-          "text": "All-or-nothing transactions"
-        },
-        {
-          "id": "b",
-          "text": "Infinite scale"
-        },
-        {
-          "id": "c",
-          "text": "No schema"
-        },
-        {
-          "id": "d",
-          "text": "DNS failover"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-9",
+      "id": "M3-exam-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "N+1 queries often fixed by:",
+      "question": "Which of these does the first lesson of this module describe as write-heavy with strict correctness requirements?",
       "options": [
         {
           "id": "a",
-          "text": "Joining or batching"
+          "text": "A social media feed"
         },
         {
           "id": "b",
-          "text": "More per-row queries"
+          "text": "A payment ledger"
         },
         {
           "id": "c",
-          "text": "Removing PK"
+          "text": "A yearly sales trend report"
         },
         {
           "id": "d",
-          "text": "Using DNS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Worse.",
-        "c": "Bad.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-10",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "CHECK (balance >= 0) is:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Database-enforced invariant"
-        },
-        {
-          "id": "b",
-          "text": "CDN policy"
-        },
-        {
-          "id": "c",
-          "text": "UI theme"
-        },
-        {
-          "id": "d",
-          "text": "TLS mode"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-11",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Eventual consistency acceptable for:",
-      "options": [
-        {
-          "id": "a",
-          "text": "View counts when documented"
-        },
-        {
-          "id": "b",
-          "text": "Ledger balances without txn"
-        },
-        {
-          "id": "c",
-          "text": "FK integrity optional"
-        },
-        {
-          "id": "d",
-          "text": "Never anything"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — product choice.",
-        "b": "Need strong consistency.",
-        "c": "Integrity matters.",
-        "d": "Sometimes OK."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-12",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Cassandra query must usually include:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Partition key"
-        },
-        {
-          "id": "b",
-          "text": "Random full scan only"
-        },
-        {
-          "id": "c",
-          "text": "DNS name"
-        },
-        {
-          "id": "d",
-          "text": "HTTP verb"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Inefficient.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-13",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Polyglot persistence means:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Multiple DB types by pattern"
-        },
-        {
-          "id": "b",
-          "text": "One SQL only forever"
-        },
-        {
-          "id": "c",
-          "text": "No cache"
-        },
-        {
-          "id": "d",
-          "text": "No APIs"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Often multiple.",
-        "c": "Caches common.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-14",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Composite index (user_id, created_at) supports:",
-      "options": [
-        {
-          "id": "a",
-          "text": "user_id=? AND created_at range"
-        },
-        {
-          "id": "b",
-          "text": "created_at alone always"
-        },
-        {
-          "id": "c",
-          "text": "No queries"
-        },
-        {
-          "id": "d",
-          "text": "DNS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct prefix.",
-        "b": "Often no.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-15",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Read replica for balance UI risk:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Stale reads"
-        },
-        {
-          "id": "b",
-          "text": "SQL syntax ban"
-        },
-        {
-          "id": "c",
-          "text": "No decimals"
-        },
-        {
-          "id": "d",
-          "text": "Loses ACID on primary"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct lag.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-16",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Graph DB best when:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Traversals are core"
-        },
-        {
-          "id": "b",
-          "text": "Only CRUD by id"
-        },
-        {
-          "id": "c",
-          "text": "Only CDN"
-        },
-        {
-          "id": "d",
-          "text": "Only SMTP"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "SQL/doc fine.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-17",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "NoSQL does NOT automatically mean:",
-      "options": [
-        {
-          "id": "a",
-          "text": "No consistency choices"
-        },
-        {
-          "id": "b",
-          "text": "Different models"
-        },
-        {
-          "id": "c",
-          "text": "Scale-out options"
-        },
-        {
-          "id": "d",
-          "text": "Flexible schemas"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — tunable.",
-        "b": "True characteristic.",
-        "c": "True.",
-        "d": "Often true."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-18",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Alien Bank transfer needs:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Transactional SQL updates"
-        },
-        {
-          "id": "b",
-          "text": "Cache-only writes"
-        },
-        {
-          "id": "c",
-          "text": "DNS updates"
-        },
-        {
-          "id": "d",
-          "text": "Client-only state"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Not authoritative.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-mcq-19",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Which statement about 'column' databases is accurate?",
-      "options": [
-        {
-          "id": "a",
-          "text": "BigQuery and Cassandra are the same kind of store"
-        },
-        {
-          "id": "b",
-          "text": "Columnar warehouses (BigQuery, Redshift) optimize analytical reads; wide-column stores (Cassandra, HBase) optimize partitioned high-volume writes"
-        },
-        {
-          "id": "c",
-          "text": "All column databases are slow to write"
-        },
-        {
-          "id": "d",
-          "text": "Column databases cannot aggregate data"
+          "text": "A list of blog posts that many people read"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "One is a SQL OLAP warehouse, the other a partitioned NoSQL store.",
-        "b": "Correct — similar names, different designs and workloads.",
-        "c": "True-ish for row-at-a-time inserts into warehouses; false for Cassandra.",
-        "d": "Aggregation is the columnar warehouse's strength."
+        "a": "The notes describe social feeds as read-heavy.",
+        "b": "Correct — the notes say payment ledgers skew write-heavy with strict correctness.",
+        "c": "A yearly trend report is analytical (OLAP) work.",
+        "d": "Content read by many people is a high-read-volume workload."
       },
       "tags": [
-        "M3-exam"
+        "workload-types"
       ]
     },
     {
-      "id": "M3-exam-mcq-20",
+      "id": "M3-exam-mcq-m2",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "Ledger on eventually consistent KV:",
+      "difficulty": "medium",
+      "question": "A team names its tables account and transfer instead of accounts and transfers. What happens, according to the relational SQL lesson?",
       "options": [
         {
           "id": "a",
-          "text": "Usually rejected"
+          "text": "The database refuses to create singular table names."
         },
         {
           "id": "b",
-          "text": "Always ideal"
+          "text": "Queries on those tables run more slowly."
         },
         {
           "id": "c",
-          "text": "Required"
+          "text": "The tables can hold only one row each."
         },
         {
           "id": "d",
-          "text": "CDN rule"
+          "text": "Nothing breaks; plural names are only a convention."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "The notes say plural naming is not enforced by the database.",
+        "b": "Table names do not affect query speed.",
+        "c": "A table's name does not limit how many rows it holds.",
+        "d": "Correct — the notes say plural names are a convention, not a rule, and both styles work if the team is consistent."
+      },
+      "tags": [
+        "naming"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "An online shop places an order in one transaction: it reduces the item's stock and creates the order row. If creating the order fails, the stock reduction is undone too. Which ACID property is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Isolation"
+        },
+        {
+          "id": "b",
+          "text": "Durability"
+        },
+        {
+          "id": "c",
+          "text": "Atomicity"
+        },
+        {
+          "id": "d",
+          "text": "Consistency"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Isolation is about concurrent transactions not interfering with each other.",
+        "b": "Durability is about committed data surviving a crash; this transaction never committed.",
+        "c": "Correct — atomicity means all statements in a transaction succeed or none do.",
+        "d": "Consistency keeps rules true before and after; the defining idea here is all-or-nothing."
+      },
+      "tags": [
+        "acid"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A subscription app's plan column has DEFAULT 'free'. A new user signs up without choosing a plan, and the insert leaves the plan column out. What is stored?",
+      "options": [
+        {
+          "id": "a",
+          "text": "free"
+        },
+        {
+          "id": "b",
+          "text": "NULL"
+        },
+        {
+          "id": "c",
+          "text": "The insert is rejected because no plan was chosen."
+        },
+        {
+          "id": "d",
+          "text": "The plan of the previously created user."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Risky.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the constraints lesson says DEFAULT supplies a value when the insert omits the column, like plan defaulting to free.",
+        "b": "DEFAULT fills in the value because the column was left out of the insert.",
+        "c": "DEFAULT exists precisely so the user does not have to fill this in.",
+        "d": "Databases do not copy values from other rows."
       },
       "tags": [
-        "M3-exam"
+        "constraints"
       ]
     },
     {
-      "id": "M3-exam-mcq-21",
+      "id": "M3-exam-mcq-m5",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "LEFT JOIN + filter right table can:",
+      "difficulty": "medium",
+      "question": "Why does a query like WHERE id = 3 on the primary key always return at most one row?",
       "options": [
         {
           "id": "a",
-          "text": "Act like INNER"
+          "text": "Because the id column has a DEFAULT value."
         },
         {
           "id": "b",
-          "text": "Remove FK"
+          "text": "Because id values are always smaller than 10."
         },
         {
           "id": "c",
-          "text": "Disable ACID"
+          "text": "Because the database stops after reading the first row of any table."
         },
         {
           "id": "d",
-          "text": "Fix hot partition"
+          "text": "Because a primary key value cannot be shared between two records."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "DEFAULT fills in missing values; it does not stop sharing.",
+        "b": "There is no such limit on id values.",
+        "c": "Databases return all matching rows; the guarantee comes from the primary key.",
+        "d": "Correct — the video explains the primary key is a unique identifier, so no two records share an id."
+      },
+      "tags": [
+        "primary-key"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-m6",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In the video's content platform, what is kept in the lean contents table, and what goes into the separate videos, audios, and blogs tables?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The contents table keeps the full media, and the other tables keep only names."
+        },
+        {
+          "id": "b",
+          "text": "Contents keeps searchable fields (name, type, keywords); the others keep the media."
+        },
+        {
+          "id": "c",
+          "text": "Every table keeps a full copy of every content item so nothing is lost."
+        },
+        {
+          "id": "d",
+          "text": "The contents table keeps user passwords, and the other tables keep comments."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "This is reversed: the actual content goes into the type-specific tables.",
+        "b": "Correct — the video keeps only fields users can search in contents and stores the actual data in the respective tables.",
+        "c": "The point of the split is to avoid one heavy table, not to copy data everywhere.",
+        "d": "Passwords and comments are not part of this example."
+      },
+      "tags": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-m7",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "A NoSQL collection lets each record have different fields. What do the notes say is really going on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The data has no structure at all, so every record is completely random."
+        },
+        {
+          "id": "b",
+          "text": "The database secretly converts every record to the same columns."
+        },
+        {
+          "id": "c",
+          "text": "The structure lives in application code, not in the database (schema-on-read)."
+        },
+        {
+          "id": "d",
+          "text": "Each record is quietly stored in its own separate SQL table."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The structure still exists; it is just enforced elsewhere.",
+        "b": "The records keep their different shapes.",
+        "c": "Correct — the notes explain that schema-less really means schema-on-read, with the schema living in your code.",
+        "d": "Records stay in one collection; no SQL tables are created."
+      },
+      "tags": [
+        "schema-less"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-m8",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "In a graph database, a student node is linked to a course node by an enrolled edge. Where would you store the year and the marks for that enrollment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the enrolled edge, because edges can have properties."
+        },
+        {
+          "id": "b",
+          "text": "Nowhere, because graph databases cannot store numbers."
+        },
+        {
+          "id": "c",
+          "text": "In a separate columnar database."
+        },
+        {
+          "id": "d",
+          "text": "In the key of a key-value store."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video's example puts year, marks, and year of passing on the enrolled relationship itself.",
+        "b": "Graph databases store properties, including numbers.",
+        "c": "The video keeps these details inside the graph, on the edge.",
+        "d": "Key-value stores are a different NoSQL type."
       },
       "tags": [
-        "M3-exam"
+        "graph"
       ]
     },
     {
-      "id": "M3-exam-mcq-22",
+      "id": "M3-exam-mcq-m9",
       "type": "mcq",
-      "difficulty": "hard",
-      "question": "Hot partition mitigation:",
+      "difficulty": "medium",
+      "question": "An orders table has a composite index on (customer_id, created_at). Which query benefits from it?",
       "options": [
         {
           "id": "a",
-          "text": "Salting / key design"
+          "text": "WHERE created_at > '2026-06-01'"
         },
         {
           "id": "b",
-          "text": "Delete data"
+          "text": "WHERE total > 500"
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "WHERE status = 'shipped' AND created_at > '2026-06-01'"
         },
         {
           "id": "d",
-          "text": "Remove partitions"
+          "text": "WHERE customer_id = 42"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "This skips customer_id, the first column of the index.",
+        "b": "total is not in this index.",
+        "c": "This filters without customer_id, the first column of the index.",
+        "d": "Correct — the indexing lesson says a composite index supports a filter on its first column alone."
+      },
+      "tags": [
+        "composite-index"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An account table has CHECK (balance >= 0). A transfer would leave one balance at -20, so the database rejects the whole transaction. Which ACID property is being protected, and by what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Durability, protected by the primary key."
+        },
+        {
+          "id": "b",
+          "text": "Isolation, protected by a DEFAULT value."
+        },
+        {
+          "id": "c",
+          "text": "Consistency, protected by the CHECK constraint."
+        },
+        {
+          "id": "d",
+          "text": "Atomicity, protected by a UNIQUE constraint."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Durability is about surviving crashes after commit, and the primary key is not involved here.",
+        "b": "Isolation concerns concurrent transactions, and DEFAULT only fills missing values.",
+        "c": "Correct — the notes describe consistency as constraints like balance ≥ 0 holding before and after, and here a CHECK enforces it.",
+        "d": "UNIQUE prevents duplicates; it does not test that a balance stays non-negative."
+      },
+      "tags": [
+        "acid",
+        "constraints"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A blog's posts.author_id is a foreign key to authors.id. Authors 1 and 2 exist. Which insert into posts will the database reject?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A post with author_id = 9."
+        },
+        {
+          "id": "b",
+          "text": "A second post with author_id = 1."
+        },
+        {
+          "id": "c",
+          "text": "A post with author_id = 2."
+        },
+        {
+          "id": "d",
+          "text": "A post whose content mentions author 9 in its text."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the foreign key requires author_id to match an existing author, and there is no author 9.",
+        "b": "One author can write many posts, so repeating author_id 1 is allowed.",
+        "c": "Author 2 exists, so the reference is valid.",
+        "d": "The foreign key checks the author_id column, not the words inside content."
       },
       "tags": [
-        "M3-exam"
+        "foreign-key"
       ]
     },
     {
-      "id": "M3-exam-mcq-23",
+      "id": "M3-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Covering index helps when:",
+      "question": "In a library app, members borrow books: Meera has borrowed 2 books, Arjun 3 books, and Sana none. Using a junction table with one row per member–book pair, how many rows does it hold?",
       "options": [
         {
           "id": "a",
-          "text": "Query columns ⊆ index"
+          "text": "3"
         },
         {
           "id": "b",
-          "text": "Never"
+          "text": "6"
         },
         {
           "id": "c",
-          "text": "Only DNS"
+          "text": "2"
         },
         {
           "id": "d",
-          "text": "No table exists"
+          "text": "5"
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "That is one row per member, but each borrowed book needs its own row.",
+        "b": "Sana has borrowed nothing, so she adds no rows; the total is 2 + 3.",
+        "c": "Each member–book pair is a row, giving more than two rows.",
+        "d": "Correct — one row per member–book pair gives 2 (Meera) + 3 (Arjun) + 0 (Sana) = 5 rows."
+      },
+      "tags": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "You want to list every course along with its enrolled students, and courses with no students must still appear. Which join should you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "INNER JOIN from courses to enrollments."
+        },
+        {
+          "id": "b",
+          "text": "LEFT JOIN with courses as the left table."
+        },
+        {
+          "id": "c",
+          "text": "CROSS JOIN between courses and students."
+        },
+        {
+          "id": "d",
+          "text": "RIGHT JOIN with courses as the left table."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "INNER JOIN drops courses that have no matching enrollment.",
+        "b": "Correct — LEFT JOIN keeps every row from the left table, so courses with no students still appear, with empty student values.",
+        "c": "CROSS JOIN pairs every course with every student, whether enrolled or not.",
+        "d": "This keeps every row from the right table instead, not every course."
+      },
+      "tags": [
+        "joins"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A video app wants to compute the average watch time across billions of viewing records, reading only that one field. Which database type from this module fits best, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A graph database, because viewers are connected to videos."
+        },
+        {
+          "id": "b",
+          "text": "A key-value store, because each record has a unique key."
+        },
+        {
+          "id": "c",
+          "text": "A columnar database, because it reads only the watch-time column."
+        },
+        {
+          "id": "d",
+          "text": "A document database, because each view could be a JSON document."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "Graph databases suit relationship patterns, not averaging one field over many rows.",
+        "b": "Key-value lookups fetch one value by key; they do not aggregate a field across many records.",
+        "c": "Correct — the NoSQL types lesson says columnar databases read column-wise, which suits analysis like averages.",
+        "d": "Documents suit flexible records like logs and profiles, not scanning one field across billions of rows."
+      },
+      "tags": [
+        "column"
+      ]
+    },
+    {
+      "id": "M3-exam-mcq-h6",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Posts are stored with their comments nested inside. The app needs to find every post that has a comment mentioning \"Java\". Why does a document database fit this better than a pure key-value store?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Document databases can query inside documents; pure key-value stores only fetch by key."
+        },
+        {
+          "id": "b",
+          "text": "A key-value store cannot store nested data such as comments inside a post at all."
+        },
+        {
+          "id": "c",
+          "text": "A document database requires a fixed schema for comments, which keeps searches simple."
+        },
+        {
+          "id": "d",
+          "text": "A key-value store needs foreign keys between posts and comments before it can search."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct index-only.",
-        "b": "Sometimes.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the notes say key-value values are usually opaque, which is the line between key-value and document databases.",
+        "b": "The notes say a key-value store can hold this value; it just cannot look inside it.",
+        "c": "Document databases are schema-less.",
+        "d": "Key-value stores do not maintain relationships."
       },
       "tags": [
-        "M3-exam"
+        "key-value",
+        "document"
       ]
     },
     {
-      "id": "M3-exam-mcq-24",
+      "id": "M3-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Choose SQL when you need:",
+      "question": "A table receives thousands of inserts per second, and someone proposes indexing every column \"so all queries are fast\". Based on the indexing lesson, what is the main problem?",
       "options": [
         {
           "id": "a",
-          "text": "Multi-row transactions + ad-hoc joins"
+          "text": "Indexes would make every read on the table slower, not faster."
         },
         {
           "id": "b",
-          "text": "Only single-key TTL"
+          "text": "A table is not allowed to have more than one index at a time."
         },
         {
           "id": "c",
-          "text": "Only graph hops"
+          "text": "Indexes only work on NoSQL databases, not on relational tables."
         },
         {
           "id": "d",
-          "text": "No reporting ever"
+          "text": "Every insert must update every index, slowing writes and using more disk."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "KV.",
-        "c": "Graph.",
-        "d": "SQL does reports."
+        "a": "Indexes speed up the reads that use them; the cost falls on writes.",
+        "b": "Tables can have many indexes.",
+        "c": "The lesson's examples are in PostgreSQL and MySQL.",
+        "d": "Correct — the notes say indexes tax writes and storage, and too many indexes bring heavy maintenance."
       },
       "tags": [
-        "M3-exam"
+        "indexing"
       ]
     },
     {
-      "id": "M3-exam-mcq-25",
+      "id": "M3-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Defer sharding SQL because:",
+      "question": "An e-commerce app has (1) payments that update several rows that must stay correct together, and (2) shopping carts that are only ever looked up by user id. Following the notes' decision checklist, which pair of choices fits?",
       "options": [
         {
           "id": "a",
-          "text": "Cross-shard ops hard"
+          "text": "Key-value for payments and relational SQL for carts."
         },
         {
           "id": "b",
-          "text": "Impossible"
+          "text": "Graph for payments and document for carts."
         },
         {
           "id": "c",
-          "text": "Removes schema"
+          "text": "Relational SQL for payments and key-value for carts."
         },
         {
           "id": "d",
-          "text": "Fixes all joins"
+          "text": "Columnar for payments and graph for carts."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "False.",
-        "c": "False.",
-        "d": "False."
+        "a": "This is reversed: multi-row transactions point to SQL, and key-only access points to key-value.",
+        "b": "Graph is for traversal-heavy data, and carts are accessed by key only.",
+        "c": "Correct — the checklist sends multi-row transactions to SQL and key-only lookups to key-value.",
+        "d": "Columnar suits analysis and graph suits relationship hops; neither matches these needs."
       },
       "tags": [
-        "M3-exam"
+        "sql-vs-nosql"
       ]
     },
     {
-      "id": "M3-exam-mcq-26",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Idempotency keys often use:",
-      "options": [
-        {
-          "id": "a",
-          "text": "UNIQUE constraint"
-        },
-        {
-          "id": "b",
-          "text": "No indexes"
-        },
-        {
-          "id": "c",
-          "text": "DNS"
-        },
-        {
-          "id": "d",
-          "text": "CROSS JOIN"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct dedupe.",
-        "b": "Bad.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-desc-1",
+      "id": "M3-exam-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Explain system of record vs cache in 3 sentences.",
-      "modelAnswer": "DB holds committed truth; cache is optimization and may be stale; outages to DB are critical.",
+      "question": "Explain the difference between the SQL and NoSQL approaches using the instructor's \"Java vs no-Java\" analogy, and name the four NoSQL types covered in this module.",
+      "modelAnswer": "SQL is one approach: relational databases that store entities in tables of rows and columns connected by relationships, such as PostgreSQL and MySQL. NoSQL is not a single alternative; like \"no-Java\", which could be many languages, it covers many storage styles. The four types covered are key-value, column (columnar), graph, and document databases.",
       "rubric": [
-        "Defines system of record",
-        "Cache role",
-        "Production impact"
+        "Describes SQL as relational tables connected by relationships.",
+        "Explains that NoSQL, like \"no-Java\", covers many options.",
+        "Names key-value, column, graph, and document."
       ],
       "tags": [
-        "M3-exam"
+        "sql-vs-nosql"
       ]
     },
     {
-      "id": "M3-exam-desc-2",
+      "id": "M3-exam-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Pick SQL vs document for product catalog + checkout; justify.",
-      "modelAnswer": "Catalog: flexible attributes → document OK with search index. Checkout/orders: SQL for transactions and constraints.",
+      "question": "Using the authors and posts example, explain how a primary key and a foreign key create a one-to-many relationship, and why the foreign key goes in posts.",
+      "modelAnswer": "authors.id is the primary key, so each author has a value no other author shares. Each post stores its author's id in posts.author_id, which is a foreign key pointing to authors.id. One author can appear in many posts, but each post has only one author, so this is one-to-many. The foreign key goes on the \"many\" side because a single column in authors could hold only one post id, while each post needs just one author_id.",
       "rubric": [
-        "Split by entity",
-        "SQL for money/orders",
-        "Document rationale"
+        "Identifies authors.id as the primary key.",
+        "Identifies posts.author_id as the foreign key pointing to it.",
+        "Explains one author to many posts (one-to-many).",
+        "Explains why the foreign key lives on the many side."
       ],
       "tags": [
-        "M3-exam"
+        "foreign-key",
+        "relationships"
       ]
     },
     {
-      "id": "M3-exam-desc-3",
+      "id": "M3-exam-desc-h1",
       "type": "descriptive",
       "difficulty": "hard",
-      "question": "Alien Bank: schema sketch + how transfer stays atomic.",
-      "modelAnswer": "Tables accounts/transactions; BEGIN txn debit+credit; FK/CHECK; commit or rollback.",
+      "question": "Sketch the data storage for a small online course platform using only ideas from this module. It has students, courses, and enrollments, and it also keeps error logs whose fields vary from entry to entry. Say which store holds each part, which tables or constraints you would use, and one index you would add.",
+      "modelAnswer": "Students, courses, and enrollments go in a relational SQL database because they are structured and related. Students and courses are many-to-many, so an enrollments junction table holds student_id and course_id as foreign keys, with the pair as its primary key to block duplicate enrollments; columns like email can be UNIQUE and NOT NULL. Error logs go in a document database, because log entries have varying fields and the video names logging as a document use case. An index on enrollments by student_id speeds up \"which courses is this student taking?\" at the cost of slightly slower inserts.",
       "rubric": [
-        "Schema entities",
-        "Transaction",
-        "Constraints"
+        "Puts students/courses/enrollments in relational SQL with a junction table and foreign keys.",
+        "Uses at least one sensible constraint (e.g. composite primary key, UNIQUE, NOT NULL).",
+        "Puts variable-shape logs in a document database with a reason.",
+        "Proposes an index tied to a query and mentions its write cost."
       ],
       "tags": [
-        "M3-exam"
-      ]
-    },
-    {
-      "id": "M3-exam-desc-4",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "DB CPU spike after release — debugging checklist.",
-      "modelAnswer": "Slow query log, EXPLAIN new queries, indexes, locks, pool, replicas, batch jobs on primary.",
-      "rubric": [
-        "≥3 angles",
-        "Index/query",
-        "Ops signals"
-      ],
-      "tags": [
-        "M3-exam"
+        "design-sketch"
       ]
     }
   ]

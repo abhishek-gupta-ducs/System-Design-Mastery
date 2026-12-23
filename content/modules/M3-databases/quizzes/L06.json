@@ -6,167 +6,508 @@
       "id": "M3-L06-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "MongoDB is mainly a:",
+      "question": "According to the video, what is the only feature a key in a key-value database must have?",
       "options": [
         {
           "id": "a",
-          "text": "Document database"
+          "text": "It must be a number."
         },
         {
           "id": "b",
-          "text": "Graph-only DB"
+          "text": "It must point to another table."
         },
         {
           "id": "c",
-          "text": "CDN"
+          "text": "It must be unique."
         },
         {
           "id": "d",
-          "text": "DNS server"
+          "text": "It must be shorter than its value."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video does not limit keys to numbers; for example post1 is used as a key.",
+        "b": "Key-value stores in the video do not maintain relationships.",
+        "c": "Correct — the video says the only feature a key should have is that it is unique.",
+        "d": "The video sets no length rule for keys."
       },
       "tags": [
-        "nosql-types"
+        "key-value"
       ]
     },
     {
       "id": "M3-L06-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Redis is commonly used as:",
+      "question": "In a graph database, what do the nodes and edges represent?",
       "options": [
         {
           "id": "a",
-          "text": "Key-value / in-memory store"
+          "text": "Nodes are entities; edges are relationships."
         },
         {
           "id": "b",
-          "text": "Wide-column only"
+          "text": "Nodes are columns, and edges are rows."
         },
         {
           "id": "c",
-          "text": "Email SMTP"
+          "text": "Nodes are keys, and edges are values."
         },
         {
           "id": "d",
-          "text": "TLS terminator"
+          "text": "Nodes are documents, and edges are JSON fields."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Different class.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video compares it to a detective's wall: nodes are the entities and the threads (edges) are relationships.",
+        "b": "Rows and columns describe tables, not graphs.",
+        "c": "Keys and values describe the key-value type.",
+        "d": "Documents and JSON describe the document type."
       },
       "tags": [
-        "nosql-types"
+        "graph"
       ]
     },
     {
       "id": "M3-L06-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Cassandra fits:",
+      "question": "Which databases did the video give as examples of column (columnar) databases?",
       "options": [
         {
           "id": "a",
-          "text": "Write-heavy partitioned workloads"
+          "text": "MongoDB and CouchDB"
         },
         {
           "id": "b",
-          "text": "Only 10 rows total"
+          "text": "PostgreSQL and MySQL"
         },
         {
           "id": "c",
-          "text": "Only DNS"
+          "text": "Gremlin, SPARQL, and Cypher"
         },
         {
           "id": "d",
-          "text": "Only graph hops"
+          "text": "BigQuery, Redshift, and Snowflake"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Overkill.",
-        "c": "No.",
-        "d": "Graph."
+        "a": "These are the video's document database examples.",
+        "b": "These are the SQL examples from the first lesson of this module.",
+        "c": "These are query languages for graph databases, not databases.",
+        "d": "Correct — the video names BigQuery, Redshift, and Snowflake as columnar database examples."
       },
       "tags": [
-        "nosql-types"
+        "column"
       ]
     },
     {
       "id": "M3-L06-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Graph DB excels at:",
+      "question": "Which databases did the video give as examples of document databases?",
       "options": [
         {
           "id": "a",
-          "text": "Relationship traversals"
+          "text": "MongoDB and CouchDB"
         },
         {
           "id": "b",
-          "text": "Bulk CSV warehouse only"
+          "text": "BigQuery and Redshift"
         },
         {
           "id": "c",
-          "text": "CDN caching"
+          "text": "PostgreSQL and MySQL"
         },
         {
           "id": "d",
-          "text": "SHA-256 hashing"
+          "text": "Gremlin and Cypher"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Warehouse other tools.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — the video names CouchDB and MongoDB as document database examples.",
+        "b": "These are the video's columnar database examples.",
+        "c": "These are relational (SQL) databases.",
+        "d": "These are graph query languages."
       },
       "tags": [
-        "nosql-types"
+        "document"
       ]
     },
     {
       "id": "M3-L06-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In a graph database, which elements can carry properties (e.g. an 'enrolled' link with year and marks)?",
+      "question": "According to the video, where do developers commonly already use the key-value format?",
       "options": [
         {
           "id": "a",
-          "text": "Only nodes"
+          "text": "In joins between two SQL tables."
         },
         {
           "id": "b",
-          "text": "Only edges"
+          "text": "In caches, cookies, and local storage."
         },
         {
           "id": "c",
-          "text": "Both nodes and edges"
+          "text": "In columnar reports over many rows."
         },
         {
           "id": "d",
-          "text": "Neither; graphs store only ids"
+          "text": "In detective-style relationship maps."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Joins connect tables; key-value storage avoids relationships.",
+        "b": "Correct — the video says we use key and value whenever we put data into a cache, cookies, or local storage.",
+        "c": "Column-wise reports describe columnar databases.",
+        "d": "That analogy describes graph databases."
+      },
+      "tags": [
+        "key-value"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m1",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "To find the class average from students(id, name, marks), why does the video say a columnar database is faster than reading row by row?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because it skips the id column and estimates the marks instead of reading them."
+        },
+        {
+          "id": "b",
+          "text": "Because it stores all students in one single cell."
+        },
+        {
+          "id": "c",
+          "text": "Because it reads only the marks column, not every row left to right."
+        },
+        {
+          "id": "d",
+          "text": "Because it removes the name column permanently."
         }
       ],
       "answer": "c",
       "explanations": {
-        "a": "Edges can also have properties.",
-        "b": "Nodes hold entity properties too.",
-        "c": "Correct — the video's Student -enrolled-> Course edge stores year and marks.",
-        "d": "Property graphs store rich data on both."
+        "a": "The columnar store reads real values; ids are used to link columns back together.",
+        "b": "Values are still stored separately; they are grouped by column.",
+        "c": "Correct — the video explains that a row-wise read passes through every column like name, while a columnar read takes just the marks.",
+        "d": "No data is removed; the columnar store simply does not need to read it."
+      },
+      "tags": [
+        "column"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Why does the video say document databases are widely used for logging?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because log structures vary, and documents need no fixed schema."
+        },
+        {
+          "id": "b",
+          "text": "Because log entries must always be read column by column for reports."
+        },
+        {
+          "id": "c",
+          "text": "Because logs need nodes and edges with properties."
+        },
+        {
+          "id": "d",
+          "text": "Because logs must be split into many related tables."
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video says document DBs suit logging because we need flexible log structures.",
+        "b": "Column-wise reading describes columnar databases.",
+        "c": "That describes graph databases.",
+        "d": "Document DBs avoid splitting data into related tables."
+      },
+      "tags": [
+        "document"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m3",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "What does the video say makes graph databases different from other types?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They can only store numbers."
+        },
+        {
+          "id": "b",
+          "text": "They store entities but have no relationships at all."
+        },
+        {
+          "id": "c",
+          "text": "They read data column by column."
+        },
+        {
+          "id": "d",
+          "text": "Both nodes and edges can have properties."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Nodes in the video hold information such as student details, not just numbers.",
+        "b": "Graph databases are built around relationships (edges).",
+        "c": "That describes columnar databases.",
+        "d": "Correct — the video says both nodes and edges can carry properties, like enrolled with year, marks, and year of passing."
+      },
+      "tags": [
+        "graph"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m4",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "The video's key-value example stores post1 with nested comments inside it. What line between key-value and document databases do the notes draw?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key-value stores cannot hold nested data such as comments inside a post at all."
+        },
+        {
+          "id": "b",
+          "text": "Key-value stores only fetch by key; document databases can query inside."
+        },
+        {
+          "id": "c",
+          "text": "Document databases require a fixed schema, but key-value stores do not."
+        },
+        {
+          "id": "d",
+          "text": "Key-value stores need foreign-key relationships between keys to work properly."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "The notes say a key-value store can hold such a value; it just cannot look inside it.",
+        "b": "Correct — the notes say key-value values are usually opaque, which is the line between key-value and document databases.",
+        "c": "The video says document databases are schema-less too.",
+        "d": "The video says key-value stores need no relationships."
+      },
+      "tags": [
+        "key-value",
+        "document"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-m5",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "What do the notes say about the video's claim that graph databases are \"a bit slow\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are slow for every kind of query."
+        },
+        {
+          "id": "b",
+          "text": "They are the fastest choice for adding up one column across millions of rows."
+        },
+        {
+          "id": "c",
+          "text": "Slow for bulk scans, but fast at multi-hop traversals like friends-of-friends."
+        },
+        {
+          "id": "d",
+          "text": "They are only slow when their edges have no properties attached to them."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The notes say graph DBs are strong at multi-hop traversals.",
+        "b": "Summing a column is a columnar strength, not a graph one.",
+        "c": "Correct — the notes correct the video: graph DBs beat SQL joins on multi-hop traversals while being weaker at bulk scans.",
+        "d": "The notes do not tie speed to whether edges have properties."
+      },
+      "tags": [
+        "graph"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "An app wants to find patterns such as which customers are connected through shared purchases, where both the customers and the links between them carry details. Which NoSQL type fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Key-value, because each customer can be looked up by a unique key."
+        },
+        {
+          "id": "b",
+          "text": "Columnar, because it reads one column quickly."
+        },
+        {
+          "id": "c",
+          "text": "Document, because each customer can be a JSON document."
+        },
+        {
+          "id": "d",
+          "text": "Graph, because both entities and their links can carry details."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "Key-value lookups fetch one value by key; they do not explore links between entities.",
+        "b": "Columnar suits aggregating a column, not following relationships.",
+        "c": "Documents in the video need no relationships, but this task is about the links themselves.",
+        "d": "Correct — the video says graph DBs are used to find patterns and analyse customer behaviour, with properties on nodes and edges."
+      },
+      "tags": [
+        "graph"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h2",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A school stores students(id, name, marks) in a columnar database like BigQuery. It runs class-average reports often and also adds new student records. Based on the video, what should it expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast reports, as only marks are read, but slower writes, as data is written column by column."
+        },
+        {
+          "id": "b",
+          "text": "Slow average reports, because the database must read every row from left to right, including names."
+        },
+        {
+          "id": "c",
+          "text": "Fast reports and fast writes, because columnar databases have no downsides."
+        },
+        {
+          "id": "d",
+          "text": "Slow reports but fast writes, because each new record goes straight into a single row in one step."
+        }
+      ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — the video says columnar DBs are good for reading and analysis but take more time to write, since data is written column-wise.",
+        "b": "Reading rows left to right is the row-wise problem that columnar databases fix.",
+        "c": "The video explicitly says writes are slower in a columnar database.",
+        "d": "This is reversed: the video says columnar reads are fast and writes are slower."
+      },
+      "tags": [
+        "column"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h3",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "The video says column databases are slow to write. According to the notes' correction, which kind of system does this statement apply to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph databases such as Neo4j, which follow relationships."
+        },
+        {
+          "id": "b",
+          "text": "Columnar warehouses such as BigQuery, Redshift, and Snowflake."
+        },
+        {
+          "id": "c",
+          "text": "Every database that has columns, including all SQL tables."
+        },
+        {
+          "id": "d",
+          "text": "Wide-column NoSQL stores such as Apache Cassandra and HBase."
+        }
+      ],
+      "answer": "b",
+      "explanations": {
+        "a": "Graph databases are a different family; the statement is about column databases.",
+        "b": "Correct — the notes say \"slow to write\" applies to columnar warehouses, not to wide-column NoSQL stores like Cassandra, which are built for heavy writes.",
+        "c": "The notes do not apply the claim to every database with columns.",
+        "d": "The notes say these are optimised for very high write throughput, so the claim does not apply to them."
+      },
+      "tags": [
+        "column"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h4",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "A social app has profiles where some users fill in every field and others only two, and posts that may be an image, a video, or text. Which NoSQL type does the video recommend for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph, because users on a social app follow each other."
+        },
+        {
+          "id": "b",
+          "text": "Columnar, because every profile field can be stored as a column."
+        },
+        {
+          "id": "c",
+          "text": "Document, because each profile or post can have its own attributes."
+        },
+        {
+          "id": "d",
+          "text": "Key-value, because each user can be fetched by a unique id."
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "The data described is about varying fields, not relationships between users.",
+        "b": "Columnar suits reading a column across many rows for analysis.",
+        "c": "Correct — the video lists user profiles and mixed Instagram/Facebook-style content as document DB use cases.",
+        "d": "A pure key-value store could hold this but cannot query inside it; the video recommends document DBs here."
+      },
+      "tags": [
+        "document"
+      ]
+    },
+    {
+      "id": "M3-L06-mcq-h5",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Which task plays to the strength of each NoSQL type, matching the video and notes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph for averaging marks, columnar for friends-of-friends."
+        },
+        {
+          "id": "b",
+          "text": "Document for averaging marks, key-value for friends-of-friends."
+        },
+        {
+          "id": "c",
+          "text": "Key-value for averaging marks, document for fetching by key."
+        },
+        {
+          "id": "d",
+          "text": "Columnar for averaging marks, graph for finding friends-of-friends."
+        }
+      ],
+      "answer": "d",
+      "explanations": {
+        "a": "This is swapped: columnar suits averaging a column, and graph suits multi-hop links.",
+        "b": "Neither matches: averaging is a columnar strength and friend links are a graph strength.",
+        "c": "Fetching by key is the key-value strength, and averaging is columnar.",
+        "d": "Correct — columnar reads just one column to aggregate, and the notes say graph DBs excel at multi-hop traversals."
       },
       "tags": [
         "nosql-types"
@@ -176,195 +517,14 @@
       "id": "M3-L06-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "List four NoSQL families.",
-      "modelAnswer": "Document, key-value, column-family, graph.",
+      "question": "Describe the four types of NoSQL databases from the video, giving one example or use case for each.",
+      "modelAnswer": "Key-value stores pair a unique key with any value and are used in caches and cookies. Column (columnar) databases read data column by column, which suits analysis such as averaging marks; examples are BigQuery, Redshift, and Snowflake. Graph databases store entities as nodes and relationships as edges, both with properties, and are used to find patterns. Document databases store flexible JSON documents, such as MongoDB or CouchDB, and are used for logging, profiles, and mixed content.",
       "rubric": [
-        "Four families"
+        "Describes key-value with an example or use.",
+        "Describes column/columnar with an example or use.",
+        "Describes graph (nodes and edges) with an example or use.",
+        "Describes document with an example or use."
       ],
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "KV vs document difference?",
-      "modelAnswer": "KV opaque by key; document structured fields/queries on attributes.",
-      "rubric": [
-        "Key access",
-        "Structure"
-      ],
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-m1",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Driver last-known location best fit:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Redis KV with TTL"
-        },
-        {
-          "id": "b",
-          "text": "Graph traversal DB"
-        },
-        {
-          "id": "c",
-          "text": "Email queue"
-        },
-        {
-          "id": "d",
-          "text": "DNS TXT"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — point ops.",
-        "b": "Overkill.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-m2",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "User trip history by time per user:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Wide-column/Dynamo partition user_id + sort time"
-        },
-        {
-          "id": "b",
-          "text": "Cross join SQL only"
-        },
-        {
-          "id": "c",
-          "text": "DNS"
-        },
-        {
-          "id": "d",
-          "text": "No persistence"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct pattern.",
-        "b": "Could SQL but pattern fits column/KV.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-m3",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "To compute the average of `marks` over millions of student rows with 17 columns, why is a columnar store (BigQuery, Redshift, Snowflake) faster?",
-      "options": [
-        {
-          "id": "a",
-          "text": "It reads only the marks column instead of every full row"
-        },
-        {
-          "id": "b",
-          "text": "It keeps all data in browser memory"
-        },
-        {
-          "id": "c",
-          "text": "It skips the aggregation step"
-        },
-        {
-          "id": "d",
-          "text": "It uses a graph traversal"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — column-wise storage (plus compression) minimizes bytes read for aggregations.",
-        "b": "These are server-side warehouses.",
-        "c": "It still aggregates; it just reads less data.",
-        "d": "Unrelated model."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-m4",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Document DB weak for:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Heavy cross-document reporting without design"
-        },
-        {
-          "id": "b",
-          "text": "Storing JSON"
-        },
-        {
-          "id": "c",
-          "text": "Horizontal scale"
-        },
-        {
-          "id": "d",
-          "text": "Flexible attributes"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Strength.",
-        "c": "Strength.",
-        "d": "Strength."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-m5",
-      "type": "mcq",
-      "difficulty": "medium",
-      "question": "Partition key choice in Cassandra is:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Upfront access-pattern design"
-        },
-        {
-          "id": "b",
-          "text": "Optional always"
-        },
-        {
-          "id": "c",
-          "text": "Same as DNS"
-        },
-        {
-          "id": "d",
-          "text": "Random only always"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Critical.",
-        "c": "No.",
-        "d": "Must avoid hot partitions."
-      },
       "tags": [
         "nosql-types"
       ]
@@ -373,224 +533,15 @@
       "id": "M3-L06-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Pick store for feature flags by region.",
-      "modelAnswer": "KV/replicated config store or SQL with cache; need fast reads, rare writes.",
+      "question": "Using the video's students(id, name, marks) example, explain the difference between reading row-wise and column-wise, and the trade-off of a columnar database.",
+      "modelAnswer": "To compute the class average, a row-wise read goes through each row from left to right, reading name and every other column even though only marks are needed. A columnar database stores each column together, so it can read just the marks column and link values back to rows by the common id. This makes reading and analysis fast, but the video says writes are slower because each record has to be written column by column.",
       "rubric": [
-        "Fast reads",
-        "Write pattern"
+        "Explains row-wise reading touches every column of every row.",
+        "Explains columnar reading takes only the needed column (marks), linked by id.",
+        "States the trade-off: fast reads/analysis, slower writes."
       ],
       "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Why column DB is partition-first?",
-      "modelAnswer": "Queries must include partition key for efficient access; design around reads.",
-      "rubric": [
-        "Partition key",
-        "Query model"
-      ],
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-h1",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Graph DB for simple user CRUD:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Usually misfit — use SQL/document"
-        },
-        {
-          "id": "b",
-          "text": "Always best"
-        },
-        {
-          "id": "c",
-          "text": "Required by law"
-        },
-        {
-          "id": "d",
-          "text": "CDN mandate"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Overkill.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-h2",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Hot partition key symptom:",
-      "options": [
-        {
-          "id": "a",
-          "text": "One node overloaded; throttling"
-        },
-        {
-          "id": "b",
-          "text": "Instant global balance"
-        },
-        {
-          "id": "c",
-          "text": "Free joins"
-        },
-        {
-          "id": "d",
-          "text": "DNS fix"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-h3",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Neo4j vs Postgres for permissions tree:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Depends on depth/traversal vs simple parent_id"
-        },
-        {
-          "id": "b",
-          "text": "Always Neo4j"
-        },
-        {
-          "id": "c",
-          "text": "Always neither"
-        },
-        {
-          "id": "d",
-          "text": "Only DNS"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct — shallow tree SQL OK.",
-        "b": "Not always.",
-        "c": "Nonsense.",
-        "d": "No."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-h4",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "The video says column databases are slow to write. How do you reconcile this with Cassandra being chosen for write-heavy workloads?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Cassandra is actually slow to write too"
-        },
-        {
-          "id": "b",
-          "text": "The claim fits columnar analytics warehouses (batch loads preferred); wide-column NoSQL like Cassandra is a different design optimized for high write throughput"
-        },
-        {
-          "id": "c",
-          "text": "Cassandra is a graph database"
-        },
-        {
-          "id": "d",
-          "text": "Write speed does not matter for Cassandra users"
-        }
-      ],
-      "answer": "b",
-      "explanations": {
-        "a": "Cassandra's log-structured storage is built for fast writes.",
-        "b": "Correct — 'columnar' (OLAP storage layout) and 'wide-column' (partitioned NoSQL) are different things.",
-        "c": "Cassandra is wide-column.",
-        "d": "Write throughput is the main reason teams pick it."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-mcq-h5",
-      "type": "mcq",
-      "difficulty": "hard",
-      "question": "Ride-hailing storage sketch credibility:",
-      "options": [
-        {
-          "id": "a",
-          "text": "SQL trips/pay + KV location + partitioned history"
-        },
-        {
-          "id": "b",
-          "text": "One KV for ledger"
-        },
-        {
-          "id": "c",
-          "text": "DNS for trips"
-        },
-        {
-          "id": "d",
-          "text": "No SQL ever"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Risky ledger.",
-        "c": "No.",
-        "d": "Unlikely."
-      },
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Match workload to family (3 examples).",
-      "modelAnswer": "Sessions→KV; metrics→column; social hops→graph; catalogs→document.",
-      "rubric": [
-        "Three correct matches"
-      ],
-      "tags": [
-        "nosql-types"
-      ]
-    },
-    {
-      "id": "M3-L06-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Explain hot partition mitigation.",
-      "modelAnswer": "Salting keys, composite keys, shuffle write load, async aggregation.",
-      "rubric": [
-        "At least two tactics"
-      ],
-      "tags": [
-        "nosql-types"
+        "column"
       ]
     }
   ]

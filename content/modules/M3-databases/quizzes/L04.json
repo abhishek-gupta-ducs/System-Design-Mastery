@@ -6,143 +6,41 @@
       "id": "M3-L04-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "INNER JOIN returns rows when:",
+      "question": "According to the video, what are joins used for?",
       "options": [
         {
           "id": "a",
-          "text": "Match exists in both tables"
+          "text": "To find and delete duplicate rows inside a single table."
         },
         {
           "id": "b",
-          "text": "Only left has rows"
+          "text": "To associate tables and maintain relationships between entities."
         },
         {
           "id": "c",
-          "text": "No predicate"
+          "text": "To add a new column to an existing table."
         },
         {
           "id": "d",
-          "text": "DNS matches"
+          "text": "To give a column a value automatically when none is provided."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "LEFT join.",
-        "c": "CROSS.",
-        "d": "No."
+        "a": "Removing duplicates is not what the video describes joins as doing.",
+        "b": "Correct — the video says a join is used to associate two tables and maintain relationships between different entities.",
+        "c": "Changing a table's structure is not what joins do.",
+        "d": "That describes the DEFAULT constraint from the previous lesson."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "LEFT JOIN keeps:",
-      "options": [
-        {
-          "id": "a",
-          "text": "All left rows; nulls if no right match"
-        },
-        {
-          "id": "b",
-          "text": "Only matches"
-        },
-        {
-          "id": "c",
-          "text": "No rows ever"
-        },
-        {
-          "id": "d",
-          "text": "Only DNS records"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "INNER.",
-        "c": "Wrong.",
-        "d": "No."
-      },
-      "tags": [
-        "db-joins"
-      ]
-    },
-    {
-      "id": "M3-L04-mcq-e3",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Join predicate usually equates:",
-      "options": [
-        {
-          "id": "a",
-          "text": "Key columns like customer_id"
-        },
-        {
-          "id": "b",
-          "text": "Random columns"
-        },
-        {
-          "id": "c",
-          "text": "HTTP verbs"
-        },
-        {
-          "id": "d",
-          "text": "TLS ciphers"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Accidental cartesian.",
-        "c": "No.",
-        "d": "No."
-      },
-      "tags": [
-        "db-joins"
-      ]
-    },
-    {
-      "id": "M3-L04-mcq-e4",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "N+1 query problem is:",
-      "options": [
-        {
-          "id": "a",
-          "text": "1 query + N per-item queries in a loop"
-        },
-        {
-          "id": "b",
-          "text": "One query total always"
-        },
-        {
-          "id": "c",
-          "text": "DNS failure"
-        },
-        {
-          "id": "d",
-          "text": "Index-only scan"
-        }
-      ],
-      "answer": "a",
-      "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "No.",
-        "d": "Optimization."
-      },
-      "tags": [
-        "db-joins"
-      ]
-    },
-    {
-      "id": "M3-L04-mcq-e5",
-      "type": "mcq",
-      "difficulty": "easy",
-      "question": "Students can enroll in many courses and each course has many students. This relationship is:",
+      "question": "In the video, Akshay and Gaurav can each write many blogs, and each blog has one author. What relationship is there from users to blogs?",
       "options": [
         {
           "id": "a",
@@ -150,11 +48,11 @@
         },
         {
           "id": "b",
-          "text": "One-to-many"
+          "text": "Many-to-many"
         },
         {
           "id": "c",
-          "text": "Many-to-many"
+          "text": "One-to-many"
         },
         {
           "id": "d",
@@ -163,437 +61,486 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Each side has many matches, not one.",
-        "b": "That would mean a course belongs to only one student, or vice versa.",
-        "c": "Correct — the video's LMS example of students and courses.",
-        "d": "Enrollment is clearly a relationship."
+        "a": "One-to-one would mean each user has at most one blog, but Akshay writes several.",
+        "b": "Each blog has only one author, so it is not many-to-many.",
+        "c": "Correct — the video calls this one-to-many: a single user row is linked to many blog rows.",
+        "d": "Blogs are linked to users through author_id, so there is a relationship."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
-      "id": "M3-L04-desc-e1",
-      "type": "descriptive",
+      "id": "M3-L04-mcq-e3",
+      "type": "mcq",
       "difficulty": "easy",
-      "question": "INNER vs LEFT in one sentence each.",
-      "modelAnswer": "INNER: only matches. LEFT: all left rows, nulls if no match.",
-      "rubric": [
-        "Both defined"
+      "question": "What does the video say you need in order to maintain a many-to-many relationship between students and courses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A single foreign key column in the students table."
+        },
+        {
+          "id": "b",
+          "text": "A DEFAULT value on the courses table."
+        },
+        {
+          "id": "c",
+          "text": "Merging students and courses into one table."
+        },
+        {
+          "id": "d",
+          "text": "A junction table holding student IDs and course IDs."
+        }
       ],
+      "answer": "d",
+      "explanations": {
+        "a": "One column can hold only one course, so it cannot represent many courses per student.",
+        "b": "DEFAULT fills in missing values; it does not model relationships.",
+        "c": "The video keeps them separate and adds a table in between.",
+        "d": "Correct — the video adds a students_courses junction table holding student_id and course_id."
+      },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
-      "id": "M3-L04-desc-e2",
-      "type": "descriptive",
+      "id": "M3-L04-mcq-e4",
+      "type": "mcq",
       "difficulty": "easy",
-      "question": "Using the video's blog example (users and blogs), explain one-to-many vs many-to-one.",
-      "modelAnswer": "One-to-many reads from users to blogs: one user (Akshay) has many blogs (HTML, System Design). Many-to-one reads the same relationship from the blogs side: many blogs belong to one user. It is one relationship seen from two directions, implemented with an author_id foreign key on the blogs table (the many side).",
-      "rubric": [
-        "Defines one-to-many with the users-to-blogs direction",
-        "Defines many-to-one as the reverse direction",
-        "Notes the foreign key lives on the many side (blogs.author_id)"
+      "question": "In the video's blogs table, the blogs are HTML (author 1), AI (author 2), and System Design (author 1). If user 1 is Akshay and user 2 is Gaurav, who wrote System Design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akshay"
+        },
+        {
+          "id": "b",
+          "text": "Gaurav"
+        },
+        {
+          "id": "c",
+          "text": "Both Akshay and Gaurav"
+        },
+        {
+          "id": "d",
+          "text": "Nobody, because a user can only write one blog"
+        }
       ],
+      "answer": "a",
+      "explanations": {
+        "a": "Correct — System Design has author_id 1, and user 1 is Akshay.",
+        "b": "Gaurav is user 2, who wrote the AI blog.",
+        "c": "Each blog has a single author_id, so only one user wrote it.",
+        "d": "The video shows Akshay writing two blogs, HTML and System Design."
+      },
       "tags": [
-        "db-joins"
+        "relationships"
+      ]
+    },
+    {
+      "id": "M3-L04-mcq-e5",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which type of join keeps only the rows that have a match in both tables?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LEFT JOIN"
+        },
+        {
+          "id": "b",
+          "text": "FULL JOIN"
+        },
+        {
+          "id": "c",
+          "text": "INNER JOIN"
+        },
+        {
+          "id": "d",
+          "text": "RIGHT JOIN"
+        }
+      ],
+      "answer": "c",
+      "explanations": {
+        "a": "LEFT JOIN keeps every row from the left table, even without a match.",
+        "b": "FULL JOIN keeps rows from both tables even when there is no match.",
+        "c": "Correct — the notes say INNER JOIN keeps rows only when a match exists in both tables.",
+        "d": "RIGHT JOIN keeps every row from the right table, even without a match."
+      },
+      "tags": [
+        "joins"
       ]
     },
     {
       "id": "M3-L04-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Customers with zero orders visible in:",
+      "question": "Looking from the blogs table back to the users table, many blogs belong to one user. What does the video call this relationship?",
       "options": [
         {
           "id": "a",
-          "text": "LEFT JOIN orders"
+          "text": "One-to-one"
         },
         {
           "id": "b",
-          "text": "INNER JOIN orders only"
+          "text": "Many-to-one"
         },
         {
           "id": "c",
-          "text": "CROSS JOIN only"
+          "text": "Many-to-many"
         },
         {
           "id": "d",
-          "text": "No join possible"
+          "text": "One-to-many"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Drops customers w/o orders.",
-        "c": "Cartesian.",
-        "d": "False."
+        "a": "Many blogs share the same user, so this is not one-to-one.",
+        "b": "Correct — the video reverses one-to-many and calls blogs-to-users a many-to-one relationship.",
+        "c": "Each blog still has only one user, so it is not many-to-many.",
+        "d": "One-to-many is the users-to-blogs direction; from blogs to users it is many-to-one."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Accidental CROSS JOIN symptom:",
+      "question": "Why does author_id go in the blogs table, rather than putting a blog_id column in the users table?",
       "options": [
         {
           "id": "a",
-          "text": "Exploding row counts / slow query"
+          "text": "Because the users table is not allowed to have more than two columns."
         },
         {
           "id": "b",
-          "text": "Instant index-only scan"
+          "text": "Because foreign keys can only be added to the table that was created later."
         },
         {
           "id": "c",
-          "text": "Fewer rows always"
+          "text": "Because a blog has one author, but one users column can't list many blogs."
         },
         {
           "id": "d",
-          "text": "Free durability"
+          "text": "Because blog_id would then have to be UNIQUE inside the users table."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Opposite.",
-        "d": "No."
+        "a": "Tables can have many columns; the issue is how many values one column can hold.",
+        "b": "The order tables are created in is not the reason.",
+        "c": "Correct — the notes say the foreign key of a one-to-many relationship lives on the \"many\" side, here blogs.author_id.",
+        "d": "Uniqueness is not the reason; one column simply cannot list many blogs."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fix API N+1 often by:",
+      "question": "In the video's content platform, why is keeping blogs, audio, and videos all in one contents table a problem?",
       "options": [
         {
           "id": "a",
-          "text": "Single join or batch IN query"
+          "text": "Because a single table is not allowed to have a type column for content."
         },
         {
           "id": "b",
-          "text": "More loops"
+          "text": "Because text cannot be stored in a database alongside audio and video files."
         },
         {
           "id": "c",
-          "text": "Disable indexes"
+          "text": "Because each content type would then need its own separate database server."
         },
         {
           "id": "d",
-          "text": "Store only in DNS"
+          "text": "Because types are processed differently, and one table gets heavy and slow to filter."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Worse.",
-        "c": "Bad.",
-        "d": "No."
+        "a": "The video's first option does use a type column; that is not the problem.",
+        "b": "The video stores text in the database; the issue is mixing all types together.",
+        "c": "The video does not say each type needs a separate server.",
+        "d": "Correct — the video says putting all types in one table makes it really heavy and filtering must go through every content type and record."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Denormalize instead of join when:",
+      "question": "You want a list of every customer together with their accounts, including customers who have no accounts yet. Which join should you use from customers to accounts?",
       "options": [
         {
           "id": "a",
-          "text": "Measured read pain; bounded staleness OK"
+          "text": "LEFT JOIN, with customers as the left table."
         },
         {
           "id": "b",
-          "text": "Never"
+          "text": "INNER JOIN."
         },
         {
           "id": "c",
-          "text": "No writes exist"
+          "text": "CROSS JOIN."
         },
         {
           "id": "d",
-          "text": "Only for DNS"
+          "text": "RIGHT JOIN, with customers as the left table."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Sometimes valid.",
-        "c": "Writes exist.",
-        "d": "No."
+        "a": "Correct — the notes say LEFT JOIN keeps every row from the left table and fills NULLs where there is no match.",
+        "b": "INNER JOIN would drop customers who have no matching account.",
+        "c": "CROSS JOIN pairs every customer with every account, which is not the list you want.",
+        "d": "This would keep all accounts, not all customers."
       },
       "tags": [
-        "db-joins"
+        "joins"
       ]
     },
     {
       "id": "M3-L04-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "How do you implement the students-courses many-to-many relationship in SQL?",
+      "question": "In the video's second design, a contents row with content_id = 1 and type = video maps to exactly one row in the videos table, and that row is used by no other content. What relationship is this?",
       "options": [
         {
           "id": "a",
-          "text": "Add a course_id column to students"
+          "text": "Many-to-many"
         },
         {
           "id": "b",
-          "text": "Add a student_id column to courses"
+          "text": "One-to-many"
         },
         {
           "id": "c",
-          "text": "A junction table (students_courses) with student_id and course_id foreign keys"
+          "text": "One-to-one"
         },
         {
           "id": "d",
-          "text": "Store a comma-separated list of course names in students"
+          "text": "Many-to-one"
         }
       ],
       "answer": "c",
       "explanations": {
-        "a": "A single FK column lets each student have only one course.",
-        "b": "A single FK column lets each course have only one student.",
-        "c": "Correct — one row per enrollment; a composite key (student_id, course_id) also prevents duplicates.",
-        "d": "Breaks first normal form; cannot be indexed or constrained properly."
+        "a": "No junction table is involved, and each content row maps to just one video row.",
+        "b": "One content row does not map to many video rows here.",
+        "c": "Correct — the video calls this one-to-one: content 1 fetches exactly one row from videos, and that id is not reused.",
+        "d": "Many content rows do not share the same video row in this design."
       },
       "tags": [
-        "db-joins"
-      ]
-    },
-    {
-      "id": "M3-L04-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "SQL: customers + sum balances (incl. zero).",
-      "modelAnswer": "FROM customer c LEFT JOIN account a ... GROUP BY c.id",
-      "rubric": [
-        "LEFT JOIN",
-        "GROUP BY"
-      ],
-      "tags": [
-        "db-joins"
-      ]
-    },
-    {
-      "id": "M3-L04-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "N+1 in REST API example.",
-      "modelAnswer": "GET /users then GET /users/:id/orders per user; fix with join or batch.",
-      "rubric": [
-        "Shows loop pattern",
-        "Fix"
-      ],
-      "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Report needs unmatched rows both sides:",
+      "question": "In a clinic app, a patient can visit many doctors, and a doctor sees many patients. How should these two tables be related?",
       "options": [
         {
           "id": "a",
-          "text": "FULL OUTER JOIN"
+          "text": "One-to-many, with a doctor_id column in patients."
         },
         {
           "id": "b",
-          "text": "INNER only"
+          "text": "One-to-one, with the same id values stored in both tables."
         },
         {
           "id": "c",
-          "text": "No SQL feature"
+          "text": "Many-to-one, with a patient_id column in doctors."
         },
         {
           "id": "d",
-          "text": "CDN"
+          "text": "Many-to-many, with a junction table of patient_id and doctor_id."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — reconciliation.",
-        "b": "Drops unmatched.",
-        "c": "False.",
-        "d": "No."
+        "a": "One doctor_id column could store only one doctor per patient, but patients see many doctors.",
+        "b": "Each patient relates to many doctors, so it is not one-to-one.",
+        "c": "One patient_id column could store only one patient per doctor, but doctors see many patients.",
+        "d": "Correct — like students and courses in the video, many on both sides means a junction table is needed."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "10M row join slow; first check:",
+      "question": "Students A, B, and C can enroll in Java, AI, and DB courses. A enrolls in all three, B only in Java, and C in AI and DB. Using a junction table like the video's, with one row per enrollment, how many rows does it need?",
       "options": [
         {
           "id": "a",
-          "text": "EXPLAIN — missing index on join keys"
+          "text": "3"
         },
         {
           "id": "b",
-          "text": "Change logo"
+          "text": "6"
         },
         {
           "id": "c",
-          "text": "Remove PRIMARY KEY"
+          "text": "9"
         },
         {
           "id": "d",
-          "text": "Use UDP only"
+          "text": "5"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Bad.",
-        "d": "No."
+        "a": "That would be one row per student, but each enrollment needs its own row.",
+        "b": "Correct — one row per student–course pair gives 3 (A) + 1 (B) + 2 (C) = 6 rows.",
+        "c": "9 would mean every student enrolled in every course, which is not the case.",
+        "d": "Recount: A has 3 enrollments, B has 1, and C has 2, making 6."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "ORM lazy load in loop causes:",
+      "question": "In a shop app, each order is placed by exactly one customer, and a customer can place many orders. Where should the foreign key go?",
       "options": [
         {
           "id": "a",
-          "text": "N+1 DB round trips"
+          "text": "A customer_id column in the orders table."
         },
         {
           "id": "b",
-          "text": "Fewer queries"
+          "text": "An order_id column in the customers table."
         },
         {
           "id": "c",
-          "text": "Stronger ACID"
+          "text": "A junction table with customer_id and order_id."
         },
         {
           "id": "d",
-          "text": "Graph DB auto"
+          "text": "Both an order_id in customers and a customer_id in orders."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Unrelated.",
-        "d": "No."
+        "a": "Correct — the foreign key of a one-to-many relationship lives on the \"many\" side, so orders store customer_id.",
+        "b": "One column in customers could hold only one order, but customers place many orders.",
+        "c": "A junction table is for many-to-many; each order has only one customer.",
+        "d": "The order_id in customers cannot hold many orders and is not needed; customer_id in orders is enough."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
       "id": "M3-L04-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video's one-to-one design stores (content_id, type) in a contents table, where content_id points to videos, audios, or blogs depending on type. Main weakness?",
+      "question": "The users table has Akshay (2 blogs), Gaurav (1 blog), and Ravi (no blogs). If you INNER JOIN users with blogs on the author id, what result do you get?",
       "options": [
         {
           "id": "a",
-          "text": "It cannot store video titles"
+          "text": "4 rows, with Ravi shown once with an empty blog."
         },
         {
           "id": "b",
-          "text": "A single FK cannot enforce a reference into one of three tables chosen by type (polymorphic association)"
+          "text": "3 rows, one for each user."
         },
         {
           "id": "c",
-          "text": "It forces many-to-many joins"
+          "text": "3 rows: two for Akshay and one for Gaurav, with Ravi missing."
         },
         {
           "id": "d",
-          "text": "It makes the contents table larger than the single-table design"
+          "text": "2 rows, one for each user who has written at least one blog."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Searchable metadata like names lives in contents by design.",
-        "b": "Correct — integrity must be enforced in app code; an alternative is subtype tables whose PK is also an FK to contents.id.",
-        "c": "Each content maps to exactly one detail row; no junction table is involved.",
-        "d": "The lean contents table is smaller, which is the point of the design."
+        "a": "That is what a LEFT JOIN from users would return; INNER JOIN drops unmatched rows.",
+        "b": "Akshay matches two blogs, so he appears twice, and Ravi has no match.",
+        "c": "Correct — INNER JOIN keeps only matching pairs, so Akshay's two blogs and Gaurav's one blog appear and Ravi is dropped.",
+        "d": "A join returns one row per matching pair, so Akshay's two blogs give two rows."
       },
       "tags": [
-        "db-joins"
+        "joins"
       ]
     },
     {
       "id": "M3-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "LEFT JOIN + WHERE on right column can:",
+      "question": "In the students_courses junction table, Akshay is accidentally inserted twice for Master Java. Which design from the notes stops this duplicate while still letting him enroll in other courses?",
       "options": [
         {
           "id": "a",
-          "text": "Accidentally filter to INNER semantics"
+          "text": "Make student_id UNIQUE in the junction table."
         },
         {
           "id": "b",
-          "text": "Improve FK integrity"
+          "text": "Give course_id a DEFAULT value in the junction table."
         },
         {
           "id": "c",
-          "text": "Disable NOT NULL"
+          "text": "Make course_id NOT NULL."
         },
         {
           "id": "d",
-          "text": "Create PK"
+          "text": "Make (student_id, course_id) the primary key together."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — filter nulls.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "That would stop Akshay from enrolling in any second course, not just in Master Java twice.",
+        "b": "A default course does nothing to prevent duplicate enrollments.",
+        "c": "NOT NULL only requires a course; it still allows the same pair twice.",
+        "d": "Correct — the notes say a composite primary key on (student_id, course_id) prevents duplicate enrollments."
       },
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
-      "id": "M3-L04-desc-h1",
+      "id": "M3-L04-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Choose join + index for txn history by account.",
-      "modelAnswer": "WHERE account_id=? ORDER BY created_at; index (account_id, created_at DESC).",
+      "difficulty": "easy",
+      "question": "Name the four relationship types from the video and give the video's example for each.",
+      "modelAnswer": "One-to-many: one user (Akshay) writes many blogs. Many-to-one: the same link read the other way, many blogs belong to one user. Many-to-many: a student enrolls in many courses and a course has many students, handled with a students_courses junction table. One-to-one: a contents row with id 1 and type video points to exactly one row in the videos table.",
       "rubric": [
-        "Join or single table",
-        "Index order"
+        "Names one-to-many with the users/blogs example.",
+        "Names many-to-one as the reverse view (many blogs to one user).",
+        "Names many-to-many with students/courses and a junction table.",
+        "Names one-to-one with the contents/videos example."
       ],
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     },
     {
-      "id": "M3-L04-desc-h2",
+      "id": "M3-L04-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "When FULL OUTER in production reporting?",
-      "modelAnswer": "Reconciliation when need unmatched from both sides; not hot path OLTP.",
+      "difficulty": "medium",
+      "question": "Explain why a many-to-many relationship between students and courses needs a junction table, and describe what that table stores.",
+      "modelAnswer": "A student can enroll in many courses, and a course can have many students. A single foreign key column in either table can hold only one value, so it cannot list many courses for a student or many students for a course. A junction table such as students_courses solves this by storing one row per enrollment with student_id and course_id, for example Akshay–Master Java and Akshay–Master AI.",
       "rubric": [
-        "Both sides unmatched",
-        "Not OLTP hot path"
+        "States that both sides can have many of the other.",
+        "Explains that one foreign key column cannot hold multiple values.",
+        "Describes the junction table as one row per pair of student_id and course_id."
       ],
       "tags": [
-        "db-joins"
+        "relationships"
       ]
     }
   ]

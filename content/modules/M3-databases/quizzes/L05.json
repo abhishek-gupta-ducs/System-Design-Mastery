@@ -6,594 +6,541 @@
       "id": "M3-L05-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which is one of the three NoSQL advantages listed in the video?",
+      "question": "Adding more CPU, memory, or disk to the single server that runs your database is called what?",
       "options": [
         {
           "id": "a",
-          "text": "Built-in support for complex multi-table joins"
+          "text": "Horizontal scaling"
         },
         {
           "id": "b",
-          "text": "Flexible, schema-less records where each item can have different fields"
+          "text": "Vertical scaling"
         },
         {
           "id": "c",
-          "text": "Mandatory foreign keys"
+          "text": "Schema-less scaling"
         },
         {
           "id": "d",
-          "text": "Can only scale vertically"
+          "text": "Relational scaling"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Joins are a relational strength; NoSQL avoids them.",
-        "b": "Correct — along with easier horizontal scaling and fewer relationships to manage.",
-        "c": "NoSQL stores generally do not enforce foreign keys.",
-        "d": "The video stresses NoSQL scales horizontally as well as vertically."
+        "a": "Horizontal scaling means adding more servers, not upgrading one.",
+        "b": "Correct — the video describes vertical scaling as adding capacity to a single server.",
+        "c": "Schema-less describes flexible record shapes, not a way of adding capacity.",
+        "d": "This is not one of the two scaling options the video names."
       },
       "tags": [
-        "nosql-overview"
+        "scaling"
       ]
     },
     {
       "id": "M3-L05-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Polyglot persistence means:",
+      "question": "In the video, one content object has userId and an image URL, the next has userId and text, and a third has userId, heading, and description. What is this flexibility called?",
       "options": [
         {
           "id": "a",
-          "text": "Multiple store types in one system"
+          "text": "Normalised"
         },
         {
           "id": "b",
-          "text": "One DB only always"
+          "text": "Vertical"
         },
         {
           "id": "c",
-          "text": "No caches"
+          "text": "Schema-less"
         },
         {
           "id": "d",
-          "text": "No SQL ever"
+          "text": "Many-to-many"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Opposite.",
-        "c": "Caches common.",
-        "d": "SQL often remains."
+        "a": "This term is not what the video uses for records with different fields.",
+        "b": "Vertical refers to scaling one server, not to record shapes.",
+        "c": "Correct — the video calls a structure where records in the same collection have different fields schema-less.",
+        "d": "Many-to-many is a relationship type between tables, not about varying fields."
       },
       "tags": [
-        "nosql-overview"
+        "schema-less"
       ]
     },
     {
       "id": "M3-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Eventual consistency means:",
+      "question": "Which company–database pairing did the video give as a real-world NoSQL example?",
       "options": [
         {
           "id": "a",
-          "text": "Replicas may lag; reads can be stale briefly"
+          "text": "Netflix uses Apache Cassandra for user activity."
         },
         {
           "id": "b",
-          "text": "No writes allowed"
+          "text": "Amazon uses HBase for user messaging."
         },
         {
           "id": "c",
-          "text": "Instant global sync always"
+          "text": "Uber uses DynamoDB for timelines."
         },
         {
           "id": "d",
-          "text": "DNS propagation"
+          "text": "Twitter uses MongoDB for flexible real-time data."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Strong consistency claim.",
-        "d": "Unrelated."
+        "a": "Correct — the video says Netflix uses Apache Cassandra to maintain user activities.",
+        "b": "The video links HBase to Facebook/Meta and DynamoDB to Amazon.",
+        "c": "The video links Uber to MongoDB and DynamoDB to Amazon.",
+        "d": "The video links Twitter/X to Redis and MongoDB to Uber."
       },
       "tags": [
-        "nosql-overview"
+        "nosql-examples"
       ]
     },
     {
       "id": "M3-L05-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Relational ACID is default strong fit for:",
+      "question": "According to the video's rule of thumb, which kind of data is easily managed with SQL?",
       "options": [
         {
           "id": "a",
-          "text": "Ledgers and inventory invariants"
+          "text": "Content whose fields change from record to record."
         },
         {
           "id": "b",
-          "text": "Ephemeral-only metrics"
+          "text": "Data that must scale to massive size above all else."
         },
         {
           "id": "c",
-          "text": "CDN assets"
+          "text": "Nested courses with lessons and comments inside them."
         },
         {
           "id": "d",
-          "text": "Browser tabs"
+          "text": "Payments and transactions."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Other stores OK.",
-        "c": "Object storage.",
-        "d": "No."
+        "a": "Varying, unstructured data is where the video points to NoSQL.",
+        "b": "The video picks NoSQL when scaling is the top priority.",
+        "c": "Nested, self-contained records are the video's example of where NoSQL is easier.",
+        "d": "Correct — the video says payments and transactions, where consistency matters, can easily be managed with SQL."
       },
       "tags": [
-        "nosql-overview"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L05-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "BASE is associated with:",
+      "question": "About how many tables did the video say a simple blog with posts and comments needs in SQL?",
       "options": [
         {
           "id": "a",
-          "text": "Many eventually consistent NoSQL designs"
+          "text": "One"
         },
         {
           "id": "b",
-          "text": "Only DNS"
+          "text": "About six"
         },
         {
           "id": "c",
-          "text": "GPU rendering"
+          "text": "About twenty"
         },
         {
           "id": "d",
-          "text": "TLS handshakes"
+          "text": "Two"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — not excuse for bugs.",
-        "b": "No.",
-        "c": "No.",
-        "d": "No."
+        "a": "The video splits contents, images, videos, texts, comments, and users into separate tables.",
+        "b": "Correct — the video counts contents, images, videos, texts, comments, and users — about six tables.",
+        "c": "The video's count for this simple feature is much smaller than twenty.",
+        "d": "Posts and comments alone are not enough once content types and users are added."
       },
       "tags": [
-        "nosql-overview"
-      ]
-    },
-    {
-      "id": "M3-L05-desc-e1",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "NoSQL vs SQL one paragraph.",
-      "modelAnswer": "SQL: structured relations/transactions. NoSQL: models tuned for scale/shape; often eventual consistency options.",
-      "rubric": [
-        "Both characterized"
-      ],
-      "tags": [
-        "nosql-overview"
-      ]
-    },
-    {
-      "id": "M3-L05-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "What is polyglot persistence?",
-      "modelAnswer": "Using multiple DB technologies for different bounded contexts in one system.",
-      "rubric": [
-        "Multiple stores",
-        "Purpose"
-      ],
-      "tags": [
-        "nosql-overview"
+        "nosql-motivation"
       ]
     },
     {
       "id": "M3-L05-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Sessions in Redis + users in Postgres is:",
+      "question": "Why does the video say a SQL database becomes hard to scale horizontally?",
       "options": [
         {
           "id": "a",
-          "text": "Targeted store per pattern"
+          "text": "Because SQL databases cannot store more than 4 GB of data on any server."
         },
         {
           "id": "b",
-          "text": "Anti-pattern always"
+          "text": "Because SQL tables have no relationships between them."
         },
         {
           "id": "c",
-          "text": "Illegal"
+          "text": "Because keeping table relationships working across many servers is tedious."
         },
         {
           "id": "d",
-          "text": "No durability possible"
+          "text": "Because horizontal scaling only works when there is just one server."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Common pattern.",
-        "c": "No.",
-        "d": "Postgres durable."
+        "a": "4 GB was only an example of a server's size; it is not a SQL limit.",
+        "b": "It is the opposite: SQL relies on relationships, and those are the hard part.",
+        "c": "Correct — the video says that with horizontal scaling we must maintain relationships between entities across all the databases, which is tedious.",
+        "d": "Horizontal scaling means adding more servers by definition."
       },
       "tags": [
-        "nosql-overview"
+        "scaling"
       ]
     },
     {
       "id": "M3-L05-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Using the video's rule of thumb, which workload most clearly points to SQL?",
+      "question": "Why can't a team keep relying on vertical scaling forever?",
       "options": [
         {
           "id": "a",
-          "text": "Payment processing where consistency outranks availability"
+          "text": "Because a single server can only be upgraded up to a certain extent."
         },
         {
           "id": "b",
-          "text": "A user-activity log at Netflix scale"
+          "text": "Because vertical scaling deletes data when the server is upgraded."
         },
         {
           "id": "c",
-          "text": "A caching layer for timelines"
+          "text": "Because vertical scaling only works for NoSQL databases."
         },
         {
           "id": "d",
-          "text": "Mixed-shape social posts with varying fields"
+          "text": "Because vertical scaling requires schema-less data."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — payments need transactions, stable schema, and strict consistency.",
-        "b": "The video cites Cassandra for this high-volume, availability-first pattern.",
-        "c": "The video cites Redis for caching and timelines.",
-        "d": "Varying structure is the video's argument for NoSQL."
+        "a": "Correct — the video says vertical scaling can only be expanded to an extent, after which horizontal scaling is needed.",
+        "b": "Upgrading a server's capacity does not delete its data.",
+        "c": "Vertical scaling applies to any server, not just NoSQL.",
+        "d": "Vertical scaling is about adding capacity, not about record shapes."
       },
       "tags": [
-        "nosql-overview"
+        "scaling"
       ]
     },
     {
       "id": "M3-L05-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "“NoSQL = no consistency” is:",
+      "question": "The video argues NoSQL is faster than SQL because you read one document instead of joining tables. What nuance do the notes add?",
       "options": [
         {
           "id": "a",
-          "text": "Oversimplified; tunable per product"
+          "text": "NoSQL is always slower than SQL, whatever the query looks like."
         },
         {
           "id": "b",
-          "text": "Fully accurate always"
+          "text": "NoSQL is fast only for the access pattern it was modelled for."
         },
         {
           "id": "c",
-          "text": "About CSS"
+          "text": "NoSQL and SQL always run at exactly the same speed."
         },
         {
           "id": "d",
-          "text": "About DNS"
+          "text": "NoSQL is faster only when the data has no fields."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Wrong.",
-        "c": "No.",
-        "d": "No."
+        "a": "The notes do not reverse the claim; they limit when it is true.",
+        "b": "Correct — the notes say NoSQL is faster only for the access pattern it was designed for, while an indexed SQL lookup can also be very fast.",
+        "c": "The notes say speed depends on the access pattern, not that they are identical.",
+        "d": "Every record has fields; this is not the nuance the notes add."
       },
       "tags": [
-        "nosql-overview"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L05-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Feed view counters can lag; balances cannot because:",
+      "question": "The video says SQL tables have fixed columns that you can't change again and again. What do the notes clarify?",
       "options": [
         {
           "id": "a",
-          "text": "Product tolerance differs"
+          "text": "SQL tables can never be changed once they have been created and filled."
         },
         {
           "id": "b",
-          "text": "SQL forbidden for counters"
+          "text": "SQL tables change their columns automatically when new data arrives."
         },
         {
           "id": "c",
-          "text": "No user cares about money"
+          "text": "Only NoSQL databases have columns that can be added or removed later."
         },
         {
           "id": "d",
-          "text": "DNS"
+          "text": "Columns can be added with ALTER TABLE; the cost is migrating large tables."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "False.",
-        "d": "No."
+        "a": "The notes say tables can be altered; they only correct the strength of the claim.",
+        "b": "Columns are not added automatically; someone must change the table.",
+        "c": "SQL tables are made of columns; this is not what the notes say.",
+        "d": "Correct — the notes say columns can be added with ALTER TABLE, and the true cost is migrations on large tables."
       },
       "tags": [
-        "nosql-overview"
+        "schema-less"
       ]
     },
     {
       "id": "M3-L05-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Schema flexibility in NoSQL trades:",
+      "question": "The notes say \"schema-less\" really means \"schema-on-read\". What does that mean?",
       "options": [
         {
           "id": "a",
-          "text": "Migration ease vs enforcement in DB"
+          "text": "The data has no structure at all, so it can never be read reliably."
         },
         {
           "id": "b",
-          "text": "Free infinite joins"
+          "text": "The database checks every record against a fixed list of columns."
         },
         {
           "id": "c",
-          "text": "No need for app validation"
+          "text": "The structure exists, but lives in application code, not in the database."
         },
         {
           "id": "d",
-          "text": "Removes ops"
+          "text": "The schema is stored in a separate SQL table that the database reads."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "Still validate.",
-        "d": "No."
+        "a": "Records still have a shape; it is just not enforced by the database.",
+        "b": "That describes a fixed SQL schema, not schema-on-read.",
+        "c": "Correct — the notes explain that the schema still exists, just in your application code rather than in the database.",
+        "d": "Schema-on-read does not mean keeping the schema in another table."
       },
       "tags": [
-        "nosql-overview"
-      ]
-    },
-    {
-      "id": "M3-L05-desc-m1",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Social app: SQL vs NoSQL split example.",
-      "modelAnswer": "SQL profiles/billing; KV sessions; maybe column/doc feeds.",
-      "rubric": [
-        "Two+ stores",
-        "Pattern-based"
-      ],
-      "tags": [
-        "nosql-overview"
-      ]
-    },
-    {
-      "id": "M3-L05-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Explain eventual consistency to PM.",
-      "modelAnswer": "Updates propagate; users may briefly see old data; define which features allow that.",
-      "rubric": [
-        "Staleness",
-        "Product choice"
-      ],
-      "tags": [
-        "nosql-overview"
+        "schema-less"
       ]
     },
     {
       "id": "M3-L05-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Interview: avoid “SQL old.” Say instead:",
+      "question": "An app has two kinds of data: (1) wallet transfers between users, where balances must always be correct, and (2) huge numbers of user activity events whose fields vary. Using the video's rule of thumb, which choice fits?",
       "options": [
         {
           "id": "a",
-          "text": "Access patterns, consistency, query flexibility"
+          "text": "NoSQL for transfers and SQL for activity events."
         },
         {
           "id": "b",
-          "text": "Pick random brand"
+          "text": "SQL for transfers and NoSQL for activity events."
         },
         {
           "id": "c",
-          "text": "Only emotional preference"
+          "text": "SQL for both, because NoSQL cannot store events."
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "NoSQL for both, because NoSQL is always faster."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Weak.",
-        "c": "Weak.",
-        "d": "No."
+        "a": "This is reversed: the video picks SQL for consistency-critical payments and NoSQL for varied data at scale.",
+        "b": "Correct — the video picks SQL where consistency and transactions matter, and NoSQL for scale and unstructured data.",
+        "c": "NoSQL can store events; the video even cites Netflix using Cassandra for user activity.",
+        "d": "The notes warn NoSQL is not always faster, and the video keeps payments in SQL."
       },
       "tags": [
-        "nosql-overview"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L05-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Move ledger to eventually consistent KV:",
+      "question": "An app needs to fetch a course together with all its lessons and each lesson's comments. Why does the video say NoSQL makes this easier?",
       "options": [
         {
           "id": "a",
-          "text": "Usually rejected for money core"
+          "text": "Because NoSQL creates all the needed junction tables automatically in the background."
         },
         {
           "id": "b",
-          "text": "Always best"
+          "text": "Because NoSQL forbids comments from having their own separate ids."
         },
         {
           "id": "c",
-          "text": "Required by CAP for all data"
+          "text": "Because NoSQL stores every lesson on a different server to spread the load."
         },
         {
           "id": "d",
-          "text": "CDN rule"
+          "text": "Because the course, lessons, and comments can be one nested record, so no joins."
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Risky.",
-        "c": "Overbroad.",
-        "d": "No."
+        "a": "NoSQL in this example avoids separate tables altogether rather than creating them.",
+        "b": "The point is about nesting, not about ids being forbidden.",
+        "c": "The video's point is that the course is self-contained, not spread out.",
+        "d": "Correct — the video shows a course key holding nested lessons that contain comments, which in SQL would need several tables and relationships."
       },
       "tags": [
-        "nosql-overview"
+        "nosql-advantages"
       ]
     },
     {
       "id": "M3-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Sync SQL to search index challenge:",
+      "question": "Take the video's three content objects: one with an image URL, one with text, and one with a heading and description. To store them in a single SQL table with fixed columns, what would you have to do?",
       "options": [
         {
           "id": "a",
-          "text": "Lag, idempotent consumers, dual writes"
+          "text": "Add columns for every possible field and leave unused ones empty."
         },
         {
           "id": "b",
-          "text": "No challenge"
+          "text": "Nothing special, because SQL rows can each have different columns."
         },
         {
           "id": "c",
-          "text": "DNS only"
+          "text": "Store each object in a different database server."
         },
         {
           "id": "d",
-          "text": "Removes indexes"
+          "text": "Turn each field into its own primary key."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Naive.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — a fixed SQL table has set columns, so varying fields mean many unused columns or altering the table, which the video says NoSQL avoids.",
+        "b": "In SQL every row in a table has the same columns.",
+        "c": "The issue is the table's fixed columns, not the number of servers.",
+        "d": "A table has one primary key to identify rows; this does not solve varying fields."
       },
       "tags": [
-        "nosql-overview"
+        "schema-less"
       ]
     },
     {
       "id": "M3-L05-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "High write rate single relational node limit signals:",
+      "question": "Someone says: \"If we choose NoSQL we can never use transactions, and if we choose SQL we can never spread data across servers.\" What do the notes say about this?",
       "options": [
         {
           "id": "a",
-          "text": "Shard/partition or specialized store"
+          "text": "It is correct: transactions and multi-server setups are each limited to one family."
         },
         {
           "id": "b",
-          "text": "Delete all data"
+          "text": "It is half correct: NoSQL lacks transactions, but SQL can spread across servers."
         },
         {
           "id": "c",
-          "text": "Remove APIs"
+          "text": "It is too strong: many NoSQL stores have transactions, and SQL can also scale out."
         },
         {
           "id": "d",
-          "text": "Only vertical scale forever"
+          "text": "It is half correct: SQL cannot spread across servers, but NoSQL has transactions."
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "No.",
-        "c": "No.",
-        "d": "Often insufficient."
+        "a": "The notes say many NoSQL stores offer transactions and SQL databases can scale across servers.",
+        "b": "The notes say many NoSQL stores now offer transactions too.",
+        "c": "Correct — the notes call the SQL vs NoSQL table a starting heuristic, not a law, for exactly these reasons.",
+        "d": "The notes say SQL databases can also scale horizontally."
       },
       "tags": [
-        "nosql-overview"
+        "sql-vs-nosql"
       ]
     },
     {
       "id": "M3-L05-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The video claims NoSQL is faster than SQL “by nature” because you read one document instead of joining tables. Best senior critique?",
+      "question": "A database server has already been upgraded to the biggest machine available, but traffic keeps growing. According to the video, what is the next step, and why does NoSQL suit it?",
       "options": [
         {
           "id": "a",
-          "text": "Correct in all cases"
+          "text": "Upgrade the same server again, because vertical scaling has no limit."
         },
         {
           "id": "b",
-          "text": "Speed depends on access pattern: NoSQL is fast for the pattern it was modeled for, while indexed SQL lookups are also fast and off-pattern NoSQL queries can be slow"
+          "text": "Scale horizontally, and NoSQL suits it because records joined across many tables split easily."
         },
         {
           "id": "c",
-          "text": "SQL is always faster because it is older"
+          "text": "Remove the database, because more servers make it unnecessary."
         },
         {
           "id": "d",
-          "text": "Speed is irrelevant to database choice"
+          "text": "Scale horizontally; self-contained NoSQL records can be copied or split across servers."
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Overgeneralized; cross-partition scans in NoSQL can be very slow.",
-        "b": "Correct — model around access patterns; benchmark the real query.",
-        "c": "Age has nothing to do with speed.",
-        "d": "Latency is a core non-functional requirement."
+        "a": "The video says vertical scaling only goes so far, and the server is already at its biggest.",
+        "b": "The video says relationships across tables are what make horizontal scaling tedious, not easy.",
+        "c": "Servers still need durable storage; the database stays.",
+        "d": "Correct — the video says after vertical limits you scale horizontally, and NoSQL documents can be copied to or partitioned across servers."
       },
       "tags": [
-        "nosql-overview"
+        "scaling",
+        "nosql-advantages"
       ]
     },
     {
-      "id": "M3-L05-desc-h1",
+      "id": "M3-L05-desc-e1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design stores for e-commerce core + activity feed.",
-      "modelAnswer": "SQL orders/payments; async feed store; cache hot catalog; document sync paths.",
+      "difficulty": "easy",
+      "question": "List the three advantages of NoSQL that the video gives, with a short explanation of each.",
+      "modelAnswer": "First, NoSQL is easier to scale, especially horizontally, because a self-contained document can be copied to or split across different servers. Second, it is schema-less, so records in the same collection can have different fields, like the content objects with an image, text, or a heading and description. Third, there are fewer relationships to manage, because each record stands on its own, such as a course with nested lessons and comments.",
       "rubric": [
-        "SQL for money",
-        "Separate feed",
-        "Sync mention"
+        "Mentions easier (horizontal) scaling.",
+        "Mentions schema-less / flexible fields.",
+        "Mentions fewer relationships, with self-contained or nested records."
       ],
       "tags": [
-        "nosql-overview"
+        "nosql-advantages"
       ]
     },
     {
-      "id": "M3-L05-desc-h2",
+      "id": "M3-L05-desc-m1",
       "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Argue against “one Mongo for everything.”",
-      "modelAnswer": "Reporting, transactions, multi-entity integrity suffer; ops modeling still hard.",
+      "difficulty": "medium",
+      "question": "Using the video's rule of thumb, explain when you would pick SQL and when you would pick NoSQL.",
+      "modelAnswer": "Pick SQL for things like payments and transactions, where consistency matters more than availability, the schema is stable, and relationships must be handled exactly. Pick NoSQL when you need massive scale, when availability and scalability matter more than strict consistency, or when the data is unstructured and its shape varies. The notes add that this is a starting heuristic, not a strict law.",
       "rubric": [
-        "Integrity/reporting",
-        "Downsides"
+        "SQL: payments/transactions, consistency over availability, stable schema.",
+        "NoSQL: scale, availability over strict consistency, unstructured or varying data.",
+        "Gives at least one reason or example for each side."
       ],
       "tags": [
-        "nosql-overview"
+        "sql-vs-nosql"
       ]
     }
   ]
