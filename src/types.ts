@@ -109,6 +109,8 @@ export interface LessonProgress {
   >;
   /** Draft answers for descriptive questions (questionId -> text) */
   quizDrafts?: Record<string, string>;
+  /** Ticked self-check rubric items (questionId -> one flag per rubric item) */
+  rubricChecks?: Record<string, boolean[]>;
   completed: boolean;
 }
 

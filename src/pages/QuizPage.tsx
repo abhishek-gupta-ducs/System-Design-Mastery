@@ -31,6 +31,7 @@ export function QuizPage() {
         </Link>
       </p>
       <QuizRunner
+        key={lesson.id}
         lessonId={lesson.id}
         title={quiz.title}
         questions={quiz.questions}

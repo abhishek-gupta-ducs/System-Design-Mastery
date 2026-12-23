@@ -41,9 +41,15 @@ export function QuizRunner({
   const [filter, setFilter] = useState<DifficultyFilter>("all");
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, string>>({});
   const [mcqSubmitted, setMcqSubmitted] = useState<Record<string, boolean>>({});
-  const [descRevealed, setDescRevealed] = useState<Record<string, boolean>>({});
   const [rubricChecked, setRubricChecked] = useState<Record<string, boolean[]>>(
-    {}
+    () => getLessonProgress(loadProgress(), lessonId).rubricChecks ?? {}
+  );
+  const [descRevealed, setDescRevealed] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(
+      Object.entries(rubricChecked)
+        .filter(([, row]) => row.some(Boolean))
+        .map(([id]) => [id, true])
+    )
   );
   const [drafts, setDrafts] = useState<Record<string, string>>(() => {
     const lp = getLessonProgress(loadProgress(), lessonId);
@@ -106,8 +112,7 @@ export function QuizRunner({
       let checked = 0;
       let total = 0;
       for (const q of descQs) {
-        const row = nextRubric[q.id] ?? q.rubric.map(() => false);
-        checked += row.filter(Boolean).length;
+        checked += rubricRow(q, nextRubric).filter(Boolean).length;
         total += q.rubric.length;
       }
       if (total > 0) {
@@ -117,7 +122,8 @@ export function QuizRunner({
             lessonId,
             difficulty,
             checked,
-            total
+            total,
+            nextRubric
           )
         );
       }
@@ -190,8 +196,7 @@ export function QuizRunner({
     let total = 0;
     for (const q of questions) {
       if (q.type !== "descriptive") continue;
-      const row = rubricChecked[q.id] ?? q.rubric.map(() => false);
-      checked += row.filter(Boolean).length;
+      checked += rubricRow(q, rubricChecked).filter(Boolean).length;
       total += q.rubric.length;
     }
     return { checked, total };
@@ -208,8 +213,7 @@ export function QuizRunner({
   };
 
   const toggleRubric = (q: DescriptiveQuestion, index: number) => {
-    const prev = rubricChecked[q.id] ?? q.rubric.map(() => false);
-    const next = [...prev];
+    const next = rubricRow(q, rubricChecked);
     next[index] = !next[index];
     const nextRubric = { ...rubricChecked, [q.id]: next };
     setRubricChecked(nextRubric);
@@ -336,7 +340,7 @@ export function QuizRunner({
         <section>
           <h3>Descriptive</h3>
           {descriptors.map((q) => {
-            const rub = rubricChecked[q.id] ?? q.rubric.map(() => false);
+            const rub = rubricRow(q, rubricChecked);
             const rubChecked = rub.filter(Boolean).length;
             return (
               <DescriptiveCard
@@ -392,6 +396,15 @@ export function QuizRunner({
       )}
     </div>
   );
+}
+
+/** One flag per rubric item, even if the saved row predates a rubric edit. */
+function rubricRow(
+  q: DescriptiveQuestion,
+  checks: Record<string, boolean[]>
+): boolean[] {
+  const saved = checks[q.id] ?? [];
+  return q.rubric.map((_, i) => saved[i] === true);
 }
 
 function McqCard({

@@ -85,7 +85,8 @@ export function recordDescriptiveSelfScore(
   lessonId: string,
   difficulty: Difficulty,
   checked: number,
-  total: number
+  total: number,
+  rubricChecks?: Record<string, boolean[]>
 ): CourseProgress {
   const lp = getLessonProgress(progress, lessonId);
   return updateLessonProgress(progress, lessonId, {
@@ -93,6 +94,7 @@ export function recordDescriptiveSelfScore(
       ...lp.descriptiveSelfScores,
       [difficulty]: { checked, total, at: new Date().toISOString() },
     },
+    ...(rubricChecks ? { rubricChecks } : {}),
   });
 }
 

@@ -64,6 +64,7 @@ export function ModuleExamPage() {
         </div>
       ) : (
         <ExamRunner
+          key={mod.id}
           exam={exam}
           storageKey="module"
           moduleId={mod.id}
