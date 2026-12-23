@@ -6,31 +6,31 @@
       "id": "M8-L03-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "For APIs, availability SLOs usually count against:",
+      "question": "Which four things does the video say to check when monitoring APIs?",
       "options": [
         {
           "id": "a",
-          "text": "5xx server errors"
+          "text": "CPU usage, memory usage, disk I/O, and network I/O"
         },
         {
           "id": "b",
-          "text": "All 4xx including typos"
+          "text": "Throughput, error codes, health checks, latency"
         },
         {
           "id": "c",
-          "text": "Browser cache hits"
+          "text": "DNS, load balancer, cache, and database"
         },
         {
           "id": "d",
-          "text": "DNS TTL"
+          "text": "Metrics, logs, traces, and alerts"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct — server responsibility.",
-        "b": "Often excluded.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "These are the machine-monitoring resources from the next lesson.",
+        "b": "Correct — The video walks through throughput, error codes, health checks, and latency for API monitoring.",
+        "c": "These are components, not the four API checks.",
+        "d": "Metrics, logs, and traces are the observability pillars from the previous lesson."
       },
       "tags": [
         "api-monitoring"
@@ -40,569 +40,509 @@
       "id": "M8-L03-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Latency SLIs are often expressed with:",
+      "question": "What does it mean if an API's P90 latency is 2 seconds?",
       "options": [
         {
           "id": "a",
-          "text": "Percentiles like p95/p99"
+          "text": "90% of requests take 2 seconds or less"
         },
         {
           "id": "b",
-          "text": "Git branch count"
+          "text": "The average request takes 2 seconds"
         },
         {
           "id": "c",
-          "text": "Number of tables"
+          "text": "90 requests per second take 2 seconds each"
         },
         {
           "id": "d",
-          "text": "CSS selectors"
+          "text": "Only 10% of requests take 2 seconds or less"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — The video explains P90 as the time within which 90% of requests are handled.",
+        "b": "The average is a different number; the video says it can give a wrong impression.",
+        "c": "P90 is a percentile, not a request rate.",
+        "d": "This flips the meaning; 90% are at or under the P90 value."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "'P90 latency = 12 s' means:",
+      "question": "In the video, a server can handle 10k requests per second. When should an alert fire?",
       "options": [
         {
           "id": "a",
-          "text": "The average request takes 12 s"
+          "text": "Only after the server has crashed"
         },
         {
           "id": "b",
-          "text": "90% of requests completed in 12 s or less"
+          "text": "When traffic drops sharply to about 1k requests per second"
         },
         {
           "id": "c",
-          "text": "90 requests took 12 s"
+          "text": "Around 8k to 9k requests per second, before the limit"
         },
         {
           "id": "d",
-          "text": "The slowest request took 12 s"
+          "text": "When traffic exceeds 20k requests per second"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "That's the mean, which percentiles avoid.",
-        "b": "Correct — a percentile is the value below which that share of requests falls.",
-        "c": "P is percentile, not a count.",
-        "d": "That would be the max (P100)."
+        "a": "The video wants a warning before the limit so the server stays alive.",
+        "b": "Low traffic is not the risk the video describes in this example.",
+        "c": "Correct — The video says that at 8k or 9k you should be alerted so traffic can move to other servers before hitting 10k.",
+        "d": "That is already double the server's limit; it would have gone down long before."
       },
       "tags": [
-        "api-monitoring",
-        "latency",
-        "video"
+        "throughput"
       ]
     },
     {
       "id": "M8-L03-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "4xx spikes often indicate:",
+      "question": "For health checks, which responses does the video say to keep watching to confirm a component is working?",
       "options": [
         {
           "id": "a",
-          "text": "Client or validation issues"
+          "text": "301 responses"
         },
         {
           "id": "b",
-          "text": "Guaranteed database corruption"
+          "text": "404 responses"
         },
         {
           "id": "c",
-          "text": "Successful overload"
+          "text": "500 responses"
         },
         {
           "id": "d",
-          "text": "Trace sampling"
+          "text": "200 responses"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — may still be your bug if validation wrong.",
-        "b": "Too strong.",
-        "c": "Opposite.",
-        "d": "Unrelated."
+        "a": "Redirects do not confirm that a component is healthy.",
+        "b": "A 404 means a resource was not found; it does not show the component is healthy.",
+        "c": "500s show problems; the video says to watch the positive replies to confirm health.",
+        "d": "Correct — The video says to constantly monitor the 200 responses to see that the component works and gives positive replies."
       },
       "tags": [
-        "api-monitoring"
+        "health-checks"
       ]
     },
     {
       "id": "M8-L03-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Rate in RED for APIs means:",
+      "question": "In the video's example of 10 response times, what was the P50 value?",
       "options": [
         {
           "id": "a",
-          "text": "Requests per second"
+          "text": "6.8 seconds"
         },
         {
           "id": "b",
-          "text": "Interest rate APR"
+          "text": "4 seconds"
         },
         {
           "id": "c",
-          "text": "Replication lag"
+          "text": "12 seconds"
         },
         {
           "id": "d",
-          "text": "Eviction rate"
+          "text": "50 seconds"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Finance.",
-        "c": "DB metric.",
-        "d": "Cache."
+        "a": "6.8 seconds was the average, which the video says gives a wrong impression.",
+        "b": "Correct — The video says P50 is 4 seconds, so half the requests finish within 4 seconds.",
+        "c": "12 seconds was the P90 value in the example.",
+        "d": "50 seconds was the unusual time in the alert example, not P50."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Route template `/accounts/{id}` in metrics avoids:",
+      "question": "Why does the video say the average (6.8 s in its example) gives a wrong impression of an API's latency?",
       "options": [
         {
           "id": "a",
-          "text": "Unbounded cardinality from raw IDs"
+          "text": "Because averages can only be computed correctly for small numbers of requests"
         },
         {
           "id": "b",
-          "text": "All latency measurement"
+          "text": "Because the average is always lower than every single request"
         },
         {
           "id": "c",
-          "text": "HTTPS"
+          "text": "Because averages ignore the slow requests completely"
         },
         {
           "id": "d",
-          "text": "Authentication"
+          "text": "Because a few slow requests pull it up, though most were much faster"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Still measure latency.",
-        "c": "Transport.",
-        "d": "Security separate."
+        "a": "Averages can be computed for any number of requests; that is not the problem.",
+        "b": "The average was actually higher than most requests in the example.",
+        "c": "The opposite is true: the slow requests pull the average up.",
+        "d": "Correct — The video points out that most requests finished much faster than 6.8 s, so the average misrepresents the service."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "429 responses during intentional rate limiting:",
+      "question": "The notes refine the video's throughput example. What is the difference between throughput and capacity?",
       "options": [
         {
           "id": "a",
-          "text": "Should be documented whether they count toward availability SLO"
+          "text": "Throughput is the rate actually served; capacity is the most it can handle"
         },
         {
           "id": "b",
-          "text": "Must always be 5xx"
+          "text": "Throughput is the number of errors per second; capacity is the number of successes"
         },
         {
           "id": "c",
-          "text": "Cannot be measured"
+          "text": "Throughput is measured in seconds; capacity is measured in bytes"
         },
         {
           "id": "d",
-          "text": "Replace metrics"
+          "text": "They mean the same thing, so no distinction is needed"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — product decision.",
-        "b": "Wrong class.",
-        "c": "Measurable.",
-        "d": "No."
+        "a": "Correct — The notes say throughput is what you are actually serving and the 10k/s figure is capacity, so alert on the ratio between them.",
+        "b": "Neither term counts errors or successes.",
+        "c": "Both are about requests handled per unit of time.",
+        "d": "The notes make the distinction on purpose so you alert on headroom."
       },
       "tags": [
-        "api-monitoring"
+        "throughput"
       ]
     },
     {
       "id": "M8-L03-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Saturation for APIs includes:",
+      "question": "The video counts 3xx responses alongside 4xx and 5xx. What do the notes say about 3xx?",
       "options": [
         {
           "id": "a",
-          "text": "Connection/thread pool wait"
+          "text": "3xx responses are the most serious server errors"
         },
         {
           "id": "b",
-          "text": "Font size"
+          "text": "3xx responses should be counted and alerted on exactly like 5xx errors"
         },
         {
           "id": "c",
-          "text": "Markdown headings"
+          "text": "Redirects are not errors; watch them only for loops or misrouting"
         },
         {
           "id": "d",
-          "text": "Mermaid colors"
+          "text": "3xx responses mean the server is down"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct — predicts upcoming 5xx.",
-        "b": "UI.",
-        "c": "Docs.",
-        "d": "Diagrams."
+        "a": "Server errors are 5xx, not 3xx.",
+        "b": "The notes say the opposite: redirects are not errors.",
+        "c": "Correct — The notes correct the video: 3xx redirects are not errors, and you watch them only for loops or misrouting.",
+        "d": "A redirect is a normal answer from a working server."
       },
       "tags": [
-        "api-monitoring"
+        "error-codes"
       ]
     },
     {
       "id": "M8-L03-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "In the video's 10-request example, the average latency is 6.8 s but P50 is 4 s. Why prefer percentiles?",
+      "question": "After a release, the dashboard shows a jump in 5xx responses while 4xx stays flat. What does this most likely point to?",
       "options": [
         {
           "id": "a",
-          "text": "Averages are always lower than percentiles"
+          "text": "Clients are sending badly formed requests"
         },
         {
           "id": "b",
-          "text": "A few slow outliers drag the mean, so it gives a wrong impression of typical and tail experience; percentiles show both"
+          "text": "A problem on the server side that the team must fix"
         },
         {
           "id": "c",
-          "text": "Percentiles are cheaper to store than averages"
+          "text": "Users are following more redirects"
         },
         {
           "id": "d",
-          "text": "Averages cannot be computed for HTTP"
+          "text": "Everything is fine, because 5xx responses are normal successes"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Not true; here the mean is higher than the median.",
-        "b": "Correct — the mean hides the distribution; P50/P90/P99 show typical vs tail.",
-        "c": "Storage cost is not the reason (histograms are needed).",
-        "d": "Averages are computable, just misleading."
+        "a": "That would usually show up as more 4xx client errors.",
+        "b": "Correct — The notes say 5xx responses are the server's responsibility, while 4xx usually means a client error.",
+        "c": "Redirects are 3xx, not 5xx.",
+        "d": "5xx responses are errors, not successes."
       },
       "tags": [
-        "api-monitoring",
-        "latency",
-        "video"
+        "error-codes"
       ]
     },
     {
       "id": "M8-L03-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Stable `error_code` in JSON bodies helps:",
+      "question": "In the video's example, P50 is 4 seconds but P90 is 12 seconds. What does the video say this gap means?",
       "options": [
         {
           "id": "a",
-          "text": "Group failures in logs and monitors"
+          "text": "The service is perfectly healthy, so no changes or investigation are needed"
         },
         {
           "id": "b",
-          "text": "Remove need for HTTP status"
+          "text": "The server has reached its throughput limit"
         },
         {
           "id": "c",
-          "text": "Disable tracing"
+          "text": "Half of all requests are failing with errors"
         },
         {
           "id": "d",
-          "text": "Increase 5xx"
+          "text": "Something is off, so find and optimise the APIs near 12 seconds"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct.",
-        "b": "Status still needed.",
-        "c": "Complements traces.",
-        "d": "No."
+        "a": "The video says the gap means something is off.",
+        "b": "The gap is about latency, not about how many requests the server serves.",
+        "c": "Percentiles here measure response time, not error counts.",
+        "d": "Correct — The video says the P50 to P90 gap means something is off and you should optimise the slow APIs."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Deploy raises 400s due to strict validation; 5xx SLO green. Risk:",
+      "question": "Ten requests took 1, 1, 2, 2, 3, 3, 4, 5, 9, and 30 seconds. Using the video's method (sort ascending, then read off the value), what are the average and the P50?",
       "options": [
         {
           "id": "a",
-          "text": "Partners cannot integrate — functional outage masked by SLO choice"
+          "text": "Average 6 s and P50 3 s"
         },
         {
           "id": "b",
-          "text": "No risk"
+          "text": "Average 3 s and P50 6 s"
         },
         {
           "id": "c",
-          "text": "Only CDN issue"
+          "text": "Average 6 s and P50 9 s"
         },
         {
           "id": "d",
-          "text": "Trace too cheap"
+          "text": "Average 3 s and P50 3 s"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — monitor 4xx separately.",
-        "b": "Real user impact.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "Correct — The times add up to 60 s, so the average is 6 s; the 5th and 6th sorted values are both 3 s, so P50 is 3 s.",
+        "b": "This swaps the two values: the sum is 60 s (average 6 s) and the middle values are 3 s.",
+        "c": "9 s is the 9th sorted value, which is the P90, not the P50.",
+        "d": "The single 30-second request pulls the average up to 6 s, so it is not equal to P50."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles",
+        "calculation"
       ]
     },
     {
       "id": "M8-L03-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Best latency SLI measurement point for mobile users:",
+      "question": "Ten requests took 1, 1, 2, 2, 3, 3, 4, 5, 9, and 30 seconds. What is the P90, meaning the smallest time within which at least 90% of the requests finished?",
       "options": [
         {
           "id": "a",
-          "text": "Gateway or edge closest to clients"
+          "text": "30 seconds"
         },
         {
           "id": "b",
-          "text": "Only deep DB replica"
+          "text": "6 seconds"
         },
         {
           "id": "c",
-          "text": "Batch cron pod"
+          "text": "9 seconds"
         },
         {
           "id": "d",
-          "text": "Developer laptop"
+          "text": "5 seconds"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct user-perceived path.",
-        "b": "Misses network.",
-        "c": "Wrong path.",
-        "d": "Not production."
+        "a": "Only the single slowest request takes 30 s; 9 of the 10 already finish within 9 s.",
+        "b": "6 s is the average; only 8 of the 10 requests finish within 6 s.",
+        "c": "Correct — Sorted, the 9th value is 9 s, so 9 out of 10 requests (90%) finish within 9 seconds.",
+        "d": "Only 8 of the 10 requests (80%) finish within 5 s, so this is too low for P90."
       },
       "tags": [
-        "api-monitoring"
+        "percentiles",
+        "calculation"
       ]
     },
     {
       "id": "M8-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "An API shows P50 = 4 s and P90 = 12 s. What should you do first?",
+      "question": "Two APIs both have an average latency of 2 seconds. API A has P90 of 2.5 seconds; API B has P90 of 9 seconds. Based on the lesson, which statement is correct?",
       "options": [
         {
           "id": "a",
-          "text": "Nothing — the median looks fine"
+          "text": "Both APIs behave the same, because their averages are equal"
         },
         {
           "id": "b",
-          "text": "Raise all timeouts to 15 s"
+          "text": "API B has a slow group of requests and should be checked first"
         },
         {
           "id": "c",
-          "text": "Identify which endpoints/requests make up the slow tail (break down by route, trace slow requests) and optimise them; alert if the tail jumps unusually (e.g. 50 s)"
+          "text": "API A is worse, because its P90 is closer to its average"
         },
         {
           "id": "d",
-          "text": "Switch to reporting averages"
+          "text": "Neither can be judged without first knowing each API's throughput and capacity"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanations": {
-        "a": "A 3× gap means a meaningful slice of users is suffering.",
-        "b": "That hides the problem and holds resources longer.",
-        "c": "Correct — the video says the P50/P90 gap means 'something is off'; find those slow APIs and optimise, with alerts on unusual latency.",
-        "d": "Averages would hide the tail further."
+        "a": "The video shows averages can hide very different behaviour; the P90 values differ a lot.",
+        "b": "Correct — A large gap between typical and P90 values means something is off, and B's slowest 10% are far slower than A's.",
+        "c": "A P90 close to the average means latency is consistent, which is better.",
+        "d": "Throughput is useful, but the percentiles already show B has a slow tail."
       },
       "tags": [
-        "api-monitoring",
-        "latency",
-        "video"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Histogram buckets for latency should:",
+      "question": "Load testing shows a server can handle 5,000 requests per second. It is currently serving 4,600 requests per second. Applying the video's throughput advice and the notes' headroom idea, what is the situation?",
       "options": [
         {
           "id": "a",
-          "text": "Cover expected SLO thresholds and tail"
+          "text": "It is at about 46% of capacity, so there is plenty of room"
         },
         {
           "id": "b",
-          "text": "Be a single bucket only"
+          "text": "It is over capacity, so it must already be down"
         },
         {
           "id": "c",
-          "text": "Omit p99"
+          "text": "Throughput and capacity measure different things, so they cannot be compared at all"
         },
         {
           "id": "d",
-          "text": "Use strings not numbers"
+          "text": "It is at about 92% of capacity, so alert and start moving traffic"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct SLO alignment.",
-        "b": "Useless percentile math.",
-        "c": "Tails matter.",
-        "d": "Buckets are numeric boundaries."
+        "a": "4,600 out of 5,000 is 92%, not 46%.",
+        "b": "4,600 is below 5,000, so it has not crossed the limit yet.",
+        "c": "The notes say the useful alert is exactly the ratio of throughput to capacity.",
+        "d": "Correct — 4,600 / 5,000 is 92%, which is past the 80–90% point where the video says to alert and shift traffic before the limit."
       },
       "tags": [
-        "api-monitoring"
+        "throughput",
+        "calculation"
       ]
     },
     {
       "id": "M8-L03-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Dual instrumentation gateway + service helps:",
+      "question": "An API's 5xx count is still low, but the time requests spend waiting for a free database connection is climbing quickly. Based on the notes' golden signals, what does this suggest?",
       "options": [
         {
           "id": "a",
-          "text": "Separate network/LB issues from app regressions"
+          "text": "Saturation is rising, which often warns before 5xx errors spike"
         },
         {
           "id": "b",
-          "text": "Double charge users"
+          "text": "Nothing is wrong, because only the error count matters for an API's health"
         },
         {
           "id": "c",
-          "text": "Remove logs"
+          "text": "Clients are sending invalid requests"
         },
         {
           "id": "d",
-          "text": "Disable auth"
+          "text": "The server has too few redirects configured"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct triage split.",
-        "b": "Unrelated.",
-        "c": "Bad.",
-        "d": "Bad."
+        "a": "Correct — The notes list saturation (thread pools, connection pools, queues) as a signal that warns before errors and drops.",
+        "b": "The notes include saturation precisely because it warns before errors appear.",
+        "c": "Invalid requests would show as 4xx, not as longer waits for connections.",
+        "d": "Redirects (3xx) are unrelated to waiting for database connections."
       },
       "tags": [
-        "api-monitoring"
+        "saturation"
       ]
     },
     {
       "id": "M8-L03-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Name the three RED signals and what each tells you for an API.",
-      "modelAnswer": "Rate: traffic volume. Errors: failure fraction (often 5xx). Duration: latency distribution — detects slowdowns under load.",
+      "question": "Using the video's example, explain why percentiles such as P50 and P90 describe API latency better than the average.",
+      "modelAnswer": "In the video's example of 10 requests, the average came out to 6.8 seconds even though most requests finished much faster, because a few slow requests pulled the average up. Percentiles avoid this: P50 was 4 seconds, meaning half the requests finished within 4 seconds, and P90 was 12 seconds, meaning 90% finished within 12 seconds. The gap between P50 and P90 shows that some requests are much slower, so you know to find and optimise those APIs.",
       "rubric": [
-        "All three RED",
-        "Brief interpretation"
+        "Explains that a few slow requests distort the average (6.8 s in the example)",
+        "Correctly explains what P50 and P90 mean",
+        "Notes that the P50 to P90 gap points to slow APIs to optimise"
       ],
       "tags": [
-        "api-monitoring"
-      ]
-    },
-    {
-      "id": "M8-L03-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why split 4xx and 5xx on dashboards?",
-      "modelAnswer": "5xx reflect service health and SLOs; 4xx often reflect client mistakes or contract issues — different fixes and owners.",
-      "rubric": [
-        "Different root causes",
-        "SLO linkage for 5xx"
-      ],
-      "tags": [
-        "api-monitoring"
+        "percentiles"
       ]
     },
     {
       "id": "M8-L03-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Define availability and latency SLIs for `POST /transfers`.",
-      "modelAnswer": "Availability: non-5xx responses / total at gateway over 30d. Latency: fraction < 500ms or p99 < 500ms from histogram at gateway; exclude client abort if policy says so.",
+      "question": "Describe the video's throughput alert example and the refinement the notes add to it.",
+      "modelAnswer": "The video imagines a server that can handle 10k requests per second and says that when it is already at 8k or 9k, an alert should fire so traffic can be moved to other servers before the limit is hit and the server goes down. The notes clarify that 10k is the server's capacity, while throughput is the rate actually being served. The useful alert is therefore the ratio of throughput to capacity, the headroom, and load testing is how you learn the real capacity.",
       "rubric": [
-        "Clear good request definition",
-        "Measurement point",
-        "Window or percentile"
+        "Describes the 10k/s server with an alert around 8k–9k before the limit",
+        "Mentions moving traffic to other servers to keep the server alive",
+        "Explains throughput (actual rate) vs capacity (maximum) and alerting on the ratio"
       ],
       "tags": [
-        "api-monitoring"
-      ]
-    },
-    {
-      "id": "M8-L03-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "What labels are safe on API metrics vs what belongs in logs?",
-      "modelAnswer": "Safe: method, route template, status_class, region, version. Logs: user_id, account_id, detailed validation errors (with privacy).",
-      "rubric": [
-        "Low vs high cardinality split",
-        "Examples"
-      ],
-      "tags": [
-        "api-monitoring"
-      ]
-    },
-    {
-      "id": "M8-L03-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "API p99 up, 5xx flat, CPU moderate — investigation steps.",
-      "modelAnswer": "Compare gateway vs service latency; check pool saturation, GC, DB slow queries; trace tails; look for dependency timeouts; check recent deploy and traffic mix shift.",
-      "rubric": [
-        "Gateway vs service split",
-        "Trace/saturation",
-        "Dependency or deploy"
-      ],
-      "tags": [
-        "api-monitoring"
-      ]
-    },
-    {
-      "id": "M8-L03-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design SLO alert policy for 99.9% monthly availability.",
-      "modelAnswer": "Multi-window burn alerts (e.g. 1h and 6h); page on fast burn; ticket on slow burn; tie to error budget policy for deploy freezes; dashboard with remaining budget.",
-      "rubric": [
-        "Burn rates",
-        "Page vs ticket",
-        "Budget policy"
-      ],
-      "tags": [
-        "api-monitoring"
+        "throughput"
       ]
     }
   ]

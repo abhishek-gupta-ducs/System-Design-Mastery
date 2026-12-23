@@ -6,603 +6,547 @@
       "id": "M8-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "A fault is best described as:",
+      "question": "Into which three categories does the video sort faults?",
       "options": [
         {
           "id": "a",
-          "text": "User-visible outage"
+          "text": "Network, database, and cache faults"
         },
         {
           "id": "b",
-          "text": "Underlying cause or defect"
+          "text": "Hardware, software, and human faults"
         },
         {
           "id": "c",
-          "text": "Successful request"
+          "text": "Client, server, and redirect faults"
         },
         {
           "id": "d",
-          "text": "Metric label"
+          "text": "Minor, major, and critical faults"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "That is closer to failure.",
-        "b": "Correct — root condition.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "These are components that can fail, but the video groups faults by source, not by component.",
+        "b": "Correct — The video names hardware, software, and human faults as its three categories.",
+        "c": "These sound like status-code classes, not the video's fault categories.",
+        "d": "These are severity levels, which the video does not use to classify faults."
       },
       "tags": [
-        "fault-error"
+        "fault-categories"
       ]
     },
     {
       "id": "M8-L01-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "An error in reliability terminology is:",
+      "question": "How does the video describe the nature of hardware faults?",
       "options": [
         {
           "id": "a",
-          "text": "Incorrect internal state"
+          "text": "They are slow and always announce themselves days in advance"
         },
         {
           "id": "b",
-          "text": "Marketing outage page"
+          "text": "They are deterministic, so the same steps always reproduce them"
         },
         {
           "id": "c",
-          "text": "DNS A record"
+          "text": "They are random, usually abrupt, and basically inevitable"
         },
         {
           "id": "d",
-          "text": "Load balancer algorithm"
+          "text": "They only happen when a developer changes the code"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Not the definition.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The video stresses the opposite: hardware usually fails abruptly.",
+        "b": "That is how the video describes software faults, not hardware faults.",
+        "c": "Correct — The video says hardware can fail at any time, mostly abruptly, and that such failures are inevitable.",
+        "d": "Code changes cause software faults; hardware fails on its own (disk, power, cables)."
       },
       "tags": [
-        "fault-error"
+        "fault-categories",
+        "hardware"
       ]
     },
     {
       "id": "M8-L01-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Failure means:",
+      "question": "Which of these is one of the video's examples of a software fault?",
       "options": [
         {
           "id": "a",
-          "text": "Silent data fix"
+          "text": "A damaged network cable between two servers"
         },
         {
           "id": "b",
-          "text": "Broken promised behavior visible to users or dependents"
+          "text": "A power supply problem in the server room"
         },
         {
           "id": "c",
-          "text": "Only hardware smoke"
+          "text": "A server overheating during a spike in requests"
         },
         {
           "id": "d",
-          "text": "Unit test pass"
+          "text": "Forgetting to handle an exception in the code"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "May stay hidden.",
-        "b": "Correct — observable break.",
-        "c": "Too narrow.",
-        "d": "Opposite."
+        "a": "The video lists damaged cables under hardware faults.",
+        "b": "The video lists power supply issues under hardware faults.",
+        "c": "The video lists overheating under hardware faults.",
+        "d": "Correct — The video lists badly written code and unhandled exceptions as software faults."
       },
       "tags": [
-        "fault-error"
+        "fault-categories",
+        "software"
       ]
     },
     {
       "id": "M8-L01-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which is a dependency fault?",
+      "question": "In the fault → error → failure chain from the notes, what is an \"error\"?",
       "options": [
         {
           "id": "a",
-          "text": "Slow third-party KYC API"
+          "text": "Incorrect state inside the system, such as a corrupted row"
         },
         {
           "id": "b",
-          "text": "CSS color choice"
+          "text": "The underlying cause or defect, such as a bad sector on a disk"
         },
         {
           "id": "c",
-          "text": "Variable naming"
+          "text": "A break that users can see, such as a 503 response"
         },
         {
           "id": "d",
-          "text": "Local lint rule"
+          "text": "A message written to the log file when a request succeeds"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — external dependency.",
-        "b": "Not a fault class here.",
-        "c": "Style.",
-        "d": "Tooling."
+        "a": "Correct — The notes define an error as incorrect internal state, for example a corrupted row or a stale cache entry.",
+        "b": "That is a fault, the root condition that can lead to errors.",
+        "c": "That is a failure, the observable break in promised behaviour.",
+        "d": "A log line is a record, not the reliability term \"error\"."
       },
       "tags": [
-        "fault-error"
+        "fault-error-failure"
       ]
     },
     {
       "id": "M8-L01-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Fault tolerance aims to:",
+      "question": "Which part of the software lifecycle does the video call \"the most unreliable component\"?",
       "options": [
         {
           "id": "a",
-          "text": "Eliminate all bugs forever"
+          "text": "The database"
         },
         {
           "id": "b",
-          "text": "Continue acceptable service despite faults"
+          "text": "Humans"
         },
         {
           "id": "c",
-          "text": "Remove monitoring"
+          "text": "The network cables"
         },
         {
           "id": "d",
-          "text": "Disable backups"
+          "text": "The message queue"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Unrealistic.",
-        "b": "Correct.",
-        "c": "Opposite.",
-        "d": "Worse reliability."
+        "a": "The video treats a database crash as a hardware fault, but it does not call databases the most unreliable component.",
+        "b": "Correct — The video says humans are considered the most unreliable component because they are unpredictable.",
+        "c": "Cables appear as a hardware example, not as the most unreliable component.",
+        "d": "Queues are mentioned as components that can fail, not as the most unreliable part."
       },
       "tags": [
-        "fault-error"
+        "fault-categories",
+        "human"
       ]
     },
     {
       "id": "M8-L01-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A bad disk sector is primarily classified as:",
+      "question": "Why does the video recommend running multiple servers and multiple databases as the answer to hardware faults?",
       "options": [
         {
           "id": "a",
-          "text": "Hardware fault"
+          "text": "Because extra machines make the code run without bugs"
         },
         {
           "id": "b",
-          "text": "Operator fault"
+          "text": "Because multiple machines let developers reproduce hardware faults step by step"
         },
         {
           "id": "c",
-          "text": "Client 4xx"
+          "text": "Hardware failure cannot be prevented, so another machine must take over"
         },
         {
           "id": "d",
-          "text": "Feature flag"
+          "text": "Because more machines stop humans from making mistakes"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Human/process issue.",
-        "c": "HTTP class.",
-        "d": "Software control."
+        "a": "Extra machines do not remove bugs in the code; that is a software concern.",
+        "b": "The video says hardware faults are random, so they cannot be reproduced on demand.",
+        "c": "Correct — The video says hardware faults are inevitable and abrupt, so others must take over when one machine goes down.",
+        "d": "Human faults are handled by good habits and root-cause fixes, not by adding machines."
       },
       "tags": [
-        "fault-error"
+        "hardware",
+        "redundancy"
       ]
     },
     {
       "id": "M8-L01-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Fail-closed on fraud check outage means:",
+      "question": "The video says software faults being deterministic is both good and bad. What is the bad side?",
       "options": [
         {
           "id": "a",
-          "text": "Skip fraud and approve"
+          "text": "The same steps keep producing the error, so it hurts users until fixed"
         },
         {
           "id": "b",
-          "text": "Reject or defer transfers when check cannot complete"
+          "text": "Nobody can ever find the cause, because the error appears at random"
         },
         {
           "id": "c",
-          "text": "Return 200 with empty body"
+          "text": "Deterministic faults can only be fixed by buying new, more reliable hardware"
         },
         {
           "id": "d",
-          "text": "Disable logging"
+          "text": "Deterministic faults only appear in the development environment"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Fail-open — riskier.",
-        "b": "Correct — safety first.",
-        "c": "Misleading success.",
-        "d": "Unrelated."
+        "a": "Correct — The video says a deterministic error happens again and again, so it must be fixed carefully and ASAP.",
+        "b": "That describes hardware faults; the video says software faults are not random.",
+        "c": "Software faults are fixed in code or configuration, not with new hardware.",
+        "d": "The video's examples include errors that real users hit in production."
       },
       "tags": [
-        "fault-error"
+        "software"
       ]
     },
     {
       "id": "M8-L01-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Not every fault becomes user failure because:",
+      "question": "According to the video, what is the right way to deal with human faults?",
       "options": [
         {
           "id": "a",
-          "text": "Users never notice latency"
+          "text": "Replace human reviewers with AI tools so mistakes disappear"
         },
         {
           "id": "b",
-          "text": "Redundancy, retries, or masking may contain errors"
+          "text": "Apply quick bandage fixes so the system is back up fast"
         },
         {
           "id": "c",
-          "text": "HTTP has no status codes"
+          "text": "Add more servers so a mistake on one does not matter"
         },
         {
           "id": "d",
-          "text": "Databases cannot error"
+          "text": "Avoid quick fixes, go deep, and fix the root cause properly"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "False.",
-        "b": "Correct — containment and detection.",
-        "c": "False.",
-        "d": "False."
+        "a": "The video says even AI-written code needs a human to review and own it.",
+        "b": "The video warns against bandage or quick fixes done the wrong way.",
+        "c": "More servers address hardware faults, not careless human changes.",
+        "d": "Correct — The video says human issues are solved by good habits: no bandage fixes, and fixing the thing entirely."
       },
       "tags": [
-        "fault-error"
+        "human"
       ]
     },
     {
       "id": "M8-L01-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Operator misconfiguration is a:",
+      "question": "The video says software faults are not random. What correction do the notes add?",
       "options": [
         {
           "id": "a",
-          "text": "Process/operator fault"
+          "text": "Software faults are always random, just like hardware faults"
         },
         {
           "id": "b",
-          "text": "Byzantine client"
+          "text": "Some, like race conditions and memory leaks, are hard to reproduce"
         },
         {
           "id": "c",
-          "text": "Cache hit"
+          "text": "Software faults are actually a kind of human fault and should not be counted"
         },
         {
           "id": "d",
-          "text": "Trace span"
+          "text": "Software faults can only be found by users, never by testing"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Different fault model.",
-        "c": "Unrelated.",
-        "d": "Observability."
+        "a": "The notes agree that many software faults are reproducible; they only point out exceptions.",
+        "b": "Correct — The notes say race conditions, memory leaks, and timing bugs are non-deterministic, which is why observability matters.",
+        "c": "The notes keep software as its own category alongside hardware and human faults.",
+        "d": "The video and notes both recommend thorough testing to catch software faults."
       },
       "tags": [
-        "fault-error"
+        "software"
       ]
     },
     {
       "id": "M8-L01-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "The video contrasts hardware and software faults. Which statement is most accurate?",
+      "question": "The notes add a fourth fault category: a dependency fault, where an outside service you call is slow or down. Which mitigation do the notes pair with it?",
       "options": [
         {
           "id": "a",
-          "text": "Hardware faults are deterministic; software faults are random"
+          "text": "Running the same deploy again until it works"
         },
         {
           "id": "b",
-          "text": "Hardware faults tend to be random and abrupt (mitigate with redundancy); many software faults are reproducible, but races and leaks can look random"
+          "text": "Avoiding exceptions by removing error handling"
         },
         {
           "id": "c",
-          "text": "Software faults cannot be fixed"
+          "text": "Setting timeouts and having a fallback ready"
         },
         {
           "id": "d",
-          "text": "Both are fully preventable with testing"
+          "text": "Making the outside service's database larger"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Reversed.",
-        "b": "Correct — the video calls software faults deterministic; that's mostly true for logic and config bugs, but concurrency bugs and leaks are notoriously non-deterministic.",
-        "c": "Software faults are usually fixable once found.",
-        "d": "Hardware failure is inevitable; testing cannot prevent it."
+        "a": "Repeating a deploy does not help when the problem is in someone else's service.",
+        "b": "Removing error handling makes dependency problems worse, not better.",
+        "c": "Correct — The notes list timeouts and fallbacks as mitigations for a slow or down upstream service.",
+        "d": "You usually do not control the other service's database; you protect your own side."
       },
       "tags": [
-        "fault-error",
-        "video"
+        "dependency"
       ]
     },
     {
       "id": "M8-L01-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Duplicate charge after timeout is often caused by:",
+      "question": "A shopping app works on the developer's laptop but crashes in production because a setting is different there. Using the video's categories, how should this be classified and handled?",
       "options": [
         {
           "id": "a",
-          "text": "Retries without idempotency on writes"
+          "text": "Hardware fault; add more production servers so that another one can take over"
         },
         {
           "id": "b",
-          "text": "Too many metrics"
+          "text": "Human fault; nothing can be done because humans are unpredictable"
         },
         {
           "id": "c",
-          "text": "Using HTTPS"
+          "text": "Hardware fault; wait for it to pass, because the video says hardware faults are random"
         },
         {
           "id": "d",
-          "text": "Reading from cache"
+          "text": "Software fault; configure each environment carefully and mirror production in development"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — classic failure mode.",
-        "b": "Unrelated.",
-        "c": "Transport.",
-        "d": "Read path."
+        "a": "Nothing physical broke; more servers with the same wrong setting would crash the same way.",
+        "b": "The video gives a concrete fix for environment problems, so this is not a hopeless case.",
+        "c": "The crash happens every time with the same setting, which is not random.",
+        "d": "Correct — The video lists dev vs production mismatch as a software fault and says to configure each environment carefully and replicate the setup in development."
       },
       "tags": [
-        "fault-error"
+        "software",
+        "configuration"
       ]
     },
     {
       "id": "M8-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Blast radius reduction includes:",
+      "question": "At night, the disk in one of two database servers dies without warning. The second database takes over and no customer notices anything. Which statement fits the lesson best?",
       "options": [
         {
           "id": "a",
-          "text": "Single shared DB for all tenants with no limits"
+          "text": "A hardware fault occurred, but redundancy kept it from becoming a failure"
         },
         {
           "id": "b",
-          "text": "Bulkheads and isolation per tenant/shard"
+          "text": "There was no fault, because customers did not notice anything"
         },
         {
           "id": "c",
-          "text": "Removing health checks"
+          "text": "This was a software fault, because the system switched databases automatically"
         },
         {
           "id": "d",
-          "text": "One global mutex for all APIs"
+          "text": "This was a failure, because any broken hardware is always a failure"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Increases blast radius.",
-        "b": "Correct — containment.",
-        "c": "Worse detection.",
-        "d": "Serializes everything — fragile."
+        "a": "Correct — The disk death is a hardware fault, and because another database took over, it never became a failure users could see.",
+        "b": "A fault is the underlying defect; it exists whether or not users notice it.",
+        "c": "The cause was a dead disk, which the video files under hardware faults.",
+        "d": "A failure is a break users can observe; here the fault was contained."
       },
       "tags": [
-        "fault-error"
+        "fault-error-failure",
+        "redundancy"
       ]
     },
     {
       "id": "M8-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "In a blameless postmortem, separating fault from failure helps:",
+      "question": "Two developers edit the same file in parallel. Each change works alone, but after merging, one feature breaks the other on staging. What does the video say about this situation?",
       "options": [
         {
           "id": "a",
-          "text": "Punish one engineer"
+          "text": "It is a hardware fault caused by the staging server, so the server should be replaced"
         },
         {
           "id": "b",
-          "text": "Fix systems and processes without confusing impact with root cause"
+          "text": "It is a software fault; test both features together after the merge"
         },
         {
           "id": "c",
-          "text": "Hide customer impact"
+          "text": "It is a random fault, so it will probably not happen again"
         },
         {
           "id": "d",
-          "text": "Skip action items"
+          "text": "It is not a fault at all, because it did not reach production"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Not blameless.",
-        "b": "Correct.",
-        "c": "Bad practice.",
-        "d": "Opposite goal."
+        "a": "The staging server did nothing wrong; the conflict came from the merged code.",
+        "b": "Correct — The video calls parallel work on the same file a major software pain point and says both functionalities must be tested thoroughly.",
+        "c": "The broken merge will fail the same way every time, so it is not random.",
+        "d": "The video treats merge problems on any environment, including staging, as faults to catch."
       },
       "tags": [
-        "fault-error"
+        "software"
       ]
     },
     {
       "id": "M8-L01-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Fail-open during dependency outage maximizes availability but risks:",
+      "question": "A chat app sometimes shows a wrong unread count, but only under heavy load, and the team cannot trigger it by repeating the same steps. Based on the video and the notes, what is the best reading?",
       "options": [
         {
           "id": "a",
-          "text": "Lower traffic"
+          "text": "It must be a hardware fault, because only hardware faults are hard to reproduce"
         },
         {
           "id": "b",
-          "text": "Correctness and security failures"
+          "text": "It must be a human fault, because the team cannot reproduce it"
         },
         {
           "id": "c",
-          "text": "Fewer logs"
+          "text": "It can still be a software fault, such as a timing bug that is non-deterministic"
         },
         {
           "id": "d",
-          "text": "Cheaper disks"
+          "text": "It cannot be a fault, because the video says every software fault reproduces with the same steps"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Traffic may spike.",
-        "b": "Correct — silent bad outcomes.",
-        "c": "Unrelated.",
-        "d": "Unrelated."
+        "a": "The notes say some software faults are also hard to reproduce, so this rule is too strong.",
+        "b": "Being hard to reproduce does not by itself make something a human mistake.",
+        "c": "Correct — The notes correct the video: race conditions and timing bugs are software faults that do not reproduce reliably.",
+        "d": "The notes explicitly correct this; not every software fault is reproducible."
       },
       "tags": [
-        "fault-error"
+        "software"
       ]
     },
     {
       "id": "M8-L01-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "An engineer hot-patches production config at 2 a.m. and causes an outage (a human fault, in the video's categories). The strongest long-term mitigation?",
+      "question": "A team plans to protect a server only by watching for warning signs and replacing it before it breaks, with no second server. Using the notes' correction of the video, what is the weakness of this plan?",
       "options": [
         {
           "id": "a",
-          "text": "Blame the engineer and move on"
+          "text": "Warning signs are useless, so the team should not watch anything"
         },
         {
           "id": "b",
-          "text": "Ban all config changes"
+          "text": "There is no weakness, because the video says components always alert beforehand"
         },
         {
           "id": "c",
-          "text": "Make the change path safe: config in version control with review, staged/canary rollout, automated validation, and a root-cause fix instead of bandage fixes"
+          "text": "The plan treats a hardware problem as a human problem"
         },
         {
           "id": "d",
-          "text": "Add more servers"
+          "text": "Hardware often fails abruptly with no warning, so a backup is still needed"
         }
       ],
-      "answer": "c",
+      "answer": "d",
       "explanations": {
-        "a": "Blame does not change the system; blameless postmortems do.",
-        "b": "Changes are necessary; the goal is to make them safe.",
-        "c": "Correct — the video urges avoiding quick 'bandage' fixes and fixing things properly; automation and review reduce human error.",
-        "d": "Capacity does not prevent bad config."
+        "a": "The video does recommend alerts on early risk signals; the issue is relying on them alone.",
+        "b": "The notes correct this claim: hardware often fails without warning.",
+        "c": "Watching a server's health is a reasonable hardware practice; the gap is the missing backup.",
+        "d": "Correct — The notes say hardware frequently fails without warning, so design for redundancy rather than relying on early signals."
       },
       "tags": [
-        "fault-error",
-        "human-error",
-        "video"
+        "hardware",
+        "redundancy"
       ]
     },
     {
       "id": "M8-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Define fault, error, and failure in one sentence each.",
-      "modelAnswer": "A fault is an underlying cause. An error is incorrect internal state caused by a fault. A failure is when system behavior breaks promises to users or dependents.",
+      "question": "Name the video's three categories of faults. For each one, give one example and one way to reduce it.",
+      "modelAnswer": "The video sorts faults into hardware, software, and human faults. A hardware fault is something like a disk failing or a server going down; because it is random and abrupt, you run multiple servers and databases so another can take over. A software fault is something like an unhandled exception or a dev vs production mismatch; you reduce it by handling exceptions, covering edge cases, testing each build, and configuring environments carefully. A human fault is a mistake by a developer or operator; you reduce it by avoiding bandage fixes and fixing the root cause.",
       "rubric": [
-        "Defines fault",
-        "Defines error",
-        "Defines failure"
+        "Names hardware, software, and human as the three categories",
+        "Gives a correct example for each category (e.g. disk failure, unhandled exception, careless quick fix)",
+        "Gives a matching mitigation for each (redundancy; testing/exception handling/config; root-cause fixes)"
       ],
       "tags": [
-        "fault-error"
-      ]
-    },
-    {
-      "id": "M8-L01-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Name two hardware fault mitigations and two dependency fault mitigations.",
-      "modelAnswer": "Hardware: replication, RAID, spare capacity, multi-AZ. Dependency: timeouts, circuit breakers, fallbacks (careful), caching, graceful degradation.",
-      "rubric": [
-        "Two hardware tactics",
-        "Two dependency tactics",
-        "Reasonable production examples"
-      ],
-      "tags": [
-        "fault-error"
+        "fault-categories"
       ]
     },
     {
       "id": "M8-L01-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Alien Bank fraud API is down. Argue fail-closed vs fail-open for transfers.",
-      "modelAnswer": "Fail-closed: block or queue transfers — protects against fraud losses, causes user-visible errors. Fail-open: keep throughput — risks financial crime and regulatory issues. Regulated contexts usually fail-closed with clear retry messaging.",
+      "question": "The video calls humans both the most unreliable and the most powerful component in software development. Explain both sides.",
+      "modelAnswer": "Humans are called the most unreliable because they are unpredictable: other components often give some warning before failing, but a person's mistake usually does not. At the same time, humans are the most powerful part, because nothing works if people stop working. Even code written by AI must be reviewed and owned by a human, since someone must be accountable for a product that humans will use. This responsibility is why the video asks people to avoid bandage fixes and fix problems at the root.",
       "rubric": [
-        "States both policies",
-        "Trade-offs for users and risk",
-        "Picks regulated-appropriate stance"
+        "Explains unreliable: humans are unpredictable and often give no warning",
+        "Explains powerful: humans drive the lifecycle and must review and be accountable for code, even AI-written code",
+        "Links this to the advice to fix root causes rather than apply quick fixes"
       ],
       "tags": [
-        "fault-error"
-      ]
-    },
-    {
-      "id": "M8-L01-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "Give an example where an error exists without user-visible failure.",
-      "modelAnswer": "Replicated DB: corrupted block on secondary detected and repaired from primary — internal error corrected before read path serves bad data. Or ECC memory corrects single-bit error.",
-      "rubric": [
-        "Internal error example",
-        "Explains why user unaffected",
-        "Mentions detection/repair"
-      ],
-      "tags": [
-        "fault-error"
-      ]
-    },
-    {
-      "id": "M8-L01-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design detection and containment for a memory leak in one service behind a load balancer.",
-      "modelAnswer": "Metrics: memory working set growth, OOM restarts, request latency. Detection: alert on restart loop and memory slope. Containment: health check fail bad instances, drain connections, autoscale replacements, rate limit if pool shrinks; root fix via profiling deploy.",
-      "rubric": [
-        "Detection signals",
-        "Containment at LB/health",
-        "Longer-term fix"
-      ],
-      "tags": [
-        "fault-error"
-      ]
-    },
-    {
-      "id": "M8-L01-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "How do retries interact with fault→failure chain on non-idempotent POST?",
-      "modelAnswer": "Transient fault may cause timeout; client retries create duplicate errors (double writes) that become financial failures. Mitigate with idempotency keys, dedupe store, or outbox; cap retries; use circuit breaker when error rate high.",
-      "rubric": [
-        "Retries can create failures",
-        "Idempotency or dedupe",
-        "Mentions breaker or caps"
-      ],
-      "tags": [
-        "fault-error"
+        "human"
       ]
     }
   ]

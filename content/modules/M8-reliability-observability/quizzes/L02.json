@@ -6,600 +6,548 @@
       "id": "M8-L02-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "The three pillars of observability are:",
+      "question": "According to the video, what is the maintenance phase of a product mostly about?",
       "options": [
         {
           "id": "a",
-          "text": "Metrics, logs, traces"
+          "text": "Adding as many new features as possible"
         },
         {
           "id": "b",
-          "text": "CPU, GPU, RAM"
+          "text": "Rewriting the code in a new language"
         },
         {
           "id": "c",
-          "text": "Git, CI, CD"
+          "text": "Checking whether the product keeps working fine"
         },
         {
           "id": "d",
-          "text": "SOAP, REST, gRPC"
+          "text": "Designing the database schema for the first time"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct.",
-        "b": "Resources not pillars.",
-        "c": "Delivery pipeline.",
-        "d": "API styles."
+        "a": "The video says maintenance usually does not mean adding lots of features.",
+        "b": "A rewrite is not what the video describes for the maintenance phase.",
+        "c": "Correct — The video says that after deployment you may not change much code, but you must keep monitoring whether the product works fine.",
+        "d": "Schema design happens while building, before deployment."
       },
       "tags": [
-        "observability"
+        "maintenance"
       ]
     },
     {
       "id": "M8-L02-mcq-e2",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Metrics are best for:",
+      "question": "In the video's microservice example, which two things must you monitor at the same time?",
       "options": [
         {
           "id": "a",
-          "text": "Aggregates over time and alerting"
+          "text": "API performance and machine resource usage"
         },
         {
           "id": "b",
-          "text": "Full request payload storage"
+          "text": "The code style and the number of developers"
         },
         {
           "id": "c",
-          "text": "Replacing databases"
+          "text": "The DNS records and the domain name"
         },
         {
           "id": "d",
-          "text": "Code review"
+          "text": "Only the database and nothing else"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct.",
-        "b": "Logs/traces.",
-        "c": "No.",
-        "d": "No."
+        "a": "Correct — The video says to take care of the APIs and the machine (memory and so on) at the same time.",
+        "b": "Neither of these is part of the video's monitoring split.",
+        "c": "DNS was covered in Module 2 and is not part of this split.",
+        "d": "The video asks about every component, and splits monitoring into APIs and machines."
       },
       "tags": [
-        "observability"
+        "api-vs-machine"
       ]
     },
     {
       "id": "M8-L02-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Structured logs should prefer:",
+      "question": "Which of the three observability pillars is made of numbers aggregated over time, such as requests per second or error rate?",
       "options": [
         {
           "id": "a",
-          "text": "Unparseable prose only"
+          "text": "Logs"
         },
         {
           "id": "b",
-          "text": "JSON fields with correlation IDs"
+          "text": "Traces"
         },
         {
           "id": "c",
-          "text": "No timestamps"
+          "text": "Alerts"
         },
         {
           "id": "d",
-          "text": "Binary without schema"
+          "text": "Metrics"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Hard to query.",
-        "b": "Correct.",
-        "c": "Needed for ordering.",
-        "d": "Harder to use."
+        "a": "Logs are discrete events with context, not numeric time series.",
+        "b": "Traces follow one request's path across services.",
+        "c": "Alerts are triggered from signals; they are not one of the three pillars.",
+        "d": "Correct — The notes define metrics as numeric aggregates over time, cheap at high volume and good for dashboards and alerting."
       },
       "tags": [
-        "observability"
+        "pillars",
+        "metrics"
       ]
     },
     {
       "id": "M8-L02-mcq-e4",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Distributed traces help:",
+      "question": "In the video's checklist, logs should let a developer reach the RCA of an error. What does RCA stand for?",
       "options": [
         {
           "id": "a",
-          "text": "Track latency across service hops"
+          "text": "Request count average"
         },
         {
           "id": "b",
-          "text": "Compile TypeScript"
+          "text": "Root-cause analysis"
         },
         {
           "id": "c",
-          "text": "Choose SQL indexes"
+          "text": "Resource capacity alert"
         },
         {
           "id": "d",
-          "text": "Partition hashes"
+          "text": "Remote client access"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Unrelated.",
-        "c": "DB tuning.",
-        "d": "Sharding."
+        "a": "This is not what the video means by RCA.",
+        "b": "Correct — The video wants logs in place so developers can get to the root-cause analysis and debug.",
+        "c": "This sounds like monitoring, but it is not what RCA stands for.",
+        "d": "This is unrelated to debugging an error."
       },
       "tags": [
-        "observability"
+        "maintenance",
+        "logs"
       ]
     },
     {
       "id": "M8-L02-mcq-e5",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Monitoring differs from observability because monitoring:",
+      "question": "Which pillar follows a single request end to end as it passes through several services?",
       "options": [
         {
           "id": "a",
-          "text": "Only works on laptops"
+          "text": "Traces"
         },
         {
           "id": "b",
-          "text": "Often relies on predefined dashboards/alerts for known signals"
+          "text": "Metrics"
         },
         {
           "id": "c",
-          "text": "Forbids logs"
+          "text": "Health checks"
         },
         {
           "id": "d",
-          "text": "Eliminates incidents"
+          "text": "Dashboards"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "False.",
-        "b": "Correct — known-unknowns vs novel exploration.",
-        "c": "False.",
-        "d": "False."
+        "a": "Correct — The notes describe traces as end-to-end paths across services, used to find which hop added delay.",
+        "b": "Metrics are aggregates over many requests, not the path of one request.",
+        "c": "Health checks test whether a component is alive; they are not a pillar.",
+        "d": "Dashboards display signals; they are not one of the three pillars."
       },
       "tags": [
-        "observability"
+        "pillars",
+        "traces"
       ]
     },
     {
       "id": "M8-L02-mcq-m1",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "RED stands for:",
+      "question": "What is the difference between monitoring and observability as the notes describe them?",
       "options": [
         {
           "id": "a",
-          "text": "Rate, Errors, Duration"
+          "text": "Monitoring is for databases, while observability is for servers"
         },
         {
           "id": "b",
-          "text": "Read, Encrypt, Delete"
+          "text": "Monitoring flags known thresholds; observability lets you explore new, unexpected problems"
         },
         {
           "id": "c",
-          "text": "Replicate, Evict, Deploy"
+          "text": "Monitoring is done before launch, while observability is only done during development and testing"
         },
         {
           "id": "d",
-          "text": "Route, Edit, Debug"
+          "text": "They mean exactly the same thing and the terms are interchangeable"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct for request services.",
-        "b": "Unrelated.",
-        "c": "Mixed terms.",
-        "d": "Unrelated."
+        "a": "Both ideas apply to every part of the system.",
+        "b": "Correct — The notes say monitoring flags known thresholds, while observability lets you explore behaviour you did not plan a dashboard for.",
+        "c": "Both happen while the system is running in production.",
+        "d": "The notes contrast them on purpose: known thresholds versus exploring new questions."
       },
       "tags": [
-        "observability"
+        "monitoring-vs-observability"
       ]
     },
     {
       "id": "M8-L02-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "High-cardinality labels on metrics (e.g. every user_id):",
+      "question": "Why does the video want logs that let each customer request be tracked?",
       "options": [
         {
           "id": "a",
-          "text": "Are recommended at scale"
+          "text": "So the server can skip saving data in the database"
         },
         {
           "id": "b",
-          "text": "Explode cost and should live in logs/traces instead"
+          "text": "So the number of requests per second goes down"
         },
         {
           "id": "c",
-          "text": "Improve SLO math"
+          "text": "So each request can be checked and any failure debugged"
         },
         {
           "id": "d",
-          "text": "Replace traces"
+          "text": "So customers can read the logs and fix problems themselves"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Anti-pattern.",
-        "b": "Correct.",
-        "c": "Hurts TSDB.",
-        "d": "Different tool."
+        "a": "Logs do not replace the database.",
+        "b": "Logging does not reduce traffic.",
+        "c": "Correct — The video says logs should let every customer request be tracked and seen, so developers can reach the RCA.",
+        "d": "Logs are for the team that runs the system, not for customers."
       },
       "tags": [
-        "observability"
+        "logs",
+        "maintenance"
       ]
     },
     {
       "id": "M8-L02-mcq-m3",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Alerting on symptoms (SLO burn) vs causes (CPU):",
+      "question": "One checklist question in the video asks: if a component goes down, is there another system in place to take care of it? Why does this belong in monitoring and maintenance?",
       "options": [
         {
           "id": "a",
-          "text": "Symptoms align with user pain"
+          "text": "Because components do go down, so a ready backup must exist"
         },
         {
           "id": "b",
-          "text": "Causes always equal outages"
+          "text": "Because backups make logs unnecessary"
         },
         {
           "id": "c",
-          "text": "Never alert on latency"
+          "text": "Because a backup system removes the need for alerts"
         },
         {
           "id": "d",
-          "text": "CPU alerts are sufficient alone"
+          "text": "Because having a backup system lets the team skip testing new code before release"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — still use cause metrics in triage.",
-        "b": "CPU can be high harmlessly.",
-        "c": "Latency matters.",
-        "d": "Incomplete."
+        "a": "Correct — The video includes having other systems ready to take over when a component is down as part of maintaining a product.",
+        "b": "Backups and logs solve different problems; the checklist wants both.",
+        "c": "The checklist asks for alerts as well, so you can act before or when something goes down.",
+        "d": "Testing is still needed; a backup does not prevent software faults."
       },
       "tags": [
-        "observability"
+        "maintenance",
+        "redundancy"
       ]
     },
     {
       "id": "M8-L02-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "A microservice either handles a request or forwards it to another service. Per the video, which two things must you monitor together?",
+      "question": "The notes recommend structured logs (for example JSON with fields like request ID and user) instead of free-form printed text. Why?",
       "options": [
         {
           "id": "a",
-          "text": "Git commit rate and code coverage"
+          "text": "Structured logs take no storage space at all"
         },
         {
           "id": "b",
-          "text": "API behaviour (throughput, errors, latency, health) and machine impact (CPU, memory, disk/network I/O)"
+          "text": "Structured logs automatically fix the errors they record"
         },
         {
           "id": "c",
-          "text": "Only the database schema"
+          "text": "Structured logs replace the need for metrics and traces"
         },
         {
           "id": "d",
-          "text": "Only user signups"
+          "text": "Named fields like request ID make logs easy to search"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanations": {
-        "a": "Engineering metrics, not production health.",
-        "b": "Correct — the video splits monitoring into API monitoring and machine monitoring, watched together.",
-        "c": "Schema is not a runtime signal.",
-        "d": "A business metric alone misses system health."
+        "a": "Structured logs still use storage; their benefit is searchability.",
+        "b": "Logs record what happened; they do not fix anything.",
+        "c": "The notes treat logs, metrics, and traces as three pillars that work together.",
+        "d": "Correct — The notes prefer structured JSON with context such as request ID over messy printed text, so events can be found and grouped."
       },
       "tags": [
-        "observability",
-        "video"
+        "logs"
       ]
     },
     {
       "id": "M8-L02-mcq-m5",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Correlating logs and traces uses:",
+      "question": "What is the \"cardinality trap\" described in the notes?",
       "options": [
         {
           "id": "a",
-          "text": "Shared trace_id / request_id"
+          "text": "Writing too few logs, so errors cannot be found"
         },
         {
           "id": "b",
-          "text": "Random colors"
+          "text": "Putting unique values like user IDs in metric labels, exploding storage"
         },
         {
           "id": "c",
-          "text": "Git SHA only"
+          "text": "Collecting a trace for every single request, which slows the whole app down a lot"
         },
         {
           "id": "d",
-          "text": "Deleting metrics"
+          "text": "Alerting on too many metrics at once"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanations": {
-        "a": "Correct.",
-        "b": "Cosmetic.",
-        "c": "Useful but not enough alone.",
-        "d": "Bad."
+        "a": "This is a logging gap, but it is not what the notes call the cardinality trap.",
+        "b": "Correct — The notes warn that unique IDs as metric labels explode storage; put such IDs in logs or traces instead.",
+        "c": "Trace volume is a cost concern, but the cardinality trap is about metric labels.",
+        "d": "Too many alerts is noise, but that is not the cardinality trap."
       },
       "tags": [
-        "observability"
+        "metrics",
+        "cardinality"
       ]
     },
     {
       "id": "M8-L02-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Novel microservice regression — fastest path:",
+      "question": "A customer says their specific order failed a few minutes ago. Following the notes' table of which tool answers which question, what should you look at first?",
       "options": [
         {
           "id": "a",
-          "text": "Redeploy with printf only"
+          "text": "The overall error-rate metric for the whole system over the last hour"
         },
         {
           "id": "b",
-          "text": "Metrics pinpoint route + trace waterfall + filtered logs"
+          "text": "A CPU usage graph for every server"
         },
         {
           "id": "c",
-          "text": "Disable all alerts"
+          "text": "That request's trace, plus logs with the same request ID"
         },
         {
           "id": "d",
-          "text": "Add more INFO logs without IDs"
+          "text": "A list of all metric labels currently in use"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanations": {
-        "a": "Slow loop.",
-        "b": "Correct observability workflow.",
-        "c": "Dangerous.",
-        "d": "Hard to correlate."
+        "a": "An overall metric tells you errors are happening, but not why this one order failed.",
+        "b": "Machine graphs show resource use, not the story of one request.",
+        "c": "Correct — The notes say \"why did this request fail?\" is best answered with a trace and correlated logs.",
+        "d": "Metric labels do not explain a single request's failure."
       },
       "tags": [
-        "observability"
+        "pillars"
       ]
     },
     {
       "id": "M8-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "USE method applies primarily to:",
+      "question": "A checkout request passes through four services. A dashboard shows checkout has become slower, but not which service is responsible. What is the best next step?",
       "options": [
         {
           "id": "a",
-          "text": "Resources like CPU, disk, network"
+          "text": "Add a user ID label to the checkout metric"
         },
         {
           "id": "b",
-          "text": "CSS themes"
+          "text": "Read the logs of only the first service"
         },
         {
           "id": "c",
-          "text": "Product roadmaps"
+          "text": "Wait for the next alert to fire, since the dashboard alone is enough to explain it"
         },
         {
           "id": "d",
-          "text": "Legal SLAs only"
+          "text": "Open traces of slow checkouts to see which hop added the delay"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanations": {
-        "a": "Correct — Utilization, Saturation, Errors.",
-        "b": "No.",
-        "c": "No.",
-        "d": "SLA is business."
+        "a": "That falls into the cardinality trap and still does not show which hop is slow.",
+        "b": "One service's logs cannot show where time was spent in the other three.",
+        "c": "The dashboard already shows a problem; you need a tool that locates it.",
+        "d": "Correct — The notes say traces show end-to-end paths so you can find which hop added the extra time."
       },
       "tags": [
-        "observability"
+        "traces"
       ]
     },
     {
       "id": "M8-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Tail-based trace sampling prioritizes:",
+      "question": "A microservice does no heavy work itself; it only forwards each request to another service. Based on the video, what should be monitored for it?",
       "options": [
         {
           "id": "a",
-          "text": "Only fastest requests"
+          "text": "Both its API behaviour and its machine resources, as for any service"
         },
         {
           "id": "b",
-          "text": "High-latency or error traces"
+          "text": "Nothing, because forwarding cannot fail"
         },
         {
           "id": "c",
-          "text": "Health checks only"
+          "text": "Only its machine resources, because it has no real API"
         },
         {
           "id": "d",
-          "text": "Static assets"
+          "text": "Only the service it forwards to, because that is where the work happens"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanations": {
-        "a": "Misses problems.",
-        "b": "Correct for debugging tails.",
-        "c": "Narrow.",
-        "d": "Low value."
+        "a": "Correct — The video says a service either handles or forwards requests, and either way you watch the APIs and the machine at the same time.",
+        "b": "Forwarding can still fail or slow down, so it must be watched.",
+        "c": "It still receives and answers requests, so its API behaviour matters.",
+        "d": "The forwarding service itself can be overloaded or return errors, so it needs monitoring too."
       },
       "tags": [
-        "observability"
+        "api-vs-machine"
       ]
     },
     {
       "id": "M8-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "An alert fires for elevated errors, but on-call cannot find which customer requests failed or why. Which maintenance-phase gap from the video's checklist is most likely?",
+      "question": "A team has a dashboard of error counts. When an error appears, developers cannot tell which customer request hit it or why. Which part of the video's checklist is missing, and what is the right fix?",
       "options": [
         {
           "id": "a",
-          "text": "Too many dashboards"
+          "text": "A backup system; add a second server"
         },
         {
           "id": "b",
-          "text": "Missing per-request logging/tracking with correlation IDs, so no root-cause analysis (RCA) is possible"
+          "text": "Per-request logs; record each request so developers can reach the RCA"
         },
         {
           "id": "c",
-          "text": "CPU alert thresholds set at 75%"
+          "text": "Metrics; add each customer's ID as a metric label"
         },
         {
           "id": "d",
-          "text": "Using percentiles instead of averages"
+          "text": "Alerts; page someone every single time any error happens, even just once"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Dashboards don't explain individual failures.",
-        "b": "Correct — the video asks 'do we have logs so each customer request can be tracked, and can we get to the RCA?'",
-        "c": "CPU thresholds don't explain request failures.",
-        "d": "Percentiles are the right latency tool; unrelated to RCA."
+        "a": "A second server does not explain why a request failed.",
+        "b": "Correct — The video asks for logs that track each customer request so developers can find the root cause; counts alone cannot do that.",
+        "c": "That falls into the cardinality trap the notes warn about; IDs belong in logs or traces.",
+        "d": "Paging more often still does not tell developers why a request failed."
       },
       "tags": [
-        "observability",
-        "logs",
-        "video"
+        "maintenance",
+        "logs"
       ]
     },
     {
       "id": "M8-L02-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Why keep metrics low-cardinality but logs detailed?",
+      "question": "A new kind of problem appears that nobody predicted, so no dashboard or threshold covers it. What do the notes say helps the team investigate without shipping new code?",
       "options": [
         {
           "id": "a",
-          "text": "Metrics backends aggregate; high cardinality breaks cost and query"
+          "text": "A higher alert threshold on the existing metrics and dashboards"
         },
         {
           "id": "b",
-          "text": "Logs cannot store IDs"
+          "text": "Deleting old logs so the system runs faster"
         },
         {
           "id": "c",
-          "text": "Traces are illegal"
+          "text": "Good observability: logs and traces the team can explore"
         },
         {
           "id": "d",
-          "text": "SLOs forbid logs"
+          "text": "More monitoring of the same known thresholds"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanations": {
-        "a": "Correct split.",
-        "b": "Logs can hold IDs with care.",
-        "c": "False.",
-        "d": "False."
+        "a": "Changing a threshold only tunes known checks; it does not explain a new problem.",
+        "b": "Deleting logs removes the very data needed to investigate.",
+        "c": "Correct — The notes say observability lets you explore system behaviour from its outputs to answer questions you did not pre-build dashboards for.",
+        "d": "Monitoring covers expected measures; the notes reserve new, unplanned questions for observability."
       },
       "tags": [
-        "observability"
+        "monitoring-vs-observability"
       ]
     },
     {
       "id": "M8-L02-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "What is one strength of metrics vs logs vs traces?",
-      "modelAnswer": "Metrics: cheap alerting on rates and histograms. Logs: rich contextual events and audit. Traces: end-to-end latency breakdown across services.",
+      "question": "List at least four questions from the video's checklist for the maintenance phase of a product.",
+      "modelAnswer": "The video asks: are there errors in the system, and are errors and edge cases being recorded correctly? Is every component, such as each server and database, healthy? Are there logs so each customer request can be tracked, and can developers reach the RCA when something fails? If a component goes down, is there another system to take over? And are there alerts that warn the team beforehand so they can act early?",
       "rubric": [
-        "One clear strength each",
-        "Matches tool purpose"
+        "Mentions errors/edge cases being recorded",
+        "Mentions health of every component",
+        "Mentions logs for tracking requests and reaching the RCA",
+        "Mentions a backup system and/or early alerts"
       ],
       "tags": [
-        "observability"
-      ]
-    },
-    {
-      "id": "M8-L02-desc-e2",
-      "type": "descriptive",
-      "difficulty": "easy",
-      "question": "Why propagate a request ID from gateway to workers?",
-      "modelAnswer": "So dashboards, log queries, and traces can tie one user request to all downstream work for faster incident triage.",
-      "rubric": [
-        "Mentions correlation",
-        "Spans multiple hops"
-      ],
-      "tags": [
-        "observability"
+        "maintenance"
       ]
     },
     {
       "id": "M8-L02-desc-m1",
       "type": "descriptive",
       "difficulty": "medium",
-      "question": "Sketch minimal observability for a new HTTP microservice.",
-      "modelAnswer": "RED metrics per route template, structured JSON logs with trace_id, OpenTelemetry traces to collector, dashboards for p99 and 5xx, alerts on SLO burn not raw CPU.",
+      "question": "Describe the three pillars of observability from the notes, and give one question each pillar is best at answering.",
+      "modelAnswer": "Metrics are numbers aggregated over time, like requests per second or error rate; they are cheap and best for dashboards and alerts, for example \"which endpoint got worse?\". Logs are individual events with context such as a request ID; they are best for the story of a specific event, such as \"what did this user do?\". Traces follow one request across several services; they are best for \"which hop made this request slow or fail?\".",
       "rubric": [
-        "RED or equivalent",
-        "Logs + traces",
-        "Alert philosophy"
+        "Describes metrics as numeric aggregates over time with a fitting question",
+        "Describes logs as events with context with a fitting question",
+        "Describes traces as end-to-end request paths across services with a fitting question"
       ],
       "tags": [
-        "observability"
-      ]
-    },
-    {
-      "id": "M8-L02-desc-m2",
-      "type": "descriptive",
-      "difficulty": "medium",
-      "question": "When would you choose logs over traces for debugging?",
-      "modelAnswer": "Business logic audit, security investigations, or rare events where full trace sampling missed — logs with stable error_code and request context suffice.",
-      "rubric": [
-        "Valid log-heavy scenario",
-        "Explains trace limitation"
-      ],
-      "tags": [
-        "observability"
-      ]
-    },
-    {
-      "id": "M8-L02-desc-h1",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "p99 latency doubled but error rate flat — triage plan using pillars.",
-      "modelAnswer": "Check metrics by route/region/deploy; trace slow requests for dominant span; read logs for downstream timeouts or lock contention; compare canary vs stable; check saturation (pool, GC) not just averages.",
-      "rubric": [
-        "Uses metrics breakdown",
-        "Traces for tail",
-        "Saturation or deploy angle"
-      ],
-      "tags": [
-        "observability"
-      ]
-    },
-    {
-      "id": "M8-L02-desc-h2",
-      "type": "descriptive",
-      "difficulty": "hard",
-      "question": "Design alert routing: symptom vs cause alerts.",
-      "modelAnswer": "Page on SLO/error budget burn and user-facing 5xx/latency; ticket CPU/disk trends. Require runbooks linking symptom dashboards to infra views; tune noise quarterly.",
-      "rubric": [
-        "Symptom pages",
-        "Cause tickets or secondary",
-        "Noise management"
-      ],
-      "tags": [
-        "observability"
+        "pillars"
       ]
     }
   ]
