@@ -29,7 +29,7 @@ quadrantChart
   title Where the bottleneck usually lives
   x-axis Low data volume --> High data volume
   y-axis Low compute per unit --> High compute per unit
-  quadrant-1 ML training and video transcode at scale
+  quadrant-1 ML training / video transcode
   quadrant-2 Flight simulators and crypto
   quadrant-3 Small internal tools
   quadrant-4 Feeds / chat / log pipelines
