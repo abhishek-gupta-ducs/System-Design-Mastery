@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L06",
-  "title": "Back-of-Envelope Estimation \u2014 Quiz",
+  "title": "Back-of-Envelope Estimation: Quiz",
   "questions": [
     {
       "id": "M1-L06-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "This is far too small; a day has tens of thousands of seconds.",
+        "a": "This is far too small. A day has tens of thousands of seconds.",
         "b": "This is too small by roughly ten times.",
-        "c": "Correct \u2014 the lesson rounds 86,400 seconds to about 100k seconds for easy mental maths.",
+        "c": "Correct. The lesson rounds 86,400 seconds to about 100k seconds for easy mental maths.",
         "d": "This is too large by roughly ten times."
       },
       "tags": [
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the lesson lists traffic (queries per second), storage, and bandwidth as the three estimations.",
+        "a": "Correct. The lesson lists traffic (queries per second), storage, and bandwidth as the three estimations.",
         "b": "These are planning numbers, not the three estimations the lesson names.",
         "c": "These do not describe the load on a system.",
         "d": "These describe the codebase, not the system's load."
@@ -96,7 +96,7 @@
       "answer": "b",
       "explanations": {
         "a": "The lesson says it is not precision engineering.",
-        "b": "Correct \u2014 the lesson describes back-of-envelope maths as order-of-magnitude reasoning, not precision engineering.",
+        "b": "Correct. The lesson describes back-of-envelope maths as order-of-magnitude reasoning, not precision engineering.",
         "c": "The lesson stresses stating assumptions so the numbers can be checked.",
         "d": "The lesson asks for clear assumptions and simple maths, not silent guessing."
       },
@@ -132,7 +132,7 @@
         "a": "10^3 bytes is about 1 KB.",
         "b": "10^6 bytes is about 1 MB.",
         "c": "10^12 bytes is about 1 TB.",
-        "d": "Correct \u2014 the lesson's table gives 1 GB as about 10^9 bytes."
+        "d": "Correct. The lesson's table gives 1 GB as about 10^9 bytes."
       },
       "tags": [
         "estimation",
@@ -164,8 +164,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the lesson says wrong assumptions with clear maths beat silent guessing, because others can see and fix them.",
-        "b": "Assumptions do not make an estimate exact; it stays approximate.",
+        "a": "Correct. The lesson says wrong assumptions with clear maths beat silent guessing, because others can see and fix them.",
+        "b": "Assumptions do not make an estimate exact. It stays approximate.",
         "c": "The lesson pairs assumptions with simple maths.",
         "d": "The lesson asks for stated assumptions for every estimate."
       },
@@ -200,7 +200,7 @@
       "explanations": {
         "a": "The peak is higher than the average, not lower.",
         "b": "The peak is usually worked out from the average, so it is not easier.",
-        "c": "Correct \u2014 the lesson gives peak QPS as the average times a peak multiplier, often 2-5x, so the system must handle more than the average.",
+        "c": "Correct. The lesson gives peak QPS as the average times a peak multiplier, often 2-5x, so the system must handle more than the average.",
         "d": "Average traffic is the starting point for the peak estimate."
       },
       "tags": [
@@ -234,7 +234,7 @@
       "answer": "b",
       "explanations": {
         "a": "You divide by about 100k seconds, not multiply.",
-        "b": "Correct \u2014 the lesson's formula is daily operations / 100k seconds x a peak multiplier.",
+        "b": "Correct. The lesson's formula is daily operations / 100k seconds x a peak multiplier.",
         "c": "Dividing users by hours does not give requests per second.",
         "d": "Storage and bandwidth are separate estimates, not inputs to QPS."
       },
@@ -271,7 +271,7 @@
         "a": "Each copy uses the same space as the original.",
         "b": "Three full copies need three times the space, not one third more.",
         "c": "Nothing in the lesson says copies shrink the data.",
-        "d": "Correct \u2014 storing 3 copies of each byte needs about 3 times the raw storage, which is why the lesson says to include the replication factor."
+        "d": "Correct. Storing 3 copies of each byte needs about 3 times the raw storage, which is why the lesson says to include the replication factor."
       },
       "tags": [
         "estimation",
@@ -303,7 +303,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the lesson estimates bandwidth as the size of each response times the number of requests per second.",
+        "a": "Correct. The lesson estimates bandwidth as the size of each response times the number of requests per second.",
         "b": "That does not measure data sent per second.",
         "c": "That does not measure data sent per second.",
         "d": "That gives average QPS, not bandwidth."
@@ -340,8 +340,8 @@
       "explanations": {
         "a": "8,760 is the number of hours in a year, not seconds.",
         "b": "This leaves out hours and seconds, so it is far too small.",
-        "c": "Correct \u2014 a year is 365 days of 86,400 seconds each, about 31.5 million seconds, so 3 x 10^7 is a good round figure.",
-        "d": "This is far too small; a day has about 100k seconds, not 100."
+        "c": "Correct. A year is 365 days of 86,400 seconds each, about 31.5 million seconds, so 3 x 10^7 is a good round figure.",
+        "d": "This is far too small. A day has about 100k seconds, not 100."
       },
       "tags": [
         "estimation"
@@ -373,9 +373,9 @@
       "answer": "b",
       "explanations": {
         "a": "This divides by 1 million seconds instead of 100,000.",
-        "b": "Correct \u2014 2M x 5 = 10M uploads per day, and 10M / 100,000 = 100 per second.",
+        "b": "Correct. 2M x 5 = 10M uploads per day, and 10M / 100,000 = 100 per second.",
         "c": "This divides by 10,000 seconds instead of 100,000.",
-        "d": "This is 100 times too high; check the division by 100,000."
+        "d": "This is 100 times too high. Check the division by 100,000."
       },
       "tags": [
         "estimation",
@@ -407,10 +407,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "200 is the average (20M / 100,000); the peak multiplier still has to be applied.",
+        "a": "200 is the average (20M / 100,000). The peak multiplier still has to be applied.",
         "b": "This multiplies the average by 10 instead of 3.",
         "c": "This divides the average by 3 instead of multiplying.",
-        "d": "Correct \u2014 20M / 100,000 = 200 average, and 200 x 3 = 600 at peak."
+        "d": "Correct. 20M / 100,000 = 200 average, and 200 x 3 = 600 at peak."
       },
       "tags": [
         "estimation",
@@ -442,10 +442,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 1M x 2 MB = 2 TB per day, and 2 TB x 365 = 730 TB per year.",
-        "b": "This is ten times too small; the daily total is 2 TB, not 0.2 TB.",
+        "a": "Correct. 1M x 2 MB = 2 TB per day, and 2 TB x 365 = 730 TB per year.",
+        "b": "This is ten times too small. The daily total is 2 TB, not 0.2 TB.",
         "c": "2 TB is the amount for a single day, not a year.",
-        "d": "This is ten times too large; check the daily total of 2 TB."
+        "d": "This is ten times too large. Check the daily total of 2 TB."
       },
       "tags": [
         "estimation",
@@ -479,8 +479,8 @@
       "explanations": {
         "a": "This divides instead of multiplying response size by QPS.",
         "b": "500 x 20 KB is 10,000 KB, not 1,000 KB.",
-        "c": "Correct \u2014 500 x 20 KB = 10,000 KB per second, which is about 10 MB per second.",
-        "d": "This is ten times too high; 500 x 20 KB is 10,000 KB."
+        "c": "Correct. 500 x 20 KB = 10,000 KB per second, which is about 10 MB per second.",
+        "d": "This is ten times too high. 500 x 20 KB is 10,000 KB."
       },
       "tags": [
         "estimation",
@@ -512,10 +512,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "400 GB is 100 days of one copy; the 3 copies have not been counted.",
-        "b": "Correct \u2014 4 GB x 3 copies = 12 GB per day, and 12 GB x 100 days = 1,200 GB, which is about 1.2 TB.",
+        "a": "400 GB is 100 days of one copy. The 3 copies have not been counted.",
+        "b": "Correct. 4 GB x 3 copies = 12 GB per day, and 12 GB x 100 days = 1,200 GB, which is about 1.2 TB.",
         "c": "12 GB is the amount for a single day with 3 copies.",
-        "d": "This is 100 times too large; 1,200 GB is 1.2 TB."
+        "d": "This is 100 times too large. 1,200 GB is 1.2 TB."
       },
       "tags": [
         "estimation",

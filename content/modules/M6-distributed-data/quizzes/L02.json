@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L02",
-  "title": "Replication — Quiz",
+  "title": "Replication: Quiz",
   "questions": [
     {
       "id": "M6-L02-mcq-e1",
@@ -28,8 +28,8 @@
       "answer": "b",
       "explanations": {
         "a": "Dividing data into parts is partitioning, which the course covers separately.",
-        "b": "Correct — The video says replication basically means keeping a copy of the data.",
-        "c": "Archiving old data is not what the video describes; replication keeps live copies.",
+        "b": "Correct. The video says replication basically means keeping a copy of the data.",
+        "c": "Archiving old data is not what the video describes. Replication keeps live copies.",
         "d": "Choosing the least busy server is a load-balancing idea from the previous module."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Copies do not make writes faster; each copy still has to apply every write.",
+        "a": "Copies do not make writes faster. Each copy still has to apply every write.",
         "b": "Each copy holds the full data, so replication does not shrink anything.",
-        "c": "Correct — The instructor's first point is avoiding the single point of failure: if one database fails, another keeps the system working.",
-        "d": "Indexes are still needed for fast searches; replication does not replace them."
+        "c": "Correct. The instructor's first point is avoiding the single point of failure: if one database fails, another keeps the system working.",
+        "d": "Indexes are still needed for fast searches. Replication does not replace them."
       },
       "tags": [
         "replication"
@@ -95,10 +95,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Adding a copy adds capacity; it does not halve it.",
-        "b": "That is the capacity of one database; the second copy adds more.",
+        "a": "Adding a copy adds capacity. It does not halve it.",
+        "b": "That is the capacity of one database. The second copy adds more.",
         "c": "The video says two copies give two times the previous capacity, not one and a half.",
-        "d": "Correct — The video says two databases of the same data can serve two times the previous 10,000 requests per second."
+        "d": "Correct. The video says two databases of the same data can serve two times the previous 10,000 requests per second."
       },
       "tags": [
         "read-throughput"
@@ -129,10 +129,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says a database in each locality keeps the data close to the server so it is retrieved faster.",
-        "b": "Storing different data per region is partitioning; replication keeps the same data in each copy.",
-        "c": "Writes still have to be stored; copies only change where data can be read from.",
-        "d": "The video does not say the number of servers goes down; it talks about faster retrieval."
+        "a": "Correct. The video says a database in each locality keeps the data close to the server so it is retrieved faster.",
+        "b": "Storing different data per region is partitioning. Replication keeps the same data in each copy.",
+        "c": "Writes still have to be stored. Copies only change where data can be read from.",
+        "d": "The video does not say the number of servers goes down. It talks about faster retrieval."
       },
       "tags": [
         "replication",
@@ -164,10 +164,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Page load time includes many things; replication lag is specifically about copies catching up.",
-        "b": "Correct — The notes define replication lag as the time between commit on the leader and apply on the follower.",
+        "a": "Page load time includes many things. Replication lag is specifically about copies catching up.",
+        "b": "Correct. The notes define replication lag as the time between commit on the leader and apply on the follower.",
         "c": "Creating a database is a setup task, not the ongoing delay between copies.",
-        "d": "Health checks belong to load balancers; replication lag is about database copies."
+        "d": "Health checks belong to load balancers. Replication lag is about database copies."
       },
       "tags": [
         "replication-lag"
@@ -198,9 +198,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Followers do store data; they hold full copies.",
-        "b": "Writes do reach the database; the caching module never said writes skip it.",
-        "c": "Correct — The notes explain that every copy still has to apply every write, so writes don't scale like reads; partitioning is needed for that.",
+        "a": "Followers do store data. They hold full copies.",
+        "b": "Writes do reach the database. The caching module never said writes skip it.",
+        "c": "Correct. The notes explain that every copy still has to apply every write, so writes don't scale like reads. Partitioning is needed for that.",
         "d": "The second copy serves reads all the time, which is why reads scale."
       },
       "tags": [
@@ -233,9 +233,9 @@
       "answer": "b",
       "explanations": {
         "a": "Followers copy every change from the leader, including deletes.",
-        "b": "Correct — The notes warn that replication is not a backup: a bad delete on the primary can replicate to all nodes, so you still need tested restores.",
+        "b": "Correct. The notes warn that replication is not a backup: a bad delete on the primary can replicate to all nodes, so you still need tested restores.",
         "c": "Followers hold full copies of the data, not just indexes.",
-        "d": "Followers apply changes from the leader; they do not judge whether a change is a mistake."
+        "d": "Followers apply changes from the leader. They do not judge whether a change is a mistake."
       },
       "tags": [
         "replication",
@@ -267,7 +267,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say a just-created password reset token is not OK to read from a lagging follower without routing to the leader, because it may not be there yet.",
+        "a": "Correct. The notes say a just-created password reset token is not OK to read from a lagging follower without routing to the leader, because it may not be there yet.",
         "b": "The notes give the social feed timeline as an example where slight staleness is often OK.",
         "c": "Yesterday's popular posts do not change second to second, so a slightly stale copy is fine.",
         "d": "A month-old photo has long since reached every follower, so lag does not matter."
@@ -303,7 +303,7 @@
       "explanations": {
         "a": "Surviving a database failure is the video's first reason for replication.",
         "b": "Higher read throughput is one of the video's four reasons.",
-        "c": "Correct — Each copy holds the whole dataset, so replication does not help when the data is too large for one machine; the notes say that needs partitioning.",
+        "c": "Correct. Each copy holds the whole dataset, so replication does not help when the data is too large for one machine. The notes say that needs partitioning.",
         "d": "Locality, keeping data close to servers in each region, is one of the video's reasons."
       },
       "tags": [
@@ -318,7 +318,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Sync waits for a follower's OK, so it is safer but slower; async confirms first, so it is faster but can lose recent writes"
+          "text": "Sync waits for a follower's OK, so it is safer but slower. Async confirms first, so it is faster but can lose recent writes"
         },
         {
           "id": "b",
@@ -335,7 +335,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say sync waits for a follower acknowledgement (stronger durability, higher write latency) while async commits first (lower latency, risk of lost commits if the leader dies).",
+        "a": "Correct. The notes say sync waits for a follower acknowledgement (stronger durability, higher write latency) while async commits first (lower latency, risk of lost commits if the leader dies).",
         "b": "This swaps the two definitions.",
         "c": "The notes compare them on speed and safety, not disk space, and they are not equally fast.",
         "d": "Asynchronous replication still copies data to followers, just after confirming to the client."
@@ -370,7 +370,7 @@
       "answer": "b",
       "explanations": {
         "a": "Three copies give 3 × 8,000 = 24,000 reads per second, which is not enough.",
-        "b": "Correct — 30,000 ÷ 8,000 = 3.75, so you need 4 copies (4 × 8,000 = 32,000), following the video's idea that two copies give twice the reads.",
+        "b": "Correct. 30,000 ÷ 8,000 = 3.75, so you need 4 copies (4 × 8,000 = 32,000), following the video's idea that two copies give twice the reads.",
         "c": "Five copies would work but is more than the smallest number needed.",
         "d": "This confuses thousands of requests with number of machines."
       },
@@ -404,9 +404,9 @@
       "answer": "c",
       "explanations": {
         "a": "Tripling works for reads, but the notes say writes do not scale this way.",
-        "b": "Copies do not slow each write down to a third; each still runs at its own speed.",
-        "c": "Correct — The notes explain that every copy has to apply every write, so write capacity stays about the same as one database.",
-        "d": "Followers do not split the writes; each one applies all of them."
+        "b": "Copies do not slow each write down to a third. Each still runs at its own speed.",
+        "c": "Correct. The notes explain that every copy has to apply every write, so write capacity stays about the same as one database.",
+        "d": "Followers do not split the writes. Each one applies all of them."
       },
       "tags": [
         "read-throughput"
@@ -438,9 +438,9 @@
       "answer": "d",
       "explanations": {
         "a": "If the leader had rejected it, the comment would not appear a second later.",
-        "b": "Nothing in this setup splits data into partitions; all copies hold the same data.",
-        "c": "Replication copies changes; it does not delete and restore them.",
-        "d": "Correct — The notes say followers may serve stale reads during replication lag, which causes \"I don't see my post yet\" moments."
+        "b": "Nothing in this setup splits data into partitions. All copies hold the same data.",
+        "c": "Replication copies changes. It does not delete and restore them.",
+        "d": "Correct. The notes say followers may serve stale reads during replication lag, which causes \"I don't see my post yet\" moments."
       },
       "tags": [
         "replication-lag"
@@ -471,10 +471,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say async commits first, so there is a risk of lost commits if the leader dies before replication.",
+        "a": "Correct. The notes say async commits first, so there is a risk of lost commits if the leader dies before replication.",
         "b": "Waiting for followers before confirming is synchronous replication, not asynchronous.",
         "c": "The user already received \"done\" before the crash.",
-        "d": "Followers only get data from the leader; they cannot recover it from the browser."
+        "d": "Followers only get data from the leader. They cannot recover it from the browser."
       },
       "tags": [
         "sync-async"
@@ -507,7 +507,7 @@
       "explanations": {
         "a": "A bigger single machine is still one point of failure and is still far from Asia.",
         "b": "Copies in Europe help with crashes, but Asian players still read from far away.",
-        "c": "Correct — The video's reasons include removing the single point of failure and placing a copy in each region so data is retrieved faster; an Asian copy does both.",
+        "c": "Correct. The video's reasons include removing the single point of failure and placing a copy in each region so data is retrieved faster. An Asian copy does both.",
         "d": "Splitting helps Asian speed, but each region still has only one database, so a crash still takes that region offline."
       },
       "tags": [

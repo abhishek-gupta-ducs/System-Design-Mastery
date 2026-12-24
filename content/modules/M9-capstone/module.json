@@ -2,7 +2,7 @@
   "id": "M9",
   "slug": "M9-capstone",
   "title": "Capstone",
-  "description": "End-to-end system design case studies: live streaming, URL shortener, chat, news feed, and rate limiting — requirements, estimates, HLD, deep dives, and interview rubrics.",
+  "description": "End-to-end system design case studies: live streaming, URL shortener, chat, news feed, and rate limiting, covering requirements, estimates, HLD, deep dives, and interview rubrics.",
   "order": 9,
   "examPath": "exams/module.json",
   "lessons": [

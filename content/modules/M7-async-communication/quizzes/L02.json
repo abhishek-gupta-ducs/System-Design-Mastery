@@ -1,6 +1,6 @@
 {
   "lessonId": "M7-L02",
-  "title": "Pub-Sub Model — Quiz",
+  "title": "Pub-Sub Model: Quiz",
   "questions": [
     {
       "id": "M7-L02-mcq-e1",
@@ -29,8 +29,8 @@
       "explanations": {
         "a": "Subscribers get the whole message, not pieces of it.",
         "b": "One message to one worker describes a point-to-point queue, not fan-out.",
-        "c": "Correct — the notes define fan-out as multiple subscribers each receiving a copy of the same message.",
-        "d": "Pub-sub carries messages from publisher to subscribers; results are not gathered back this way."
+        "c": "Correct. The notes define fan-out as multiple subscribers each receiving a copy of the same message.",
+        "d": "Pub-sub carries messages from publisher to subscribers. Results are not gathered back this way."
       },
       "tags": [
         "pub-sub",
@@ -62,9 +62,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes define a topic as a named stream of events, and a subscription as a consumer's binding to it.",
-        "b": "A topic can have many subscribers; it is not itself a subscriber.",
-        "c": "A topic carries events to subscribers; it is not described as an archive table.",
+        "a": "Correct. The notes define a topic as a named stream of events, and a subscription as a consumer's binding to it.",
+        "b": "A topic can have many subscribers. It is not itself a subscriber.",
+        "c": "A topic carries events to subscribers. It is not described as an archive table.",
         "d": "Failure reports come from DLQ handling, not from the topic itself."
       },
       "tags": [
@@ -98,8 +98,8 @@
       "answer": "c",
       "explanations": {
         "a": "The video's poison messages are about messages that cannot be processed, not about attacks.",
-        "b": "Priority decides order; it has nothing to do with being a poison message.",
-        "c": "Correct — the video says poison messages are ones subscribers cannot process, because they are bad or invalid or keep failing, yet they keep using resources.",
+        "b": "Priority decides order. It has nothing to do with being a poison message.",
+        "c": "Correct. The video says poison messages are ones subscribers cannot process, because they are bad or invalid or keep failing, yet they keep using resources.",
         "d": "Being processed twice is the 'process once' (idempotency) problem, a different factor in the video."
       },
       "tags": [
@@ -131,10 +131,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says a failed request goes to a different queue, the DLQ, either for retry or to record that it failed.",
+        "a": "Correct. The video says a failed request goes to a different queue, the DLQ, either for retry or to record that it failed.",
         "b": "The DLQ is about messages that fail, not about publishers that stop.",
-        "c": "Low-priority messages wait in the normal queue; they have not failed.",
-        "d": "Successful messages are deleted after processing; the DLQ holds failures."
+        "c": "Low-priority messages wait in the normal queue. They have not failed.",
+        "d": "Successful messages are deleted after processing. The DLQ holds failures."
       },
       "tags": [
         "dlq"
@@ -167,7 +167,7 @@
       "explanations": {
         "a": "The video says real-time work is a case to avoid queues, not a use of them.",
         "b": "Analytics and logging is a different use the video lists, such as capturing where users land.",
-        "c": "Correct — the video lists deferred systems, like daily reports or making products live in the evening, as a good use of queues.",
+        "c": "Correct. The video lists deferred systems, like daily reports or making products live in the evening, as a good use of queues.",
         "d": "Tracking subscriber health is one of the broker's jobs, not a use case for the business."
       },
       "tags": [
@@ -200,8 +200,8 @@
       "answer": "b",
       "explanations": {
         "a": "With competing consumers, only one of the three services would see each event.",
-        "b": "Correct — the notes show order.created on a topic fanning out to fraud, analytics, and email, each with its own copy.",
-        "c": "Priority decides order between messages; it would still deliver each event to only one place.",
+        "b": "Correct. The notes show order.created on a topic fanning out to fraud, analytics, and email, each with its own copy.",
+        "c": "Priority decides order between messages. It would still deliver each event to only one place.",
         "d": "Sending to only one free service means the other two never react to the order."
       },
       "tags": [
@@ -235,9 +235,9 @@
       "answer": "d",
       "explanations": {
         "a": "The video says a processed message must not travel to subscriber 2, because it must not be processed again.",
-        "b": "The DLQ is for failed messages; this one succeeded.",
+        "b": "The DLQ is for failed messages. This one succeeded.",
         "c": "Putting it back in the queue risks processing it again, which the video warns against.",
-        "d": "Correct — the video says a processed message should be deleted from the queue, and if configured the queue can track that P1's message was handled by S1."
+        "d": "Correct. The video says a processed message should be deleted from the queue, and if configured the queue can track that P1's message was handled by S1."
       },
       "tags": [
         "idempotency"
@@ -270,8 +270,8 @@
       "explanations": {
         "a": "Waiting on every reply would undo the point of fire-and-forget.",
         "b": "The video says the publisher will eventually have to know about failures.",
-        "c": "Correct — the video says failed requests can be seen through logs, or sent to the publisher asynchronously as a report with pass/fail counts and reasons.",
-        "d": "Retrying forever wastes resources on poison messages; the video moves failures to the DLQ instead."
+        "c": "Correct. The video says failed requests can be seen through logs, or sent to the publisher asynchronously as a report with pass/fail counts and reasons.",
+        "d": "Retrying forever wastes resources on poison messages. The video moves failures to the DLQ instead."
       },
       "tags": [
         "dlq"
@@ -304,8 +304,8 @@
       "explanations": {
         "a": "The video's reason is about timing of the response, not about what a payload can hold.",
         "b": "Low volume is a separate reason in the video, and login traffic is not always low.",
-        "c": "Order is not the issue here; the user needs a single immediate answer.",
-        "d": "Correct — the video says to avoid queues for real-time needs or when the caller needs a response, because the request may take time and the result is not sent back synchronously."
+        "c": "Order is not the issue here. The user needs a single immediate answer.",
+        "d": "Correct. The video says to avoid queues for real-time needs or when the caller needs a response, because the request may take time and the result is not sent back synchronously."
       },
       "tags": [
         "use-cases"
@@ -336,9 +336,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes point out that sending each message to one healthy subscriber describes a competing-consumer queue.",
+        "a": "Correct. The notes point out that sending each message to one healthy subscriber describes a competing-consumer queue.",
         "b": "In fan-out every subscriber gets a copy, so there is nothing to redirect.",
-        "c": "The DLQ holds failed messages; it does not choose among healthy subscribers.",
+        "c": "The DLQ holds failed messages. It does not choose among healthy subscribers.",
         "d": "Strict-order FIFO is about blocking on a failed message, not about picking subscribers."
       },
       "tags": [
@@ -372,7 +372,7 @@
       "answer": "b",
       "explanations": {
         "a": "That would mean the groups compete with each other, but different groups each read the full stream.",
-        "b": "Correct — consumers compete within a group, so one consumer in A and one in B each handle it: 2 in total.",
+        "b": "Correct. Consumers compete within a group, so one consumer in A and one in B each handle it: 2 in total.",
         "c": "That counts every consumer in group A, but consumers in the same group compete for each event.",
         "d": "That would mean every consumer gets a copy, but inside a group only one consumer takes each event."
       },
@@ -396,7 +396,7 @@
         },
         {
           "id": "c",
-          "text": "Priority queues reorder; FIFO queues, partition keys, or sequence numbers keep order."
+          "text": "Priority queues reorder. FIFO queues, partition keys, or sequence numbers keep order."
         },
         {
           "id": "d",
@@ -407,8 +407,8 @@
       "explanations": {
         "a": "Priority numbers move important messages ahead, which changes arrival order rather than keeping it.",
         "b": "The notes describe practical ways to keep order for related messages.",
-        "c": "Correct — the notes correct the video: priority queues reorder, and per-item order comes from FIFO queues, partition keys, or sequence numbers.",
-        "d": "The DLQ holds failed messages; it is not a tool for ordering."
+        "c": "Correct. The notes correct the video: priority queues reorder, and per-item order comes from FIFO queues, partition keys, or sequence numbers.",
+        "d": "The DLQ holds failed messages. It is not a tool for ordering."
       },
       "tags": [
         "ordering",
@@ -443,7 +443,7 @@
         "a": "Random partitions can split order 42's events apart, so they may be read out of order.",
         "b": "One partition keeps order but forces a global order, which the notes call expensive.",
         "c": "Events created at different times could land on different partitions and be read out of order.",
-        "d": "Correct — the notes say a partition key such as order_id keeps related events on one partition, so their order is kept while other orders spread out."
+        "d": "Correct. The notes say a partition key such as order_id keeps related events on one partition, so their order is kept while other orders spread out."
       },
       "tags": [
         "ordering",
@@ -458,7 +458,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It wastes consumer and broker resources; cap retries, then dead-letter and report it."
+          "text": "It wastes consumer and broker resources. Cap retries, then dead-letter and report it."
         },
         {
           "id": "b",
@@ -466,16 +466,16 @@
         },
         {
           "id": "c",
-          "text": "It wastes resources; delete the message quietly so that nobody has to deal with it later on."
+          "text": "It wastes resources. Delete the message quietly so that nobody has to deal with it later on."
         },
         {
           "id": "d",
-          "text": "It blocks nothing important; just add more subscribers so one of them succeeds."
+          "text": "It blocks nothing important. Just add more subscribers so one of them succeeds."
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says poison messages consume resources without ever succeeding; the notes say cap retries, then dead-letter it, and report failures through logs or reports.",
+        "a": "Correct. The video says poison messages consume resources without ever succeeding. The notes say cap retries, then dead-letter it, and report failures through logs or reports.",
         "b": "A message missing a required field will fail every time, no matter how often it is retried.",
         "c": "The video says the publisher must eventually learn about failures, so silently deleting it hides the problem.",
         "d": "Every subscriber will fail on the same bad message, so more subscribers do not help."
@@ -497,7 +497,7 @@
         },
         {
           "id": "b",
-          "text": "Calling the email service directly; volume is low and each result is needed"
+          "text": "Calling the email service directly, since volume is low and each result is needed"
         },
         {
           "id": "c",
@@ -511,7 +511,7 @@
       "answer": "b",
       "explanations": {
         "a": "Adding a broker and several subscribers is extra cost for 20 emails, and still gives no immediate result.",
-        "b": "Correct — the video says to avoid queues when request volume is low and when you need a response for each request.",
+        "b": "Correct. The video says to avoid queues when request volume is low and when you need a response for each request.",
         "c": "A later report does not give the admin an answer right away for each email.",
         "d": "Priority changes order but still does not return each result synchronously."
       },

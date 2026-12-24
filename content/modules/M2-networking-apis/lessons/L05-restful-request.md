@@ -9,7 +9,7 @@ clips: ["16-restful-request"]
 
 ## Learning goals
 
-- Read and write basic JSON (key–value pairs; string, number, boolean, object, array, null).
+- Read and write basic JSON (key-value pairs, with string, number, boolean, object, array, null).
 - Define an endpoint as **method + path** and design CRUD endpoints for a resource.
 - Choose between PUT and PATCH, nested paths and query parameters, and path vs query vs body.
 - Decompose an HTTP request: line, headers, and body.
@@ -21,11 +21,11 @@ clips: ["16-restful-request"]
 
 A **RESTful request** is an HTTP message that names a **resource** and an **action** (mostly via method). Designing requests well makes caching, retries, and monitoring predictable.
 
-REST (Representational State Transfer) is a way for two ends—frontend ↔ backend, or one application ↔ another—to transfer data. It is the most widely used API style, so you will work with it whatever your seniority.
+REST (Representational State Transfer) is a way for two ends (frontend ↔ backend, or one application ↔ another) to transfer data. It is the most widely used API style, so you will work with it whatever your seniority.
 
 ### JSON in one minute
 
-REST APIs normally exchange **JSON**: objects (`{}`) and arrays (`[]`) holding **key–value pairs**, separated by commas.
+REST APIs normally exchange **JSON**: objects (`{}`) and arrays (`[]`) holding **key-value pairs**, separated by commas.
 
 ```json
 {
@@ -47,7 +47,7 @@ https://mysite.com/api/v1/users
 └─ domain ─┘└api┘└ver┘└resource┘
 ```
 
-- The **path** (URL) names a **resource**—an entity such as `users`, `products`, `coupons`.
+- The **path** (URL) names a **resource**: an entity such as `users`, `products`, `coupons`.
 - The **method** says what to do with it. **Method + path together form an endpoint.**
 - Convention in discussions: drop the domain, `/api` and version and write just `GET /users`.
 - Name resources as **plural nouns**: `/blogs`, not `/blog`.
@@ -67,23 +67,23 @@ https://mysite.com/api/v1/users
 
 Say user 1 is `{ "id": 1, "name": "Akshay", "username": "akshay", "age": 27 }` and you only want to change the username to `ak`.
 
-- `PUT /users/1` with `{ "username": "ak" }` **replaces the whole entity**—`name` and `age` end up default/`null`. With PUT you must send the **entire** object.
+- `PUT /users/1` with `{ "username": "ak" }` **replaces the whole entity**, so `name` and `age` end up default/`null`. With PUT you must send the **entire** object.
 - `PATCH /users/1` with `{ "username": "ak" }` updates **only that field**. Prefer PATCH for partial updates.
 
 ### Nested resources vs filtering
 
-Blog site entities: **users**, **blogs**, **comments** (a user comments on a blog; no blog, no comment).
+Blog site entities: **users**, **blogs**, **comments** (a user comments on a blog, so no blog, no comment).
 
-- `GET /blogs/{blogId}/comments` — all comments on a blog.
-- `GET /users/{userId}/comments` — all comments by a user.
-- `PATCH /comments/{commentId}`, `DELETE /comments/{commentId}` — act on one comment directly.
+- `GET /blogs/{blogId}/comments`: all comments on a blog.
+- `GET /users/{userId}/comments`: all comments by a user.
+- `PATCH /comments/{commentId}`, `DELETE /comments/{commentId}`: act on one comment directly.
 
 **Rule of thumb from the video:**
 
 - **Clear, direct relationship** between two entities → **nest** in the path (`/blogs/42/comments`), not `/comments?postId=42`.
 - **Complex relationships, filtering, sorting, pagination** → **query parameters**, e.g. an e-commerce listing `GET /products?color=red&minPrice=500&maxPrice=2000&page=2`. Long nested paths for these get unmanageable.
 
-> Note: the video also mentions passing filter criteria in a request **body**. For reads, prefer query parameters—`GET` bodies have no defined semantics and many proxies, caches and clients drop them. If a filter is too complex for a URL, use a dedicated `POST /products/search` endpoint.
+> Note: the video also mentions passing filter criteria in a request **body**. For reads, prefer query parameters, because `GET` bodies have no defined semantics and many proxies, caches and clients drop them. If a filter is too complex for a URL, use a dedicated `POST /products/search` endpoint.
 
 ### Where does request data go? Path, query, or body
 
@@ -101,7 +101,7 @@ Path and query values are visible in URLs, so never put secrets (passwords, toke
 
 ### A full request
 
-Putting it together—**method, path, metadata (headers), body**:
+Putting it together: **method, path, metadata (headers), body**:
 
 ```http
 POST /api/v3/users HTTP/1.1
@@ -111,7 +111,7 @@ Content-Type: application/json
 {"name": "Akshay", "username": "akshay"}
 ```
 
-`Content-Type` tells the server how to parse the body—`application/json` here; XML (`application/xml`) and newer formats are also possible.
+`Content-Type` tells the server how to parse the body. It is `application/json` here, but XML (`application/xml`) and newer formats are also possible.
 
 ### Request structure (production example)
 
@@ -126,9 +126,9 @@ X-Request-Id: req_01HQ...
 {"fromAccount":"acc_123","toAccount":"acc_456","amount":2500,"currency":"USD"}
 ```
 
-- **Request line** — method, path, HTTP version.
-- **Headers** — metadata (auth, content type, tracing, idempotency).
-- **Body** — payload for `POST`, `PUT`, `PATCH`; usually empty for `GET`.
+- **Request line**: method, path, HTTP version.
+- **Headers**: metadata (auth, content type, tracing, idempotency).
+- **Body**: payload for `POST`, `PUT`, `PATCH`, usually empty for `GET`.
 
 ### HTTP methods (REST semantics)
 
@@ -141,7 +141,7 @@ X-Request-Id: req_01HQ...
 | POST | No | No | Create or non-idempotent action |
 | DELETE | No | Yes | Remove resource |
 
-\*PATCH idempotency depends on patch document design—treat as non-idempotent unless you enforce it.
+\*PATCH idempotency depends on patch document design, so treat it as non-idempotent unless you enforce it.
 
 Use **nouns in paths** (`/accounts/{id}`), not verbs (`/getAccount`). Query parameters filter collections: `/transactions?from=2024-01-01&limit=50`.
 
@@ -169,39 +169,39 @@ sequenceDiagram
 
 **Headers engineers rely on in production:**
 
-- `Authorization` — credentials (Bearer JWT, API key schemes).
-- `Content-Type` / `Accept` — serialization negotiation.
-- `Idempotency-Key` — dedupe retries on writes.
-- `X-Request-Id` / trace context — correlate logs across hops.
+- `Authorization`: credentials (Bearer JWT, API key schemes).
+- `Content-Type` / `Accept`: serialization negotiation.
+- `Idempotency-Key`: dedupe retries on writes.
+- `X-Request-Id` / trace context: correlate logs across hops.
 
 ## Worked example
 
-Mobile initiates a transfer: `POST /v1/transfers` with JSON body and an **Idempotency-Key** generated once per user tap. The gateway validates JWT scopes (`transfers:write`), attaches an internal user ID header, and forwards to the transfers service. The service checks idempotency store before debiting accounts—so a timeout retry from the client does not double-charge.
+Mobile initiates a transfer: `POST /v1/transfers` with JSON body and an **Idempotency-Key** generated once per user tap. The gateway validates JWT scopes (`transfers:write`), attaches an internal user ID header, and forwards to the transfers service. The service checks idempotency store before debiting accounts, so a timeout retry from the client does not double-charge.
 
 ## Trade-offs
 
 | Design | Benefit | Cost |
 |--------|---------|------|
-| Fat JSON bodies | One round trip | Validation complexity; versioning pain |
-| Query-only GET | Cacheable | URL length limits; logging sensitivity |
+| Fat JSON bodies | One round trip | Validation complexity, versioning pain |
+| Query-only GET | Cacheable | URL length limits, logging sensitivity |
 | PUT vs PATCH | Clear replace vs partial | Clients must know which semantics you guarantee |
-| Custom headers for auth context | Clean domain body | Coupling to gateway; document for partners |
+| Custom headers for auth context | Clean domain body | Coupling to gateway, so document for partners |
 
-`POST` for everything avoids thinking but breaks HTTP caching and obscures idempotency expectations—interviewers notice.
+`POST` for everything avoids thinking but breaks HTTP caching and obscures idempotency expectations. Interviewers notice.
 
 ## In interviews / at work
 
 - **Interviews:** Narrate the **full path** (DNS → TLS → LB → gateway → service) when asked how a REST call works.
-- **Work:** Enforce max body size at gateway; reject unknown `Content-Type`; log method + route template, not raw bodies with PII.
+- **Work:** Enforce max body size at gateway, reject unknown `Content-Type`, and log method + route template, not raw bodies with PII.
 - **Retries:** Only automatically retry **safe** methods unless you implement idempotency keys for writes.
 
 ## Key takeaways
 
-- An **endpoint = method + path**; paths are **plural nouns** (`/users`, `/blogs`).
-- **PUT replaces** the whole resource (missing fields reset); **PATCH updates** only sent fields.
-- **Nest** for clear parent–child relationships (`/blogs/{id}/comments`); use **query params** for filtering, sorting, search, pagination.
+- An **endpoint = method + path**, and paths are **plural nouns** (`/users`, `/blogs`).
+- **PUT replaces** the whole resource (missing fields reset), while **PATCH updates** only sent fields.
+- **Nest** for clear parent-child relationships (`/blogs/{id}/comments`). Use **query params** for filtering, sorting, search, pagination.
 - **Path** = unique IDs/slugs, **query** = filter/sort, **body** = payloads and secrets (protected by HTTPS, kept out of logs).
-- REST requests are **HTTP messages**—method, path, headers, and optional body must align with semantics.
-- **GET safe, PUT/DELETE idempotent, POST not**—drives caching and retry policy.
-- The **lifecycle** crosses DNS, TLS, edge, gateway, and handler—each hop adds latency and failure modes.
+- REST requests are **HTTP messages**: method, path, headers, and optional body must align with semantics.
+- **GET safe, PUT/DELETE idempotent, POST not**, which drives caching and retry policy.
+- The **lifecycle** crosses DNS, TLS, edge, gateway, and handler, and each hop adds latency and failure modes.
 - **Idempotency and tracing headers** belong in request design, not as afterthoughts.

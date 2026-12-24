@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L02",
-  "title": "Designing Alien Bank \u2014 Quiz",
+  "title": "Designing Alien Bank: Quiz",
   "questions": [
     {
       "id": "M1-L02-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "That would need 6 minutes per customer, not 10.",
         "b": "12 per hour is the rate after training, at 5 minutes per customer.",
-        "c": "Correct \u2014 the video says 10 minutes per customer means only 6 customers in one hour (60 / 10 = 6).",
+        "c": "Correct. The video says 10 minutes per customer means only 6 customers in one hour (60 / 10 = 6).",
         "d": "20 per hour is the rate after the counter upgrade, at 3 minutes per customer."
       },
       "tags": [
@@ -63,7 +63,7 @@
       "answer": "b",
       "explanations": {
         "a": "Horizontal scaling is adding more counters (servers), which comes later in the story.",
-        "b": "Correct \u2014 the video says upgrading the same counter is upgrading the same server, which is called vertical scaling.",
+        "b": "Correct. The video says upgrading the same counter is upgrading the same server, which is called vertical scaling.",
         "c": "Load balancing is the middleman's job of directing customers, not upgrading a counter.",
         "d": "The centralized database fixes unsynced records between counters, not counter speed."
       },
@@ -97,7 +97,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says adding more servers is called horizontal scaling, and each counter is a server.",
+        "a": "Correct. The video says adding more servers is called horizontal scaling, and each counter is a server.",
         "b": "Vertical scaling upgrades the existing counter instead of adding a new one.",
         "c": "Improving code quality matches training the cashier, not adding a counter.",
         "d": "The middleman (load balancer) is added later to spread customers across the counters."
@@ -132,10 +132,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The cash counter is the server; the person working at it is something else.",
+        "a": "The cash counter is the server. The person working at it is something else.",
         "b": "Customers are the requests, not the cashier.",
         "c": "The middleman is the load balancer, not the cashier.",
-        "d": "Correct \u2014 the video says the person sitting at the counter doing the work is our application code."
+        "d": "Correct. The video says the person sitting at the counter doing the work is our application code."
       },
       "tags": [
         "alien-bank",
@@ -167,10 +167,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The shared records are the centralized database; the middleman directs customers.",
-        "b": "Correct \u2014 the video says the middleman is nothing but our load balancer.",
+        "a": "The shared records are the centralized database. The middleman directs customers.",
+        "b": "Correct. The video says the middleman is nothing but our load balancer.",
         "c": "A faster cashier stands for better code, not the middleman.",
-        "d": "A second counter is a second server; the middleman stands in front of the counters."
+        "d": "A second counter is a second server. The middleman stands in front of the counters."
       },
       "tags": [
         "alien-bank",
@@ -204,7 +204,7 @@
       "explanations": {
         "a": "Adding another worker or counter is horizontal scaling, not training.",
         "b": "New equipment is the counter upgrade, which the video calls vertical scaling.",
-        "c": "Correct \u2014 the video stresses that training adds no resources and simply makes the cashier faster, like making code more efficient.",
+        "c": "Correct. The video stresses that training adds no resources and simply makes the cashier faster, like making code more efficient.",
         "d": "Shared records are the centralized database fix, not training."
       },
       "tags": [
@@ -237,8 +237,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says the cashier and the counter were upgraded to their limit, and vertical scaling has an upper limit.",
-        "b": "The video does not compare costs this way; it adds a counter because upgrades hit a limit.",
+        "a": "Correct. The video says the cashier and the counter were upgraded to their limit, and vertical scaling has an upper limit.",
+        "b": "The video does not compare costs this way. It adds a counter because upgrades hit a limit.",
         "c": "Unsynced records became a problem only after the second counter was added.",
         "d": "The gate problem is issue 5, which appears after two counters exist."
       },
@@ -273,9 +273,9 @@
       "answer": "b",
       "explanations": {
         "a": "That is issue 5, about uneven load, not about records.",
-        "b": "Correct \u2014 the video says unsynced counters cause data discrepancy, so the same money could be withdrawn twice.",
+        "b": "Correct. The video says unsynced counters cause data discrepancy, so the same money could be withdrawn twice.",
         "c": "Cashier speed is not the problem caused by unsynced records.",
-        "d": "Receipts are not affected; the problem is data that does not match."
+        "d": "Receipts are not affected. The problem is data that does not match."
       },
       "tags": [
         "alien-bank",
@@ -310,7 +310,7 @@
         "a": "The video does not say counter 2's cashier was untrained.",
         "b": "By issue 5, both counters already use the centralized database.",
         "c": "A broken counter is a separate scenario the middleman handles later.",
-        "d": "Correct \u2014 the video says the gate was near counter 1, so most customers went there and counter 2 was underutilized."
+        "d": "Correct. The video says the gate was near counter 1, so most customers went there and counter 2 was underutilized."
       },
       "tags": [
         "alien-bank",
@@ -343,7 +343,7 @@
       "answer": "b",
       "explanations": {
         "a": "Storing data is the database's job, and receipts are part of the bank's flow, not the load balancer's.",
-        "b": "Correct \u2014 the video says the load balancer checks server health and distributes the requests among the servers.",
+        "b": "Correct. The video says the load balancer checks server health and distributes the requests among the servers.",
         "c": "Upgrading a server is vertical scaling, not a load balancer job.",
         "d": "Improving code is the first fix in the story, not the load balancer's job."
       },
@@ -377,8 +377,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "40 minutes is when the 8th customer finishes (8 x 5); the wait is only for the 7 people ahead.",
-        "b": "Correct \u2014 the video's method (the 10th customer waits 9 x 3 = 27 minutes) gives 7 people ahead x 5 minutes = 35 minutes.",
+        "a": "40 minutes is when the 8th customer finishes (8 x 5). The wait is only for the 7 people ahead.",
+        "b": "Correct. The video's method (the 10th customer waits 9 x 3 = 27 minutes) gives 7 people ahead x 5 minutes = 35 minutes.",
         "c": "30 minutes would mean only 6 people ahead of them.",
         "d": "5 minutes is the time for one customer, not the wait behind seven others."
       },
@@ -414,7 +414,7 @@
       "explanations": {
         "a": "12 per hour is the rate after training only (5 minutes each).",
         "b": "15 per hour would need 4 minutes per customer.",
-        "c": "Correct \u2014 at 3 minutes each the counter serves 60 / 3 = 20 customers per hour, versus 6 at the start.",
+        "c": "Correct. At 3 minutes each the counter serves 60 / 3 = 20 customers per hour, versus 6 at the start.",
         "d": "30 per hour would need 2 minutes per customer."
       },
       "tags": [
@@ -447,8 +447,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says if counter 1 is not working, the middleman sends all customers to counter 2 until counter 1 is fixed, which matches the health-check job.",
-        "b": "Splitting equally would send half the requests to a server that is down; the health check exists to prevent this.",
+        "a": "Correct. The video says if counter 1 is not working, the middleman sends all customers to counter 2 until counter 1 is fixed, which matches the health-check job.",
+        "b": "Splitting equally would send half the requests to a server that is down. The health check exists to prevent this.",
         "c": "Taking that choice away from clients is the reason the load balancer exists.",
         "d": "Server 2 is still healthy, so the load balancer can keep serving requests through it."
       },
@@ -482,10 +482,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The server is already the biggest available; vertical scaling has hit its limit.",
+        "a": "The server is already the biggest available. Vertical scaling has hit its limit.",
         "b": "The code is already efficient, just as the trained cashier was already at peak skill.",
-        "c": "A load balancer spreads load across several servers; with one server it cannot add capacity.",
-        "d": "Correct \u2014 in the story, once the cashier and counter are maxed out, the next step is adding more counters, which is horizontal scaling."
+        "c": "A load balancer spreads load across several servers. With one server it cannot add capacity.",
+        "d": "Correct. In the story, once the cashier and counter are maxed out, the next step is adding more counters, which is horizontal scaling."
       },
       "tags": [
         "alien-bank",
@@ -518,7 +518,7 @@
       "answer": "b",
       "explanations": {
         "a": "The middleman balances by current load, and counter 2 is still much shorter.",
-        "b": "Correct \u2014 the video sends new arrivals to counter 2 (5 to 6 and so on) until both counters are even, so all four go there and counter 2 reaches 9.",
+        "b": "Correct. The video sends new arrivals to counter 2 (5 to 6 and so on) until both counters are even, so all four go there and counter 2 reaches 9.",
         "c": "Sending people to the counter nearest the gate is the problem the middleman was added to fix.",
         "d": "Alternating ignores how many people each counter already has."
       },
@@ -549,7 +549,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Adding a second counter in Alien Bank solved the waiting problem but created two new problems. Describe both problems and the fix the video gives for each.",
-      "modelAnswer": "First, each counter kept its own records, so counter 2 might not know a customer and money withdrawn at counter 1 could be withdrawn again at counter 2; this data discrepancy was fixed by having both counters use one centralized database. Second, because the gate was next to counter 1, most customers queued there while counter 2 sat idle; this underutilized counter was fixed by adding a middleman, the load balancer, who checks each counter's load and health and directs customers evenly.",
+      "modelAnswer": "First, each counter kept its own records, so counter 2 might not know a customer and money withdrawn at counter 1 could be withdrawn again at counter 2. This data discrepancy was fixed by having both counters use one centralized database. Second, because the gate was next to counter 1, most customers queued there while counter 2 sat idle. This underutilized counter was fixed by adding a middleman, the load balancer, who checks each counter's load and health and directs customers evenly.",
       "rubric": [
         "Names the unsynced-records problem (data discrepancy / withdraw twice).",
         "Gives the centralized database as its fix.",

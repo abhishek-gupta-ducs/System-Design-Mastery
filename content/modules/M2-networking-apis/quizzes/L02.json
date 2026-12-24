@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L02",
-  "title": "DNS System Architecture — Quiz",
+  "title": "DNS System Architecture: Quiz",
   "questions": [
     {
       "id": "M2-L02-mcq-e1",
@@ -28,8 +28,8 @@
       "answer": "c",
       "explanations": {
         "a": "You cannot ask the website's server yet, because you do not know its IP.",
-        "b": "The root server only points to the TLD server; it does not do the whole job for you.",
-        "c": "Correct — the video says the DNS resolver, run by your ISP or router, resolves the name for you by calling the other servers.",
+        "b": "The root server only points to the TLD server. It does not do the whole job for you.",
+        "c": "Correct. The video says the DNS resolver, run by your ISP or router, resolves the name for you by calling the other servers.",
         "d": "The authoritative server answers the final question, but the resolver is what walks the chain for you."
       },
       "tags": [
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's first call goes to one of the root servers.",
+        "a": "Correct. The video's first call goes to one of the root servers.",
         "b": "The resolver only learns where the .com TLD server is from the root server.",
         "c": "That is the third and final call, not the first.",
         "d": "The web server is contacted only after the IP has been found."
@@ -96,9 +96,9 @@
       "answer": "b",
       "explanations": {
         "a": "The video describes 13 root server identities, not one.",
-        "b": "Correct — the video and notes say there are 13 root servers, named A to M.",
+        "b": "Correct. The video and notes say there are 13 root servers, named A to M.",
         "c": "The letters only go from A to M, giving 13.",
-        "d": "Root servers are not organised per country; there are 13 identities, A to M."
+        "d": "Root servers are not organised per country. There are 13 identities, A to M."
       },
       "tags": [
         "dns",
@@ -133,7 +133,7 @@
         "a": "That is a full domain name, not a TLD.",
         "b": "That is a subdomain.",
         "c": "That is just the name part of the domain, not the ending.",
-        "d": "Correct — the video lists endings like .com, .net, .gov, .in and .edu as top-level domains."
+        "d": "Correct. The video lists endings like .com, .net, .gov, .in and .edu as top-level domains."
       },
       "tags": [
         "dns"
@@ -164,10 +164,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "These servers answer the walk; the video's three cache locations are on the user's side and at the resolver.",
+        "a": "These servers answer the walk. The video's three cache locations are on the user's side and at the resolver.",
         "b": "The website's server is not where DNS answers are cached in the video.",
-        "c": "Correct — the video says the browser, the OS and the DNS resolver can all cache answers.",
-        "d": "Only the resolver (which may sit in the router) is among the video's three; root and web servers are not."
+        "c": "Correct. The video says the browser, the OS and the DNS resolver can all cache answers.",
+        "d": "Only the resolver (which may sit in the router) is among the video's three. Root and web servers are not."
       },
       "tags": [
         "dns",
@@ -199,10 +199,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The root server does not know telescope.com's IP; it only knows about TLDs.",
-        "b": "Correct — the video says the root server doesn't know telescope.com but returns the IP of the TLD server for .com.",
+        "a": "The root server does not know telescope.com's IP. It only knows about TLDs.",
+        "b": "Correct. The video says the root server doesn't know telescope.com but returns the IP of the TLD server for .com.",
         "c": "That comes from the TLD server in the next step.",
-        "d": "No server sends a full list; the root just points to the right TLD server."
+        "d": "No server sends a full list. The root just points to the right TLD server."
       },
       "tags": [
         "dns"
@@ -233,9 +233,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the TLD server returns which name server (the authoritative one) holds telescope.com's IP.",
-        "b": "The TLD server still does not give the site's IP; that comes from the authoritative server.",
-        "c": "The resolver already used the root server; the TLD server points further down.",
+        "a": "Correct. The video says the TLD server returns which name server (the authoritative one) holds telescope.com's IP.",
+        "b": "The TLD server still does not give the site's IP. That comes from the authoritative server.",
+        "c": "The resolver already used the root server. The TLD server points further down.",
         "d": "DNS servers return addresses, not web pages."
       },
       "tags": [
@@ -262,15 +262,15 @@
         },
         {
           "id": "d",
-          "text": "The walk happens only the first time; later lookups use a cache"
+          "text": "The walk happens only the first time. Later lookups use a cache"
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "The calls go to three different servers one after another; caching is what saves time.",
+        "a": "The calls go to three different servers one after another. Caching is what saves time.",
         "b": "The previous lesson explained browsers do not ship such a list.",
         "c": "The root server only knows TLDs, not individual sites.",
-        "d": "Correct — the video says the three calls happen the first time, and next time the value is taken from a cache."
+        "d": "Correct. The video says the three calls happen the first time, and next time the value is taken from a cache."
       },
       "tags": [
         "dns",
@@ -297,14 +297,14 @@
         },
         {
           "id": "d",
-          "text": "There is no fixed number of root servers; any company can add one"
+          "text": "There is no fixed number of root servers. Any company can add one"
         }
       ],
       "answer": "c",
       "explanations": {
-        "a": "The notes stress the 13 are not 13 physical machines; each is served by many machines.",
+        "a": "The notes stress the 13 are not 13 physical machines. Each is served by many machines.",
         "b": "The notes say the letters are run by different organisations and spread worldwide.",
-        "c": "Correct — the notes correct the video: 12 independent organisations run the 13 letters (one runs two), across many machines worldwide.",
+        "c": "Correct. The notes correct the video: 12 independent organisations run the 13 letters (one runs two), across many machines worldwide.",
         "d": "The notes keep the key idea of a small, fixed set of 13 root identities."
       },
       "tags": [
@@ -337,10 +337,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says a domain and its subdomains (telescope.com, docs, courses) form one zone in the authoritative name server.",
+        "a": "Correct. The video says a domain and its subdomains (telescope.com, docs, courses) form one zone in the authoritative name server.",
         "b": "A zone is about a group of names, not a physical region.",
         "c": "The video's zone is one domain and its subdomains, not every .com domain.",
-        "d": "Browser caches are separate; zones live on the authoritative server."
+        "d": "Browser caches are separate. Zones live on the authoritative server."
       },
       "tags": [
         "dns",
@@ -372,9 +372,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The root server never knows a site's IP; it only points to the TLD server.",
-        "b": "Correct — the video says a subdomain follows the same root → TLD → authoritative path, and the authoritative server finds it in the telescope zone.",
-        "c": "There is no TLD called 'courses'; the TLD here is .com.",
+        "a": "The root server never knows a site's IP. It only points to the TLD server.",
+        "b": "Correct. The video says a subdomain follows the same root → TLD → authoritative path, and the authoritative server finds it in the telescope zone.",
+        "c": "There is no TLD called 'courses'. The TLD here is .com.",
         "d": "Web servers are contacted only after DNS has returned an IP."
       },
       "tags": [
@@ -409,8 +409,8 @@
       "explanations": {
         "a": "The video says the three calls are only needed the first time.",
         "b": "With a recent cached answer, no DNS server needs to be asked at all.",
-        "c": "Names can be looked up any number of times; caching just makes it faster.",
-        "d": "Correct — the video names the browser and OS as cache locations, so a recent answer is reused without the walk."
+        "c": "Names can be looked up any number of times. Caching just makes it faster.",
+        "d": "Correct. The video names the browser and OS as cache locations, so a recent answer is reused without the walk."
       },
       "tags": [
         "dns",
@@ -437,14 +437,14 @@
         },
         {
           "id": "d",
-          "text": "Nowhere; a new browser must always do the full three-call walk"
+          "text": "Nowhere. A new browser must always do the full three-call walk"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say the resolver cache is shared by everyone behind that resolver, so your flatmate's lookup already filled it.",
+        "a": "Correct. The notes say the resolver cache is shared by everyone behind that resolver, so your flatmate's lookup already filled it.",
         "b": "Browser caches belong to one browser on one machine and are not shared.",
-        "c": "Root servers only point to TLD servers; they do not cache households' answers.",
+        "c": "Root servers only point to TLD servers. They do not cache households' answers.",
         "d": "The walk can be skipped if the resolver already has a cached answer."
       },
       "tags": [
@@ -478,9 +478,9 @@
       "answer": "d",
       "explanations": {
         "a": "Root servers only know where TLD servers are, not individual site IPs.",
-        "b": "The TLD server only points to the authoritative server; it does not store the site's IP.",
-        "c": "Owners cannot edit everyone's resolver; resolvers just cache what the authoritative server says.",
-        "d": "Correct — the video says the authoritative name servers hold the site's IP and are typically configured at providers like GoDaddy or Hostinger."
+        "b": "The TLD server only points to the authoritative server. It does not store the site's IP.",
+        "c": "Owners cannot edit everyone's resolver. Resolvers just cache what the authoritative server says.",
+        "d": "Correct. The video says the authoritative name servers hold the site's IP and are typically configured at providers like GoDaddy or Hostinger."
       },
       "tags": [
         "dns"
@@ -512,9 +512,9 @@
       "answer": "b",
       "explanations": {
         "a": "The third call to the authoritative server returns the actual IP, which is a final answer.",
-        "b": "Correct — the root refers to the .com TLD, the TLD refers to the authoritative server, and the authoritative server gives the final IP.",
+        "b": "Correct. The root refers to the .com TLD, the TLD refers to the authoritative server, and the authoritative server gives the final IP.",
         "c": "Only the authoritative server knows the IP, so there is just one final answer.",
-        "d": "The root and TLD servers do not know the site's IP; they only refer onward."
+        "d": "The root and TLD servers do not know the site's IP. They only refer onward."
       },
       "tags": [
         "dns"

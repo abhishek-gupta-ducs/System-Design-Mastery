@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L04",
-  "title": "Data vs Compute Intensive Apps \u2014 Quiz",
+  "title": "Data vs Compute Intensive Apps: Quiz",
   "questions": [
     {
       "id": "M1-L04-mcq-e1",
@@ -27,8 +27,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video does not start with the language; it starts with the type of application.",
-        "b": "Correct \u2014 the video says the first question before diving into solutions is whether the app is data-intensive or compute-intensive.",
+        "a": "The video does not start with the language. It starts with the type of application.",
+        "b": "Correct. The video says the first question before diving into solutions is whether the app is data-intensive or compute-intensive.",
         "c": "The video warns against jumping straight into drawing diagrams.",
         "d": "Hosting is not the first question the video asks."
       },
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "The video uses the Instagram feed as its main data-intensive example.",
         "b": "The video lists WhatsApp messages as data-intensive.",
-        "c": "Correct \u2014 the video lists image processing, video rendering, ML model training, simulation, and cryptography as compute-intensive.",
+        "c": "Correct. The video lists image processing, video rendering, ML model training, simulation, and cryptography as compute-intensive.",
         "d": "The video lists bank transactions as data-intensive."
       },
       "tags": [
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video lists Instagram feed, WhatsApp messages, bank transactions, analytics dashboards, and log processing systems as data-intensive.",
+        "a": "Correct. The video lists Instagram feed, WhatsApp messages, bank transactions, analytics dashboards, and log processing systems as data-intensive.",
         "b": "The video lists ML model training as compute-intensive.",
         "c": "The video lists cryptography as compute-intensive.",
         "d": "The video lists image processing as compute-intensive."
@@ -124,15 +124,15 @@
         },
         {
           "id": "d",
-          "text": "If time is lost moving data, data-intensive; if lost computing, compute-intensive."
+          "text": "If time is lost moving data, data-intensive, but if lost computing, compute-intensive."
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "The video's opening scenario has the same number of users for both types, so user count does not decide it.",
         "b": "Instagram shows many images but is the video's main data-intensive example.",
-        "c": "Most apps use a database; the rule is about where the time goes.",
-        "d": "Correct \u2014 the video says if time is lost in data movement it is data-intensive, and if lost in computation it is compute-intensive."
+        "c": "Most apps use a database. The rule is about where the time goes.",
+        "d": "Correct. The video says if time is lost in data movement it is data-intensive, and if lost in computation it is compute-intensive."
       },
       "tags": [
         "data-vs-compute"
@@ -164,7 +164,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video says media is not stored directly in the databases.",
-        "b": "Correct \u2014 the video says Instagram uses a CDN to serve images and videos, and the database stores only the location of each file.",
+        "b": "Correct. The video says Instagram uses a CDN to serve images and videos, and the database stores only the location of each file.",
         "c": "The video does not say media is kept on users' phones.",
         "d": "The video says Instagram hardly touches the CPU or GPU."
       },
@@ -197,8 +197,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says components cost money, and putting effort into the wrong components is bad system design.",
-        "b": "Both types can face latency; the video's scenario has both apps slow.",
+        "a": "Correct. The video says components cost money, and putting effort into the wrong components is bad system design.",
+        "b": "Both types can face latency. The video's scenario has both apps slow.",
         "c": "The video says Instagram adds multiple databases, so this is false.",
         "d": "The video links the type to which components to improve, not to the language."
       },
@@ -233,7 +233,7 @@
       "explanations": {
         "a": "The video says in data-intensive apps we do not blame the client to upgrade their CPU.",
         "b": "Data-intensive apps have simple calculation, so maths is rarely the problem.",
-        "c": "Correct \u2014 the video says we blame our database calls, network calls, and server configuration, not the client's CPU.",
+        "c": "Correct. The video says we blame our database calls, network calls, and server configuration, not the client's CPU.",
         "d": "The video does not suggest removing features to fix data-intensive slowness."
       },
       "tags": [
@@ -266,9 +266,9 @@
       "answer": "d",
       "explanations": {
         "a": "This is not a reason the video gives.",
-        "b": "Instagram has millions of users; the issue is what kind of work they create.",
+        "b": "Instagram has millions of users. The issue is what kind of work they create.",
         "c": "The video says the feed has no complex maths.",
-        "d": "Correct \u2014 the video says for Instagram we hardly touch the CPU or GPU, since the issue is data movement between components."
+        "d": "Correct. The video says for Instagram we hardly touch the CPU or GPU, since the issue is data movement between components."
       },
       "tags": [
         "data-intensive"
@@ -300,7 +300,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video lists this as a data-intensive worry.",
-        "b": "Correct \u2014 the video lists \"can we use GPU instead of CPU?\" among the compute-intensive worries, with speed, parallel work, and compute cost.",
+        "b": "Correct. The video lists \"can we use GPU instead of CPU?\" among the compute-intensive worries, with speed, parallel work, and compute cost.",
         "c": "The video lists this as a data-intensive worry.",
         "d": "The video lists this as a data-intensive worry."
       },
@@ -333,7 +333,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says YouTube is data-intensive for serving videos and compute-intensive for recommendations.",
+        "a": "Correct. The video says YouTube is data-intensive for serving videos and compute-intensive for recommendations.",
         "b": "This swaps the two features.",
         "c": "The video says the type can depend on the feature, and YouTube has a compute-intensive part.",
         "d": "The video says serving videos is data-intensive."
@@ -369,7 +369,7 @@
       "explanations": {
         "a": "The photo already loads quickly, so caching does not touch the slow part.",
         "b": "A CDN speeds up delivering files, but the time here is lost in calculation.",
-        "c": "Correct \u2014 the time is lost in computation, and the video's compute-intensive levers include using a GPU and doing work in parallel.",
+        "c": "Correct. The time is lost in computation, and the video's compute-intensive levers include using a GPU and doing work in parallel.",
         "d": "More databases help data movement, not a slow calculation."
       },
       "tags": [
@@ -402,7 +402,7 @@
       "answer": "b",
       "explanations": {
         "a": "The CPU is mostly idle, so more computing power will not remove the wait.",
-        "b": "Correct \u2014 time lost in data movement means a data-intensive problem, so the video's levers are databases, caching, and network calls.",
+        "b": "Correct. Time lost in data movement means a data-intensive problem, so the video's levers are databases, caching, and network calls.",
         "c": "The video says for data-intensive apps we do not blame the client's CPU.",
         "d": "A feed has little maths, so faster maths will not help much."
       },
@@ -438,7 +438,7 @@
         "a": "The video says GPUs help computation, not data movement.",
         "b": "Users' phones are not what the team changed.",
         "c": "Buying hardware does not change where the app's time is lost.",
-        "d": "Correct \u2014 the video says focusing on GPU and CPU in a data-intensive app brings no big change and wastes money, which is bad system design."
+        "d": "Correct. The video says focusing on GPU and CPU in a data-intensive app brings no big change and wastes money, which is bad system design."
       },
       "tags": [
         "data-vs-compute"
@@ -469,10 +469,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Many users does not make every feature data-intensive; feature 2's time goes into calculation.",
+        "a": "Many users does not make every feature data-intensive. Feature 2's time goes into calculation.",
         "b": "Feature 1 mostly moves data from the database to users, with little maths.",
-        "c": "Correct \u2014 like the video's YouTube example, the type depends on the feature: feature 1 loses time moving data and feature 2 in computation.",
-        "d": "This swaps the two; menus are mostly data movement and routing is mostly calculation."
+        "c": "Correct. Like the video's YouTube example, the type depends on the feature: feature 1 loses time moving data and feature 2 in computation.",
+        "d": "This swaps the two. Menus are mostly data movement and routing is mostly calculation."
       },
       "tags": [
         "data-vs-compute"
@@ -503,7 +503,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video's flight simulator example lists parallelism, GPU versus CPU, reducing cost, and good algorithms.",
+        "a": "Correct. The video's flight simulator example lists parallelism, GPU versus CPU, reducing cost, and good algorithms.",
         "b": "These are the levers the video gives for Instagram, a data-intensive app.",
         "c": "This is Instagram's approach to media, not a simulator's need.",
         "d": "The video does not suggest moving the simulation work to users' devices."
@@ -532,7 +532,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "State the video's rule of thumb for deciding whether a feature is data-intensive or compute-intensive, and explain why making this decision early saves money.",
-      "modelAnswer": "The rule is: if time is lost in data movement, the feature is data-intensive; if time is lost in computation, it is compute-intensive. Data-intensive problems are fixed with things like databases, caching, and better network calls, while compute-intensive problems are fixed with parallel work, GPUs, and better algorithms. Components are not free, so if you put money into the wrong ones, for example GPUs for a slow feed, you pay more without solving the problem. Deciding the type first saves money, time, and complexity.",
+      "modelAnswer": "The rule is: if time is lost in data movement, the feature is data-intensive, and if time is lost in computation, it is compute-intensive. Data-intensive problems are fixed with things like databases, caching, and better network calls, while compute-intensive problems are fixed with parallel work, GPUs, and better algorithms. Components are not free, so if you put money into the wrong ones, for example GPUs for a slow feed, you pay more without solving the problem. Deciding the type first saves money, time, and complexity.",
       "rubric": [
         "States the rule: data movement means data-intensive, computation means compute-intensive.",
         "Links each type to its own kind of fixes.",

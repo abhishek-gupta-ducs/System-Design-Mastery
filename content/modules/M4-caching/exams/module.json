@@ -1,6 +1,6 @@
 {
   "id": "M4-exam",
-  "title": "Module 4 Exam — Caching",
+  "title": "Module 4 Exam: Caching",
   "description": "Covers cache fundamentals, read/write strategies, eviction policies, invalidation, and cache stampede mitigation.",
   "scope": "M4",
   "questions": [
@@ -31,7 +31,7 @@
       "explanations": {
         "a": "The courses table supplied the course name.",
         "b": "The prices table supplied the region-based price and discounted price.",
-        "c": "Correct — The video says the thumbnail comes from the CDN, where static files are saved.",
+        "c": "Correct. The video says the thumbnail comes from the CDN, where static files are saved.",
         "d": "The course_info table supplied the important sections."
       },
       "tags": [
@@ -65,9 +65,9 @@
       "answer": "b",
       "explanations": {
         "a": "A cache hit is when the data is found in the cache.",
-        "b": "Correct — The video defines a cache miss as not finding the data in the cache and fetching it from the database instead.",
+        "b": "Correct. The video defines a cache miss as not finding the data in the cache and fetching it from the database instead.",
         "c": "Eviction is removing data to make room, not failing to find it.",
-        "d": "A write stores data; it is not about a failed lookup."
+        "d": "A write stores data. It is not about a failed lookup."
       },
       "tags": [
         "cache-miss"
@@ -101,7 +101,7 @@
         "a": "Client-side cache is on the user's browser or mobile app.",
         "b": "A browser cache is on the user's device, so it is client-side.",
         "c": "Database cache is inside the database itself.",
-        "d": "Correct — The video says data stored in backend systems is called server-side cache."
+        "d": "Correct. The video says data stored in backend systems is called server-side cache."
       },
       "tags": [
         "cache-locations"
@@ -134,7 +134,7 @@
       "explanations": {
         "a": "The video says read-through does not write values into the cache.",
         "b": "Cache-then-database describes write-through.",
-        "c": "Correct — The video says that in RTC, reads go to the cache but writes go straight to the database.",
+        "c": "Correct. The video says that in RTC, reads go to the cache but writes go straight to the database.",
         "d": "Updating the database later describes write-back."
       },
       "tags": [
@@ -168,7 +168,7 @@
       "explanations": {
         "a": "Keeping unread data out of the cache is the benefit of write-around and read-through.",
         "b": "Finishing before the database is updated is write-back.",
-        "c": "Correct — The video says every write goes into the cache and then the database, so the cache always has the latest value.",
+        "c": "Correct. The video says every write goes into the cache and then the database, so the cache always has the latest value.",
         "d": "A write-through cache still has limited memory and needs eviction."
       },
       "tags": [
@@ -201,7 +201,7 @@
       "answer": "b",
       "explanations": {
         "a": "Evicting the least recently used entry is LRU.",
-        "b": "Correct — The video describes MRU as the exact opposite of LRU: it deletes the most recently used data.",
+        "b": "Correct. The video describes MRU as the exact opposite of LRU: it deletes the most recently used data.",
         "c": "Evicting the least often used entry is LFU.",
         "d": "Evicting the first-added entry is FIFO."
       },
@@ -237,7 +237,7 @@
         "a": "FIFO removes the first item put in, like a queue.",
         "b": "LFU removes the least frequently used item.",
         "c": "LRU removes the least recently used item.",
-        "d": "Correct — The video describes LIFO (last in, first out) as a stack, where the last object inserted is evicted first."
+        "d": "Correct. The video describes LIFO (last in, first out) as a stack, where the last object inserted is evicted first."
       },
       "tags": [
         "lifo"
@@ -269,8 +269,8 @@
       "answer": "c",
       "explanations": {
         "a": "Versioned keys are an invalidation tactic, not a way to spread expiry times.",
-        "b": "Negative caching stores 'not found' results; it does not spread out expiry.",
-        "c": "Correct — The lesson's 'never expire all at once' fix adds jitter to TTLs so expiry times are spread out.",
+        "b": "Negative caching stores 'not found' results. It does not spread out expiry.",
+        "c": "Correct. The lesson's 'never expire all at once' fix adds jitter to TTLs so expiry times are spread out.",
         "d": "Write-around is a write strategy from the strategies lesson."
       },
       "tags": [
@@ -304,9 +304,9 @@
       "answer": "d",
       "explanations": {
         "a": "Homepage course data is read on every visit and rarely written.",
-        "b": "The database does store the course data; the problem was fetching the same data again and again.",
+        "b": "The database does store the course data. The problem was fetching the same data again and again.",
         "c": "The video's point is that the data hardly changes, not that it changes constantly.",
-        "d": "Correct — The video points out that the homepage courses are effectively static, yet every visit fetched them again, adding latency."
+        "d": "Correct. The video points out that the homepage courses are effectively static, yet every visit fetched them again, adding latency."
       },
       "tags": [
         "cache-basics"
@@ -320,7 +320,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It is safe in the database; requests miss until the cache refills"
+          "text": "It is safe in the database, and requests miss until the cache refills"
         },
         {
           "id": "b",
@@ -337,8 +337,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says the cache is an optimization you can afford to lose; the database still has the data, and misses reload and refill the cache.",
-        "b": "The database remains the source of truth; the cache holds only copies.",
+        "a": "Correct. The lesson says the cache is an optimization you can afford to lose. The database still has the data, and misses reload and refill the cache.",
+        "b": "The database remains the source of truth. The cache holds only copies.",
         "c": "Misses are handled by reading the database, and the video says not to copy the whole database into the cache anyway.",
         "d": "Entries that were lost cannot produce hits."
       },
@@ -355,11 +355,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Write-through: after the cache and database; write-back: after the cache only"
+          "text": "Write-through: after the cache and database, and write-back: after the cache only"
         },
         {
           "id": "b",
-          "text": "Write-through: after the cache only; write-back: after the database"
+          "text": "Write-through: after the cache only, and write-back: after the database"
         },
         {
           "id": "c",
@@ -372,9 +372,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — In write-through the write goes to the cache and then the database before it is done; in write-back it is done at the cache and the database is updated asynchronously.",
+        "a": "Correct. In write-through the write goes to the cache and then the database before it is done. In write-back it is done at the cache and the database is updated asynchronously.",
         "b": "This reverses the two strategies.",
-        "c": "Neither strategy skips the cache on writes; that would be write-around.",
+        "c": "Neither strategy skips the cache on writes. That would be write-around.",
         "d": "Write-through also updates the database as part of the write."
       },
       "tags": [
@@ -409,7 +409,7 @@
       "explanations": {
         "a": "Write-through puts every new comment into the cache, read or not.",
         "b": "Write-back also writes every comment into the cache first.",
-        "c": "Correct — Like the video's Twitter example, write-around sends writes straight to the database and caches only what people actually read.",
+        "c": "Correct. Like the video's Twitter example, write-around sends writes straight to the database and caches only what people actually read.",
         "d": "A long TTL would keep unread comments in the cache even longer."
       },
       "tags": [
@@ -442,7 +442,7 @@
       "answer": "b",
       "explanations": {
         "a": "Waiting for the database is write-through behaviour, not write-back.",
-        "b": "Correct — The video says the database write is asynchronous, so errors can happen there, and the notes add that data can be lost if the cache fails first.",
+        "b": "Correct. The video says the database write is asynchronous, so errors can happen there, and the notes add that data can be lost if the cache fails first.",
         "c": "Skipping the cache on writes is write-around.",
         "d": "Write-back is used exactly for data that changes often, like order status."
       },
@@ -479,7 +479,7 @@
         "a": "LFU decides by use count, not by TTL.",
         "b": "Removing the most recently added item is LIFO, not LFU.",
         "c": "Removing the first-added item is FIFO, and the new product was not added first.",
-        "d": "Correct — The notes say LFU can be slow to admit new hot items because their counts start low."
+        "d": "Correct. The notes say LFU can be slow to admit new hot items because their counts start low."
       },
       "tags": [
         "lfu"
@@ -493,7 +493,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing; TTL alone keeps the cache from ever filling"
+          "text": "Nothing, because TTL alone keeps the cache from ever filling"
         },
         {
           "id": "b",
@@ -512,7 +512,7 @@
       "explanations": {
         "a": "The notes say TTL alone does not cap memory when keys keep being added.",
         "b": "The database is not an overflow area for the cache.",
-        "c": "Correct — The notes say TTL limits lifetime but a capacity policy is still needed to pick victims when memory is full.",
+        "c": "Correct. The notes say TTL limits lifetime but a capacity policy is still needed to pick victims when memory is full.",
         "d": "TTL does not cut itself short when memory runs out."
       },
       "tags": [
@@ -545,7 +545,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says with a mutex or per-key lock one loader refreshes while the others wait or get the stale value.",
+        "a": "Correct. The lesson says with a mutex or per-key lock one loader refreshes while the others wait or get the stale value.",
         "b": "If every request queried the database, the lock would not protect anything.",
         "c": "The lesson does not describe returning errors to the waiting requests.",
         "d": "Deleting the key again would cause more misses."
@@ -581,7 +581,7 @@
       "explanations": {
         "a": "Versioning does not line up expiry times.",
         "b": "Cache layers do not sync versions with each other automatically.",
-        "c": "Correct — The lesson says to version keys when multiple cache layers exist, because readers ask for the new key and old copies become harmless.",
+        "c": "Correct. The lesson says to version keys when multiple cache layers exist, because readers ask for the new key and old copies become harmless.",
         "d": "Versioned keys affect cache lookups, not how the database accepts writes."
       },
       "tags": [
@@ -614,7 +614,7 @@
       "answer": "b",
       "explanations": {
         "a": "800 is ten times too small.",
-        "b": "Correct — 8 × 4 × 5,000 = 160,000 lookups a day, and the 5% that miss is 160,000 × 0.05 = 8,000.",
+        "b": "Correct. 8 × 4 × 5,000 = 160,000 lookups a day, and the 5% that miss is 160,000 × 0.05 = 8,000.",
         "c": "16,000 would be a 10% miss rate.",
         "d": "152,000 is the number of hits, which the cache serves."
       },
@@ -631,7 +631,7 @@
       "options": [
         {
           "id": "a",
-          "text": "9:02 is a miss; 9:06 is a hit"
+          "text": "9:02 is a miss, and 9:06 is a hit"
         },
         {
           "id": "b",
@@ -643,7 +643,7 @@
         },
         {
           "id": "d",
-          "text": "9:02 is a hit; 9:06 is a miss"
+          "text": "9:02 is a hit, and 9:06 is a miss"
         }
       ],
       "answer": "d",
@@ -651,7 +651,7 @@
         "a": "At 9:02 the entry is still within its TTL, so it is found.",
         "b": "By 9:06 the 5-minute TTL has passed, so the entry has expired.",
         "c": "9:02 falls inside the TTL, so it cannot be a miss.",
-        "d": "Correct — The entry lives until 9:05, so 9:02 is a hit; at 9:06 it has expired, so the request misses and loads from the database."
+        "d": "Correct. The entry lives until 9:05, so 9:02 is a hit. At 9:06 it has expired, so the request misses and loads from the database."
       },
       "tags": [
         "ttl",
@@ -666,11 +666,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Stock: hit with the new value; tweet: miss, then cached"
+          "text": "Stock: hit with the new value. Tweet: miss, then cached"
         },
         {
           "id": "b",
-          "text": "Stock: miss, then cached; tweet: hit with the new value"
+          "text": "Stock: miss, then cached. Tweet: hit with the new value"
         },
         {
           "id": "c",
@@ -683,7 +683,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Write-through put the new price in the cache, so the read hits; write-around skipped the cache, so the tweet read misses and fills the cache.",
+        "a": "Correct. Write-through put the new price in the cache, so the read hits. Write-around skipped the cache, so the tweet read misses and fills the cache.",
         "b": "This swaps the two strategies.",
         "c": "Write-around does not put the new tweet in the cache.",
         "d": "Write-through did put the new price in the cache."
@@ -720,7 +720,7 @@
       "explanations": {
         "a": "That update only existed in the cache, which crashed.",
         "b": "That update also had not reached the database yet.",
-        "c": "Correct — Only 'placed' was written to the database in the background, so the two later updates are lost, which is the risk the video warns about with the async write.",
+        "c": "Correct. Only 'placed' was written to the database in the background, so the two later updates are lost, which is the risk the video warns about with the async write.",
         "d": "The order itself was saved with status 'placed'."
       },
       "tags": [
@@ -736,25 +736,25 @@
       "options": [
         {
           "id": "a",
-          "text": "FIFO evicts C; LRU evicts A"
+          "text": "FIFO evicts C, LRU evicts A"
         },
         {
           "id": "b",
-          "text": "FIFO evicts A; LRU evicts C"
+          "text": "FIFO evicts A, LRU evicts C"
         },
         {
           "id": "c",
-          "text": "FIFO evicts A; LRU evicts B"
+          "text": "FIFO evicts A, LRU evicts B"
         },
         {
           "id": "d",
-          "text": "FIFO evicts B; LRU evicts C"
+          "text": "FIFO evicts B, LRU evicts C"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "C was added last of the three, so FIFO keeps it, and A was used just before D.",
-        "b": "Correct — FIFO removes A, the first added; for LRU, after B and A are used again, C has the oldest last use.",
+        "b": "Correct. FIFO removes A, the first added. For LRU, after B and A are used again, C has the oldest last use.",
         "c": "B was used more recently than C, so LRU keeps B.",
         "d": "B was not the first item added."
       },
@@ -789,7 +789,7 @@
       "answer": "b",
       "explanations": {
         "a": "LRU would keep the song that just finished, since it was used most recently.",
-        "b": "Correct — Like the video's YouTube example, MRU drops the item just used because it is the least likely to be needed again.",
+        "b": "Correct. Like the video's YouTube example, MRU drops the item just used because it is the least likely to be needed again.",
         "c": "LFU looks at use counts, and each song here is played once.",
         "d": "FIFO removes by arrival order, which could drop the preloaded upcoming songs."
       },
@@ -805,27 +805,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Stale reads that last for hours; a longer TTL helps"
+          "text": "Stale reads that last for hours, and a longer TTL helps"
         },
         {
           "id": "b",
-          "text": "The cache filling up; switching from LRU to FIFO helps"
+          "text": "The cache filling up, and switching from LRU to FIFO helps"
         },
         {
           "id": "c",
-          "text": "Lost writes after a cache crash; write-back helps"
+          "text": "Lost writes after a cache crash, and write-back helps"
         },
         {
           "id": "d",
-          "text": "A burst of misses after each delete; singleflight helps"
+          "text": "A burst of misses after each delete, and singleflight helps"
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "Deleting after each update keeps data fresh, so long-lasting stale reads are not the issue.",
-        "b": "Deleting keys frees space; the problem is the crowd of misses, not memory.",
+        "b": "Deleting keys frees space. The problem is the crowd of misses, not memory.",
         "c": "Lost writes are a write-back risk, and switching to write-back would not stop the misses.",
-        "d": "Correct — The lesson's trade-off table says aggressive delete on write can cause miss storms when many readers want the key, and coalescing loads with singleflight or a lock protects the database."
+        "d": "Correct. The lesson's trade-off table says aggressive delete on write can cause miss storms when many readers want the key, and coalescing loads with singleflight or a lock protects the database."
       },
       "tags": [
         "stampede",
@@ -857,7 +857,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — This is the versioned-keys idea from the lesson: the new name is a cache miss that loads the new logo, and old copies become harmless.",
+        "a": "Correct. This is the versioned-keys idea from the lesson: the new name is a cache miss that loads the new logo, and old copies become harmless.",
         "b": "The page no longer asks for logo-v3.png, so the old cached file is not shown.",
         "c": "Different names are different keys, so they do not conflict.",
         "d": "The point of versioning is that you do not need to delete old copies from every cache."

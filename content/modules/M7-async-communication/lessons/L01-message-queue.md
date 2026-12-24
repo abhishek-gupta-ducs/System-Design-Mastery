@@ -21,15 +21,15 @@ clips: ["36-message-queue"]
 
 The instructor starts with the request types a system handles before introducing queues:
 
-- **Sync** — the caller needs an answer **now** for the system to keep working correctly.
-- **Async** — the system accepts the request, but there is no hurry to respond (sometimes no response at all); the work happens in the background.
+- **Sync**: the caller needs an answer **now** for the system to keep working correctly.
+- **Async**: the system accepts the request, but there is no hurry to respond (sometimes no response at all). The work happens in the background.
 
 His example: someone buys a product in an online store. Three things must happen:
 
 | Task | Sync or async? | Why |
 |------|----------------|-----|
 | Update **inventory** | **Sync** | If one unit is left, it must go out of stock immediately or another buyer may purchase it |
-| Send **order-confirmation email** (or SMS / WhatsApp) | Async | A minute late is fine; hand it to an email service |
+| Send **order-confirmation email** (or SMS / WhatsApp) | Async | A minute late is fine, so hand it to an email service |
 | Notify the **delivery partner** | Async | Not urgent, and the delivery service owns that work |
 
 Where he says work should stay **sync**: financial and security-sensitive operations, and **dependent** steps (you cannot email order details before the order itself is confirmed).
@@ -38,7 +38,7 @@ His **golden rule** for async: if you can **fire the request and forget about it
 
 > Note: the video suggests OTP timers are ~30 s *because* delivery is async. OTP validity windows are mainly a **security** choice (how long a code stays guessable). The point that OTP *sending* can be queued still stands.
 
-A **message queue** is middleware that buffers **messages** from **producers** until **consumers** process them. Producers do not need the consumer to be online or fast at send time — the queue **decouples** availability, scale, and failure domains. The instructor describes it as a **buffer or broker** between two services: the e-commerce app just dumps email requests into the queue, and the queue takes responsibility for delivering them.
+A **message queue** is middleware that buffers **messages** from **producers** until **consumers** process them. Producers do not need the consumer to be online or fast at send time, because the queue **decouples** availability, scale, and failure domains. The instructor describes it as a **buffer or broker** between two services: the e-commerce app just dumps email requests into the queue, and the queue takes responsibility for delivering them.
 
 The video gives three reasons to put a queue between the app and the email service, instead of calling the email service directly:
 
@@ -63,12 +63,12 @@ Typical motivations:
 
 | Problem | How a queue helps |
 |---------|-------------------|
-| Spike traffic | Absorb bursts; workers drain at steady rate |
+| Spike traffic | Absorb bursts, and workers drain at steady rate |
 | Slow downstream | API returns after enqueue, not after full job |
 | Third-party rate limits | Smooth outbound calls |
 | Microservice coupling | Services talk via contracts, not direct calls |
 
-**Point-to-point** (classic queue): each message is usually processed by **one** consumer in a competing-consumer pool. Good for **jobs** — send email, resize image, settle payment async.
+**Point-to-point** (classic queue): each message is usually processed by **one** consumer in a competing-consumer pool. Good for **jobs**: send email, resize image, settle payment async.
 
 > Terminology: the video uses **publisher/subscriber** as synonyms for **producer/consumer**. In industry usage, "pub-sub" usually means **fan-out** (every subscriber gets its own copy), which is different from a competing-consumer queue. The next lesson covers that difference.
 
@@ -100,7 +100,7 @@ flowchart LR
 | **Pull** | The **consumer** fetches the next message when it is free | Consumers control their own pace (natural backpressure). Examples: SQS, Kafka |
 | **Push** | The **queue/broker** sends messages to the consumer | Low-latency delivery. Needs flow control (prefetch limits) so slow consumers are not overwhelmed. Examples: RabbitMQ consumers, webhook-style push subscriptions |
 
-**Message** contents: payload (JSON, protobuf), **metadata** (timestamp, correlation id, retry count), sometimes **headers** for routing. Keep payloads **small**; store blobs in object storage and pass a reference id.
+**Message** contents: payload (JSON, protobuf), **metadata** (timestamp, correlation id, retry count), sometimes **headers** for routing. Keep payloads **small**. Store blobs in object storage and pass a reference id.
 
 **Delivery flow (simplified):**
 
@@ -125,7 +125,7 @@ Popular systems (conceptually similar, details differ): Amazon SQS, RabbitMQ que
 
 ## Worked example
 
-**Alien Bank** — after a transfer, the API must update fraud scoring, send a push notification, and refresh the monthly statement cache. Doing all three synchronously makes transfer latency depend on the slowest partner.
+**Alien Bank**: after a transfer, the API must update fraud scoring, send a push notification, and refresh the monthly statement cache. Doing all three synchronously makes transfer latency depend on the slowest partner.
 
 Enqueue three messages (or one event consumed by three workers):
 
@@ -148,7 +148,7 @@ Queues are a poor default when the user **must** see the result immediately (unl
 
 ## In interviews / at work
 
-Say **what** you enqueue, **when** (after DB commit), **who** consumes, and **what happens on failure** (retry, DLQ, idempotency key). Interviewers probe: “Why not HTTP?” — answer latency, coupling, and burst absorption. In production, alert on **queue depth**, **age of oldest message**, and consumer **error rate**.
+Say **what** you enqueue, **when** (after DB commit), **who** consumes, and **what happens on failure** (retry, DLQ, idempotency key). Interviewers probe: "Why not HTTP?" Answer with latency, coupling, and burst absorption. In production, alert on **queue depth**, **age of oldest message**, and consumer **error rate**.
 
 ## Key takeaways
 

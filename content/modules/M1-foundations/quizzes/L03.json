@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L03",
-  "title": "Components of System Design \u2014 Quiz",
+  "title": "Components of System Design: Quiz",
   "questions": [
     {
       "id": "M1-L03-mcq-e1",
@@ -27,7 +27,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says apps like WhatsApp, Instagram, and YouTube show data as images, videos, audio, or text.",
+        "a": "Correct. The video says apps like WhatsApp, Instagram, and YouTube show data as images, videos, audio, or text.",
         "b": "These are ways of organising data, not the four forms the video names.",
         "c": "These are things systems produce, not the four forms of data the video names.",
         "d": "These are kinds of fields, not the four broad forms the video names."
@@ -64,7 +64,7 @@
       "explanations": {
         "a": "The video does not classify databases by speed.",
         "b": "Client and server are other layers of the system, not database families.",
-        "c": "Correct \u2014 the video says databases can be categorized into SQL and NoSQL, each with many products.",
+        "c": "Correct. The video says databases can be categorized into SQL and NoSQL, each with many products.",
         "d": "Cache and message queue are separate components, not database families."
       },
       "tags": [
@@ -96,10 +96,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The cache keeps frequently used data close; it does not expose endpoints for every action.",
-        "b": "The load balancer spreads requests across servers; it does not hide the database.",
+        "a": "The cache keeps frequently used data close. It does not expose endpoints for every action.",
+        "b": "The load balancer spreads requests across servers. It does not hide the database.",
         "c": "The message queue stores and delivers requests between services.",
-        "d": "Correct \u2014 the video says application code hides the complexity of the database and gives endpoints (APIs) to the world."
+        "d": "Correct. The video says application code hides the complexity of the database and gives endpoints (APIs) to the world."
       },
       "tags": [
         "application-code",
@@ -132,8 +132,8 @@
       "answer": "b",
       "explanations": {
         "a": "A cache is a separate component, not a client.",
-        "b": "Correct \u2014 the video says a client can be a mobile app, a web app, or even an ATM machine.",
-        "c": "A database stores data; it is not a client.",
+        "b": "Correct. The video says a client can be a mobile app, a web app, or even an ATM machine.",
+        "c": "A database stores data. It is not a client.",
         "d": "A message queue is a broker between services, not a client."
       },
       "tags": [
@@ -165,7 +165,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says we monitor whether the load balancer works, whether app code has errors (with stack traces), and whether a new feature broke another.",
+        "a": "Correct. The video says we monitor whether the load balancer works, whether app code has errors (with stack traces), and whether a new feature broke another.",
         "b": "That describes a cache.",
         "c": "That describes a message queue.",
         "d": "That describes a load balancer."
@@ -200,7 +200,7 @@
       "answer": "b",
       "explanations": {
         "a": "That is the reason for application code, not for a cache.",
-        "b": "Correct \u2014 the video says database calls can be heavy (for example, a query across 12 tables), so frequently used data goes in a cache.",
+        "b": "Correct. The video says database calls can be heavy (for example, a query across 12 tables), so frequently used data goes in a cache.",
         "c": "That is the reason for a message queue.",
         "d": "That is the reason for a load balancer."
       },
@@ -235,7 +235,7 @@
       "explanations": {
         "a": "In an asynchronous call the order service would move on without waiting.",
         "b": "Caching is about reusing stored data, not about waiting for a reply.",
-        "c": "Correct \u2014 the video says calls where we wait for a response from the other service are synchronous.",
+        "c": "Correct. The video says calls where we wait for a response from the other service are synchronous.",
         "d": "Load balancing is about choosing a server, not about waiting for a reply."
       },
       "tags": [
@@ -267,10 +267,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video does not say this; several servers can use the database.",
+        "a": "The video does not say this. Several servers can use the database.",
         "b": "The lesson does not say servers need separate copies of the data.",
         "c": "The video does not link load balancers to refreshing the cache.",
-        "d": "Correct \u2014 the video says with multiple servers the client would have to decide where to go, so a load balancer takes that control, checks health, and divides requests."
+        "d": "Correct. The video says with multiple servers the client would have to decide where to go, so a load balancer takes that control, checks health, and divides requests."
       },
       "tags": [
         "load-balancer"
@@ -301,9 +301,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says knowing JSON and hitting endpoints is still too tedious for normal users, so a client app sits in front.",
-        "b": "The application code reads from the database; the client is for the user.",
-        "c": "The data stays in the database; the client is just the user's way in.",
+        "a": "Correct. The video says knowing JSON and hitting endpoints is still too tedious for normal users, so a client app sits in front.",
+        "b": "The application code reads from the database. The client is for the user.",
+        "c": "The data stays in the database. The client is just the user's way in.",
         "d": "Health checks are the load balancer's job."
       },
       "tags": [
@@ -336,7 +336,7 @@
       "answer": "b",
       "explanations": {
         "a": "Those are the load balancer's two jobs.",
-        "b": "Correct \u2014 the video says the queue stores requests from one service and takes care of sending them to the other, handling retries and failures.",
+        "b": "Correct. The video says the queue stores requests from one service and takes care of sending them to the other, handling retries and failures.",
         "c": "That is what application code does.",
         "d": "That is what a cache does."
       },
@@ -369,9 +369,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A queue helps with tasks that do not need an immediate answer; the visitor is waiting for this data.",
+        "a": "A queue helps with tasks that do not need an immediate answer. The visitor is waiting for this data.",
         "b": "Another client does not reduce the heavy database work.",
-        "c": "Correct \u2014 the video says heavy database calls for frequently used data are the reason for a cache, and these popular posts are exactly that.",
+        "c": "Correct. The video says heavy database calls for frequently used data are the reason for a cache, and these popular posts are exactly that.",
         "d": "Monitoring helps you see the slowness but does not remove the repeated heavy query."
       },
       "tags": [
@@ -403,8 +403,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video's order-and-SMS example shows that a task that need not be waited on can go to a message queue, making the call asynchronous.",
-        "b": "Caching helps repeated reads; the delay here comes from waiting on the email service.",
+        "a": "Correct. The video's order-and-SMS example shows that a task that need not be waited on can go to a message queue, making the call asynchronous.",
+        "b": "Caching helps repeated reads. The delay here comes from waiting on the email service.",
         "c": "That keeps the user waiting, which is the problem to solve.",
         "d": "Another client does not remove the wait on the email service."
       },
@@ -438,10 +438,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The load balancer checks whether servers respond; it does not explain errors inside a feature.",
-        "b": "A cache speeds up reads; it does not record errors.",
-        "c": "A queue delivers requests between services; it is not the tool for finding errors.",
-        "d": "Correct \u2014 the video says monitoring and logs tell us if app code has errors, give the stack trace to reproduce it, and show if a new feature broke an old one."
+        "a": "The load balancer checks whether servers respond. It does not explain errors inside a feature.",
+        "b": "A cache speeds up reads. It does not record errors.",
+        "c": "A queue delivers requests between services. It is not the tool for finding errors.",
+        "d": "Correct. The video says monitoring and logs tell us if app code has errors, give the stack trace to reproduce it, and show if a new feature broke an old one."
       },
       "tags": [
         "monitoring"
@@ -472,10 +472,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The database does not route client requests; that is the load balancer's job.",
-        "b": "Correct \u2014 the video says the load balancer checks whether servers are healthy and divides requests; without it, nothing steers clients away from the crashed server.",
-        "c": "A cache stores frequently used data; it does not take over a crashed server's work.",
-        "d": "A message queue delivers requests between services; it does not replace servers."
+        "a": "The database does not route client requests. That is the load balancer's job.",
+        "b": "Correct. The video says the load balancer checks whether servers are healthy and divides requests. Without it, nothing steers clients away from the crashed server.",
+        "c": "A cache stores frequently used data. It does not take over a crashed server's work.",
+        "d": "A message queue delivers requests between services. It does not replace servers."
       },
       "tags": [
         "load-balancer"
@@ -497,7 +497,7 @@
         },
         {
           "id": "c",
-          "text": "The database stores and retrieves the data; the cache keeps frequently used data close."
+          "text": "The database stores and retrieves the data. The cache keeps frequently used data close."
         },
         {
           "id": "d",
@@ -507,8 +507,8 @@
       "answer": "c",
       "explanations": {
         "a": "This reverses the roles: the database holds the data and the cache holds the frequently used part.",
-        "b": "The video keeps the database; the cache only saves trips to it.",
-        "c": "Correct \u2014 the video makes the database the place to store and retrieve data, and the cache a faster layer for frequently used data.",
+        "b": "The video keeps the database. The cache only saves trips to it.",
+        "c": "Correct. The video makes the database the place to store and retrieve data, and the cache a faster layer for frequently used data.",
         "d": "Synchronous and asynchronous calls are about waiting for replies, not about the cache or database."
       },
       "tags": [
@@ -525,7 +525,7 @@
       "rubric": [
         "Names all seven: database, application code/APIs, client, cache, load balancer, message queue, monitoring and logs.",
         "Gives a correct reason for at least five of them.",
-        "Reasons match the video (e.g. cache because database calls are heavy; load balancer for health checks and dividing requests)."
+        "Reasons match the video (e.g. cache because database calls are heavy, load balancer for health checks and dividing requests)."
       ],
       "tags": [
         "components"

@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L04",
-  "title": "Partitioning — Quiz",
+  "title": "Partitioning: Quiz",
   "questions": [
     {
       "id": "M6-L04-mcq-e1",
@@ -28,9 +28,9 @@
       "answer": "b",
       "explanations": {
         "a": "Copying the whole dataset to every node is replication.",
-        "b": "Correct — The video describes partitioning as breaking the data by some logic and placing some of it on one node and the rest on other nodes.",
-        "c": "Partitioning does not compress data; it divides it across nodes.",
-        "d": "Partitioning keeps all the data; its first rule is that nothing is lost."
+        "b": "Correct. The video describes partitioning as breaking the data by some logic and placing some of it on one node and the rest on other nodes.",
+        "c": "Partitioning does not compress data. It divides it across nodes.",
+        "d": "Partitioning keeps all the data. Its first rule is that nothing is lost."
       },
       "tags": [
         "partitioning"
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "10,000 records was only an example of a node's limit, not a rule.",
         "b": "Partitions do not have to be in different countries.",
-        "c": "Correct — The video says the only required rule is that combining the partitions gives the entire dataset, so no data is lost.",
+        "c": "Correct. The video says the only required rule is that combining the partitions gives the entire dataset, so no data is lost.",
         "d": "Keeping full copies of each other would be replication, not partitioning."
       },
       "tags": [
@@ -95,10 +95,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video defines a hotspot as a partition that is getting more requests compared to the other ones.",
+        "a": "Correct. The video defines a hotspot as a partition that is getting more requests compared to the other ones.",
         "b": "New data can cause a hotspot, but the definition is about the number of requests.",
         "c": "The term is about request load, not physical temperature.",
-        "d": "Indexes are a separate topic; a hotspot is about uneven traffic."
+        "d": "Indexes are a separate topic. A hotspot is about uneven traffic."
       },
       "tags": [
         "hotspots"
@@ -130,7 +130,7 @@
       "answer": "b",
       "explanations": {
         "a": "Partition 1 only holds users up to 50,000.",
-        "b": "Correct — 72,000 falls in the range 50,001 to 100,000, which the video assigns to partition 2.",
+        "b": "Correct. 72,000 falls in the range 50,001 to 100,000, which the video assigns to partition 2.",
         "c": "In partitioning each record lives in one partition, not both.",
         "d": "The two ranges together cover users 1 to 100,000, so 72,000 has a place."
       },
@@ -164,7 +164,7 @@
       "answer": "b",
       "explanations": {
         "a": "An index covering every partition is the global index approach.",
-        "b": "Correct — The video and notes say each partition keeps its own secondary indexes over just its own data, like P1 indexing only cars 200–400.",
+        "b": "Correct. The video and notes say each partition keeps its own secondary indexes over just its own data, like P1 indexing only cars 200-400.",
         "c": "Updates have nothing to do with which rows an index covers.",
         "d": "Each partition indexes its own rows, not another partition's rows."
       },
@@ -198,7 +198,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video does not argue about price or user opinion.",
-        "b": "Correct — The instructor gives two concerns: data so huge it can't fit on one node, and search time getting worse even with secondary indexes.",
+        "b": "Correct. The instructor gives two concerns: data so huge it can't fit on one node, and search time getting worse even with secondary indexes.",
         "c": "The earlier lessons placed copies in different regions, so that is not the problem.",
         "d": "Replication does not speed up writes, and that is not the video's reason."
       },
@@ -233,7 +233,7 @@
       "explanations": {
         "a": "90% plus 10% is still the whole dataset, so completeness is fine.",
         "b": "Uneven sizes have nothing to do with how many copies exist.",
-        "c": "Correct — The video's second condition is even distribution; a 90/10 split beats the reason for partitioning because every node should share the work.",
+        "c": "Correct. The video's second condition is even distribution. A 90/10 split beats the reason for partitioning because every node should share the work.",
         "d": "Uneven data does not change which index approach a query uses."
       },
       "tags": [
@@ -265,10 +265,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says a hash function turns each ID into a number used for routing, yet if requests still bombard one partition you have to rearrange as before.",
+        "a": "Correct. The video says a hash function turns each ID into a number used for routing, yet if requests still bombard one partition you have to rearrange as before.",
         "b": "Keeping IDs in order describes key-range partitioning, not hashing.",
         "c": "The video says the hotspot challenge is still the same with hashing.",
-        "d": "Hashing picks one partition per key; it does not copy keys everywhere."
+        "d": "Hashing picks one partition per key. It does not copy keys everywhere."
       },
       "tags": [
         "hash-partitioning",
@@ -300,10 +300,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "With local indexes a write only touches its own partition's index; costly writes are the global index's drawback.",
+        "a": "With local indexes a write only touches its own partition's index. Costly writes are the global index's drawback.",
         "b": "The video's example shows indexes on more than one attribute.",
         "c": "Nothing in the lesson says replication loses indexes.",
-        "d": "Correct — The video says that because indexes live in each partition, the request is still sent to partitions that have no matching value, which makes the system heavy."
+        "d": "Correct. The video says that because indexes live in each partition, the request is still sent to partitions that have no matching value, which makes the system heavy."
       },
       "tags": [
         "secondary-index"
@@ -335,7 +335,7 @@
       "answer": "b",
       "explanations": {
         "a": "It is the other way round: reads improve and writes get harder.",
-        "b": "Correct — The video says the global index improves reading, but writing becomes a challenge since adding a row also means updating the global index.",
+        "b": "Correct. The video says the global index improves reading, but writing becomes a challenge since adding a row also means updating the global index.",
         "c": "The video names a clear downside: harder writes.",
         "d": "The whole point of the global index is to work across many partitions."
       },
@@ -368,10 +368,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Nothing says records are missing; the two partitions together still hold all users.",
-        "b": "Equal record counts are not enough; the video's problem is the uneven request load.",
-        "c": "Correct — The video calls partition 2 a hotspot: the app is far more popular in the US, so load is uneven even though the data was split equally.",
-        "d": "Splitting by region is allowed; completeness is only about not losing data."
+        "a": "Nothing says records are missing. The two partitions together still hold all users.",
+        "b": "Equal record counts are not enough. The video's problem is the uneven request load.",
+        "c": "Correct. The video calls partition 2 a hotspot: the app is far more popular in the US, so load is uneven even though the data was split equally.",
+        "d": "Splitting by region is allowed. Completeness is only about not losing data."
       },
       "tags": [
         "hotspots"
@@ -381,7 +381,7 @@
       "id": "M6-L04-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Use the video's cars example: P1 has red cars 350 and 359, P2 has red cars 610 and 690, and add P3 holding cars 800–900 with no red cars. A query asks for red cars. How many partitions receive the query with local indexes, and how many with a global index?",
+      "question": "Use the video's cars example: P1 has red cars 350 and 359, P2 has red cars 610 and 690, and add P3 holding cars 800-900 with no red cars. A query asks for red cars. How many partitions receive the query with local indexes, and how many with a global index?",
       "options": [
         {
           "id": "a",
@@ -402,10 +402,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "This is reversed; the global index is the one that skips partitions.",
+        "a": "This is reversed. The global index is the one that skips partitions.",
         "b": "Red cars exist in two partitions, so at least two must be asked.",
         "c": "The global index knows P3 has no red cars, so it does not send the query there.",
-        "d": "Correct — With local indexes every partition must be asked (3); the global index sends it only to P1 and P2, which hold red cars (2)."
+        "d": "Correct. With local indexes every partition must be asked (3). The global index sends it only to P1 and P2, which hold red cars (2)."
       },
       "tags": [
         "secondary-index"
@@ -436,8 +436,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The global index does not update itself; that extra write is the cost the video describes.",
-        "b": "Correct — The video says that when adding car 1011 to partition 79, you also have to update the global index that blue now includes 1011.",
+        "a": "The global index does not update itself. That extra write is the cost the video describes.",
+        "b": "Correct. The video says that when adding car 1011 to partition 79, you also have to update the global index that blue now includes 1011.",
         "c": "With a global index there is one shared index, not one per partition.",
         "d": "The index must change when data changes, or blue-car queries would miss car 1011."
       },
@@ -470,8 +470,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say to partition by user ID if almost all queries are per-user, so each query goes to one partition.",
-        "b": "The notes warn against partitioning only by creation time when queries need per-user history; one user's orders would be spread across many partitions.",
+        "a": "Correct. The notes say to partition by user ID if almost all queries are per-user, so each query goes to one partition.",
+        "b": "The notes warn against partitioning only by creation time when queries need per-user history. One user's orders would be spread across many partitions.",
         "c": "Product color does not match a per-user query.",
         "d": "Spreading one user's orders everywhere means every query must ask every partition."
       },
@@ -483,7 +483,7 @@
       "id": "M6-L04-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Following the video's \"ranges of hash values\" idea, a hash function spreads IDs evenly over the numbers 1 to 15. Hash values 1–10 go to P1 and 11–15 go to P2. What happens?",
+      "question": "Following the video's \"ranges of hash values\" idea, a hash function spreads IDs evenly over the numbers 1 to 15. Hash values 1-10 go to P1 and 11-15 go to P2. What happens?",
       "options": [
         {
           "id": "a",
@@ -504,10 +504,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Hashing only helps if the ranges are equal; these ranges are 10 values and 5 values.",
+        "a": "Hashing only helps if the ranges are equal. These ranges are 10 values and 5 values.",
         "b": "P2 covers only 5 of the 15 values, so it gets about one-third.",
-        "c": "Keys with hash values 11–15 go to P2, so not everything lands on P1.",
-        "d": "Correct — P1 covers 10 of 15 values (about two-thirds), so load is uneven; the video's second condition requires even distribution."
+        "c": "Keys with hash values 11-15 go to P2, so not everything lands on P1.",
+        "d": "Correct. P1 covers 10 of 15 values (about two-thirds), so load is uneven. The video's second condition requires even distribution."
       },
       "tags": [
         "hash-partitioning"

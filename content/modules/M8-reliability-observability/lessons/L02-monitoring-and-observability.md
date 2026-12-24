@@ -10,7 +10,7 @@ clips: ["39-monitoring-and-observability"]
 ## Learning goals
 
 - Contrast **monitoring** (known-unknowns alerts) with **observability** (debug novel failures).
-- Name the three pillars: **metrics**, **logs**, and **traces** — and when to use each.
+- Name the three pillars: **metrics**, **logs**, and **traces**, and when to use each.
 - Sketch a minimal signals stack from app to on-call.
 - Tie signals to **SLOs** and alert hygiene (symptoms vs causes).
 - Walk through the video's maintenance-phase checklist and its split into **API monitoring** plus **machine monitoring**.
@@ -41,7 +41,7 @@ flowchart LR
 
 The next two lessons cover each half. The rest of this lesson adds the standard industry framing: monitoring vs observability, and the three pillars.
 
-**Monitoring** tells you when something you expected to measure crosses a threshold. **Observability** is whether you can **explore** system behavior from external outputs to answer “why is p99 up?” without redeploying printf.
+**Monitoring** tells you when something you expected to measure crosses a threshold. **Observability** is whether you can **explore** system behavior from external outputs to answer "why is p99 up?" without redeploying printf.
 
 ```mermaid
 flowchart TB
@@ -59,11 +59,11 @@ flowchart TB
 
 ### Metrics
 
-Numeric aggregates over time: QPS, error rate, latency histograms, saturation (CPU, queue depth). Cheap at high volume; great for **dashboards and alerting**. Use **RED** (Rate, Errors, Duration) for request services and **USE** (Utilization, Saturation, Errors) for resources.
+Numeric aggregates over time: QPS, error rate, latency histograms, saturation (CPU, queue depth). Cheap at high volume, and great for **dashboards and alerting**. Use **RED** (Rate, Errors, Duration) for request services and **USE** (Utilization, Saturation, Errors) for resources.
 
 ### Logs
 
-Discrete events with context (request ID, user, shard). Prefer **structured JSON** over printf soup. Logs excel at **audit**, slow-query details, and business events — but high-cardinality search gets expensive.
+Discrete events with context (request ID, user, shard). Prefer **structured JSON** over printf soup. Logs excel at **audit**, slow-query details, and business events, but high-cardinality search gets expensive.
 
 ### Traces
 
@@ -73,23 +73,23 @@ End-to-end paths across services (spans with parent IDs). Essential for microser
 
 | Question | Best tool |
 |----------|-----------|
-| “Are we violating SLO?” | Metrics + SLO dashboard |
-| “Which endpoint regressed?” | Metrics broken down by route |
-| “Why did this request fail?” | Trace + correlated logs |
-| “What did user X do?” | Logs (with privacy controls) |
+| "Are we violating SLO?" | Metrics + SLO dashboard |
+| "Which endpoint regressed?" | Metrics broken down by route |
+| "Why did this request fail?" | Trace + correlated logs |
+| "What did user X do?" | Logs (with privacy controls) |
 
 **Cardinality trap:** unique user IDs as metric labels explode storage. Put high-cardinality IDs in logs/traces, not metric labels.
 
 ## Worked example
 
-Alien Bank’s payment API alert fires on **5xx rate > 0.5%** for 5 minutes (symptom). On-call opens the **SLO dashboard** (metrics), finds `POST /transfers` elevated. A **trace** shows fraud service span timeout; **logs** with the same `trace_id` confirm TLS handshake errors after a cert rotation — a config **fault** misclassified initially as “fraud is slow.”
+Alien Bank's payment API alert fires on **5xx rate > 0.5%** for 5 minutes (symptom). On-call opens the **SLO dashboard** (metrics), finds `POST /transfers` elevated. A **trace** shows fraud service span timeout, and **logs** with the same `trace_id` confirm TLS handshake errors after a cert rotation. It was a config **fault** misclassified initially as "fraud is slow."
 
 ## Trade-offs
 
 | Choice | Upside | Downside |
 |--------|--------|----------|
 | Alert on symptoms (latency, errors) | Pages match user pain | Needs good SLO definition |
-| Alert on causes (CPU > 90%) | Early warning | Noisy; CPU high may be fine |
+| Alert on causes (CPU > 90%) | Early warning | Noisy, since high CPU may be fine |
 | 100% trace sampling | Complete picture | Cost and performance |
 | 1% sampled traces + log IDs | Cheaper | May miss rare bugs |
 
@@ -97,7 +97,7 @@ Invest in **correlation IDs** propagated from gateway through workers so metrics
 
 ## In interviews / at work
 
-Interview answer template: “I’d instrument RED metrics per service, structured logs with request ID, and distributed tracing across sync calls and async jobs. Alerts page on **SLO burn** and error budget, not every CPU blip.”
+Interview answer template: "I'd instrument RED metrics per service, structured logs with request ID, and distributed tracing across sync calls and async jobs. Alerts page on **SLO burn** and error budget, not every CPU blip."
 
 At work, define **ownership** per dashboard. Run **game days** to prove signals actually detect injected failures. Review alert fatigue quarterly.
 
@@ -105,7 +105,7 @@ At work, define **ownership** per dashboard. Run **game days** to prove signals 
 
 - Maintaining a product means continuously answering: are there errors, is every component healthy, can each request be traced to an RCA, is there failover, and do alerts fire early?
 - Monitor every service on two axes at once: **API behaviour** and **machine resources**.
-- Metrics for aggregates and SLOs; logs for narrative; traces for latency across hops.
+- Metrics for aggregates and SLOs, logs for narrative, traces for latency across hops.
 - Observability supports questions you did not pre-build dashboards for.
 - Low-cardinality metrics, high-cardinality details in logs/traces.
 - Alert on user-visible symptoms tied to error budgets where possible.

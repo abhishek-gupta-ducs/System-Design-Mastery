@@ -1,6 +1,6 @@
 {
   "lessonId": "M3-L06",
-  "title": "Types of NoSQL — Quiz",
+  "title": "Types of NoSQL: Quiz",
   "questions": [
     {
       "id": "M3-L06-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The video does not limit keys to numbers; for example post1 is used as a key.",
+        "a": "The video does not limit keys to numbers. For example, post1 is used as a key.",
         "b": "Key-value stores in the video do not maintain relationships.",
-        "c": "Correct — the video says the only feature a key should have is that it is unique.",
+        "c": "Correct. The video says the only feature a key should have is that it is unique.",
         "d": "The video sets no length rule for keys."
       },
       "tags": [
@@ -44,7 +44,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Nodes are entities; edges are relationships."
+          "text": "Nodes are entities. Edges are relationships."
         },
         {
           "id": "b",
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video compares it to a detective's wall: nodes are the entities and the threads (edges) are relationships.",
+        "a": "Correct. The video compares it to a detective's wall: nodes are the entities and the threads (edges) are relationships.",
         "b": "Rows and columns describe tables, not graphs.",
         "c": "Keys and values describe the key-value type.",
         "d": "Documents and JSON describe the document type."
@@ -98,7 +98,7 @@
         "a": "These are the video's document database examples.",
         "b": "These are the SQL examples from the first lesson of this module.",
         "c": "These are query languages for graph databases, not databases.",
-        "d": "Correct — the video names BigQuery, Redshift, and Snowflake as columnar database examples."
+        "d": "Correct. The video names BigQuery, Redshift, and Snowflake as columnar database examples."
       },
       "tags": [
         "column"
@@ -129,7 +129,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video names CouchDB and MongoDB as document database examples.",
+        "a": "Correct. The video names CouchDB and MongoDB as document database examples.",
         "b": "These are the video's columnar database examples.",
         "c": "These are relational (SQL) databases.",
         "d": "These are graph query languages."
@@ -163,8 +163,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Joins connect tables; key-value storage avoids relationships.",
-        "b": "Correct — the video says we use key and value whenever we put data into a cache, cookies, or local storage.",
+        "a": "Joins connect tables. Key-value storage avoids relationships.",
+        "b": "Correct. The video says we use key and value whenever we put data into a cache, cookies, or local storage.",
         "c": "Column-wise reports describe columnar databases.",
         "d": "That analogy describes graph databases."
       },
@@ -197,10 +197,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The columnar store reads real values; ids are used to link columns back together.",
-        "b": "Values are still stored separately; they are grouped by column.",
-        "c": "Correct — the video explains that a row-wise read passes through every column like name, while a columnar read takes just the marks.",
-        "d": "No data is removed; the columnar store simply does not need to read it."
+        "a": "The columnar store reads real values, and ids are used to link columns back together.",
+        "b": "Values are still stored separately. They are grouped by column.",
+        "c": "Correct. The video explains that a row-wise read passes through every column like name, while a columnar read takes just the marks.",
+        "d": "No data is removed. The columnar store simply does not need to read it."
       },
       "tags": [
         "column"
@@ -231,7 +231,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says document DBs suit logging because we need flexible log structures.",
+        "a": "Correct. The video says document DBs suit logging because we need flexible log structures.",
         "b": "Column-wise reading describes columnar databases.",
         "c": "That describes graph databases.",
         "d": "Document DBs avoid splitting data into related tables."
@@ -268,7 +268,7 @@
         "a": "Nodes in the video hold information such as student details, not just numbers.",
         "b": "Graph databases are built around relationships (edges).",
         "c": "That describes columnar databases.",
-        "d": "Correct — the video says both nodes and edges can carry properties, like enrolled with year, marks, and year of passing."
+        "d": "Correct. The video says both nodes and edges can carry properties, like enrolled with year, marks, and year of passing."
       },
       "tags": [
         "graph"
@@ -286,7 +286,7 @@
         },
         {
           "id": "b",
-          "text": "Key-value stores only fetch by key; document databases can query inside."
+          "text": "Key-value stores only fetch by key. Document databases can query inside."
         },
         {
           "id": "c",
@@ -299,8 +299,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The notes say a key-value store can hold such a value; it just cannot look inside it.",
-        "b": "Correct — the notes say key-value values are usually opaque, which is the line between key-value and document databases.",
+        "a": "The notes say a key-value store can hold such a value. It just cannot look inside it.",
+        "b": "Correct. The notes say key-value values are usually opaque, which is the line between key-value and document databases.",
         "c": "The video says document databases are schema-less too.",
         "d": "The video says key-value stores need no relationships."
       },
@@ -336,7 +336,7 @@
       "explanations": {
         "a": "The notes say graph DBs are strong at multi-hop traversals.",
         "b": "Summing a column is a columnar strength, not a graph one.",
-        "c": "Correct — the notes correct the video: graph DBs beat SQL joins on multi-hop traversals while being weaker at bulk scans.",
+        "c": "Correct. The notes correct the video: graph DBs beat SQL joins on multi-hop traversals while being weaker at bulk scans.",
         "d": "The notes do not tie speed to whether edges have properties."
       },
       "tags": [
@@ -368,10 +368,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Key-value lookups fetch one value by key; they do not explore links between entities.",
+        "a": "Key-value lookups fetch one value by key. They do not explore links between entities.",
         "b": "Columnar suits aggregating a column, not following relationships.",
         "c": "Documents in the video need no relationships, but this task is about the links themselves.",
-        "d": "Correct — the video says graph DBs are used to find patterns and analyse customer behaviour, with properties on nodes and edges."
+        "d": "Correct. The video says graph DBs are used to find patterns and analyse customer behaviour, with properties on nodes and edges."
       },
       "tags": [
         "graph"
@@ -402,7 +402,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says columnar DBs are good for reading and analysis but take more time to write, since data is written column-wise.",
+        "a": "Correct. The video says columnar DBs are good for reading and analysis but take more time to write, since data is written column-wise.",
         "b": "Reading rows left to right is the row-wise problem that columnar databases fix.",
         "c": "The video explicitly says writes are slower in a columnar database.",
         "d": "This is reversed: the video says columnar reads are fast and writes are slower."
@@ -436,8 +436,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Graph databases are a different family; the statement is about column databases.",
-        "b": "Correct — the notes say \"slow to write\" applies to columnar warehouses, not to wide-column NoSQL stores like Cassandra, which are built for heavy writes.",
+        "a": "Graph databases are a different family. The statement is about column databases.",
+        "b": "Correct. The notes say \"slow to write\" applies to columnar warehouses, not to wide-column NoSQL stores like Cassandra, which are built for heavy writes.",
         "c": "The notes do not apply the claim to every database with columns.",
         "d": "The notes say these are optimised for very high write throughput, so the claim does not apply to them."
       },
@@ -472,8 +472,8 @@
       "explanations": {
         "a": "The data described is about varying fields, not relationships between users.",
         "b": "Columnar suits reading a column across many rows for analysis.",
-        "c": "Correct — the video lists user profiles and mixed Instagram/Facebook-style content as document DB use cases.",
-        "d": "A pure key-value store could hold this but cannot query inside it; the video recommends document DBs here."
+        "c": "Correct. The video lists user profiles and mixed Instagram/Facebook-style content as document DB use cases.",
+        "d": "A pure key-value store could hold this but cannot query inside it. The video recommends document DBs here."
       },
       "tags": [
         "document"
@@ -507,7 +507,7 @@
         "a": "This is swapped: columnar suits averaging a column, and graph suits multi-hop links.",
         "b": "Neither matches: averaging is a columnar strength and friend links are a graph strength.",
         "c": "Fetching by key is the key-value strength, and averaging is columnar.",
-        "d": "Correct — columnar reads just one column to aggregate, and the notes say graph DBs excel at multi-hop traversals."
+        "d": "Correct. Columnar reads just one column to aggregate, and the notes say graph DBs excel at multi-hop traversals."
       },
       "tags": [
         "nosql-types"
@@ -518,7 +518,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Describe the four types of NoSQL databases from the video, giving one example or use case for each.",
-      "modelAnswer": "Key-value stores pair a unique key with any value and are used in caches and cookies. Column (columnar) databases read data column by column, which suits analysis such as averaging marks; examples are BigQuery, Redshift, and Snowflake. Graph databases store entities as nodes and relationships as edges, both with properties, and are used to find patterns. Document databases store flexible JSON documents, such as MongoDB or CouchDB, and are used for logging, profiles, and mixed content.",
+      "modelAnswer": "Key-value stores pair a unique key with any value and are used in caches and cookies. Column (columnar) databases read data column by column, which suits analysis such as averaging marks. Examples are BigQuery, Redshift, and Snowflake. Graph databases store entities as nodes and relationships as edges, both with properties, and are used to find patterns. Document databases store flexible JSON documents, such as MongoDB or CouchDB, and are used for logging, profiles, and mixed content.",
       "rubric": [
         "Describes key-value with an example or use.",
         "Describes column/columnar with an example or use.",

@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L01",
-  "title": "Distributed Databases — Quiz",
+  "title": "Distributed Databases: Quiz",
   "questions": [
     {
       "id": "M6-L01-mcq-e1",
@@ -27,10 +27,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video says the exact size does not matter; 100 GB is just an example, not a limit.",
-        "b": "Correct — The instructor says the data will eventually fill up and there comes a stage where you can't expand the database vertically, so you must add more databases.",
-        "c": "The video does not say databases cannot sit behind a load balancer; it moves to databases because they are the next thing to scale.",
-        "d": "The video does not claim databases must always come in pairs; it adds databases when size and traffic require it."
+        "a": "The video says the exact size does not matter. 100 GB is just an example, not a limit.",
+        "b": "Correct. The instructor says the data will eventually fill up and there comes a stage where you can't expand the database vertically, so you must add more databases.",
+        "c": "The video does not say databases cannot sit behind a load balancer. It moves to databases because they are the next thing to scale.",
+        "d": "The video does not claim databases must always come in pairs. It adds databases when size and traffic require it."
       },
       "tags": [
         "scaling"
@@ -62,9 +62,9 @@
       "answer": "c",
       "explanations": {
         "a": "Partitioning divides the data so each database holds a different part, not a copy of the same data.",
-        "b": "Load balancing spreads requests across servers; it does not copy data between databases.",
-        "c": "Correct — The video defines replication as copying data from one database to another so you can still retrieve it from database 2 if database 1 has a problem.",
-        "d": "An index speeds up searches inside one database; it is not a copy of the data on another database."
+        "b": "Load balancing spreads requests across servers. It does not copy data between databases.",
+        "c": "Correct. The video defines replication as copying data from one database to another so you can still retrieve it from database 2 if database 1 has a problem.",
+        "d": "An index speeds up searches inside one database. It is not a copy of the data on another database."
       },
       "tags": [
         "replication"
@@ -78,27 +78,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Partitioning — the data is divided by region"
+          "text": "Partitioning: the data is divided by region"
         },
         {
           "id": "b",
-          "text": "Replication — the same data is copied to both regions"
+          "text": "Replication: the same data is copied to both regions"
         },
         {
           "id": "c",
-          "text": "Vertical scaling — one database is made bigger"
+          "text": "Vertical scaling: one database is made bigger"
         },
         {
           "id": "d",
-          "text": "Caching — a small copy of hot data is kept near users"
+          "text": "Caching: a small copy of hot data is kept near users"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video splits data by region so each database holds a different part; the instructor names this kind of division partitioning.",
+        "a": "Correct. The video splits data by region so each database holds a different part. The instructor names this kind of division partitioning.",
         "b": "Replication keeps the same data in several databases, but here the instructor says the two databases hold different data.",
         "c": "Vertical scaling makes one machine bigger, while this example adds a second database.",
-        "d": "A cache holds a temporary copy of popular data; the region split stores each region's real data in its own database."
+        "d": "A cache holds a temporary copy of popular data. The region split stores each region's real data in its own database."
       },
       "tags": [
         "partitioning"
@@ -129,10 +129,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "In a shared-nothing design the nodes do not share a disk; each one owns its own data.",
+        "a": "In a shared-nothing design the nodes do not share a disk. Each one owns its own data.",
         "b": "Shared-nothing nodes still coordinate, and the notes say they do it over the network.",
         "c": "Shared-nothing means each node owns a slice, not that every node holds everything.",
-        "d": "Correct — The notes say each node in a shared-nothing architecture owns its slice of data and CPU, and coordination happens over the network."
+        "d": "Correct. The notes say each node in a shared-nothing architecture owns its slice of data and CPU, and coordination happens over the network."
       },
       "tags": [
         "architecture"
@@ -164,9 +164,9 @@
       "answer": "b",
       "explanations": {
         "a": "The notes give SQL examples, such as replicated MySQL and split-up Postgres, so distribution is not limited to NoSQL.",
-        "b": "Correct — The notes describe the pattern as multiple machines acting as one logical store, not a brand, and mention SQL databases set up this way.",
-        "c": "One big server is vertical scaling; a distributed database uses multiple machines.",
-        "d": "The machines can be in the same region; the video even shows several databases serving servers in India only."
+        "b": "Correct. The notes describe the pattern as multiple machines acting as one logical store, not a brand, and mention SQL databases set up this way.",
+        "c": "One big server is vertical scaling. A distributed database uses multiple machines.",
+        "d": "The machines can be in the same region. The video even shows several databases serving servers in India only."
       },
       "tags": [
         "distributed-db"
@@ -197,10 +197,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The video says nothing about one table per database; the copies hold the same data.",
+        "a": "The video says nothing about one table per database. The copies hold the same data.",
         "b": "Partitioning puts different data on each database, so it does not need identical copies.",
-        "c": "Correct — The instructor says that with a single database, a failure leaves nowhere to recover the data from, and multiple databases also improve efficiency by reducing latency.",
-        "d": "The video shows several servers using databases freely; the reason given is failure and latency, not a rule against sharing."
+        "c": "Correct. The instructor says that with a single database, a failure leaves nowhere to recover the data from, and multiple databases also improve efficiency by reducing latency.",
+        "d": "The video shows several servers using databases freely. The reason given is failure and latency, not a rule against sharing."
       },
       "tags": [
         "replication"
@@ -231,9 +231,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes' table pairs the read-throughput limit with read replicas: extra copies of the same data that share the read traffic.",
+        "a": "Correct. The notes' table pairs the read-throughput limit with read replicas: extra copies of the same data that share the read traffic.",
         "b": "Splitting data is the table's answer to running out of disk, but here the data fits fine.",
-        "c": "Moving the database does not add any capacity; the notes link location to user latency, not developer location.",
+        "c": "Moving the database does not add any capacity. The notes link location to user latency, not developer location.",
         "d": "Removing indexes makes reads slower, not faster, as taught in the databases module."
       },
       "tags": [
@@ -266,8 +266,8 @@
       "answer": "b",
       "explanations": {
         "a": "The video says the shared database works fine while user count and requests are small.",
-        "b": "Correct — The instructor says one database is fine for few users, but as users, traffic and data increase it becomes hard to cater both servers from a single database.",
-        "c": "Programming language is not mentioned; the problem is growth in traffic and data.",
+        "b": "Correct. The instructor says one database is fine for few users, but as users, traffic and data increase it becomes hard to cater both servers from a single database.",
+        "c": "Programming language is not mentioned. The problem is growth in traffic and data.",
         "d": "The video's whole point is that one database eventually cannot keep up as the system grows."
       },
       "tags": [
@@ -302,7 +302,7 @@
         "a": "The notes say distribution does not remove complexity, and that staying on one database until needed is good engineering.",
         "b": "The notes list single-node databases as the ones with simpler transactions.",
         "c": "The notes explicitly say distributed is not the same as NoSQL.",
-        "d": "Correct — The notes say distribution moves complexity to coordination, consistency and operations, and that staying on one database until metrics force a change is good engineering."
+        "d": "Correct. The notes say distribution moves complexity to coordination, consistency and operations, and that staying on one database until metrics force a change is good engineering."
       },
       "tags": [
         "trade-offs"
@@ -333,8 +333,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes contrast a single node with a distributed database where partial failures, such as a slow node or a broken network link, are normal while other nodes keep working.",
-        "b": "That describes a single machine; with many nodes, one can fail while others stay up.",
+        "a": "Correct. The notes contrast a single node with a distributed database where partial failures, such as a slow node or a broken network link, are normal while other nodes keep working.",
+        "b": "That describes a single machine. With many nodes, one can fail while others stay up.",
         "c": "The notes say failures are a normal case, not something limited to planned work.",
         "d": "Partial failure is about parts of the system failing, not records being half-written."
       },
@@ -368,9 +368,9 @@
       "answer": "c",
       "explanations": {
         "a": "In the region split, the India database holds different data, so it has no copy of US users' data.",
-        "b": "Splitting divides the data; without copies each region's database is still a single point of failure for that region.",
-        "c": "Correct — The region split is partitioning (different data per database); the video gets recovery from replication, so without copies the US data has nowhere else to come from.",
-        "d": "Nothing in the split moves data automatically; the India database never held US data."
+        "b": "Splitting divides the data. Without copies each region's database is still a single point of failure for that region.",
+        "c": "Correct. The region split is partitioning (different data per database). The video gets recovery from replication, so without copies the US data has nowhere else to come from.",
+        "d": "Nothing in the split moves data automatically. The India database never held US data."
       },
       "tags": [
         "partitioning",
@@ -389,7 +389,7 @@
         },
         {
           "id": "b",
-          "text": "No, because each copy must still hold the whole dataset; the data must be divided"
+          "text": "No, because each copy must still hold the whole dataset, so the data must be divided"
         },
         {
           "id": "c",
@@ -403,9 +403,9 @@
       "answer": "b",
       "explanations": {
         "a": "The disks add up, but each copy must still fit the whole dataset, so the extra space is not usable for more data.",
-        "b": "Correct — Replication copies the same data everywhere, so each copy hits the same disk limit; the lesson pairs running out of space with partitioning, which puts a different part on each machine.",
-        "c": "Copying data does not compress it; each copy is the same size as the original.",
-        "d": "There is no rule about adding copies in pairs; the real issue is that each copy holds everything."
+        "b": "Correct. Replication copies the same data everywhere, so each copy hits the same disk limit. The lesson pairs running out of space with partitioning, which puts a different part on each machine.",
+        "c": "Copying data does not compress it. Each copy is the same size as the original.",
+        "d": "There is no rule about adding copies in pairs. The real issue is that each copy holds everything."
       },
       "tags": [
         "replication",
@@ -440,7 +440,7 @@
         "a": "Running out of disk is solved by dividing the data, which is partitioning.",
         "b": "Storing each region's data in its own database is the video's region split, which is partitioning.",
         "c": "Putting different records on different machines is the definition of partitioning.",
-        "d": "Correct — The video says replication keeps a copy so that if database 1 fails you can still get the data from database 2; partitioning alone keeps only one copy of each part."
+        "d": "Correct. The video says replication keeps a copy so that if database 1 fails you can still get the data from database 2. Partitioning alone keeps only one copy of each part."
       },
       "tags": [
         "replication",
@@ -472,7 +472,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say most large systems use both: each part (partition) has its own copy, so B fails over to its copy while A and C are unaffected.",
+        "a": "Correct. The notes say most large systems use both: each part (partition) has its own copy, so B fails over to its copy while A and C are unaffected.",
         "b": "Each region's database holds its own part, so one failing does not take the others down.",
         "c": "The notes show partitions each having a replica, so divided data can be copied.",
         "d": "Region A holds different data from region B, so it cannot answer B's requests."
@@ -507,10 +507,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The notes say distribution moves complexity into coordination and operations; it does not simplify things.",
-        "b": "The video says the exact size does not matter; 5 GB fits easily on one machine.",
-        "c": "Correct — The lesson says distributed databases exist to beat size, traffic and failure limits, and the notes call staying on one database until metrics force a change good engineering.",
-        "d": "The notes say distributed is not the same as NoSQL; SQL databases can be distributed too."
+        "a": "The notes say distribution moves complexity into coordination and operations. It does not simplify things.",
+        "b": "The video says the exact size does not matter. 5 GB fits easily on one machine.",
+        "c": "Correct. The lesson says distributed databases exist to beat size, traffic and failure limits, and the notes call staying on one database until metrics force a change good engineering.",
+        "d": "The notes say distributed is not the same as NoSQL. SQL databases can be distributed too."
       },
       "tags": [
         "trade-offs"

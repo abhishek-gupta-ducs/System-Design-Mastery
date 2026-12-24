@@ -1,6 +1,6 @@
 {
   "lessonId": "M5-L01",
-  "title": "Load Balancer — Quiz",
+  "title": "Load Balancer: Quiz",
   "questions": [
     {
       "id": "M5-L01-mcq-e1",
@@ -27,10 +27,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Returning one server's IP would send everyone to that server; the video says DNS now returns the load balancer's IP.",
-        "b": "Correct — the video says DNS no longer returns an actual server's IP but the load balancer's IP.",
-        "c": "The client does not get every server's IP; it gets one address, the load balancer's.",
-        "d": "Clients never talk to the database directly; DNS returns the load balancer's IP."
+        "a": "Returning one server's IP would send everyone to that server. The video says DNS now returns the load balancer's IP.",
+        "b": "Correct. The video says DNS no longer returns an actual server's IP but the load balancer's IP.",
+        "c": "The client does not get every server's IP. It gets one address, the load balancer's.",
+        "d": "Clients never talk to the database directly. DNS returns the load balancer's IP."
       },
       "tags": [
         "load-balancer",
@@ -63,8 +63,8 @@
       "answer": "c",
       "explanations": {
         "a": "Caching is the cache's job and name lookup is DNS's job, not the load balancer's two main tasks.",
-        "b": "The video does not list these; the two jobs are choosing a server and health checks.",
-        "c": "Correct — the instructor names choosing the server and maintaining health checks as the two tasks.",
+        "b": "The video does not list these. The two jobs are choosing a server and health checks.",
+        "c": "Correct. The instructor names choosing the server and maintaining health checks as the two tasks.",
         "d": "That is vertical scaling of a machine, not something the load balancer does."
       },
       "tags": [
@@ -96,8 +96,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the load balancer decides whether the request should go to S1, S2 or S3.",
-        "b": "DNS only gives the client the load balancer's address; it does not pick S1, S2 or S3.",
+        "a": "Correct. The video says the load balancer decides whether the request should go to S1, S2 or S3.",
+        "b": "DNS only gives the client the load balancer's address. It does not pick S1, S2 or S3.",
         "c": "The client only knows the load balancer's address, so it cannot pick a server itself.",
         "d": "The database sits behind the servers and plays no part in choosing one."
       },
@@ -133,7 +133,7 @@
         "a": "Vertical scaling means making one machine bigger, which is what the video says eventually runs out.",
         "b": "Health checking is the load balancer's second job, not a way of adding capacity.",
         "c": "Round robin is a way of choosing a server (next lesson), not a way of adding servers.",
-        "d": "Correct — the notes define horizontal scaling as adding more identical servers behind the load balancer."
+        "d": "Correct. The notes define horizontal scaling as adding more identical servers behind the load balancer."
       },
       "tags": [
         "scaling"
@@ -164,10 +164,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Clients do not connect to the database; they would need each server's address.",
-        "b": "Correct — the notes say that without a load balancer clients would need to know every server's IP.",
-        "c": "In the video, DNS only returns an address; something still has to choose among the servers.",
-        "d": "Clients never need server hardware details; the problem is knowing all the server addresses."
+        "a": "Clients do not connect to the database. They would need each server's address.",
+        "b": "Correct. The notes say that without a load balancer clients would need to know every server's IP.",
+        "c": "In the video, DNS only returns an address. Something still has to choose among the servers.",
+        "d": "Clients never need server hardware details. The problem is knowing all the server addresses."
       },
       "tags": [
         "load-balancer"
@@ -198,10 +198,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "A load balancer cannot change hardware; it uses health information to choose where to send work.",
-        "b": "In the video DNS always returns the load balancer's IP; the load balancer itself picks the server.",
+        "a": "A load balancer cannot change hardware. It uses health information to choose where to send work.",
+        "b": "In the video DNS always returns the load balancer's IP. The load balancer itself picks the server.",
         "c": "Health checks are about sending requests to healthy servers, not about where user data is stored.",
-        "d": "Correct — the video links health checks to choosing a server so that no server is overheated or under-utilized."
+        "d": "Correct. The video links health checks to choosing a server so that no server is overheated or under-utilized."
       },
       "tags": [
         "load-balancer",
@@ -233,10 +233,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says a single server can only scale so far, so the first step is to have multiple servers.",
+        "a": "Correct. The video says a single server can only scale so far, so the first step is to have multiple servers.",
         "b": "The video's point is that one machine can only scale up to certain limits.",
-        "c": "The video does not suggest this; it moves to multiple servers behind a load balancer.",
-        "d": "DNS only resolves names to IPs; the video's answer is more servers plus a load balancer."
+        "c": "The video does not suggest this. It moves to multiple servers behind a load balancer.",
+        "d": "DNS only resolves names to IPs. The video's answer is more servers plus a load balancer."
       },
       "tags": [
         "scaling"
@@ -269,8 +269,8 @@
       "explanations": {
         "a": "The picture has three separate servers, not one bigger machine.",
         "b": "The servers in the picture are app servers, not caches.",
-        "c": "Correct — the notes correct the video: identical copies behind a load balancer is horizontal scaling of one service, while microservices means splitting the app into separate services.",
-        "d": "That is what microservices means; the picture shows copies of the same server, which the notes call horizontal scaling."
+        "c": "Correct. The notes correct the video: identical copies behind a load balancer is horizontal scaling of one service, while microservices means splitting the app into separate services.",
+        "d": "That is what microservices means. The picture shows copies of the same server, which the notes call horizontal scaling."
       },
       "tags": [
         "scaling"
@@ -301,10 +301,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The load balancer adds a small hop; its benefit is spreading load behind one stable address, not speeding up each request.",
-        "b": "Correct — the notes stress one stable address in front of a pool, so the pool can change while clients keep using the same address.",
-        "c": "In the video DNS still runs; it simply returns the load balancer's IP.",
-        "d": "The database plays no role in this; the benefit is a stable address in front of a changing pool."
+        "a": "The load balancer adds a small hop. Its benefit is spreading load behind one stable address, not speeding up each request.",
+        "b": "Correct. The notes stress one stable address in front of a pool, so the pool can change while clients keep using the same address.",
+        "c": "In the video DNS still runs. It simply returns the load balancer's IP.",
+        "d": "The database plays no role in this. The benefit is a stable address in front of a changing pool."
       },
       "tags": [
         "load-balancer"
@@ -335,10 +335,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Memory use is not the reason the notes give; the point is that any server can serve any request.",
-        "b": "Sticky sessions do not disable health checks; they pin a user to one server.",
-        "c": "Correct — the notes say shared session stores let any server serve any request instead of pinning a user to one backend.",
-        "d": "The load balancer is still needed; the shared store just removes the need to pin users."
+        "a": "Memory use is not the reason the notes give. The point is that any server can serve any request.",
+        "b": "Sticky sessions do not disable health checks. They pin a user to one server.",
+        "c": "Correct. The notes say shared session stores let any server serve any request instead of pinning a user to one backend.",
+        "d": "The load balancer is still needed. The shared store just removes the need to pin users."
       },
       "tags": [
         "sessions"
@@ -369,10 +369,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video explains that clients go wherever DNS points them; without a load balancer, nothing spreads requests to the new servers.",
-        "b": "Nothing in this setup splits traffic; the video adds a load balancer exactly to do that.",
-        "c": "DNS returns the address it is configured with; here that is server 1's IP.",
-        "d": "Server 1 is an app server, not a load balancer; it has no rule for forwarding requests."
+        "a": "Correct. The video explains that clients go wherever DNS points them. Without a load balancer, nothing spreads requests to the new servers.",
+        "b": "Nothing in this setup splits traffic. The video adds a load balancer exactly to do that.",
+        "c": "DNS returns the address it is configured with. Here that is server 1's IP.",
+        "d": "Server 1 is an app server, not a load balancer. It has no rule for forwarding requests."
       },
       "tags": [
         "load-balancer",
@@ -406,8 +406,8 @@
       "explanations": {
         "a": "DNS returns the load balancer's IP and does not track server health.",
         "b": "Moving traffic away requires health checks, which this load balancer does not have.",
-        "c": "The database does not route requests; that is the load balancer's job, and it needs health information to do it.",
-        "d": "Correct — the video says the load balancer needs health checks to know which server can handle a request; without them it keeps choosing the broken one."
+        "c": "The database does not route requests. That is the load balancer's job, and it needs health information to do it.",
+        "d": "Correct. The video says the load balancer needs health checks to know which server can handle a request. Without them it keeps choosing the broken one."
       },
       "tags": [
         "load-balancer",
@@ -440,9 +440,9 @@
       "answer": "b",
       "explanations": {
         "a": "Two servers handle only 2,000 requests per second, which is less than 2,500.",
-        "b": "Correct — 2,500 ÷ 1,000 = 2.5, so you must round up to 3 identical servers when scaling horizontally.",
+        "b": "Correct. 2,500 ÷ 1,000 = 2.5, so you must round up to 3 identical servers when scaling horizontally.",
         "c": "Four would work, but three already give 3,000 per second, so four is not the smallest number.",
-        "d": "This divides by 100 instead of 1,000; each server handles 1,000 requests per second."
+        "d": "This divides by 100 instead of 1,000. Each server handles 1,000 requests per second."
       },
       "tags": [
         "scaling",
@@ -474,9 +474,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Clients never hold server IPs in this design; they only use the load balancer's address.",
-        "b": "DNS gives one address, the load balancer's; the app does not look up each server.",
-        "c": "Correct — the video shows clients only ever reach the load balancer's address, so new servers can join behind it without client changes.",
+        "a": "Clients never hold server IPs in this design. They only use the load balancer's address.",
+        "b": "DNS gives one address, the load balancer's. The app does not look up each server.",
+        "c": "Correct. The video shows clients only ever reach the load balancer's address, so new servers can join behind it without client changes.",
         "d": "Adding a server behind the load balancer is invisible to the client."
       },
       "tags": [
@@ -509,10 +509,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say the load balancer itself must be highly available, which is why it is run in pairs or as a managed service.",
+        "a": "Correct. The notes say the load balancer itself must be highly available, which is why it is run in pairs or as a managed service.",
         "b": "DNS returns the load balancer's IP, so with it down users cannot reach the servers.",
         "c": "Every request passes through the load balancer, so its failure affects all users.",
-        "d": "App servers do not do this; the notes' answer is running load balancers in pairs."
+        "d": "App servers do not do this. The notes' answer is running load balancers in pairs."
       },
       "tags": [
         "load-balancer",

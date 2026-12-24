@@ -1,6 +1,6 @@
 {
   "lessonId": "M9-L02",
-  "title": "URL Shortener Design — Quiz",
+  "title": "URL Shortener Design: Quiz",
   "questions": [
     {
       "id": "M9-L02-mcq-e1",
@@ -27,10 +27,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The shortener never changes the target page; it only sends the visitor there.",
-        "b": "Correct — the notes define a URL shortener as mapping a short code to a long URL, with create and redirect as the core operations.",
+        "a": "The shortener never changes the target page. It only sends the visitor there.",
+        "b": "Correct. The notes define a URL shortener as mapping a short code to a long URL, with create and redirect as the core operations.",
         "c": "The design stores only the code and the long URL, not the page content.",
-        "d": "DNS maps names to IP addresses; the shortener maps its own short codes to long URLs."
+        "d": "DNS maps names to IP addresses. The shortener maps its own short codes to long URLs."
       },
       "tags": [
         "requirements"
@@ -64,7 +64,7 @@
         "a": "Ignoring the requested code would defeat the purpose of a custom alias.",
         "b": "Hashing produces a generated code, not the name the user asked for.",
         "c": "Analytics is about clicks after creation and does not decide whether the alias is free.",
-        "d": "Correct — the notes say custom aliases need a separate uniqueness check so the chosen code is not already taken."
+        "d": "Correct. The notes say custom aliases need a separate uniqueness check so the chosen code is not already taken."
       },
       "tags": [
         "custom-alias"
@@ -95,9 +95,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes assume a 100:1 redirect:create ratio, which makes the system read-heavy.",
+        "a": "Correct. The notes assume a 100:1 redirect:create ratio, which makes the system read-heavy.",
         "b": "An equal ratio would not make the redirect path the hottest path, as the notes say it is.",
-        "c": "This reverses the ratio; links are read far more often than they are created.",
+        "c": "This reverses the ratio. Links are read far more often than they are created.",
         "d": "10× appears in the notes as the peak-over-average factor, not the read/write ratio."
       },
       "tags": [
@@ -130,10 +130,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The service does not fetch and return the target page; it tells the browser where to go.",
+        "a": "The service does not fetch and return the target page. It tells the browser where to go.",
         "b": "201 Created belongs to the create path (POST /urls), not the redirect.",
-        "c": "Correct — the notes say GET /{code} returns a 301 or 302 redirect to the long URL.",
-        "d": "404 means not found; a valid code should redirect, not fail."
+        "c": "Correct. The notes say GET /{code} returns a 301 or 302 redirect to the long URL.",
+        "d": "404 means not found. A valid code should redirect, not fail."
       },
       "tags": [
         "redirect",
@@ -166,7 +166,7 @@
       "answer": "b",
       "explanations": {
         "a": "The index is on the code, not the long URL, so the same long URL can still get several codes.",
-        "b": "Correct — the notes add a unique index on code so one code can never point to two destinations.",
+        "b": "Correct. The notes add a unique index on code so one code can never point to two destinations.",
         "c": "Code length is chosen by the generator, not enforced by a uniqueness index.",
         "d": "Caching on the read path is unaffected by an index on the database table."
       },
@@ -200,10 +200,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The queue only carries the events; accuracy is not the reason given.",
+        "a": "The queue only carries the events. Accuracy is not the reason given.",
         "b": "The click events, with time and referrer, end up in an analytics database anyway.",
-        "c": "Correct — the notes say the redirect returns immediately and an async event goes to a queue, keeping analytics off the critical redirect path.",
-        "d": "The queue is fed by the redirect service; the CDN is not made responsible for counting."
+        "c": "Correct. The notes say the redirect returns immediately and an async event goes to a queue, keeping analytics off the critical redirect path.",
+        "d": "The queue is fed by the redirect service. The CDN is not made responsible for counting."
       },
       "tags": [
         "analytics",
@@ -218,11 +218,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Counter values never repeat, so no check; random codes need a check and retry"
+          "text": "Counter values never repeat, so no check, but random codes need a check and retry"
         },
         {
           "id": "b",
-          "text": "Counter codes must be checked for clashes; random codes never clash"
+          "text": "Counter codes must be checked for clashes, but random codes never clash"
         },
         {
           "id": "c",
@@ -235,9 +235,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say counter + base62 is dense with no collision checks, while random codes need a uniqueness check on insert and a retry on conflict.",
-        "b": "It is the other way around; a counter never repeats, while random picks can collide.",
-        "c": "Both can fit in 7 base62 characters for this scale; length is not the difference.",
+        "a": "Correct. The notes say counter + base62 is dense with no collision checks, while random codes need a uniqueness check on insert and a retry on conflict.",
+        "b": "It is the other way around. A counter never repeats, while random picks can collide.",
+        "c": "Both can fit in 7 base62 characters for this scale. Length is not the difference.",
         "d": "Depending on the long URL describes the hash-of-URL approach, not a counter."
       },
       "tags": [
@@ -269,10 +269,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Deduplication saves storage; that is its benefit, not its cost.",
+        "a": "Deduplication saves storage. That is its benefit, not its cost.",
         "b": "With one shared row, a redirect still reads a single entry.",
         "c": "No second row is inserted, so the index has nothing to reject.",
-        "d": "Correct — the notes say dedup saves space, but the product may want distinct stats per link."
+        "d": "Correct. The notes say dedup saves space, but the product may want distinct stats per link."
       },
       "tags": [
         "deduplication"
@@ -303,9 +303,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The database is the source of truth; a cache miss does not mean the link does not exist.",
-        "b": "Correct — the notes say on a miss the redirect service reads the DB, populates the cache, and issues the redirect, as in the cache-aside pattern.",
-        "c": "The link already exists; creating another code would be wrong.",
+        "a": "The database is the source of truth. A cache miss does not mean the link does not exist.",
+        "b": "Correct. The notes say on a miss the redirect service reads the DB, populates the cache, and issues the redirect, as in the cache-aside pattern.",
+        "c": "The link already exists. Creating another code would be wrong.",
         "d": "The service can find the answer in the database right away, so there is no reason to misdirect the visitor."
       },
       "tags": [
@@ -340,8 +340,8 @@
       "explanations": {
         "a": "The notes say 301 is cache friendly but harder to change, which is the opposite of what the shop needs.",
         "b": "301 is the one browsers and CDNs cache readily.",
-        "c": "Correct — the notes list 302 as easier for URL updates because it is cached less.",
-        "d": "A shortener redirects; it does not serve the destination page itself."
+        "c": "Correct. The notes list 302 as easier for URL updates because it is cached less.",
+        "d": "A shortener redirects. It does not serve the destination page itself."
       },
       "tags": [
         "http-status",
@@ -373,10 +373,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "8,000/s is the average redirect rate; the question asks for the 10× peak.",
-        "b": "Correct — 200M ÷ 2.6M s ≈ 80 creates/s, × 100 ≈ 8,000 redirects/s on average, × 10 ≈ 80,000/s at peak.",
+        "a": "8,000/s is the average redirect rate. The question asks for the 10× peak.",
+        "b": "Correct. 200M ÷ 2.6M s ≈ 80 creates/s, × 100 ≈ 8,000 redirects/s on average, × 10 ≈ 80,000/s at peak.",
         "c": "This multiplies by 10 one time too many.",
-        "d": "40,000/s is the notes' peak for 100M links per month; doubling the links doubles it."
+        "d": "40,000/s is the notes' peak for 100M links per month. Doubling the links doubles it."
       },
       "tags": [
         "estimation"
@@ -409,7 +409,7 @@
       "explanations": {
         "a": "62^5 is only about 0.9 billion codes, fewer than the 6 billion links needed.",
         "b": "7 characters is what the notes choose for plenty of room, but 6 already covers 6 billion.",
-        "c": "Correct — 62^6 ≈ 57 billion is more than 6 billion, while 62^5 is too small, following the notes' code-space reasoning.",
+        "c": "Correct. 62^6 ≈ 57 billion is more than 6 billion, while 62^5 is too small, following the notes' code-space reasoning.",
         "d": "62^4 is only about 15 million codes, far too few."
       },
       "tags": [
@@ -442,9 +442,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 6 billion rows × 1,000 bytes = 6 × 10^12 bytes ≈ 6 TB, double the notes' figure because each row is twice as large.",
-        "b": "This is ten times too small; check the number of zeros.",
-        "c": "This is ten times too large; only the row size doubled.",
+        "a": "Correct. 6 billion rows × 1,000 bytes = 6 × 10^12 bytes ≈ 6 TB, double the notes' figure because each row is twice as large.",
+        "b": "This is ten times too small. Check the number of zeros.",
+        "c": "This is ten times too large. Only the row size doubled.",
         "d": "Total storage is rows × row size, so doubling the row size doubles storage."
       },
       "tags": [
@@ -477,10 +477,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "One link is still one row; a longer code does not spread its traffic.",
+        "a": "One link is still one row. A longer code does not spread its traffic.",
         "b": "An extra index helps uniqueness checks on writes, not a flood of reads for one code.",
         "c": "Synchronous writes on every click would add load and slow the hottest path.",
-        "d": "Correct — for hot keys the notes say the CDN caches the redirect response, with analytics kept async so caching does not break counting."
+        "d": "Correct. For hot keys the notes say the CDN caches the redirect response, with analytics kept async so caching does not break counting."
       },
       "tags": [
         "hot-keys",
@@ -512,9 +512,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say 301 is cache friendly, so repeat visits may never reach the service; this is why 302 gives 'stats flexibility'.",
+        "a": "Correct. The notes say 301 is cache friendly, so repeat visits may never reach the service. This is why 302 gives 'stats flexibility'.",
         "b": "Cached 301 responses let the browser or CDN skip the service, so not every click reaches it.",
-        "c": "A redirect is sent once per click; caching reduces requests, it does not double them.",
+        "c": "A redirect is sent once per click. Caching reduces requests, it does not double them.",
         "d": "The first click still reaches the service and is counted."
       },
       "tags": [
@@ -527,7 +527,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Describe the read path (opening a short link) and the write path (creating a short link) of the URL shortener.",
-      "modelAnswer": "On the read path, GET /{code} first hits the CDN or the cache, which holds code → long URL. On a miss, the redirect service reads the database, fills the cache, and returns a 301 or 302 redirect; a click event goes to a queue for analytics. On the write path, POST /urls validates the long URL, generates a code, and stores (code, long URL, user, created time) in the database with a unique index on the code.",
+      "modelAnswer": "On the read path, GET /{code} first hits the CDN or the cache, which holds code → long URL. On a miss, the redirect service reads the database, fills the cache, and returns a 301 or 302 redirect. A click event goes to a queue for analytics. On the write path, POST /urls validates the long URL, generates a code, and stores (code, long URL, user, created time) in the database with a unique index on the code.",
       "rubric": [
         "Read path checks CDN/cache before the database",
         "Read path ends in a 301 or 302 redirect, with analytics sent asynchronously",

@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L07",
-  "title": "API Versioning, Idempotency, Pagination — Quiz",
+  "title": "API Versioning, Idempotency, Pagination: Quiz",
   "questions": [
     {
       "id": "M2-L07-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "This puts the version in a query parameter.",
         "b": "This is header-based versioning.",
-        "c": "Correct — the lesson's URL path strategy puts the version in the path, as in /v1/accounts.",
+        "c": "Correct. The lesson's URL path strategy puts the version in the path, as in /v1/accounts.",
         "d": "With no version, clients cannot tell which contract they are using."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson defines idempotent operations as producing the same logical outcome if applied once or many times.",
+        "a": "Correct. The lesson defines idempotent operations as producing the same logical outcome if applied once or many times.",
         "b": "Idempotency is about the outcome, not speed.",
-        "c": "An idempotent operation can be repeated; the result just doesn't change.",
-        "d": "Idempotent writes do change data the first time; repeats just don't change it further."
+        "c": "An idempotent operation can be repeated. The result just doesn't change.",
+        "d": "Idempotent writes do change data the first time. Repeats just don't change it further."
       },
       "tags": [
         "idempotency"
@@ -98,7 +98,7 @@
         "a": "The lesson says the client sends the key.",
         "b": "The key comes from the client so that retries can be recognised.",
         "c": "A new key per attempt would make every retry look like a new action.",
-        "d": "Correct — the lesson says the client sends an Idempotency-Key, a unique ID per user action, so retries of that action carry the same key."
+        "d": "Correct. The lesson says the client sends an Idempotency-Key, a unique ID per user action, so retries of that action carry the same key."
       },
       "tags": [
         "idempotency"
@@ -130,7 +130,7 @@
       "answer": "b",
       "explanations": {
         "a": "This uses a cursor, not an offset.",
-        "b": "Correct — the lesson's offset/limit example is ?offset=100&limit=50.",
+        "b": "Correct. The lesson's offset/limit example is ?offset=100&limit=50.",
         "c": "This shows a version in the path, not pagination.",
         "d": "This asks for one transaction with ID 100."
       },
@@ -166,7 +166,7 @@
         "a": "Removing a field breaks clients that depend on it.",
         "b": "Renaming breaks clients that read the old name.",
         "c": "Changing a field's type breaks clients that expect the old type.",
-        "d": "Correct — the lesson says to prefer additive changes, such as new optional fields, within the same version."
+        "d": "Correct. The lesson says to prefer additive changes, such as new optional fields, within the same version."
       },
       "tags": [
         "versioning"
@@ -197,10 +197,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says large offsets scan or skip many rows, so the database cost grows.",
-        "b": "The URL can hold large numbers; the problem is the work the database does.",
-        "c": "The client only asks for one page; the server does the skipping.",
-        "d": "There is no such limit; it just gets slower as the offset grows."
+        "a": "Correct. The lesson says large offsets scan or skip many rows, so the database cost grows.",
+        "b": "The URL can hold large numbers. The problem is the work the database does.",
+        "c": "The client only asks for one page. The server does the skipping.",
+        "d": "There is no such limit. It just gets slower as the offset grows."
       },
       "tags": [
         "pagination"
@@ -233,7 +233,7 @@
       "explanations": {
         "a": "That is exactly the duplicate the key is meant to prevent.",
         "b": "The client needs a reply to know what happened.",
-        "c": "Correct — the lesson says on a duplicate key the server returns the stored response with the same status code.",
+        "c": "Correct. The lesson says on a duplicate key the server returns the stored response with the same status code.",
         "d": "That would change data on a retry, which idempotency avoids."
       },
       "tags": [
@@ -266,9 +266,9 @@
       "answer": "b",
       "explanations": {
         "a": "If the formats were the same, a new version would not be needed.",
-        "b": "Correct — the lesson says to run v1 and v2 in parallel during migration and deprecate v1 with announced dates.",
-        "c": "Each request goes to one version; running both is about migration time.",
-        "d": "Parallel running is temporary; v1 is eventually retired."
+        "b": "Correct. The lesson says to run v1 and v2 in parallel during migration and deprecate v1 with announced dates.",
+        "c": "Each request goes to one version. Running both is about migration time.",
+        "d": "Parallel running is temporary, and v1 is eventually retired."
       },
       "tags": [
         "versioning"
@@ -302,7 +302,7 @@
         "a": "This is reversed: header versioning keeps URLs clean but is harder to test in the browser bar.",
         "b": "Neither of these is listed in the lesson.",
         "c": "The lesson does not mention either of these.",
-        "d": "Correct — the lesson's table lists clean URLs as the pro and harder browser-bar testing as the con of header versioning."
+        "d": "Correct. The lesson's table lists clean URLs as the pro and harder browser-bar testing as the con of header versioning."
       },
       "tags": [
         "versioning"
@@ -333,9 +333,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says never return unbounded lists, and to set a default limit with a max cap.",
+        "a": "Correct. The lesson says never return unbounded lists, and to set a default limit with a max cap.",
         "b": "The cap is a maximum, not a fixed amount.",
-        "c": "The cap works together with pagination; it doesn't replace it.",
+        "c": "The cap works together with pagination. It doesn't replace it.",
         "d": "Users can still see more items by fetching further pages."
       },
       "tags": [
@@ -354,7 +354,7 @@
         },
         {
           "id": "b",
-          "text": "The server returns the original result for that key; no second charge"
+          "text": "The server returns the original result for that key. No second charge"
         },
         {
           "id": "c",
@@ -368,9 +368,9 @@
       "answer": "b",
       "explanations": {
         "a": "The same key tells the server this is a retry, not a new action.",
-        "b": "Correct — the lesson says the server stores key → response and returns the stored response on a duplicate key, preventing duplicate writes from network retries.",
-        "c": "Nothing in the pattern refunds or rejects; it simply returns the original response.",
-        "d": "The 24–72 hour window is how long the server keeps keys, not a wait before retrying."
+        "b": "Correct. The lesson says the server stores key → response and returns the stored response on a duplicate key, preventing duplicate writes from network retries.",
+        "c": "Nothing in the pattern refunds or rejects. It simply returns the original response.",
+        "d": "The 24-72 hour window is how long the server keeps keys, not a wait before retrying."
       },
       "tags": [
         "idempotency"
@@ -388,23 +388,23 @@
         },
         {
           "id": "b",
-          "text": "The second page skips 5 posts that were never seen; time-based versioning fixes it"
+          "text": "The second page skips 5 posts that were never seen. Time-based versioning fixes it"
         },
         {
           "id": "c",
-          "text": "The second page repeats 5 posts already seen; cursor pagination avoids this"
+          "text": "The second page repeats 5 posts already seen. Cursor pagination avoids this"
         },
         {
           "id": "d",
-          "text": "The second page is empty; a larger limit fixes it"
+          "text": "The second page is empty. A larger limit fixes it"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "The new posts push older ones down, so offsets shift.",
         "b": "Items shift down, not up, and versioning has nothing to do with pagination.",
-        "c": "Correct — the inserts push every post down by 5, so the next offset page repeats 5 items, while a cursor continues after the last item seen and stays stable under inserts.",
-        "d": "There are still plenty of posts; the issue is shifting positions."
+        "c": "Correct. The inserts push every post down by 5, so the next offset page repeats 5 items, while a cursor continues after the last item seen and stays stable under inserts.",
+        "d": "There are still plenty of posts. The issue is shifting positions."
       },
       "tags": [
         "pagination"
@@ -435,9 +435,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — PUT replaces the whole user, so sending the same full object twice leaves the same final state; the lesson lists PUT as naturally idempotent.",
+        "a": "Correct. PUT replaces the whole user, so sending the same full object twice leaves the same final state. The lesson lists PUT as naturally idempotent.",
         "b": "Each POST creates a new order, so repeating it makes duplicates.",
-        "c": "Repeating this would charge again; it needs an Idempotency-Key.",
+        "c": "Repeating this would charge again. It needs an Idempotency-Key.",
         "d": "Each repeat would add another comment."
       },
       "tags": [
@@ -472,7 +472,7 @@
         "a": "Renaming would silently break clients expecting the old contract.",
         "b": "The lesson says to measure and announce before removal, not after.",
         "c": "This is not part of the lesson's playbook and would harm users.",
-        "d": "Correct — the lesson says to document the sunset date and measure traffic on the old version before removing it."
+        "d": "Correct. The lesson says to document the sunset date and measure traffic on the old version before removing it."
       },
       "tags": [
         "versioning"
@@ -490,7 +490,7 @@
         },
         {
           "id": "b",
-          "text": "Offset can jump there (slower at big offsets); cursors cannot jump cheaply"
+          "text": "Offset can jump there (slower at big offsets). Cursors cannot jump cheaply"
         },
         {
           "id": "c",
@@ -504,7 +504,7 @@
       "answer": "b",
       "explanations": {
         "a": "The lesson says cursors give no random access to 'page 47' without cost.",
-        "b": "Correct — the lesson says offset is simple for page numbers but slows with large offsets, while cursors have no cheap random access.",
+        "b": "Correct. The lesson says offset is simple for page numbers but slows with large offsets, while cursors have no cheap random access.",
         "c": "The lesson sets no such page limit.",
         "d": "The lesson describes different costs: offset skips rows, cursor lacks random access."
       },
@@ -532,7 +532,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Describe step by step how an Idempotency-Key makes a POST request safe to retry, and why this matters.",
-      "modelAnswer": "The client creates a unique key for one user action and sends it in the Idempotency-Key header with the POST. The server stores the key together with its response for a period such as 24–72 hours. If the same key arrives again, for example because the client retried after a timeout, the server returns the stored response with the same status code instead of doing the work again. Without this, weak mobile networks and timeouts can cause duplicate writes such as double payments.",
+      "modelAnswer": "The client creates a unique key for one user action and sends it in the Idempotency-Key header with the POST. The server stores the key together with its response for a period such as 24-72 hours. If the same key arrives again, for example because the client retried after a timeout, the server returns the stored response with the same status code instead of doing the work again. Without this, weak mobile networks and timeouts can cause duplicate writes such as double payments.",
       "rubric": [
         "Client sends a unique key per user action",
         "Server stores the key with its response",

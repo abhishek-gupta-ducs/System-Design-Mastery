@@ -1,6 +1,6 @@
 {
   "id": "M1-exam",
-  "title": "Module 1 Exam \u2014 Foundations",
+  "title": "Module 1 Exam: Foundations",
   "description": "Covers why system design matters, the Alien Bank scaling story, the core components of a system, data- vs compute-intensive applications, functional and non-functional requirements, and back-of-envelope estimation.",
   "scope": "M1",
   "questions": [
@@ -31,7 +31,7 @@
       "explanations": {
         "a": "Frameworks help you build an app, but the course says scale comes from system design.",
         "b": "Tests help correctness, but the course credits system design for working at scale.",
-        "c": "Correct \u2014 the introduction says anyone can write code that works, and system design is what makes it work for a million people at once.",
+        "c": "Correct. The introduction says anyone can write code that works, and system design is what makes it work for a million people at once.",
         "d": "More features do not help an app serve more people at once."
       },
       "tags": [
@@ -64,7 +64,7 @@
       "answer": "b",
       "explanations": {
         "a": "The course says we did not build natural systems.",
-        "b": "Correct \u2014 the video says natural systems are pre-built; we discovered their components and can hardly change them.",
+        "b": "Correct. The video says natural systems are pre-built. We discovered their components and can hardly change them.",
         "c": "The course says natural systems do have components, which we discovered.",
         "d": "Improving based on load and traffic describes engineered systems."
       },
@@ -97,7 +97,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says customers are requests, and customers standing in a queue are the traffic the system handles.",
+        "a": "Correct. The video says customers are requests, and customers standing in a queue are the traffic the system handles.",
         "b": "The shared records stand for the centralized database, not the queue.",
         "c": "The cashier doing the work stands for the application code.",
         "d": "The middleman stands for the load balancer."
@@ -135,7 +135,7 @@
         "a": "That is horizontal scaling.",
         "b": "That is what a load balancer does.",
         "c": "That is a centralized database.",
-        "d": "Correct \u2014 the video says in vertical scaling we don't add servers; we upgrade the current one, like upgrading the cash counter."
+        "d": "Correct. The video says in vertical scaling we don't add servers. We upgrade the current one, like upgrading the cash counter."
       },
       "tags": [
         "alien-bank",
@@ -167,8 +167,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The cache holds frequently used data for speed; the main store is something else.",
-        "b": "Correct \u2014 the video says databases store and retrieve our data and are drawn as a cylinder.",
+        "a": "The cache holds frequently used data for speed. The main store is something else.",
+        "b": "Correct. The video says databases store and retrieve our data and are drawn as a cylinder.",
         "c": "The message queue stores requests to deliver later, not the app's main data.",
         "d": "The client is the user's app, such as a mobile app or ATM."
       },
@@ -204,7 +204,7 @@
       "explanations": {
         "a": "The compute-intensive examples are things like image processing, video rendering, and simulation.",
         "b": "The video uses them as clear examples of one type.",
-        "c": "Correct \u2014 the video lists bank transactions, analytics dashboards, Instagram feed, WhatsApp messages, and log processing as data-intensive.",
+        "c": "Correct. The video lists bank transactions, analytics dashboards, Instagram feed, WhatsApp messages, and log processing as data-intensive.",
         "d": "The video places them in one type, unlike its mixed YouTube example."
       },
       "tags": [
@@ -236,7 +236,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video lists tracking the order among Amazon's functional requirements, because it is a feature.",
+        "a": "Correct. The video lists tracking the order among Amazon's functional requirements, because it is a feature.",
         "b": "Non-functional requirements describe how well the system performs, not a feature.",
         "c": "Availability is about uptime, which is non-functional.",
         "d": "Security covers authentication, authorization, and encryption."
@@ -273,7 +273,7 @@
         "a": "10^6 bytes is about 1 MB.",
         "b": "10^9 bytes is about 1 GB.",
         "c": "10^15 bytes is a thousand times more than 1 TB.",
-        "d": "Correct \u2014 the estimation lesson's table gives 1 TB as about 10^12 bytes."
+        "d": "Correct. The estimation lesson's table gives 1 TB as about 10^12 bytes."
       },
       "tags": [
         "estimation"
@@ -304,7 +304,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the first lesson says design is choosing components based on requirement analysis of the application.",
+        "a": "Correct. The first lesson says design is choosing components based on requirement analysis of the application.",
         "b": "Both are built by engineers, so both are engineered systems.",
         "c": "Nothing in the course says components must be unique to a team.",
         "d": "The course says requirements come first and drive the choice of components."
@@ -340,7 +340,7 @@
       "explanations": {
         "a": "Out-of-sync data came from adding a second counter, not from upgrading one.",
         "b": "The video does not say this.",
-        "c": "Correct \u2014 the video says upgrading the current server has a vertical limit, after which you can't upgrade it further.",
+        "c": "Correct. The video says upgrading the current server has a vertical limit, after which you can't upgrade it further.",
         "d": "Upgraded servers still run the application code, just faster."
       },
       "tags": [
@@ -376,7 +376,7 @@
         "a": "That was fixed by the middleman (load balancer).",
         "b": "That was fixed by training the cashier.",
         "c": "That was fixed by upgrading the counter (vertical scaling).",
-        "d": "Correct \u2014 the video says the counters' unsynced records caused data discrepancy, fixed by a centralized database both counters use."
+        "d": "Correct. The video says the counters' unsynced records caused data discrepancy, fixed by a centralized database both counters use."
       },
       "tags": [
         "alien-bank",
@@ -408,7 +408,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says we can't wait for every service to respond, so the order service drops requests in a queue and moves on.",
+        "a": "Correct. The video says we can't wait for every service to respond, so the order service drops requests in a queue and moves on.",
         "b": "Storing frequently used data for speed is the cache's job.",
         "c": "The course says the load balancer, not the client, picks the server.",
         "d": "Logging errors is the job of monitoring and logs."
@@ -445,7 +445,7 @@
       "explanations": {
         "a": "Waiting for the reply is a synchronous call.",
         "b": "The example is about the order service and SMS service, and waiting is synchronous.",
-        "c": "Correct \u2014 the video says in an asynchronous call we hand off the request and move on without waiting for a response.",
+        "c": "Correct. The video says in an asynchronous call we hand off the request and move on without waiting for a response.",
         "d": "Calling twice is not how the video defines an asynchronous call."
       },
       "tags": [
@@ -478,7 +478,7 @@
       "answer": "b",
       "explanations": {
         "a": "Instagram has millions of users reading and writing at once.",
-        "b": "Correct \u2014 the video says Instagram's issue is data movement between components, so it scales with databases, caching, and a CDN.",
+        "b": "Correct. The video says Instagram's issue is data movement between components, so it scales with databases, caching, and a CDN.",
         "c": "The video does not say this.",
         "d": "The point is about where time is lost, not about what GPUs can display."
       },
@@ -514,7 +514,7 @@
         "a": "The video says you must state how fast, not just say it should be fast.",
         "b": "This is vague and has no measurable target.",
         "c": "This is a feature, so it is a functional requirement.",
-        "d": "Correct \u2014 the video says non-functional requirements must say how much, like a response time of under 200 ms."
+        "d": "Correct. The video says non-functional requirements must say how much, like a response time of under 200 ms."
       },
       "tags": [
         "non-functional-requirements"
@@ -546,9 +546,9 @@
       "answer": "b",
       "explanations": {
         "a": "Both steps are reversed.",
-        "b": "Correct \u2014 the lesson gives peak QPS as daily operations / 100k seconds x the peak multiplier.",
+        "b": "Correct. The lesson gives peak QPS as daily operations / 100k seconds x the peak multiplier.",
         "c": "Dividing by hours does not give a per-second rate, and users are not added.",
-        "d": "That mixes users with response size; it is not a QPS formula."
+        "d": "That mixes users with response size. It is not a QPS formula."
       },
       "tags": [
         "estimation",
@@ -580,9 +580,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Rough numbers are approximate; that is the point.",
+        "a": "Rough numbers are approximate. That is the point.",
         "b": "Estimates are built from stated assumptions and requirements, not instead of them.",
-        "c": "Correct \u2014 the lesson says it is order-of-magnitude reasoning so you do not pick a design that is far too small for the load.",
+        "c": "Correct. The lesson says it is order-of-magnitude reasoning so you do not pick a design that is far too small for the load.",
         "d": "The lesson uses estimates to guide design decisions, not to name exact products."
       },
       "tags": [
@@ -597,11 +597,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing; any app built from those three parts can already handle millions of users."
+          "text": "Nothing. Any app built from those three parts can already handle millions of users."
         },
         {
           "id": "b",
-          "text": "Components alone are not enough; they must be chosen to fit the requirements and load."
+          "text": "Components alone are not enough. They must be chosen to fit the requirements and load."
         },
         {
           "id": "c",
@@ -614,10 +614,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The course says this simple setup is what college projects look like; more components are added as pain appears.",
-        "b": "Correct \u2014 the course says design means choosing components based on requirements, and that working for 10 users is not the same as working for millions.",
+        "a": "The course says this simple setup is what college projects look like. More components are added as pain appears.",
+        "b": "Correct. The course says design means choosing components based on requirements, and that working for 10 users is not the same as working for millions.",
         "c": "The course does not tie scale to the programming language.",
-        "d": "The database is where the data lives; removing it breaks the app."
+        "d": "The database is where the data lives. Removing it breaks the app."
       },
       "tags": [
         "system-design-definition",
@@ -651,8 +651,8 @@
       "explanations": {
         "a": "2 counters at 10 customers per hour each serve only 20 per hour.",
         "b": "5 counters would serve 50 per hour, more than needed.",
-        "c": "6 counters would serve 60 per hour; this confuses minutes per customer with the number of counters.",
-        "d": "Correct \u2014 one counter serves 60 / 6 = 10 customers per hour, so 30 per hour needs 3 counters, which is horizontal scaling."
+        "c": "6 counters would serve 60 per hour. This confuses minutes per customer with the number of counters.",
+        "d": "Correct. One counter serves 60 / 6 = 10 customers per hour, so 30 per hour needs 3 counters, which is horizontal scaling."
       },
       "tags": [
         "alien-bank",
@@ -684,7 +684,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the load balancer checks server health and distributes requests, just as the middleman sent customers away from a broken counter.",
+        "a": "Correct. The load balancer checks server health and distributes requests, just as the middleman sent customers away from a broken counter.",
         "b": "Sending requests to a failed server is what health checks prevent.",
         "c": "Taking that choice away from the client is the load balancer's purpose.",
         "d": "Servers 1 and 3 are healthy, so the system keeps working."
@@ -697,7 +697,7 @@
       "id": "M1-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A movie ticket app has two slow spots: (1) the list of shows, loaded with a heavy query across many tables, is the same for most users; (2) after booking, users wait for a confirmation SMS to be sent before seeing their ticket. Which components from the video best fix each?",
+      "question": "A movie ticket app has two slow spots: (1) the list of shows, loaded with a heavy query across many tables, is the same for most users, and (2) after booking, users wait for a confirmation SMS to be sent before seeing their ticket. Which components from the video best fix each?",
       "options": [
         {
           "id": "a",
@@ -720,7 +720,7 @@
       "explanations": {
         "a": "This swaps them: the repeated data suits a cache, and the SMS hand-off suits a queue.",
         "b": "Neither removes the heavy query or the wait for the SMS.",
-        "c": "Correct \u2014 frequently used data from heavy queries belongs in a cache, and a task that need not be waited on goes to a message queue.",
+        "c": "Correct. Frequently used data from heavy queries belongs in a cache, and a task that need not be waited on goes to a message queue.",
         "d": "These do not address repeated identical queries or the waiting on the SMS."
       },
       "tags": [
@@ -753,10 +753,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Caching helps data movement; here time is lost in calculation.",
-        "b": "Correct \u2014 the video says compute-intensive work needs CPU/GPU, parallelism, and better algorithms; data-side fixes bring no big change.",
+        "a": "Caching helps data movement. Here time is lost in calculation.",
+        "b": "Correct. The video says compute-intensive work needs CPU/GPU, parallelism, and better algorithms. Data-side fixes bring no big change.",
         "c": "Adding a component does not change where the work's time goes.",
-        "d": "The course does not say caches break ML; they just don't fix this bottleneck."
+        "d": "The course does not say caches break ML. They just don't fix this bottleneck."
       },
       "tags": [
         "compute-intensive"
@@ -770,7 +770,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Faster GPUs for video playback; more caching for recommendations"
+          "text": "Faster GPUs for video playback, more caching for recommendations"
         },
         {
           "id": "b",
@@ -782,7 +782,7 @@
         },
         {
           "id": "d",
-          "text": "Caching and a CDN for playback; more compute for recommendations"
+          "text": "Caching and a CDN for playback, more compute for recommendations"
         }
       ],
       "answer": "d",
@@ -790,7 +790,7 @@
         "a": "This swaps the two: playback is data movement and recommendations are computation.",
         "b": "Playback is data-intensive, so GPUs would not help it much.",
         "c": "Recommendations lose time in calculation, so more databases would not help much.",
-        "d": "Correct \u2014 like the video's YouTube example, serving videos is data-intensive and recommendations are compute-intensive."
+        "d": "Correct. Like the video's YouTube example, serving videos is data-intensive and recommendations are compute-intensive."
       },
       "tags": [
         "data-vs-compute"
@@ -821,7 +821,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 30 x 24 x 60 = 43,200 minutes, and 0.1% of that is about 43 minutes.",
+        "a": "Correct. 30 x 24 x 60 = 43,200 minutes, and 0.1% of that is about 43 minutes.",
         "b": "4 minutes would be about 0.01%, which matches 99.99% availability.",
         "c": "7 hours is about 1% of a month, which matches 99% availability.",
         "d": "3 days is about 10% of a month, far more than 0.1%."
@@ -856,10 +856,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "200 is the average (20M / 100,000); the 5x multiplier has not been applied.",
+        "a": "200 is the average (20M / 100,000). The 5x multiplier has not been applied.",
         "b": "This divides the average by 5 instead of multiplying.",
-        "c": "Correct \u2014 4M x 5 = 20M messages per day, 20M / 100,000 = 200 average, and 200 x 5 = 1,000 at peak.",
-        "d": "This is ten times too high; check the division by 100,000."
+        "c": "Correct. 4M x 5 = 20M messages per day, 20M / 100,000 = 200 average, and 200 x 5 = 1,000 at peak.",
+        "d": "This is ten times too high. Check the division by 100,000."
       },
       "tags": [
         "estimation",
@@ -887,7 +887,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Using the Alien Bank story, explain the difference between vertical and horizontal scaling, and explain why horizontal scaling also required a centralized database and a load balancer.",
-      "modelAnswer": "Vertical scaling means upgrading the same server, like giving the cash counter a bigger desk, a cash counting machine, and pre-filled forms; it has an upper limit. Horizontal scaling means adding more servers, like opening counter 2. Once there were two counters, each kept its own records, so money could be withdrawn twice; a centralized database gave both counters one shared set of data. Customers also crowded at the counter near the gate, so a middleman, the load balancer, was added to check counter health and spread customers evenly.",
+      "modelAnswer": "Vertical scaling means upgrading the same server, like giving the cash counter a bigger desk, a cash counting machine, and pre-filled forms. It has an upper limit. Horizontal scaling means adding more servers, like opening counter 2. Once there were two counters, each kept its own records, so money could be withdrawn twice. A centralized database gave both counters one shared set of data. Customers also crowded at the counter near the gate, so a middleman, the load balancer, was added to check counter health and spread customers evenly.",
       "rubric": [
         "Vertical = upgrade the same server, with a limit.",
         "Horizontal = add more servers.",
@@ -904,7 +904,7 @@
       "type": "descriptive",
       "difficulty": "hard",
       "question": "A photo sharing app has 1 million daily active users, and each user views 50 photos per day. (a) Estimate the average and peak photo-view QPS using a 3x peak multiplier. (b) Say whether photo viewing is data-intensive or compute-intensive and why. (c) Name two components from Module 1 you would add for this load and explain why.",
-      "modelAnswer": "(a) Views per day = 1M x 50 = 50M; average QPS = 50M / 100,000 = 500; peak = 500 x 3 = 1,500 views per second. (b) Photo viewing is data-intensive, because time is spent moving photos and data from storage to users, not on heavy calculation. (c) A cache keeps popular photos' data so the database is not hit for every view, and several servers behind a load balancer share the peak traffic and keep serving if one server fails; like Instagram, a CDN can deliver the photo files while the database stores only their locations.",
+      "modelAnswer": "(a) Views per day = 1M x 50 = 50M. Average QPS = 50M / 100,000 = 500. Peak = 500 x 3 = 1,500 views per second. (b) Photo viewing is data-intensive, because time is spent moving photos and data from storage to users, not on heavy calculation. (c) A cache keeps popular photos' data so the database is not hit for every view, and several servers behind a load balancer share the peak traffic and keep serving if one server fails. Like Instagram, a CDN can deliver the photo files while the database stores only their locations.",
       "rubric": [
         "Correct maths: 50M per day, about 500 average QPS, about 1,500 peak QPS.",
         "Classifies viewing as data-intensive with the data-movement reason.",

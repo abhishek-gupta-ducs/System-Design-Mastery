@@ -1,6 +1,6 @@
 {
   "lessonId": "M3-L07",
-  "title": "Indexing & SQL vs NoSQL — Quiz",
+  "title": "Indexing & SQL vs NoSQL: Quiz",
   "questions": [
     {
       "id": "M3-L07-mcq-e1",
@@ -27,8 +27,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "An index is not a backup; it is a structure for finding rows quickly.",
-        "b": "Correct — the notes define an index as an auxiliary structure that finds rows without a full table scan.",
+        "a": "An index is not a backup. It is a structure for finding rows quickly.",
+        "b": "Correct. The notes define an index as an auxiliary structure that finds rows without a full table scan.",
         "c": "That describes the UNIQUE constraint.",
         "d": "An index is a separate structure, not a column of the table."
       },
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say indexes are commonly B-trees in Postgres and MySQL.",
+        "a": "Correct. The notes say indexes are commonly B-trees in Postgres and MySQL.",
         "b": "Junction tables model many-to-many relationships, not indexes.",
         "c": "That describes graph databases.",
         "d": "That describes document databases."
@@ -95,10 +95,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The query still runs; it is just slower.",
+        "a": "The query still runs. It is just slower.",
         "b": "The notes do not describe indexes being created automatically.",
-        "c": "The database finds rows itself; it does not ask the app.",
-        "d": "Correct — the notes say without a matching index the database does a full table scan."
+        "c": "The database finds rows itself. It does not ask the app.",
+        "d": "Correct. The notes say without a matching index the database does a full table scan."
       },
       "tags": [
         "indexing"
@@ -130,8 +130,8 @@
       "answer": "c",
       "explanations": {
         "a": "Indexes make matching reads faster, not slower.",
-        "b": "Indexes and primary keys work together; adding an index does not remove the primary key.",
-        "c": "Correct — the notes' table says adding an index slows inserts and updates and uses more disk.",
+        "b": "Indexes and primary keys work together. Adding an index does not remove the primary key.",
+        "c": "Correct. The notes' table says adding an index slows inserts and updates and uses more disk.",
         "d": "Indexes do not stop joins."
       },
       "tags": [
@@ -163,7 +163,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the checklist says multi-row invariants and transactions point to relational SQL.",
+        "a": "Correct. The checklist says multi-row invariants and transactions point to relational SQL.",
         "b": "Graph is chosen when relationship hops are the product.",
         "c": "Key-value is chosen for fixed key lookups at huge scale.",
         "d": "Document is chosen for nested records with rare cross-entity queries."
@@ -200,7 +200,7 @@
         "a": "This skips the first column of the index, so it generally does not help.",
         "b": "phone is not part of this index at all.",
         "c": "Without user_id, the first column of the index, this query cannot use the index well.",
-        "d": "Correct — the notes say a composite index supports filtering on its first column, and on the first column plus the next one."
+        "d": "Correct. The notes say a composite index supports filtering on its first column, and on the first column plus the next one."
       },
       "tags": [
         "composite-index"
@@ -231,8 +231,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "An index belongs to one table; covering refers to the columns a query needs.",
-        "b": "Correct — the notes say a covering index includes every column the query uses, allowing an index-only read.",
+        "a": "An index belongs to one table. Covering refers to the columns a query needs.",
+        "b": "Correct. The notes say a covering index includes every column the query uses, allowing an index-only read.",
         "c": "A covering index is defined by the columns it contains, not by being on the primary key.",
         "d": "Covering indexes still add write cost, as the notes point out."
       },
@@ -265,10 +265,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Tables can have many indexes; the issue is their cost.",
-        "b": "Indexes speed up matching reads; the cost falls on writes and storage.",
-        "c": "Correct — the notes say too many indexes bring heavy maintenance, and each one slows inserts and updates.",
-        "d": "Indexes are extra structures; the table data stays."
+        "a": "Tables can have many indexes. The issue is their cost.",
+        "b": "Indexes speed up matching reads. The cost falls on writes and storage.",
+        "c": "Correct. The notes say too many indexes bring heavy maintenance, and each one slows inserts and updates.",
+        "d": "Indexes are extra structures. The table data stays."
       },
       "tags": [
         "indexing"
@@ -299,7 +299,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the flowchart goes from \"no multi-row ACID\" to \"query by key only? yes\", which leads to key-value.",
+        "a": "Correct. The flowchart goes from \"no multi-row ACID\" to \"query by key only? yes\", which leads to key-value.",
         "b": "Graph comes later in the flowchart, when traversal is the core need.",
         "c": "SQL is chosen first when multi-row ACID is required, which is not the case here.",
         "d": "Column-family is for massive writes per partition, reached only after the key-only question is answered no."
@@ -336,7 +336,7 @@
         "a": "The notes mention secondary indexes in DynamoDB and compound indexes in MongoDB.",
         "b": "The notes say the trade-off is the same as in SQL.",
         "c": "Junction tables are for many-to-many relationships, not indexing.",
-        "d": "Correct — the notes say NoSQL systems index differently, but the trade-off is the same: accelerate a known query shape."
+        "d": "Correct. The notes say NoSQL systems index differently, but the trade-off is the same: accelerate a known query shape."
       },
       "tags": [
         "indexing"
@@ -367,9 +367,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Being in the index is not enough; the query skips the first column.",
-        "b": "The query still runs; it just cannot use the index well.",
-        "c": "Correct — the notes say a composite index generally does not help a filter on created_at alone, because order matters left to right.",
+        "a": "Being in the index is not enough. The query skips the first column.",
+        "b": "The query still runs. It just cannot use the index well.",
+        "c": "Correct. The notes say a composite index generally does not help a filter on created_at alone, because order matters left to right.",
         "d": "Indexes are not reordered automatically."
       },
       "tags": [
@@ -404,7 +404,7 @@
         "a": "SQL is the first branch, for multi-row ACID, which this data does not need.",
         "b": "The data is not looked up only by key, so the flowchart moves past key-value.",
         "c": "Graph is reached only after the nested-documents question is answered no.",
-        "d": "Correct — the flowchart goes: no multi-row ACID, not key-only, nested docs with few joins — yes, so document."
+        "d": "Correct. The flowchart goes: no multi-row ACID, not key-only, nested docs with few joins (yes), so document."
       },
       "tags": [
         "sql-vs-nosql"
@@ -435,7 +435,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes' table says a wrong index gives no benefit while still paying the write cost.",
+        "a": "Correct. The notes' table says a wrong index gives no benefit while still paying the write cost.",
         "b": "Only queries that use the indexed column can benefit.",
         "c": "The index must still be updated on writes and takes disk space.",
         "d": "Indexes never make a table read-only."
@@ -470,7 +470,7 @@
       "answer": "b",
       "explanations": {
         "a": "With created_at first, the filter on account_id cannot use the index well.",
-        "b": "Correct — account_id comes first to match the filter, and created_at comes next to match the sort, following the left-to-right rule.",
+        "b": "Correct. Account_id comes first to match the filter, and created_at comes next to match the sort, following the left-to-right rule.",
         "c": "This does not help find the rows for account 7.",
         "d": "The query never filters or sorts by balance."
       },
@@ -505,7 +505,7 @@
       "explanations": {
         "a": "Each extra index adds work to every insert, making things worse.",
         "b": "That would make the needed queries do full table scans.",
-        "c": "Correct — the notes say unused indexes give no benefit but still slow writes, so dropping them cuts write cost safely.",
+        "c": "Correct. The notes say unused indexes give no benefit but still slow writes, so dropping them cuts write cost safely.",
         "d": "The problem is index cost on writes, which a graph database would not address."
       },
       "tags": [

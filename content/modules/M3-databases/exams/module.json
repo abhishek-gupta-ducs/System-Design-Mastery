@@ -1,6 +1,6 @@
 {
   "id": "M3-exam",
-  "title": "Module 3 Exam — Databases",
+  "title": "Module 3 Exam: Databases",
   "description": "Covers why apps need databases, relational SQL and ACID, constraints, relationships and joins, NoSQL and its four families, indexing, and choosing SQL vs NoSQL.",
   "scope": "M3",
   "questions": [
@@ -29,9 +29,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Nothing moves data to the client on restart; the server simply loses it.",
+        "a": "Nothing moves data to the client on restart. The server simply loses it.",
         "b": "The video says a restart clears the server's data.",
-        "c": "Correct — the database lesson explains that a server restart clears its data, which is why durable data needs a database.",
+        "c": "Correct. The database lesson explains that a server restart clears its data, which is why durable data needs a database.",
         "d": "A restart clears everything in memory, not just old data."
       },
       "tags": [
@@ -63,8 +63,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Graph databases store nodes and edges; MySQL is relational.",
-        "b": "Correct — the video lists PostgreSQL and MySQL as software for the SQL approach.",
+        "a": "Graph databases store nodes and edges. MySQL is relational.",
+        "b": "Correct. The video lists PostgreSQL and MySQL as software for the SQL approach.",
         "c": "The video's document examples are MongoDB and CouchDB.",
         "d": "MySQL stores tables with rows and columns, not just keys and values."
       },
@@ -97,7 +97,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the relational SQL lesson says an entity's properties are stored as columns (attributes).",
+        "a": "Correct. The relational SQL lesson says an entity's properties are stored as columns (attributes).",
         "b": "Properties of one entity live in one table, not in separate databases.",
         "c": "Junction tables link two tables in a many-to-many relationship.",
         "d": "Edges are relationships in graph databases."
@@ -134,7 +134,7 @@
         "a": "DEFAULT fills in a value when none is given.",
         "b": "CHECK validates a value against a rule, such as length.",
         "c": "NOT NULL requires a value but allows duplicates.",
-        "d": "Correct — the constraints lesson uses UNIQUE on username, just like Instagram and Gmail."
+        "d": "Correct. The constraints lesson uses UNIQUE on username, just like Instagram and Gmail."
       },
       "tags": [
         "constraints"
@@ -165,9 +165,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A cache keeps frequently used data for speed; it does not model relationships.",
+        "a": "A cache keeps frequently used data for speed. It does not model relationships.",
         "b": "Columnar refers to reading data column by column.",
-        "c": "Correct — the joins lesson calls students_courses a junction table, needed for many-to-many relationships.",
+        "c": "Correct. The joins lesson calls students_courses a junction table, needed for many-to-many relationships.",
         "d": "Documents belong to NoSQL document databases."
       },
       "tags": [
@@ -199,10 +199,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the NoSQL lesson describes horizontal scaling as using different servers across different places.",
+        "a": "Correct. The NoSQL lesson describes horizontal scaling as using different servers across different places.",
         "b": "Vertical scaling adds capacity to a single server.",
         "c": "Schema-less refers to records having flexible fields.",
-        "d": "Indexing speeds up finding rows; it does not add servers."
+        "d": "Indexing speeds up finding rows. It does not add servers."
       },
       "tags": [
         "scaling"
@@ -236,7 +236,7 @@
         "a": "Graph databases store nodes and edges with properties.",
         "b": "Columnar databases read data column by column for analysis.",
         "c": "Key-value stores pair unique keys with values.",
-        "d": "Correct — the video calls document databases the final and most famous NoSQL type, storing schema-less JSON."
+        "d": "Correct. The video calls document databases the final and most famous NoSQL type, storing schema-less JSON."
       },
       "tags": [
         "document"
@@ -268,7 +268,7 @@
       "answer": "b",
       "explanations": {
         "a": "An index uses extra disk space.",
-        "b": "Correct — the indexing lesson says an index lets the database find rows without a full table scan.",
+        "b": "Correct. The indexing lesson says an index lets the database find rows without a full table scan.",
         "c": "Indexes make inserts slower, because each index must be updated.",
         "d": "Removing duplicates is not what an index does."
       },
@@ -302,7 +302,7 @@
       "answer": "b",
       "explanations": {
         "a": "The notes describe social feeds as read-heavy.",
-        "b": "Correct — the notes say payment ledgers skew write-heavy with strict correctness.",
+        "b": "Correct. The notes say payment ledgers skew write-heavy with strict correctness.",
         "c": "A yearly trend report is analytical (OLAP) work.",
         "d": "Content read by many people is a high-read-volume workload."
       },
@@ -330,7 +330,7 @@
         },
         {
           "id": "d",
-          "text": "Nothing breaks; plural names are only a convention."
+          "text": "Nothing breaks. Plural names are only a convention."
         }
       ],
       "answer": "d",
@@ -338,7 +338,7 @@
         "a": "The notes say plural naming is not enforced by the database.",
         "b": "Table names do not affect query speed.",
         "c": "A table's name does not limit how many rows it holds.",
-        "d": "Correct — the notes say plural names are a convention, not a rule, and both styles work if the team is consistent."
+        "d": "Correct. The notes say plural names are a convention, not a rule, and both styles work if the team is consistent."
       },
       "tags": [
         "naming"
@@ -370,9 +370,9 @@
       "answer": "c",
       "explanations": {
         "a": "Isolation is about concurrent transactions not interfering with each other.",
-        "b": "Durability is about committed data surviving a crash; this transaction never committed.",
-        "c": "Correct — atomicity means all statements in a transaction succeed or none do.",
-        "d": "Consistency keeps rules true before and after; the defining idea here is all-or-nothing."
+        "b": "Durability is about committed data surviving a crash. This transaction never committed.",
+        "c": "Correct. Atomicity means all statements in a transaction succeed or none do.",
+        "d": "Consistency keeps rules true before and after. The defining idea here is all-or-nothing."
       },
       "tags": [
         "acid"
@@ -403,7 +403,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the constraints lesson says DEFAULT supplies a value when the insert omits the column, like plan defaulting to free.",
+        "a": "Correct. The constraints lesson says DEFAULT supplies a value when the insert omits the column, like plan defaulting to free.",
         "b": "DEFAULT fills in the value because the column was left out of the insert.",
         "c": "DEFAULT exists precisely so the user does not have to fill this in.",
         "d": "Databases do not copy values from other rows."
@@ -437,10 +437,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "DEFAULT fills in missing values; it does not stop sharing.",
+        "a": "DEFAULT fills in missing values. It does not stop sharing.",
         "b": "There is no such limit on id values.",
-        "c": "Databases return all matching rows; the guarantee comes from the primary key.",
-        "d": "Correct — the video explains the primary key is a unique identifier, so no two records share an id."
+        "c": "Databases return all matching rows. The guarantee comes from the primary key.",
+        "d": "Correct. The video explains the primary key is a unique identifier, so no two records share an id."
       },
       "tags": [
         "primary-key"
@@ -458,7 +458,7 @@
         },
         {
           "id": "b",
-          "text": "Contents keeps searchable fields (name, type, keywords); the others keep the media."
+          "text": "Contents keeps searchable fields (name, type, keywords). The others keep the media."
         },
         {
           "id": "c",
@@ -472,7 +472,7 @@
       "answer": "b",
       "explanations": {
         "a": "This is reversed: the actual content goes into the type-specific tables.",
-        "b": "Correct — the video keeps only fields users can search in contents and stores the actual data in the respective tables.",
+        "b": "Correct. The video keeps only fields users can search in contents and stores the actual data in the respective tables.",
         "c": "The point of the split is to avoid one heavy table, not to copy data everywhere.",
         "d": "Passwords and comments are not part of this example."
       },
@@ -505,10 +505,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The structure still exists; it is just enforced elsewhere.",
+        "a": "The structure still exists. It is just enforced elsewhere.",
         "b": "The records keep their different shapes.",
-        "c": "Correct — the notes explain that schema-less really means schema-on-read, with the schema living in your code.",
-        "d": "Records stay in one collection; no SQL tables are created."
+        "c": "Correct. The notes explain that schema-less really means schema-on-read, with the schema living in your code.",
+        "d": "Records stay in one collection. No SQL tables are created."
       },
       "tags": [
         "schema-less"
@@ -539,7 +539,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's example puts year, marks, and year of passing on the enrolled relationship itself.",
+        "a": "Correct. The video's example puts year, marks, and year of passing on the enrolled relationship itself.",
         "b": "Graph databases store properties, including numbers.",
         "c": "The video keeps these details inside the graph, on the edge.",
         "d": "Key-value stores are a different NoSQL type."
@@ -576,7 +576,7 @@
         "a": "This skips customer_id, the first column of the index.",
         "b": "total is not in this index.",
         "c": "This filters without customer_id, the first column of the index.",
-        "d": "Correct — the indexing lesson says a composite index supports a filter on its first column alone."
+        "d": "Correct. The indexing lesson says a composite index supports a filter on its first column alone."
       },
       "tags": [
         "composite-index"
@@ -609,8 +609,8 @@
       "explanations": {
         "a": "Durability is about surviving crashes after commit, and the primary key is not involved here.",
         "b": "Isolation concerns concurrent transactions, and DEFAULT only fills missing values.",
-        "c": "Correct — the notes describe consistency as constraints like balance ≥ 0 holding before and after, and here a CHECK enforces it.",
-        "d": "UNIQUE prevents duplicates; it does not test that a balance stays non-negative."
+        "c": "Correct. The notes describe consistency as constraints like balance ≥ 0 holding before and after, and here a CHECK enforces it.",
+        "d": "UNIQUE prevents duplicates. It does not test that a balance stays non-negative."
       },
       "tags": [
         "acid",
@@ -642,7 +642,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the foreign key requires author_id to match an existing author, and there is no author 9.",
+        "a": "Correct. The foreign key requires author_id to match an existing author, and there is no author 9.",
         "b": "One author can write many posts, so repeating author_id 1 is allowed.",
         "c": "Author 2 exists, so the reference is valid.",
         "d": "The foreign key checks the author_id column, not the words inside content."
@@ -655,7 +655,7 @@
       "id": "M3-exam-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "In a library app, members borrow books: Meera has borrowed 2 books, Arjun 3 books, and Sana none. Using a junction table with one row per member–book pair, how many rows does it hold?",
+      "question": "In a library app, members borrow books: Meera has borrowed 2 books, Arjun 3 books, and Sana none. Using a junction table with one row per member-book pair, how many rows does it hold?",
       "options": [
         {
           "id": "a",
@@ -677,9 +677,9 @@
       "answer": "d",
       "explanations": {
         "a": "That is one row per member, but each borrowed book needs its own row.",
-        "b": "Sana has borrowed nothing, so she adds no rows; the total is 2 + 3.",
-        "c": "Each member–book pair is a row, giving more than two rows.",
-        "d": "Correct — one row per member–book pair gives 2 (Meera) + 3 (Arjun) + 0 (Sana) = 5 rows."
+        "b": "Sana has borrowed nothing, so she adds no rows. The total is 2 + 3.",
+        "c": "Each member-book pair is a row, giving more than two rows.",
+        "d": "Correct. One row per member-book pair gives 2 (Meera) + 3 (Arjun) + 0 (Sana) = 5 rows."
       },
       "tags": [
         "relationships"
@@ -711,7 +711,7 @@
       "answer": "b",
       "explanations": {
         "a": "INNER JOIN drops courses that have no matching enrollment.",
-        "b": "Correct — LEFT JOIN keeps every row from the left table, so courses with no students still appear, with empty student values.",
+        "b": "Correct. LEFT JOIN keeps every row from the left table, so courses with no students still appear, with empty student values.",
         "c": "CROSS JOIN pairs every course with every student, whether enrolled or not.",
         "d": "This keeps every row from the right table instead, not every course."
       },
@@ -745,8 +745,8 @@
       "answer": "c",
       "explanations": {
         "a": "Graph databases suit relationship patterns, not averaging one field over many rows.",
-        "b": "Key-value lookups fetch one value by key; they do not aggregate a field across many records.",
-        "c": "Correct — the NoSQL types lesson says columnar databases read column-wise, which suits analysis like averages.",
+        "b": "Key-value lookups fetch one value by key. They do not aggregate a field across many records.",
+        "c": "Correct. The NoSQL types lesson says columnar databases read column-wise, which suits analysis like averages.",
         "d": "Documents suit flexible records like logs and profiles, not scanning one field across billions of rows."
       },
       "tags": [
@@ -761,7 +761,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Document databases can query inside documents; pure key-value stores only fetch by key."
+          "text": "Document databases can query inside documents. Pure key-value stores only fetch by key."
         },
         {
           "id": "b",
@@ -778,8 +778,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say key-value values are usually opaque, which is the line between key-value and document databases.",
-        "b": "The notes say a key-value store can hold this value; it just cannot look inside it.",
+        "a": "Correct. The notes say key-value values are usually opaque, which is the line between key-value and document databases.",
+        "b": "The notes say a key-value store can hold this value. It just cannot look inside it.",
         "c": "Document databases are schema-less.",
         "d": "Key-value stores do not maintain relationships."
       },
@@ -813,10 +813,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Indexes speed up the reads that use them; the cost falls on writes.",
+        "a": "Indexes speed up the reads that use them. The cost falls on writes.",
         "b": "Tables can have many indexes.",
         "c": "The lesson's examples are in PostgreSQL and MySQL.",
-        "d": "Correct — the notes say indexes tax writes and storage, and too many indexes bring heavy maintenance."
+        "d": "Correct. The notes say indexes tax writes and storage, and too many indexes bring heavy maintenance."
       },
       "tags": [
         "indexing"
@@ -849,8 +849,8 @@
       "explanations": {
         "a": "This is reversed: multi-row transactions point to SQL, and key-only access points to key-value.",
         "b": "Graph is for traversal-heavy data, and carts are accessed by key only.",
-        "c": "Correct — the checklist sends multi-row transactions to SQL and key-only lookups to key-value.",
-        "d": "Columnar suits analysis and graph suits relationship hops; neither matches these needs."
+        "c": "Correct. The checklist sends multi-row transactions to SQL and key-only lookups to key-value.",
+        "d": "Columnar suits analysis and graph suits relationship hops. Neither matches these needs."
       },
       "tags": [
         "sql-vs-nosql"
@@ -861,7 +861,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain the difference between the SQL and NoSQL approaches using the instructor's \"Java vs no-Java\" analogy, and name the four NoSQL types covered in this module.",
-      "modelAnswer": "SQL is one approach: relational databases that store entities in tables of rows and columns connected by relationships, such as PostgreSQL and MySQL. NoSQL is not a single alternative; like \"no-Java\", which could be many languages, it covers many storage styles. The four types covered are key-value, column (columnar), graph, and document databases.",
+      "modelAnswer": "SQL is one approach: relational databases that store entities in tables of rows and columns connected by relationships, such as PostgreSQL and MySQL. NoSQL is not a single alternative. Like \"no-Java\", which could be many languages, it covers many storage styles. The four types covered are key-value, column (columnar), graph, and document databases.",
       "rubric": [
         "Describes SQL as relational tables connected by relationships.",
         "Explains that NoSQL, like \"no-Java\", covers many options.",
@@ -893,7 +893,7 @@
       "type": "descriptive",
       "difficulty": "hard",
       "question": "Sketch the data storage for a small online course platform using only ideas from this module. It has students, courses, and enrollments, and it also keeps error logs whose fields vary from entry to entry. Say which store holds each part, which tables or constraints you would use, and one index you would add.",
-      "modelAnswer": "Students, courses, and enrollments go in a relational SQL database because they are structured and related. Students and courses are many-to-many, so an enrollments junction table holds student_id and course_id as foreign keys, with the pair as its primary key to block duplicate enrollments; columns like email can be UNIQUE and NOT NULL. Error logs go in a document database, because log entries have varying fields and the video names logging as a document use case. An index on enrollments by student_id speeds up \"which courses is this student taking?\" at the cost of slightly slower inserts.",
+      "modelAnswer": "Students, courses, and enrollments go in a relational SQL database because they are structured and related. Students and courses are many-to-many, so an enrollments junction table holds student_id and course_id as foreign keys, with the pair as its primary key to block duplicate enrollments. Columns like email can be UNIQUE and NOT NULL. Error logs go in a document database, because log entries have varying fields and the video names logging as a document use case. An index on enrollments by student_id speeds up \"which courses is this student taking?\" at the cost of slightly slower inserts.",
       "rubric": [
         "Puts students/courses/enrollments in relational SQL with a junction table and foreign keys.",
         "Uses at least one sensible constraint (e.g. composite primary key, UNIQUE, NOT NULL).",

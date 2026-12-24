@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L06",
-  "title": "RESTful Response — Quiz",
+  "title": "RESTful Response: Quiz",
   "questions": [
     {
       "id": "M2-L06-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "That is 204 No Content.",
         "b": "That is 301.",
-        "c": "Correct — the video says 201 Created is used when a new entity is created in the database.",
+        "c": "Correct. The video says 201 Created is used when a new entity is created in the database.",
         "d": "That is 400 Bad Request."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says 204 means the request worked but there is no content to give, for example after a successful delete.",
+        "a": "Correct. The video says 204 means the request worked but there is no content to give, for example after a successful delete.",
         "b": "201 is for creating a new entity, not deleting one.",
-        "c": "404 means the resource is not there; here the delete succeeded.",
-        "d": "500 means something broke in the backend; here the delete succeeded."
+        "c": "404 means the resource is not there. Here the delete succeeded.",
+        "d": "500 means something broke in the backend. Here the delete succeeded."
       },
       "tags": [
         "status-codes"
@@ -97,8 +97,8 @@
       "explanations": {
         "a": "The video says 302 is for a temporary redirect.",
         "b": "204 means success with no content.",
-        "c": "200 means everything worked; it is not a redirect.",
-        "d": "Correct — the video says 301 indicates a permanent redirect."
+        "c": "200 means everything worked. It is not a redirect.",
+        "d": "Correct. The video says 301 indicates a permanent redirect."
       },
       "tags": [
         "status-codes"
@@ -130,7 +130,7 @@
       "answer": "b",
       "explanations": {
         "a": "Backend problems are 500 Internal Server Error.",
-        "b": "Correct — the video says 404 is used when the URL is incorrect or the resource is not in the system.",
+        "b": "Correct. The video says 404 is used when the URL is incorrect or the resource is not in the system.",
         "c": "That is 201 Created.",
         "d": "That is 200 OK."
       },
@@ -163,9 +163,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says you receive 403 Forbidden because you are not allowed to see that resource.",
-        "b": "The lesson exists; the student is just not allowed to see it.",
-        "c": "Nothing broke in the backend; access was refused.",
+        "a": "Correct. The video says you receive 403 Forbidden because you are not allowed to see that resource.",
+        "b": "The lesson exists. The student is just not allowed to see it.",
+        "c": "Nothing broke in the backend. Access was refused.",
         "d": "Nothing was created."
       },
       "tags": [
@@ -198,9 +198,9 @@
       "answer": "d",
       "explanations": {
         "a": "The request did not succeed, so 200 is wrong.",
-        "b": "Nothing has moved; the problem is the body.",
+        "b": "Nothing has moved. The problem is the body.",
         "c": "204 means success with nothing to return.",
-        "d": "Correct — the video says 400 is used when the body doesn't have correct information, such as a missing required field or validation issue."
+        "d": "Correct. The video says 400 is used when the body doesn't have correct information, such as a missing required field or validation issue."
       },
       "tags": [
         "status-codes"
@@ -218,7 +218,7 @@
         },
         {
           "id": "b",
-          "text": "Users shouldn't see internal issues; details go to logs for fixing"
+          "text": "Users shouldn't see internal issues. Details go to logs for fixing"
         },
         {
           "id": "c",
@@ -232,9 +232,9 @@
       "answer": "b",
       "explanations": {
         "a": "Speed is not the reason given.",
-        "b": "Correct — the video says we don't want users to understand our internal issues, so we create logs and resolve 500 errors from them.",
-        "c": "The backend often knows; it records the details in logs rather than showing users.",
-        "d": "Fixing the request is what 4xx codes suggest; 500 means the backend is at fault."
+        "b": "Correct. The video says we don't want users to understand our internal issues, so we create logs and resolve 500 errors from them.",
+        "c": "The backend often knows. It records the details in logs rather than showing users.",
+        "d": "Fixing the request is what 4xx codes suggest. 500 means the backend is at fault."
       },
       "tags": [
         "status-codes"
@@ -265,10 +265,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Arrays are valid JSON; the problem is future flexibility.",
-        "b": "Wrapping adds a few characters; the benefit is flexibility, not size.",
-        "c": "Correct — the video says wrapping in an object means you can add fields such as userCount later, while a bare array would force a change to the whole structure.",
-        "d": "Browsers and apps handle arrays fine; the issue is future changes."
+        "a": "Arrays are valid JSON. The problem is future flexibility.",
+        "b": "Wrapping adds a few characters. The benefit is flexibility, not size.",
+        "c": "Correct. The video says wrapping in an object means you can add fields such as userCount later, while a bare array would force a change to the whole structure.",
+        "d": "Browsers and apps handle arrays fine. The issue is future changes."
       },
       "tags": [
         "response-body"
@@ -299,7 +299,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says if the ID is not in the database, the API can give a 404 response.",
+        "a": "Correct. The video says if the ID is not in the database, the API can give a 404 response.",
         "b": "The video specifically mentions 404 for a missing ID.",
         "c": "Nothing is created by a GET request.",
         "d": "302 is a temporary redirect, not a missing record."
@@ -336,7 +336,7 @@
         "a": "Having no body is what 204 means.",
         "b": "The video does not suggest returning all users after a create.",
         "c": "201 is a success code, so it does not carry an error.",
-        "d": "Correct — the video says with 201 we normally give back the ID or the new object."
+        "d": "Correct. The video says with 201 we normally give back the ID or the new object."
       },
       "tags": [
         "status-codes",
@@ -355,11 +355,11 @@
         },
         {
           "id": "b",
-          "text": "API B just adds a \"userCount\" key; API A must reshape its response"
+          "text": "API B just adds a \"userCount\" key. API A must reshape its response"
         },
         {
           "id": "c",
-          "text": "API A just adds the count at the end of the array; API B must start over"
+          "text": "API A just adds the count at the end of the array. API B must start over"
         },
         {
           "id": "d",
@@ -369,8 +369,8 @@
       "answer": "b",
       "explanations": {
         "a": "A bare array has no place to put an extra named field, so API A must change its shape.",
-        "b": "Correct — the video says an object lets you add fields like userCount, while a bare array means changing the entire response architecture.",
-        "c": "Mixing a number into an array of users would confuse clients; the object form is what makes adding fields easy.",
+        "b": "Correct. The video says an object lets you add fields like userCount, while a bare array means changing the entire response architecture.",
+        "c": "Mixing a number into an array of users would confuse clients. The object form is what makes adding fields easy.",
         "d": "API B can add it simply by adding a new key."
       },
       "tags": [
@@ -404,7 +404,7 @@
       "explanations": {
         "a": "The notes say invalid input is the client's mistake, so 500 should be reserved for genuine server faults.",
         "b": "404 is for a missing resource or wrong URL, not invalid input.",
-        "c": "Correct — the notes correct the video: malformed or invalid input should get 400, and 500 is only for real backend faults.",
+        "c": "Correct. The notes correct the video: malformed or invalid input should get 400, and 500 is only for real backend faults.",
         "d": "201 means a user was created, which should not happen with invalid data."
       },
       "tags": [
@@ -415,7 +415,7 @@
       "id": "M2-L06-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Match each DELETE /users/5 situation to the code the video gives: (i) the user is deleted and no body is returned; (ii) no user with ID 5 exists; (iii) the backend hits an error it was not written to handle because other records depend on the user.",
+      "question": "Match each DELETE /users/5 situation to the code the video gives: (i) the user is deleted and no body is returned, (ii) no user with ID 5 exists, (iii) the backend hits an error it was not written to handle because other records depend on the user.",
       "options": [
         {
           "id": "a",
@@ -438,7 +438,7 @@
       "explanations": {
         "a": "201 is for creating, 400 for a bad request body, and 404 for a missing record, so these don't fit.",
         "b": "A missing record is 404, and an unhandled backend error is 500, so (ii) and (iii) are swapped.",
-        "c": "Correct — the video gives 204 for a delete with no body, 404 when the record isn't there, and 500 when unhandled dependencies cause a backend error.",
+        "c": "Correct. The video gives 204 for a delete with no body, 404 when the record isn't there, and 500 when unhandled dependencies cause a backend error.",
         "d": "403 means not allowed, not missing, and the unhandled backend error is a 500."
       },
       "tags": [
@@ -473,7 +473,7 @@
         "a": "These are swapped: a wrong URL is the client's problem, and a server bug is a backend problem.",
         "b": "Both of these are successes, which belong to the 2xx family.",
         "c": "Redirects belong to the 3xx family.",
-        "d": "Correct — the video says the 400 series means a problem with the request, while 500 means something is wrong in the backend, such as a database connection issue."
+        "d": "Correct. The video says the 400 series means a problem with the request, while 500 means something is wrong in the backend, such as a database connection issue."
       },
       "tags": [
         "status-codes"
@@ -504,9 +504,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "301 is for a permanent move; this one is only for the weekend.",
-        "b": "Correct — the video says 301 is for permanent redirects and 302 is used when the redirect is temporary.",
-        "c": "/sale still works; it just redirects for now.",
+        "a": "301 is for a permanent move. This one is only for the weekend.",
+        "b": "Correct. The video says 301 is for permanent redirects and 302 is used when the redirect is temporary.",
+        "c": "/sale still works. It just redirects for now.",
         "d": "204 means success with no body, not a redirect."
       },
       "tags": [

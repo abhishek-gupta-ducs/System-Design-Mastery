@@ -38,7 +38,7 @@ export function PrivacyPage() {
           </li>
         </ul>
         <p>
-          Only you can read or change your course data; the database rules block every other
+          Only you can read or change your course data. The database rules block every other
           user. The site asks Google only for basic profile information and never for access to
           your Gmail, Drive, contacts or anything else.
         </p>

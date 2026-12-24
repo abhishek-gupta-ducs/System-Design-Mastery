@@ -17,7 +17,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — diagrams communicate structure quickly.",
+        "a": "Correct. Diagrams communicate structure quickly.",
         "b": "Not architectural.",
         "c": "Tooling, not design.",
         "d": "History, not structure."

@@ -1,6 +1,6 @@
 {
   "lessonId": "M5-L02",
-  "title": "Load Balancing Algorithms — Quiz",
+  "title": "Load Balancing Algorithms: Quiz",
   "questions": [
     {
       "id": "M5-L02-mcq-e1",
@@ -27,10 +27,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says round robin cycles in order, so after S3 the fourth request goes back to S1.",
-        "b": "S2 gets requests 2 and 5; request 4 starts the cycle again at S1.",
-        "c": "S3 just handled request 3; round robin moves on to the next server in the list, which is S1.",
-        "d": "Round robin does not check how busy servers are; it just follows the order."
+        "a": "Correct. The video says round robin cycles in order, so after S3 the fourth request goes back to S1.",
+        "b": "S2 gets requests 2 and 5. Request 4 starts the cycle again at S1.",
+        "c": "S3 just handled request 3. Round robin moves on to the next server in the list, which is S1.",
+        "d": "Round robin does not check how busy servers are. It just follows the order."
       },
       "tags": [
         "round-robin"
@@ -62,9 +62,9 @@
       "answer": "d",
       "explanations": {
         "a": "Least connections sends work to the server with the fewest connections, not the most.",
-        "b": "The choice is not random; the server with fewer connections wins.",
-        "c": "Following list order is round robin; least connections looks at connection counts.",
-        "d": "Correct — the video says the next request goes to S1 because it currently has the least connections."
+        "b": "The choice is not random. The server with fewer connections wins.",
+        "c": "Following list order is round robin. Least connections looks at connection counts.",
+        "d": "Correct. The video says the next request goes to S1 because it currently has the least connections."
       },
       "tags": [
         "least-connections"
@@ -96,9 +96,9 @@
       "answer": "c",
       "explanations": {
         "a": "S1 is slower on average (50 ms), so least time would not pick it.",
-        "b": "A single request goes to one server; least time picks the faster one.",
-        "c": "Correct — the video says the next request goes to S2 because its average response time is lower.",
-        "d": "The load balancer does not wait; it sends the request to the faster server now."
+        "b": "A single request goes to one server. Least time picks the faster one.",
+        "c": "Correct. The video says the next request goes to S2 because its average response time is lower.",
+        "d": "The load balancer does not wait. It sends the request to the faster server now."
       },
       "tags": [
         "least-time"
@@ -129,9 +129,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Those are not what geo-based routing uses; it looks at locations.",
-        "b": "Correct — the video says geo-based routing tracks the server location and the user location.",
-        "c": "Response time is used by least time; geo-based routing uses locations.",
+        "a": "Those are not what geo-based routing uses. It looks at locations.",
+        "b": "Correct. The video says geo-based routing tracks the server location and the user location.",
+        "c": "Response time is used by least time. Geo-based routing uses locations.",
         "d": "Hash values belong to the IP hash algorithm, not geo-based routing."
       },
       "tags": [
@@ -164,8 +164,8 @@
       "answer": "c",
       "explanations": {
         "a": "Round robin is simple, but the video says real systems combine algorithms.",
-        "b": "Users only reach the load balancer; the load balancer chooses using its algorithms.",
-        "c": "Correct — the video says no single algorithm usually works alone and real load balancers use hybrid combinations.",
+        "b": "Users only reach the load balancer. The load balancer chooses using its algorithms.",
+        "c": "Correct. The video says no single algorithm usually works alone and real load balancers use hybrid combinations.",
         "d": "The video describes deliberate combinations, such as least connections with least time, not random choice."
       },
       "tags": [
@@ -197,10 +197,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video explains round robin ignores server configuration, so the small server is overloaded while the big one is under-used.",
-        "b": "Round robin does not look at power; it gives each server an equal share.",
-        "c": "Round robin cycles evenly; S1 only gets one in every three requests.",
-        "d": "Round robin checks nothing about servers, including RAM; it just keeps cycling."
+        "a": "Correct. The video explains round robin ignores server configuration, so the small server is overloaded while the big one is under-used.",
+        "b": "Round robin does not look at power. It gives each server an equal share.",
+        "c": "Round robin cycles evenly. S1 only gets one in every three requests.",
+        "d": "Round robin checks nothing about servers, including RAM. It just keeps cycling."
       },
       "tags": [
         "round-robin"
@@ -232,9 +232,9 @@
       "answer": "d",
       "explanations": {
         "a": "The notes correct this reading: the heaviest server gets the biggest share, not every request.",
-        "b": "Equal shares would be plain round robin; weights change the split to 3:2:1.",
-        "c": "Weights apply all the time; they decide each server's share of requests.",
-        "d": "Correct — the notes explain that weights set the share of traffic: with 3:2:1, S3 gets 3 of every 6 requests (the video's \"goes to the most weight\" wording is clarified this way)."
+        "b": "Equal shares would be plain round robin. Weights change the split to 3:2:1.",
+        "c": "Weights apply all the time. They decide each server's share of requests.",
+        "d": "Correct. The notes explain that weights set the share of traffic: with 3:2:1, S3 gets 3 of every 6 requests (the video's \"goes to the most weight\" wording is clarified this way)."
       },
       "tags": [
         "weighted-round-robin"
@@ -265,10 +265,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Least connections does not look at how fast calls finish; it only counts them.",
-        "b": "Correct — the video gives exactly this weakness: heavy versus light requests are ignored, so S1 still gets the request.",
+        "a": "Least connections does not look at how fast calls finish. It only counts them.",
+        "b": "Correct. The video gives exactly this weakness: heavy versus light requests are ignored, so S1 still gets the request.",
         "c": "The video stresses the algorithm does not know request weight.",
-        "d": "Nothing says S1 is larger; the choice is purely by connection count."
+        "d": "Nothing says S1 is larger. The choice is purely by connection count."
       },
       "tags": [
         "least-connections"
@@ -299,10 +299,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "IP hash does not copy data; it avoids copying by sending the user back to the same server.",
-        "b": "Counting load is least connections; IP hash maps a user's IP to a fixed server.",
+        "a": "IP hash does not copy data. It avoids copying by sending the user back to the same server.",
+        "b": "Counting load is least connections. IP hash maps a user's IP to a fixed server.",
         "c": "Routing by location is geo-based routing, not IP hash.",
-        "d": "Correct — the video says a user's IP normally stays the same during a session, so requests keep landing on the server that already has their data."
+        "d": "Correct. The video says a user's IP normally stays the same during a session, so requests keep landing on the server that already has their data."
       },
       "tags": [
         "ip-hash",
@@ -334,8 +334,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video does not say users are blocked; they are misrouted.",
-        "b": "Correct — the video lists VPNs and proxies misleading the traffic as a disadvantage of geo-based routing.",
+        "a": "The video does not say users are blocked. They are misrouted.",
+        "b": "Correct. The video lists VPNs and proxies misleading the traffic as a disadvantage of geo-based routing.",
         "c": "Geo-based routing uses location, not connection counts.",
         "d": "The video says VPNs can mislead geo-based routing about location."
       },
@@ -370,8 +370,8 @@
       "explanations": {
         "a": "30 is S3's share (3/6 of 60), not S2's.",
         "b": "10 is S1's share (1/6 of 60).",
-        "c": "Correct — the weights add up to 6, so S2 gets 2/6 of 60 = 20 requests.",
-        "d": "This uses weight 2 out of 3 servers incorrectly; the weights total 6, so S2 gets 2/6."
+        "c": "Correct. The weights add up to 6, so S2 gets 2/6 of 60 = 20 requests.",
+        "d": "This uses weight 2 out of 3 servers incorrectly. The weights total 6, so S2 gets 2/6."
       },
       "tags": [
         "weighted-round-robin",
@@ -382,7 +382,7 @@
       "id": "M5-L02-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "An app uses IP hash where S1 owns hash values 1–10 and S2 owns 11–20, and session data is kept only on each server. The team adds S3. What problem does the video predict?",
+      "question": "An app uses IP hash where S1 owns hash values 1-10 and S2 owns 11-20, and session data is kept only on each server. The team adds S3. What problem does the video predict?",
       "options": [
         {
           "id": "a",
@@ -403,7 +403,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says adding a server means reconfiguring the hash function and reassigning ranges, which is why IP hash is hard to scale.",
+        "a": "Correct. The video says adding a server means reconfiguring the hash function and reassigning ranges, which is why IP hash is hard to scale.",
         "b": "The IP stays the same, but the ranges change, so the same hash can now map to a different server.",
         "c": "The video says all the values are reassigned across servers, not just new users'.",
         "d": "After reconfiguring, S3 gets its own hash range and starts receiving users."
@@ -439,9 +439,9 @@
       "answer": "b",
       "explanations": {
         "a": "Round robin ignores how many connections each server is already holding, so long-lived connections can pile up unevenly.",
-        "b": "Correct — the notes say least connections suits long-lived connections such as chat over WebSockets, because it balances the number of open connections.",
+        "b": "Correct. The notes say least connections suits long-lived connections such as chat over WebSockets, because it balances the number of open connections.",
         "c": "Geo-based routing helps distant users, but it does not balance open connections within a region.",
-        "d": "IP hash pins users by IP and is hard to scale; it does not balance open connections."
+        "d": "IP hash pins users by IP and is hard to scale. It does not balance open connections."
       },
       "tags": [
         "least-connections"
@@ -472,10 +472,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Least connections only counts connections; it does not know S2 is bigger.",
-        "b": "The algorithm has no idea of limits; it simply picks the lower count.",
-        "c": "Splitting by capacity is what weights do; least connections sends it to S1.",
-        "d": "Correct — the video says least connections ignores server capacity, so the small server with fewer connections is still chosen."
+        "a": "Least connections only counts connections. It does not know S2 is bigger.",
+        "b": "The algorithm has no idea of limits. It simply picks the lower count.",
+        "c": "Splitting by capacity is what weights do. Least connections sends it to S1.",
+        "d": "Correct. The video says least connections ignores server capacity, so the small server with fewer connections is still chosen."
       },
       "tags": [
         "least-connections"
@@ -506,10 +506,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video warns that spikes affect the load balancer's average response time calculations.",
+        "a": "Correct. The video warns that spikes affect the load balancer's average response time calculations.",
         "b": "Least time is based on response times, so a spike directly affects its choice.",
         "c": "The average is recalculated as responses come in, so a spike can change it.",
-        "d": "The video does not describe any automatic switch; it says spikes distort the averages."
+        "d": "The video does not describe any automatic switch. It says spikes distort the averages."
       },
       "tags": [
         "least-time"

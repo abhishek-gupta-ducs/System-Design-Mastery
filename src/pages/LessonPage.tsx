@@ -283,6 +283,33 @@ function LessonPageBody({
         </div>
 
         <aside className="lesson-rail">
+          {tab === "notes" && toc.length > 0 && (
+            <section className="rail-card rail-toc">
+              <LessonToc items={toc} />
+            </section>
+          )}
+
+          <section className="rail-card">
+            <p className="rail-title">Study tools</p>
+            <div className="tool-grid">
+              <Link to={quizPath} className="tool-tile accent">
+                <span className="tool-icon" aria-hidden="true">✎</span>
+                <span className="tool-name">Quiz</span>
+                <span className="tool-sub">
+                  {quizAttempted ? "Attempted · retake" : `${quizCount} questions`}
+                </span>
+              </Link>
+              <Link
+                to={`/module/${moduleSlug}/exam`}
+                className={`tool-tile${examUnlocked ? "" : " locked"}`}
+              >
+                <span className="tool-icon" aria-hidden="true">★</span>
+                <span className="tool-name">Module exam</span>
+                <span className="tool-sub">{examUnlocked ? "The whole module" : "Locked"}</span>
+              </Link>
+            </div>
+          </section>
+
           <section className="rail-card">
             <div className="rail-card-head">
               <p className="rail-title">{mod.title}</p>
@@ -317,33 +344,6 @@ function LessonPageBody({
               })}
             </ol>
           </section>
-
-          <section className="rail-card">
-            <p className="rail-title">Study tools</p>
-            <div className="tool-grid">
-              <Link to={quizPath} className="tool-tile accent">
-                <span className="tool-icon" aria-hidden="true">✎</span>
-                <span className="tool-name">Quiz</span>
-                <span className="tool-sub">
-                  {quizAttempted ? "Attempted · retake" : `${quizCount} questions`}
-                </span>
-              </Link>
-              <Link
-                to={`/module/${moduleSlug}/exam`}
-                className={`tool-tile${examUnlocked ? "" : " locked"}`}
-              >
-                <span className="tool-icon" aria-hidden="true">★</span>
-                <span className="tool-name">Module exam</span>
-                <span className="tool-sub">{examUnlocked ? "The whole module" : "Locked"}</span>
-              </Link>
-            </div>
-          </section>
-
-          {tab === "notes" && toc.length > 0 && (
-            <section className="rail-card rail-toc">
-              <LessonToc items={toc} />
-            </section>
-          )}
         </aside>
       </div>
     </div>

@@ -32,11 +32,11 @@ flowchart LR
   LB --> S3
 ```
 
-**Horizontal scaling** — add more identical servers behind the LB instead of buying a bigger box. The LB plus **routing algorithm** (next lesson) decides which instance gets each request.
+**Horizontal scaling**: add more identical servers behind the LB instead of buying a bigger box. The LB plus **routing algorithm** (next lesson) decides which instance gets each request.
 
 ### From the video: why and how the LB enters the picture
 
-The instructor's motivation: a single server can only scale so far — if the app is already using a 128 GB machine and traffic keeps growing (users from across the globe), **vertical scaling** runs out. The next step is **multiple servers**, which raises the question of which server a client should call.
+The instructor's motivation: a single server can only scale so far. If the app is already using a 128 GB machine and traffic keeps growing (users from across the globe), **vertical scaling** runs out. The next step is **multiple servers**, which raises the question of which server a client should call.
 
 With a load balancer, **DNS returns the load balancer's IP address instead of a server's**. The client connects to the LB, and the LB forwards each request to S1, S2 or S3. Those servers may share one database or use separate databases kept in sync through replication or partitioning.
 
@@ -55,10 +55,10 @@ flowchart LR
 
 The video says a load balancer has **two main jobs**:
 
-1. **Choosing the server** for each request — via load-balancing algorithms (Lesson 2).
-2. **Health checks** — knowing how each server is performing so that no server is overloaded or under-utilized and traffic only goes to servers that can handle it (Lesson 3).
+1. **Choosing the server** for each request, via load-balancing algorithms (Lesson 2).
+2. **Health checks**: knowing how each server is performing so that no server is overloaded or under-utilized and traffic only goes to servers that can handle it (Lesson 3).
 
-> **Note:** the video calls this picture "what a microservice application looks like." Strictly, several copies of the same server behind an LB is **horizontal scaling** of one service; microservices means splitting the app into separately deployed services (each of which is usually load-balanced this way).
+> **Note:** the video calls this picture "what a microservice application looks like." Strictly, several copies of the same server behind an LB is **horizontal scaling** of one service, while microservices means splitting the app into separately deployed services (each of which is usually load-balanced this way).
 
 Common placements:
 
@@ -70,13 +70,13 @@ Common placements:
 
 **Server-side** LB (reverse proxy) is the default in interviews: one hostname (`api.example.com`), TLS often terminates at the LB, backends use private networks.
 
-**High availability:** production LBs run in pairs or as managed multi-AZ services. Health checks (Lesson 3) remove bad backends; DNS or anycast can shift traffic between regions.
+**High availability:** production LBs run in pairs or as managed multi-AZ services. Health checks (Lesson 3) remove bad backends, and DNS or anycast can shift traffic between regions.
 
-**Session affinity** (sticky sessions) — optionally pin a user to one backend. Useful for legacy in-memory session state; often replaced by shared session stores (Redis) so any server can serve any request.
+**Session affinity** (sticky sessions): optionally pin a user to one backend. Useful for legacy in-memory session state, but often replaced by shared session stores (Redis) so any server can serve any request.
 
 ## Worked example
 
-Alien Bank’s mobile API runs on three identical VMs. Users hit `api.alienbank.com`. The cloud load balancer listens on 443, terminates TLS, and forwards HTTP to instances on port 8080. Rolling deploy: drain one instance, deploy, health check passes, repeat — users see no hostname change.
+Alien Bank's mobile API runs on three identical VMs. Users hit `api.alienbank.com`. The cloud load balancer listens on 443, terminates TLS, and forwards HTTP to instances on port 8080. Rolling deploy: drain one instance, deploy, health check passes, repeat. Users see no hostname change.
 
 ## Trade-offs
 
@@ -87,16 +87,16 @@ Alien Bank’s mobile API runs on three identical VMs. Users hit `api.alienbank.
 | Simpler client config | Operational complexity (pools, certs, rules) |
 | Central policy (rate limit, WAF) | Can become bottleneck if undersized |
 
-Undersized LBs show up as elevated latency and connection errors under spike — capacity planning includes max connections and bytes/s, not only CPU on app servers.
+Undersized LBs show up as elevated latency and connection errors under spike. Capacity planning includes max connections and bytes/s, not only CPU on app servers.
 
 ## In interviews / at work
 
-When drawing HLD, place an LB (or API gateway) in front of stateless app tier. Say **stateless** backends when possible; if stickiness is required, justify it and plan failover. Mention **multi-AZ** pools and that databases are usually *not* behind the same round-robin LB without specialized routing.
+When drawing HLD, place an LB (or API gateway) in front of stateless app tier. Say **stateless** backends when possible. If stickiness is required, justify it and plan failover. Mention **multi-AZ** pools and that databases are usually *not* behind the same round-robin LB without specialized routing.
 
 ## Key takeaways
 
 - Load balancers enable **scale out** and **rolling maintenance** behind one stable endpoint.
-- DNS resolves to the **load balancer**, not individual servers; the LB's two core jobs are **choosing a server** and **health checking**.
+- DNS resolves to the **load balancer**, not individual servers. The LB's two core jobs are **choosing a server** and **health checking**.
 - Reverse proxy LBs are the standard entry point for public APIs and web tiers.
 - Pair HA LBs with **health checks** and multiple availability zones.
 - Prefer shared session/state stores over sticky sessions when you can.

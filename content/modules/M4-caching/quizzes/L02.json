@@ -1,6 +1,6 @@
 {
   "lessonId": "M4-L02",
-  "title": "Cache Strategies — Quiz",
+  "title": "Cache Strategies: Quiz",
   "questions": [
     {
       "id": "M4-L02-mcq-e1",
@@ -28,8 +28,8 @@
       "answer": "c",
       "explanations": {
         "a": "There is no 'write-before' strategy in the video.",
-        "b": "The video does not use a 'write-both' name; writing to both is closer to write-through.",
-        "c": "Correct — The video names RTC, WTC, WAC and WBC, where WBC is the write-back cache.",
+        "b": "The video does not use a 'write-both' name. Writing to both is closer to write-through.",
+        "c": "Correct. The video names RTC, WTC, WAC and WBC, where WBC is the write-back cache.",
         "d": "Batching can happen behind the scenes, but the B in WBC stands for 'back'."
       },
       "tags": [
@@ -62,7 +62,7 @@
       "answer": "b",
       "explanations": {
         "a": "Tweets are the video's example for write-around.",
-        "b": "Correct — The video says write-through fits stock values, where users always want to see the latest data.",
+        "b": "Correct. The video says write-through fits stock values, where users always want to see the latest data.",
         "c": "Swiggy/Zomato order status is the video's example for write-back.",
         "d": "Course thumbnails were part of the earlier homepage example, not a write strategy."
       },
@@ -99,7 +99,7 @@
         "a": "Swiggy/Zomato order status is the write-back example.",
         "b": "YouTube is not one of the video's write-strategy examples.",
         "c": "Stock prices are the write-through example.",
-        "d": "Correct — The video uses Twitter/X: many tweets are written, and only the ones people read get cached."
+        "d": "Correct. The video uses Twitter/X: many tweets are written, and only the ones people read get cached."
       },
       "tags": [
         "write-around",
@@ -133,7 +133,7 @@
       "explanations": {
         "a": "Stock prices are the write-through example.",
         "b": "Tweets are the write-around example.",
-        "c": "Correct — The video says Swiggy/Zomato order status changes very fast, so updates go to the cache and the database is updated later.",
+        "c": "Correct. The video says Swiggy/Zomato order status changes very fast, so updates go to the cache and the database is updated later.",
         "d": "A course name rarely changes, so it is not a high-write example."
       },
       "tags": [
@@ -167,7 +167,7 @@
       "answer": "b",
       "explanations": {
         "a": "A miss is normal and is not reported as an error.",
-        "b": "Correct — The video explains that on a miss the cache asks the database for the data, keeps it, and hands it back to the backend.",
+        "b": "Correct. The video explains that on a miss the cache asks the database for the data, keeps it, and hands it back to the backend.",
         "c": "The video does not say a miss makes the backend bypass the cache.",
         "d": "Only the requested data is loaded, not the whole database."
       },
@@ -203,7 +203,7 @@
         "a": "Skipping the cache on writes is write-around, and reads could then hit an older cached value.",
         "b": "Loading only on read describes read-through, which does not update the cache on writes.",
         "c": "Updating the database later is write-back, which trades consistency for speed.",
-        "d": "Correct — The video says in write-through every write goes into the cache as well, so the cache always holds the latest value."
+        "d": "Correct. The video says in write-through every write goes into the cache as well, so the cache always holds the latest value."
       },
       "tags": [
         "write-through"
@@ -234,10 +234,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says Twitter decides a tweet's importance at read time, so only tweets that get read are cached.",
+        "a": "Correct. The video says Twitter decides a tweet's importance at read time, so only tweets that get read are cached.",
         "b": "In write-around, writes go straight to the database, not to the cache first.",
         "c": "Rapidly changing status is the video's reason for write-back, not write-around.",
-        "d": "The video never says the cache is slow; the issue is wasting cache space on unread tweets."
+        "d": "The video never says the cache is slow. The issue is wasting cache space on unread tweets."
       },
       "tags": [
         "write-around"
@@ -251,25 +251,25 @@
       "options": [
         {
           "id": "a",
-          "text": "After the database saves it; slower writes but always consistent"
+          "text": "After the database saves it: slower writes but always consistent"
         },
         {
           "id": "b",
-          "text": "After the cache saves it; faster writes but weaker consistency"
+          "text": "After the cache saves it: faster writes but weaker consistency"
         },
         {
           "id": "c",
-          "text": "After both save it; consistent but slower than write-around"
+          "text": "After both save it: consistent but slower than write-around"
         },
         {
           "id": "d",
-          "text": "After the user reads it back; consistent but much slower"
+          "text": "After the user reads it back: consistent but much slower"
         }
       ],
       "answer": "b",
       "explanations": {
-        "a": "Waiting for the database is not write-back; the database is updated later.",
-        "b": "Correct — The video says the write is complete once it reaches the cache, and the database is updated asynchronously, trading consistency for speed.",
+        "a": "Waiting for the database is not write-back. The database is updated later.",
+        "b": "Correct. The video says the write is complete once it reaches the cache, and the database is updated asynchronously, trading consistency for speed.",
         "c": "Saving to both before finishing is closer to write-through.",
         "d": "No strategy in the video waits for the user to read the value back."
       },
@@ -285,27 +285,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Cache-aside never stores data after a miss; read-through always does"
+          "text": "Cache-aside never stores data after a miss, while read-through always does"
         },
         {
           "id": "b",
-          "text": "In cache-aside the cache loads from the database; in read-through the application does"
+          "text": "In cache-aside the cache loads from the database, while in read-through the application does"
         },
         {
           "id": "c",
-          "text": "In cache-aside the application loads from the database; in read-through the cache does"
+          "text": "In cache-aside the application loads from the database, while in read-through the cache does"
         },
         {
           "id": "d",
-          "text": "Cache-aside writes to the cache first; read-through writes to the database first"
+          "text": "Cache-aside writes to the cache first, while read-through writes to the database first"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Cache-aside does store the value after reading the database (lazy population).",
         "b": "This swaps the two roles.",
-        "c": "Correct — The notes say in cache-aside the application reads the database on a miss and sets the cache, while in read-through the cache layer loads the data.",
-        "d": "Both are about the read path; the order of writes is a separate choice."
+        "c": "Correct. The notes say in cache-aside the application reads the database on a miss and sets the cache, while in read-through the cache layer loads the data.",
+        "d": "Both are about the read path. The order of writes is a separate choice."
       },
       "tags": [
         "read-through",
@@ -338,9 +338,9 @@
       "answer": "d",
       "explanations": {
         "a": "Writes in this setup go straight to the database, not to the cache.",
-        "b": "The database always keeps the record; it is the source of truth.",
+        "b": "The database always keeps the record. It is the source of truth.",
         "c": "Writing to both at once would be write-through.",
-        "d": "Correct — The video says only data that users actually read is brought into the cache, so an unread order record stays only in the database."
+        "d": "Correct. The video says only data that users actually read is brought into the cache, so an unread order record stays only in the database."
       },
       "tags": [
         "read-through"
@@ -373,7 +373,7 @@
       "explanations": {
         "a": "Write-back saves to the cache first and to the database later, not the other way round.",
         "b": "Being always in sync is what write-back gives up in exchange for speed.",
-        "c": "Correct — The video warns that the async database write can fail and must be handled carefully, and the notes say write-back risks data loss if the cache fails before the update is written.",
+        "c": "Correct. The video warns that the async database write can fail and must be handled carefully, and the notes say write-back risks data loss if the cache fails before the update is written.",
         "d": "The database never received the update, so it cannot be rebuilt from there."
       },
       "tags": [
@@ -389,7 +389,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The first read is a miss and loads it into the cache; later reads are hits"
+          "text": "The first read is a miss and loads it into the cache, and later reads are hits"
         },
         {
           "id": "b",
@@ -401,14 +401,14 @@
         },
         {
           "id": "d",
-          "text": "The first read is a hit; later reads are misses after it expires"
+          "text": "The first read is a hit, and later reads are misses after it expires"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Writes go only to the database, so the first read misses, the cache loads the tweet, and later readers get hits.",
+        "a": "Correct. Writes go only to the database, so the first read misses, the cache loads the tweet, and later readers get hits.",
         "b": "Write-around skips the cache on writes, so the new tweet is not in the cache yet.",
-        "c": "Write-around still reads through the cache; only writes bypass it.",
+        "c": "Write-around still reads through the cache. Only writes bypass it.",
         "d": "The first read cannot be a hit because the write never touched the cache."
       },
       "tags": [
@@ -440,9 +440,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say write-around skips the cache on writes (unlike write-through) and is a write policy usually combined with read-through for reads.",
-        "b": "Writing to both is write-through; write-around does the opposite on writes.",
-        "c": "Write-back writes to the cache first; write-around never writes to the cache.",
+        "a": "Correct. The notes say write-around skips the cache on writes (unlike write-through) and is a write policy usually combined with read-through for reads.",
+        "b": "Writing to both is write-through. Write-around does the opposite on writes.",
+        "c": "Write-back writes to the cache first. Write-around never writes to the cache.",
         "d": "Write-around is a write policy, and the notes say read and write choices are combined."
       },
       "tags": [
@@ -454,7 +454,7 @@
       "id": "M4-L02-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Pick the best write strategy for each case: (i) currency exchange rates that must always be current when read from the cache; (ii) product reviews that many people write but few people read.",
+      "question": "Pick the best write strategy for each case: (i) currency exchange rates that must always be current when read from the cache, and (ii) product reviews that many people write but few people read.",
       "options": [
         {
           "id": "a",
@@ -478,7 +478,7 @@
         "a": "Write-back delays the database and suits high write volume, and write-through would fill the cache with unread reviews.",
         "b": "Write-around would leave old rates in the cache after a write.",
         "c": "This reverses the two: rates need the cache updated on every write, reviews do not.",
-        "d": "Correct — Like the video's stock prices, rates need write-through; like tweets, reviews whose value shows only on read suit write-around."
+        "d": "Correct. Like the video's stock prices, rates need write-through. Like tweets, reviews whose value shows only on read suit write-around."
       },
       "tags": [
         "cache-strategies"
@@ -492,27 +492,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Write-back; recent updates may be lost"
+          "text": "Write-back: recent updates may be lost"
         },
         {
           "id": "b",
-          "text": "Write-through; writes become slow"
+          "text": "Write-through: writes become slow"
         },
         {
           "id": "c",
-          "text": "Write-around; the cache fills with unread data"
+          "text": "Write-around: the cache fills with unread data"
         },
         {
           "id": "d",
-          "text": "Read-through; every write becomes a miss"
+          "text": "Read-through: every write becomes a miss"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Like the video's order-status example, very high write traffic that tolerates delay suits write-back, at the risk of losing updates if the async step fails.",
+        "a": "Correct. Like the video's order-status example, very high write traffic that tolerates delay suits write-back, at the risk of losing updates if the async step fails.",
         "b": "Write-through would make every write wait for the database too, which is the opposite of what is needed.",
         "c": "Write-around sends writes to the database, which does not make writes faster, and it keeps unread data out of the cache.",
-        "d": "Read-through is about reads; it does not speed up writes."
+        "d": "Read-through is about reads. It does not speed up writes."
       },
       "tags": [
         "write-back"
@@ -523,9 +523,9 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Compare write-through and write-back caches: when is the database updated in each, and which example from the video fits each one?",
-      "modelAnswer": "In write-through, every write goes to the cache and then to the database as part of the same write, so the cache always has the latest value; the video's example is stock prices. In write-back, the write is complete once it reaches the cache, and the database is updated later in the background (asynchronously). Write-back is faster but less consistent and can lose data if the background write fails; the video's example is Swiggy/Zomato order status.",
+      "modelAnswer": "In write-through, every write goes to the cache and then to the database as part of the same write, so the cache always has the latest value. The video's example is stock prices. In write-back, the write is complete once it reaches the cache, and the database is updated later in the background (asynchronously). Write-back is faster but less consistent and can lose data if the background write fails. The video's example is Swiggy/Zomato order status.",
       "rubric": [
-        "Write-through: cache and database updated as part of the write; cache always latest.",
+        "Write-through: cache and database updated as part of the write. Cache always latest.",
         "Write-back: write done at the cache, database updated later (async).",
         "Write-back trades consistency/safety for speed.",
         "Examples: stock prices for write-through, food order status for write-back."

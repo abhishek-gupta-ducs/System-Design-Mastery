@@ -1,6 +1,6 @@
 {
   "lessonId": "M9-L01",
-  "title": "System Design of Streaming Application — Quiz",
+  "title": "System Design of Streaming Application: Quiz",
   "questions": [
     {
       "id": "M9-L01-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "Segments and resolutions are the heart of the design, so they are in scope.",
         "b": "Regional delivery through the distributed CDN is part of the design the video draws.",
-        "c": "Correct — the video says it does not care about user login, reviews, or ratings, only about how a video gets from a server to the client.",
+        "c": "Correct. The video says it does not care about user login, reviews, or ratings, only about how a video gets from a server to the client.",
         "d": "Automatic quality switching (adaptive bitrate) is a core part of what the video designs."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video sends encoded segments to a distributed CDN so a viewer in India reads from the India server and a US viewer from the US server.",
-        "b": "The transformation service only cuts the uploaded video into segments; it does not serve viewers.",
+        "a": "Correct. The video sends encoded segments to a distributed CDN so a viewer in India reads from the India server and a US viewer from the US server.",
+        "b": "The transformation service only cuts the uploaded video into segments. It does not serve viewers.",
         "c": "Workers hand their results to the second priority queue, not to viewers.",
-        "d": "The upload server is only the source; viewers are served from regional CDN servers."
+        "d": "The upload server is only the source. Viewers are served from regional CDN servers."
       },
       "tags": [
         "cdn"
@@ -95,10 +95,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video says we do not want 4K on a watch; it is wasted on such a small screen.",
+        "a": "The video says we do not want 4K on a watch. It is wasted on such a small screen.",
         "b": "The video keeps 4K for TVs, and HD is its suggestion for phones and iPads, not watches.",
         "c": "The whole point of multiple resolutions is not to send the source quality to every device.",
-        "d": "Correct — the instructor says that on a watch 480p works fine, since screen size is one reason to change resolution."
+        "d": "Correct. The instructor says that on a watch 480p works fine, since screen size is one reason to change resolution."
       },
       "tags": [
         "resolution",
@@ -131,7 +131,7 @@
       "answer": "b",
       "explanations": {
         "a": "Lowering the resolution is done by the workers that read from the first priority queue.",
-        "b": "Correct — the video passes the stored video to a transformation service that creates the segments before they go into the queue.",
+        "b": "Correct. The video passes the stored video to a transformation service that creates the segments before they go into the queue.",
         "c": "Choosing quality from network speed is adaptive bitrate streaming, done on the viewer's side.",
         "d": "Distribution to regions is the job of the distributed CDN after the second priority queue."
       },
@@ -164,10 +164,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The transformation service makes segments; the video does not place the cache there.",
+        "a": "The transformation service makes segments. The video does not place the cache there.",
         "b": "The upload server is the source, not where the video suggests caching.",
-        "c": "Correct — the video says caching can be used at the CDN level or the browser level to hold the segments coming up next.",
-        "d": "Queues pass work between stages; the video never replaces workers with a cache."
+        "c": "Correct. The video says caching can be used at the CDN level or the browser level to hold the segments coming up next.",
+        "d": "Queues pass work between stages. The video never replaces workers with a cache."
       },
       "tags": [
         "caching"
@@ -198,10 +198,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says downloading 2 GB first adds latency, and if you watch only the first 10 seconds you have wasted internet and storage.",
+        "a": "Correct. The video says downloading 2 GB first adds latency, and if you watch only the first 10 seconds you have wasted internet and storage.",
         "b": "The problem the video describes is waiting and waste, not that devices cannot hold 2 GB.",
-        "c": "A full download keeps the original quality; resolution is not the issue raised.",
-        "d": "The video mentions no file size limit on servers; the concern is latency and wasted bandwidth."
+        "c": "A full download keeps the original quality. Resolution is not the issue raised.",
+        "d": "The video mentions no file size limit on servers. The concern is latency and wasted bandwidth."
       },
       "tags": [
         "segments"
@@ -235,7 +235,7 @@
         "a": "More frames per second means more images to store, so the file grows rather than shrinks.",
         "b": "The video says frame rate changes the size too, not only resolution.",
         "c": "The video says 60 FPS is smoother than 30 FPS, not less smooth.",
-        "d": "Correct — the video explains that 60 FPS splits each second into 60 images, so it is smoother but larger than 30 FPS."
+        "d": "Correct. The video explains that 60 FPS splits each second into 60 images, so it is smoother but larger than 30 FPS."
       },
       "tags": [
         "fps"
@@ -253,7 +253,7 @@
         },
         {
           "id": "b",
-          "text": "Loaded 4K segments still play; next ones come at a lower quality like 480p"
+          "text": "Loaded 4K segments still play, and next ones come at a lower quality like 480p"
         },
         {
           "id": "c",
@@ -267,9 +267,9 @@
       "answer": "b",
       "explanations": {
         "a": "Already-loaded segments are kept in the local cache and are not fetched again.",
-        "b": "Correct — the video says what is already loaded can still be seen in 4K, and after that the lower-quality (480p) segments are downloaded.",
+        "b": "Correct. The video says what is already loaded can still be seen in 4K, and after that the lower-quality (480p) segments are downloaded.",
         "c": "Avoiding this kind of stall is exactly why the video uses adaptive bitrate streaming.",
-        "d": "Each segment is fetched whole at one resolution; the fix is to pick a smaller resolution."
+        "d": "Each segment is fetched whole at one resolution. The fix is to pick a smaller resolution."
       },
       "tags": [
         "adaptive-bitrate"
@@ -300,9 +300,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — a priority queue (from the message queue lessons) hands out higher-priority messages first, so urgent or popular videos get encoded sooner.",
-        "b": "A queue holds work waiting to be done; it is not long-term storage for every resolution.",
-        "c": "Workers read from the queue; they do not bypass it to reach viewers.",
+        "a": "Correct. A priority queue (from the message queue lessons) hands out higher-priority messages first, so urgent or popular videos get encoded sooner.",
+        "b": "A queue holds work waiting to be done. It is not long-term storage for every resolution.",
+        "c": "Workers read from the queue. They do not bypass it to reach viewers.",
         "d": "Viewers are served from the distributed CDN, not from a queue."
       },
       "tags": [
@@ -317,7 +317,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing; more components always make the design more reliable"
+          "text": "Nothing, because more components always make the design more reliable"
         },
         {
           "id": "b",
@@ -334,10 +334,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The video warns against this; extra components are not free.",
-        "b": "The video sets no fixed count; it asks that each component be used for the right reason.",
-        "c": "Correct — the instructor says every component you add also adds to the cost, so the design must be cost efficient as well as working.",
-        "d": "The video says nothing about vendors; its point is about cost and purpose."
+        "a": "The video warns against this. Extra components are not free.",
+        "b": "The video sets no fixed count. It asks that each component be used for the right reason.",
+        "c": "Correct. The instructor says every component you add also adds to the cost, so the design must be cost efficient as well as working.",
+        "d": "The video says nothing about vendors. Its point is about cost and purpose."
       },
       "tags": [
         "interview-approach"
@@ -368,9 +368,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Longer segments mean fewer segments, not more; 2,400 would be half-second segments.",
+        "a": "Longer segments mean fewer segments, not more. 2,400 would be half-second segments.",
         "b": "The count is right, but the same 50 GB spread over half as many segments makes each one twice as big.",
-        "c": "Correct — 1,200 seconds ÷ 2 = 600 segments, and 50,000 MB ÷ 600 ≈ 83 MB, using the video's divide-by-segment-count method.",
+        "c": "Correct. 1,200 seconds ÷ 2 = 600 segments, and 50,000 MB ÷ 600 ≈ 83 MB, using the video's divide-by-segment-count method.",
         "d": "The size per segment is right, but 1,200 is the count for 1-second segments."
       },
       "tags": [
@@ -402,10 +402,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes correct the video here: 73 MB is what is stored per segment across all resolutions, but a viewer fetches only one resolution, and 10 GB ÷ 1,200 ≈ 8.3 MB for 720p.",
-        "b": "The 73 MB total is storage for all copies; the player picks just one resolution per segment.",
-        "c": "The player does not fetch 4K first; it fetches the resolution it has chosen.",
-        "d": "Halving the total has no basis in the design; the size depends on the one resolution fetched."
+        "a": "Correct. The notes correct the video here: 73 MB is what is stored per segment across all resolutions, but a viewer fetches only one resolution, and 10 GB ÷ 1,200 ≈ 8.3 MB for 720p.",
+        "b": "The 73 MB total is storage for all copies. The player picks just one resolution per segment.",
+        "c": "The player does not fetch 4K first. It fetches the resolution it has chosen.",
+        "d": "Halving the total has no basis in the design. The size depends on the one resolution fetched."
       },
       "tags": [
         "estimation",
@@ -440,7 +440,7 @@
         "a": "Copies are stored once, not once per viewer, so storage does not multiply with the audience.",
         "b": "Each extra viewer downloads segments, so the data sent out does grow.",
         "c": "The set of resolutions depends on devices and networks, not on the number of viewers.",
-        "d": "Correct — the notes point out that 87.5 GB is stored once; what scales with viewers is the bandwidth sent out, which is why regional CDN servers are needed."
+        "d": "Correct. The notes point out that 87.5 GB is stored once. What scales with viewers is the bandwidth sent out, which is why regional CDN servers are needed."
       },
       "tags": [
         "scaling",
@@ -472,9 +472,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video says the automatic switching happens when you choose Auto; picking a quality fixes it.",
-        "b": "Correct — the video explains that Auto performs the switching, while choosing 720p directly keeps that one quality, so a slow network can cause buffering.",
-        "c": "Switching up on a slower network goes against the rule; and with a manual pick there is no switching.",
+        "a": "The video says the automatic switching happens when you choose Auto. Picking a quality fixes it.",
+        "b": "Correct. The video explains that Auto performs the switching, while choosing 720p directly keeps that one quality, so a slow network can cause buffering.",
+        "c": "Switching up on a slower network goes against the rule, and with a manual pick there is no switching.",
         "d": "Encoding happens once in the pipeline, not in reaction to one viewer's network."
       },
       "tags": [
@@ -506,10 +506,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "In the video all segments go through the first priority queue and the workers; nothing skips to the CDN.",
+        "a": "In the video all segments go through the first priority queue and the workers. Nothing skips to the CDN.",
         "b": "The CDN only stores and serves finished segments in the video's design.",
         "c": "Sending 4K to the browser would defeat the purpose of smaller segments for slow networks.",
-        "d": "Correct — the video puts a queue before and after separate workers (worker 1 for HD, worker 2 for 720p, and so on), so each works at its own pace."
+        "d": "Correct. The video puts a queue before and after separate workers (worker 1 for HD, worker 2 for 720p, and so on), so each works at its own pace."
       },
       "tags": [
         "pipeline",
@@ -536,11 +536,11 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "State the adaptive bitrate rule from the video for switching quality up or down, and explain how the 'Auto' option differs from picking a fixed quality such as 720p.",
-      "modelAnswer": "Each segment is stored at several resolutions. If the network throughput is greater than the bitrate of the segment just downloaded, the player switches up to a better quality for the next segment; if the throughput is lower, it switches down. With 'Auto' the player keeps making this choice during playback, as in the video's 300 Mbps to 10 Mbps example. Picking 720p fixes one quality, so the player does not switch when the network changes.",
+      "modelAnswer": "Each segment is stored at several resolutions. If the network throughput is greater than the bitrate of the segment just downloaded, the player switches up to a better quality for the next segment. If the throughput is lower, it switches down. With 'Auto' the player keeps making this choice during playback, as in the video's 300 Mbps to 10 Mbps example. Picking 720p fixes one quality, so the player does not switch when the network changes.",
       "rubric": [
         "Throughput above the segment's bitrate means switch up",
         "Throughput below the segment's bitrate means switch down",
-        "Auto switches per segment; a manual pick stays on one quality"
+        "Auto switches per segment, but a manual pick stays on one quality"
       ],
       "tags": [
         "adaptive-bitrate"

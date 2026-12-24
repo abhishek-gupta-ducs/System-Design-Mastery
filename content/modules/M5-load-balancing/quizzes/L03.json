@@ -1,6 +1,6 @@
 {
   "lessonId": "M5-L03",
-  "title": "Health Checks — Quiz",
+  "title": "Health Checks: Quiz",
   "questions": [
     {
       "id": "M5-L03-mcq-e1",
@@ -29,8 +29,8 @@
       "explanations": {
         "a": "Sending extra requests is the active way, not the passive way.",
         "b": "The video does not describe restarting servers as a health check.",
-        "c": "Correct — the video says the passive way adds no new requests and simply observes responses to actual traffic.",
-        "d": "The load balancer observes server responses itself; it does not ask users."
+        "c": "Correct. The video says the passive way adds no new requests and simply observes responses to actual traffic.",
+        "d": "The load balancer observes server responses itself. It does not ask users."
       },
       "tags": [
         "health-checks",
@@ -62,10 +62,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the active way adds extra requests to servers and checks their responses.",
+        "a": "Correct. The video says the active way adds extra requests to servers and checks their responses.",
         "b": "That describes the passive way.",
         "c": "The active way sends its own check requests, not copies of every user request.",
-        "d": "Waiting for failures in real traffic is closer to the passive way; active checks probe on purpose."
+        "d": "Waiting for failures in real traffic is closer to the passive way. Active checks probe on purpose."
       },
       "tags": [
         "health-checks",
@@ -98,7 +98,7 @@
       "answer": "b",
       "explanations": {
         "a": "That is the timeout parameter.",
-        "b": "Correct — the video defines interval as how often we check the server, with 5 seconds as the example.",
+        "b": "Correct. The video defines interval as how often we check the server, with 5 seconds as the example.",
         "c": "That is the unhealthy threshold.",
         "d": "The number of servers is not a health check parameter."
       },
@@ -134,8 +134,8 @@
       "explanations": {
         "a": "The instructor treats 10 seconds as alarming because it is outside the server's usual range.",
         "b": "A slow response suggests a problem, not spare capacity.",
-        "c": "The interval controls how often to check; it does not fix a slow server.",
-        "d": "Correct — the video says a jump to 10 seconds should be treated as alarming and investigated (code, configuration, or other work on the server)."
+        "c": "The interval controls how often to check. It does not fix a slow server.",
+        "d": "Correct. The video says a jump to 10 seconds should be treated as alarming and investigated (code, configuration, or other work on the server)."
       },
       "tags": [
         "health-checks",
@@ -168,7 +168,7 @@
       "answer": "b",
       "explanations": {
         "a": "100 successful calls is the video's healthy threshold example.",
-        "b": "Correct — the video suggests setting an alarm after 20 failed calls.",
+        "b": "Correct. The video suggests setting an alarm after 20 failed calls.",
         "c": "5 seconds is the interval example.",
         "d": "10 seconds is the slow response in the timeout example."
       },
@@ -202,10 +202,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Passive checks add no extra load; that is their advantage.",
-        "b": "Passive checks watch real responses; that is how they work.",
+        "a": "Passive checks add no extra load. That is their advantage.",
+        "b": "Passive checks watch real responses. That is how they work.",
         "c": "A special check address is used by active checks, not passive ones.",
-        "d": "Correct — the notes say passive checks react only after user traffic suffers unless combined with active checks."
+        "d": "Correct. The notes say passive checks react only after user traffic suffers unless combined with active checks."
       },
       "tags": [
         "health-checks",
@@ -238,8 +238,8 @@
       "answer": "c",
       "explanations": {
         "a": "The video's point is scaling the India servers up or down, not moving users abroad.",
-        "b": "Health checks measure performance; they do not speed servers up.",
-        "c": "Correct — the video says health data gives the pattern for deciding when to scale up and when to scale down.",
+        "b": "Health checks measure performance. They do not speed servers up.",
+        "c": "Correct. The video says health data gives the pattern for deciding when to scale up and when to scale down.",
         "d": "The example is about scaling servers to save cost, not shutting off DNS."
       },
       "tags": [
@@ -272,10 +272,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes correct the video: on a load balancer, crossing the unhealthy threshold ejects the server from rotation, and the healthy threshold re-admits it.",
+        "a": "Correct. The notes correct the video: on a load balancer, crossing the unhealthy threshold ejects the server from rotation, and the healthy threshold re-admits it.",
         "b": "The notes say that on a load balancer the threshold drives routing, not just an alarm.",
         "c": "The server is removed from rotation, and can rejoin after passing the healthy threshold.",
-        "d": "Only the failing server is affected; the others keep serving."
+        "d": "Only the failing server is affected. The others keep serving."
       },
       "tags": [
         "health-checks",
@@ -310,7 +310,7 @@
         "a": "A running process may still be unable to serve, for example before its data is loaded.",
         "b": "Connection counts are a routing algorithm input, not a health definition.",
         "c": "The notes say readiness alone should decide pool membership.",
-        "d": "Correct — the notes say the load balancer should use readiness for pool membership."
+        "d": "Correct. The notes say the load balancer should use readiness for pool membership."
       },
       "tags": [
         "health-checks",
@@ -342,10 +342,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Cutting connections at once would break in-flight requests; draining lets them finish.",
-        "b": "Correct — the notes define draining this way and say it enables updates with no downtime.",
+        "a": "Cutting connections at once would break in-flight requests. Draining lets them finish.",
+        "b": "Correct. The notes define draining this way and say it enables updates with no downtime.",
         "c": "That is the least connections algorithm, not draining.",
-        "d": "Draining lets existing work finish; it does not move connections."
+        "d": "Draining lets existing work finish. It does not move connections."
       },
       "tags": [
         "health-checks",
@@ -377,10 +377,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — three consecutive failed checks at a 5-second interval take about 3 × 5 = 15 seconds.",
-        "b": "One interval gives only one failed check; three in a row are needed.",
+        "a": "Correct. Three consecutive failed checks at a 5-second interval take about 3 × 5 = 15 seconds.",
+        "b": "One interval gives only one failed check. Three in a row are needed.",
         "c": "This confuses the number of checks with seconds.",
-        "d": "That would be four checks; the threshold here is three."
+        "d": "That would be four checks. The threshold here is three."
       },
       "tags": [
         "health-checks",
@@ -414,8 +414,8 @@
       "explanations": {
         "a": "The passes are not consecutive, and the threshold counts passes in a row.",
         "b": "Two in a row is below the threshold of three.",
-        "c": "Correct — the notes say the healthy threshold counts consecutive successes, and the longest run here is two.",
-        "d": "A server can rejoin after meeting the healthy threshold; it is not removed forever."
+        "c": "Correct. The notes say the healthy threshold counts consecutive successes, and the longest run here is two.",
+        "d": "A server can rejoin after meeting the healthy threshold. It is not removed forever."
       },
       "tags": [
         "health-checks",
@@ -448,9 +448,9 @@
       "answer": "d",
       "explanations": {
         "a": "200 OK means success, so the load balancer sees it as healthy.",
-        "b": "Health checks only observe; they do not repair the database link.",
-        "c": "Clients never go to the database directly; they keep hitting the broken server.",
-        "d": "Correct — the notes call this a false healthy and say checks should test critical dependencies, which is what readiness means."
+        "b": "Health checks only observe. They do not repair the database link.",
+        "c": "Clients never go to the database directly. They keep hitting the broken server.",
+        "d": "Correct. The notes call this a false healthy and say checks should test critical dependencies, which is what readiness means."
       },
       "tags": [
         "health-checks",
@@ -483,9 +483,9 @@
       "answer": "b",
       "explanations": {
         "a": "That is the risk of a timeout that is too lenient, not too strict.",
-        "b": "Correct — the notes say aggressive timeouts cause flapping, while lenient ones keep bad servers in rotation too long.",
+        "b": "Correct. The notes say aggressive timeouts cause flapping, while lenient ones keep bad servers in rotation too long.",
         "c": "On a load balancer, failed checks drive removal, so a strict timeout causes needless removals.",
-        "d": "Interval and timeout are separate settings; neither changes the other automatically."
+        "d": "Interval and timeout are separate settings. Neither changes the other automatically."
       },
       "tags": [
         "health-checks",
@@ -517,10 +517,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say passive checks catch failures that active probes miss, since they look at actual traffic.",
+        "a": "Correct. The notes say passive checks catch failures that active probes miss, since they look at actual traffic.",
         "b": "The active checks here keep passing, so they miss the problem.",
         "c": "Error rates on real traffic are exactly what passive checks watch.",
-        "d": "Checking less often would not help; the active check simply does not exercise the failing path."
+        "d": "Checking less often would not help. The active check simply does not exercise the failing path."
       },
       "tags": [
         "health-checks",
@@ -532,7 +532,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Compare the passive and active ways a load balancer checks server health, as explained in the video.",
-      "modelAnswer": "In the passive way, the load balancer adds no new requests; it just watches how servers respond to real user traffic and notices when one stops responding. In the active way, the load balancer sends extra requests of its own and judges each server's health from those responses. Passive adds no load, while active adds a little load but checks on purpose.",
+      "modelAnswer": "In the passive way, the load balancer adds no new requests. It just watches how servers respond to real user traffic and notices when one stops responding. In the active way, the load balancer sends extra requests of its own and judges each server's health from those responses. Passive adds no load, while active adds a little load but checks on purpose.",
       "rubric": [
         "Passive = observes real traffic, adds no extra requests",
         "Active = load balancer sends its own extra requests",
@@ -547,7 +547,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Explain the three health check parameters from the video (interval, timeout, thresholds) and say what the notes add about what a load balancer does when a threshold is crossed.",
-      "modelAnswer": "Interval is how often a server is checked, such as every 5 seconds. Timeout is how long to wait for a reply before treating it as a problem; the video's example is a server that usually answers within 5 seconds suddenly taking 10. Thresholds are counts: the unhealthy one (e.g. 20 failed calls) and the healthy one (e.g. 100 good calls). The notes add that on a load balancer, crossing the unhealthy threshold removes the server from the pool and crossing the healthy threshold adds it back.",
+      "modelAnswer": "Interval is how often a server is checked, such as every 5 seconds. Timeout is how long to wait for a reply before treating it as a problem. The video's example is a server that usually answers within 5 seconds suddenly taking 10. Thresholds are counts: the unhealthy one (e.g. 20 failed calls) and the healthy one (e.g. 100 good calls). The notes add that on a load balancer, crossing the unhealthy threshold removes the server from the pool and crossing the healthy threshold adds it back.",
       "rubric": [
         "Defines interval as how often to check",
         "Defines timeout as how long to wait for a response",

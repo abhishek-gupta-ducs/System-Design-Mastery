@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L05",
-  "title": "RESTful Request — Quiz",
+  "title": "RESTful Request: Quiz",
   "questions": [
     {
       "id": "M2-L05-mcq-e1",
@@ -27,8 +27,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Those are DNS ideas; an endpoint is method plus path.",
-        "b": "Correct — the video says a method (like GET) combined with a path (like /users) creates an endpoint.",
+        "a": "Those are DNS ideas. An endpoint is method plus path.",
+        "b": "Correct. The video says a method (like GET) combined with a path (like /users) creates an endpoint.",
         "c": "Bodies carry data, but they do not define the endpoint.",
         "d": "These are login data sent in a body, not parts of an endpoint."
       },
@@ -62,10 +62,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "GET /users lists users; it does not create one.",
+        "a": "GET /users lists users. It does not create one.",
         "b": "This deletes the user with ID 1.",
         "c": "PATCH partially updates an existing user.",
-        "d": "Correct — the video uses POST /users with a JSON body to add a user."
+        "d": "Correct. The video uses POST /users with a JSON body to add a user."
       },
       "tags": [
         "rest",
@@ -97,7 +97,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video lists string, number, boolean, nested objects, arrays and null as allowed values.",
+        "a": "Correct. The video lists string, number, boolean, nested objects, arrays and null as allowed values.",
         "b": "Dates, images and functions are not among the JSON value types the video lists.",
         "c": "The video also lists boolean, object, array and null.",
         "d": "These are database ideas, not JSON value types."
@@ -132,9 +132,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The method already gives the action; paths name the resource.",
+        "a": "The method already gives the action. Paths name the resource.",
         "b": "The video corrects itself and says to use plurals.",
-        "c": "Correct — the video says we normally name URLs in plural form, such as /blogs rather than /blog.",
+        "c": "Correct. The video says we normally name URLs in plural form, such as /blogs rather than /blog.",
         "d": "IDs can appear in a path, but the resource itself is named with a noun."
       },
       "tags": [
@@ -167,7 +167,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video passes Content-Type as metadata to say the information is sent as JSON.",
+        "a": "Correct. The video passes Content-Type as metadata to say the information is sent as JSON.",
         "b": "The Content-Type header describes the body's format, not who is sending it.",
         "c": "Limits on results would go in query parameters, not Content-Type.",
         "d": "The version appears in the path in the video's example (for example v3)."
@@ -185,7 +185,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Only the username changes; name and age stay the same"
+          "text": "Only the username changes. Name and age stay the same"
         },
         {
           "id": "b",
@@ -197,15 +197,15 @@
         },
         {
           "id": "d",
-          "text": "The whole user is replaced; name and age become default or null"
+          "text": "The whole user is replaced. Name and age become default or null"
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "That is what PATCH does; PUT replaces the whole entity.",
-        "b": "PUT can change any field; it just replaces everything at once.",
+        "a": "That is what PATCH does. PUT replaces the whole entity.",
+        "b": "PUT can change any field. It just replaces everything at once.",
         "c": "Creating a user is done with POST, not PUT.",
-        "d": "Correct — the video says PUT replaces the entire entity, so fields you don't send are set to default or null values."
+        "d": "Correct. The video says PUT replaces the entire entity, so fields you don't send are set to default or null values."
       },
       "tags": [
         "rest",
@@ -238,9 +238,9 @@
       "answer": "b",
       "explanations": {
         "a": "Search terms and sort orders are not unique IDs, so they don't belong in the path.",
-        "b": "Correct — the video uses query parameters for searching (q) and sorting (sort=desc).",
+        "b": "Correct. The video uses query parameters for searching (q) and sorting (sort=desc).",
         "c": "POST /blogs is for creating a blog, not searching.",
-        "d": "DELETE removes data; searching is a read."
+        "d": "DELETE removes data. Searching is a read."
       },
       "tags": [
         "rest",
@@ -274,8 +274,8 @@
       "explanations": {
         "a": "The video says path values are exposed, so secrets must not go there.",
         "b": "Query parameters are also exposed in the URL, so secrets must not go there.",
-        "c": "Correct — the video says sensitive information can't go in the path or query parameters, so login details go in the body.",
-        "d": "Content-Type describes the body's format; it is not for passwords."
+        "c": "Correct. The video says sensitive information can't go in the path or query parameters, so login details go in the body.",
+        "d": "Content-Type describes the body's format. It is not for passwords."
       },
       "tags": [
         "rest",
@@ -307,7 +307,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says a clear, direct relationship should use a nested URL like blogs/{id}/comments.",
+        "a": "Correct. The video says a clear, direct relationship should use a nested URL like blogs/{id}/comments.",
         "b": "The video calls this not recommended because there is a direct relationship, so nesting is better.",
         "c": "The video says the body approach is not used for direct relationships.",
         "d": "Paths should name resources with nouns, not verbs."
@@ -345,7 +345,7 @@
         "a": "A slug is a public, readable identifier, not a secret.",
         "b": "Search terms go in query parameters, but a slug is a unique identifier.",
         "c": "The version (like v1) is separate from the slug.",
-        "d": "Correct — the video says the path holds unique identifiers such as an ID or a slug like /blogs/what-is-java."
+        "d": "Correct. The video says the path holds unique identifiers such as an ID or a slug like /blogs/what-is-java."
       },
       "tags": [
         "rest",
@@ -377,9 +377,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Paths can contain numbers such as IDs; the problem is complexity.",
-        "b": "Correct — the video says complex relationships, filtering and pagination use query parameters, because long nested paths would be complex to handle.",
-        "c": "Query parameters are visible in the URL; that is why secrets don't go there.",
+        "a": "Paths can contain numbers such as IDs. The problem is complexity.",
+        "b": "Correct. The video says complex relationships, filtering and pagination use query parameters, because long nested paths would be complex to handle.",
+        "c": "Query parameters are visible in the URL. That is why secrets don't go there.",
         "d": "Direct relationships are when the video recommends nesting, not query parameters."
       },
       "tags": [
@@ -414,8 +414,8 @@
       "explanations": {
         "a": "PUT replaces the whole user, so the other fields would be reset.",
         "b": "POST /users creates a new user rather than updating user 7.",
-        "c": "Correct — the video says PATCH partially updates a record, changing only the fields you send.",
-        "d": "This does not say which user to update; the ID belongs in the path."
+        "c": "Correct. The video says PATCH partially updates a record, changing only the fields you send.",
+        "d": "This does not say which user to update. The ID belongs in the path."
       },
       "tags": [
         "rest",
@@ -447,10 +447,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say the body is only private because of HTTPS, and the real reason to keep secrets out of URLs is that URLs leak into logs and browser history.",
+        "a": "Correct. The notes say the body is only private because of HTTPS, and the real reason to keep secrets out of URLs is that URLs leak into logs and browser history.",
         "b": "The notes say HTTPS protects the URL too, and over plain HTTP the body is just as readable.",
         "c": "Servers read path and query values all the time.",
-        "d": "URLs can contain letters too; the issue is where URLs get recorded."
+        "d": "URLs can contain letters too. The issue is where URLs get recorded."
       },
       "tags": [
         "rest",
@@ -484,8 +484,8 @@
       "explanations": {
         "a": "The notes warn that GET bodies have no defined meaning and are often dropped along the way.",
         "b": "The video and notes both say long nested paths become unmanageable.",
-        "c": "DELETE removes data; it is not used for searching.",
-        "d": "Correct — the notes say to prefer query parameters for reads, and for filters too complex for a URL, use a dedicated POST /products/search endpoint."
+        "c": "DELETE removes data. It is not used for searching.",
+        "d": "Correct. The notes say to prefer query parameters for reads, and for filters too complex for a URL, use a dedicated POST /products/search endpoint."
       },
       "tags": [
         "rest",
@@ -518,9 +518,9 @@
       "answer": "b",
       "explanations": {
         "a": "This would delete the whole blog, not one comment.",
-        "b": "Correct — the video says to update or delete a single comment, use the comments path with that comment's ID.",
-        "c": "The method already says the action; the path should not contain a verb.",
-        "d": "GET reads data; it should not be used to delete."
+        "b": "Correct. The video says to update or delete a single comment, use the comments path with that comment's ID.",
+        "c": "The method already says the action. The path should not contain a verb.",
+        "d": "GET reads data. It should not be used to delete."
       },
       "tags": [
         "rest",

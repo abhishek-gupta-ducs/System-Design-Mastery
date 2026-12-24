@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L01",
-  "title": "DNS — Quiz",
+  "title": "DNS: Quiz",
   "questions": [
     {
       "id": "M2-L01-mcq-e1",
@@ -28,9 +28,9 @@
       "answer": "b",
       "explanations": {
         "a": "The video spells it out as Domain Name System, not Network Service.",
-        "b": "Correct — the video explains that DNS stands for Domain Name System.",
+        "b": "Correct. The video explains that DNS stands for Domain Name System.",
         "c": "DNS is a whole system of servers, and the 'D' stands for Domain, not Data.",
-        "d": "This is not what the letters stand for; the video says Domain Name System."
+        "d": "This is not what the letters stand for. The video says Domain Name System."
       },
       "tags": [
         "dns"
@@ -61,10 +61,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Capitalisation has nothing to do with it; the issue is names versus IP addresses.",
-        "b": "DNS does not check spelling; it finds the IP address for a name.",
-        "c": "Correct — the video says humans communicate through names while systems need IP addresses, so something must map one to the other.",
-        "d": "DNS does not shorten names; it turns names into IP addresses."
+        "a": "Capitalisation has nothing to do with it. The issue is names versus IP addresses.",
+        "b": "DNS does not check spelling. It finds the IP address for a name.",
+        "c": "Correct. The video says humans communicate through names while systems need IP addresses, so something must map one to the other.",
+        "d": "DNS does not shorten names. It turns names into IP addresses."
       },
       "tags": [
         "dns"
@@ -95,9 +95,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video describes telescope.com as an umbrella under which subdomains like docs and courses are created.",
+        "a": "Correct. The video describes telescope.com as an umbrella under which subdomains like docs and courses are created.",
         "b": "Top-level domains are endings such as .com or .net, not full names like docs.telescope.com.",
-        "c": "They are still names; DNS must turn them into IP addresses.",
+        "c": "They are still names. DNS must turn them into IP addresses.",
         "d": "The video says they live under telescope.com, which acts as their umbrella."
       },
       "tags": [
@@ -133,7 +133,7 @@
         "a": "The video's figure is far larger than this.",
         "b": "The video's figure is about ten times larger than this.",
         "c": "13 is the number of root server identities taught in the next lesson, not the number of domains.",
-        "d": "Correct — the video says there are more than 350 million domains, far too many to ship inside a browser."
+        "d": "Correct. The video says there are more than 350 million domains, far too many to ship inside a browser."
       },
       "tags": [
         "dns"
@@ -165,9 +165,9 @@
       "answer": "b",
       "explanations": {
         "a": "That describes a CNAME record, not an A record.",
-        "b": "Correct — the notes say an A record gives the IPv4 address for a hostname.",
+        "b": "Correct. The notes say an A record gives the IPv4 address for a hostname.",
         "c": "That describes a TXT record.",
-        "d": "IPv6 addresses go in AAAA records; A records hold IPv4 addresses."
+        "d": "IPv6 addresses go in AAAA records. A records hold IPv4 addresses."
       },
       "tags": [
         "dns",
@@ -199,8 +199,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video names two problems: 350 million+ domains make the browser heavy and slow, and IPs change, so every browser would need updates.",
-        "b": "Browsers do store data, and public site IPs are not secret; the real problems are size and change.",
+        "a": "Correct. The video names two problems: 350 million+ domains make the browser heavy and slow, and IPs change, so every browser would need updates.",
+        "b": "Browsers do store data, and public site IPs are not secret. The real problems are size and change.",
         "c": "The list would be huge, and the video stresses that IPs do change.",
         "d": "Neither of these is a reason given in the video."
       },
@@ -233,10 +233,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Servers can store names easily; the problem is size and dependence on one machine.",
+        "a": "Servers can store names easily. The problem is size and dependence on one machine.",
         "b": "The video's concern is not one-at-a-time access but the server breaking or being overloaded.",
-        "c": "Correct — the video says 350 million+ entries are too much for one machine and its failure would break the entire internet, a single point of failure.",
-        "d": "The video draws exactly such a table; the problem is its size and single point of failure."
+        "c": "Correct. The video says 350 million+ entries are too much for one machine and its failure would break the entire internet, a single point of failure.",
+        "d": "The video draws exactly such a table. The problem is its size and single point of failure."
       },
       "tags": [
         "dns",
@@ -271,7 +271,7 @@
         "a": "TTL has nothing to do with the number of subdomains.",
         "b": "TTL is about caching the DNS answer, not page loading.",
         "c": "The record type (A or AAAA) decides that, not the TTL.",
-        "d": "Correct — the notes define TTL (time-to-live) as how long resolvers may cache an answer."
+        "d": "Correct. The notes define TTL (time-to-live) as how long resolvers may cache an answer."
       },
       "tags": [
         "dns",
@@ -305,7 +305,7 @@
       "explanations": {
         "a": "An A record maps a name to a fixed IPv4 address, not to another name.",
         "b": "A TXT record holds free text, not an alias.",
-        "c": "Correct — the notes describe a CNAME as an alias: 'this name is really that other name'.",
+        "c": "Correct. The notes describe a CNAME as an alias: 'this name is really that other name'.",
         "d": "An AAAA record maps a name to an IPv6 address, not to another name."
       },
       "tags": [
@@ -321,7 +321,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Switching registrar alone doesn't change the IP; moving to new hosting does"
+          "text": "Switching registrar alone doesn't change the IP. Moving to new hosting does"
         },
         {
           "id": "b",
@@ -333,15 +333,15 @@
         },
         {
           "id": "d",
-          "text": "Only subdomains can change IP; main domains keep theirs forever"
+          "text": "Only subdomains can change IP. Main domains keep theirs forever"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say switching registrar alone does not change the IP; the IP changes when you move hosting, though the design point still stands.",
+        "a": "Correct. The notes say switching registrar alone does not change the IP. The IP changes when you move hosting, though the design point still stands.",
         "b": "The notes say the opposite: moving hosting is what changes the IP.",
         "c": "The whole point of the example is that IPs can change, so clients must not hard-code them.",
-        "d": "Nothing in the lesson says main domains are fixed; any name's IP can change when hosting moves."
+        "d": "Nothing in the lesson says main domains are fixed. Any name's IP can change when hosting moves."
       },
       "tags": [
         "dns"
@@ -372,9 +372,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video explains browsers do not ship a full list; that design was rejected.",
-        "b": "Correct — the notes explain that cached answers stay in use until the TTL expires, which is why a DNS change does not reach everyone instantly.",
-        "c": "Subdomains do not need re-registering; the delay comes from cached answers.",
+        "a": "The video explains browsers do not ship a full list. That design was rejected.",
+        "b": "Correct. The notes explain that cached answers stay in use until the TTL expires, which is why a DNS change does not reach everyone instantly.",
+        "c": "Subdomains do not need re-registering. The delay comes from cached answers.",
         "d": "Cached answers expire after their TTL, so devices do look names up again."
       },
       "tags": [
@@ -407,10 +407,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Without DNS, nothing tells the phones; the old IP is baked into the app.",
+        "a": "Without DNS, nothing tells the phones. The old IP is baked into the app.",
         "b": "Clients need the IP to connect, so a wrong IP means the app cannot reach the server.",
         "c": "The app never uses the domain name, so DNS updates and TTL do not help it.",
-        "d": "Correct — the notes say hard-coded IPs break the moment a service moves behind a load balancer; DNS lets you change the mapping in one place instead."
+        "d": "Correct. The notes say hard-coded IPs break the moment a service moves behind a load balancer. DNS lets you change the mapping in one place instead."
       },
       "tags": [
         "dns"
@@ -420,7 +420,7 @@
       "id": "M2-L01-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Two site owners plan to change their site's IP tomorrow. Owner A's record has a TTL of 1 day; owner B's has a TTL of 5 minutes. After both change their records at the same moment, whose users will pick up the new IP sooner, and why?",
+      "question": "Two site owners plan to change their site's IP tomorrow. Owner A's record has a TTL of 1 day. Owner B's has a TTL of 5 minutes. After both change their records at the same moment, whose users will pick up the new IP sooner, and why?",
       "options": [
         {
           "id": "a",
@@ -443,8 +443,8 @@
       "explanations": {
         "a": "A longer TTL lets resolvers keep the old answer longer, so changes spread more slowly.",
         "b": "TTL applies to every cached copy, so it changes how long the old answer lingers.",
-        "c": "Correct — TTL is how long resolvers may cache an answer, so a 5-minute TTL means stale copies disappear much sooner than a 1-day TTL.",
-        "d": "The lesson explains that DNS answers are cached; that is exactly what TTL controls."
+        "c": "Correct. TTL is how long resolvers may cache an answer, so a 5-minute TTL means stale copies disappear much sooner than a 1-day TTL.",
+        "d": "The lesson explains that DNS answers are cached. That is exactly what TTL controls."
       },
       "tags": [
         "dns",
@@ -476,10 +476,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video gives size plus changing IPs as the browser-list problems, and overload plus single point of failure as the one-server problems.",
+        "a": "Correct. The video gives size plus changing IPs as the browser-list problems, and overload plus single point of failure as the one-server problems.",
         "b": "The flaws are swapped: the single point of failure belongs to the one-server design.",
         "c": "The video says 350 million domains is far too many for a browser, and browsers reach servers all the time.",
-        "d": "Both names and IPs can be stored; the problems are scale, staleness and single point of failure."
+        "d": "Both names and IPs can be stored. The problems are scale, staleness and single point of failure."
       },
       "tags": [
         "dns",
@@ -511,9 +511,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The notes say every name, domain or subdomain, must be resolved; you cannot assume the parent's IP.",
-        "b": "Correct — the notes say neither domains nor subdomains are understood by machines directly; both must be resolved to IP addresses.",
-        "c": "No full list is downloaded; the single name is looked up.",
+        "a": "The notes say every name, domain or subdomain, must be resolved. You cannot assume the parent's IP.",
+        "b": "Correct. The notes say neither domains nor subdomains are understood by machines directly. Both must be resolved to IP addresses.",
+        "c": "No full list is downloaded. The single name is looked up.",
         "d": "Subdomains are resolved through DNS just like domains."
       },
       "tags": [

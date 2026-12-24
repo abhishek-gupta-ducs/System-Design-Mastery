@@ -1,6 +1,6 @@
 {
   "lessonId": "M7-L03",
-  "title": "Delivery Guarantees & Backpressure — Quiz",
+  "title": "Delivery Guarantees & Backpressure: Quiz",
   "questions": [
     {
       "id": "M7-L03-mcq-e1",
@@ -27,7 +27,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson defines at-least-once as no loss under retries, with duplicates possible.",
+        "a": "Correct. The lesson defines at-least-once as no loss under retries, with duplicates possible.",
         "b": "That describes at-most-once delivery.",
         "c": "That is the goal of exactly-once, which the lesson says is rare end to end.",
         "d": "Copying to every subscriber is pub-sub fan-out, not a delivery guarantee."
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "Exactly-once aims for no loss and no duplicates.",
         "b": "At-least-once avoids loss but may duplicate.",
-        "c": "Correct — the lesson says at-most-once may lose a message but never duplicates it.",
+        "c": "Correct. The lesson says at-most-once may lose a message but never duplicates it.",
         "d": "The lesson uses effectively-once to mean at-least-once plus idempotent writes, which does not lose messages."
       },
       "tags": [
@@ -96,9 +96,9 @@
       "answer": "b",
       "explanations": {
         "a": "Growing waits between retries is exponential backoff, a different idea.",
-        "b": "Correct — the lesson defines backpressure as pushing slowness upstream so the system fails gracefully instead of catastrophically.",
+        "b": "Correct. The lesson defines backpressure as pushing slowness upstream so the system fails gracefully instead of catastrophically.",
         "c": "That describes a dead-letter queue.",
-        "d": "Backpressure slows producers down; it is not about returning results."
+        "d": "Backpressure slows producers down. It is not about returning results."
       },
       "tags": [
         "backpressure"
@@ -130,9 +130,9 @@
       "answer": "d",
       "explanations": {
         "a": "A first delivery has not failed yet, so there is no reason to dead-letter it.",
-        "b": "Low-priority messages wait their turn; they have not failed.",
-        "c": "A busy consumer will pull it later; the message has not failed.",
-        "d": "Correct — the lesson says after max retries, poison messages move to a DLQ instead of being redelivered forever."
+        "b": "Low-priority messages wait their turn. They have not failed.",
+        "c": "A busy consumer will pull it later. The message has not failed.",
+        "d": "Correct. The lesson says after max retries, poison messages move to a DLQ instead of being redelivered forever."
       },
       "tags": [
         "dlq"
@@ -165,7 +165,7 @@
       "explanations": {
         "a": "The lesson says true end-to-end exactly-once across services is rare.",
         "b": "At-most-once can silently lose messages, so it is not the usual default.",
-        "c": "Correct — the lesson says production usually uses at-least-once delivery plus idempotent consumers that make duplicates safe.",
+        "c": "Correct. The lesson says production usually uses at-least-once delivery plus idempotent consumers that make duplicates safe.",
         "d": "A DLQ handles failures, but at-most-once can still lose messages on a crash."
       },
       "tags": [
@@ -199,9 +199,9 @@
       "answer": "b",
       "explanations": {
         "a": "The queue already got the ACK, so it thinks the message is done and will not redeliver it.",
-        "b": "Correct — the lesson says ACKing before finishing gives at-most-once: the message is lost on a crash.",
-        "c": "The DLQ is for messages that fail repeatedly; an ACKed message is simply gone.",
-        "d": "Duplicates come from ACKing after the work; here the work never finished at all."
+        "b": "Correct. The lesson says ACKing before finishing gives at-most-once: the message is lost on a crash.",
+        "c": "The DLQ is for messages that fail repeatedly. An ACKed message is simply gone.",
+        "d": "Duplicates come from ACKing after the work. Here the work never finished at all."
       },
       "tags": [
         "ack",
@@ -233,10 +233,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "With ACK-after-work, an unACKed message is not lost; the broker still has it.",
+        "a": "With ACK-after-work, an unACKed message is not lost. The broker still has it.",
         "b": "The broker only knows a message is done when it gets the ACK.",
-        "c": "Correct — the lesson says if you ACK after the work, a crash before the ACK leads to redelivery (at-least-once), so duplicates are possible.",
-        "d": "The message itself is fine; one crash does not make it a poison message."
+        "c": "Correct. The lesson says if you ACK after the work, a crash before the ACK leads to redelivery (at-least-once), so duplicates are possible.",
+        "d": "The message itself is fine. One crash does not make it a poison message."
       },
       "tags": [
         "ack",
@@ -268,8 +268,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says prefetch / max in-flight limits stop one consumer hoarding unACKed work.",
-        "b": "Prefetch limits control how much work a consumer holds; they do not remove duplicates.",
+        "a": "Correct. The lesson says prefetch / max in-flight limits stop one consumer hoarding unACKed work.",
+        "b": "Prefetch limits control how much work a consumer holds. They do not remove duplicates.",
         "c": "Prefetch is about consumers, not about producer send rates.",
         "d": "Poison messages are handled with capped retries and a DLQ."
       },
@@ -305,8 +305,8 @@
       "explanations": {
         "a": "Consumers are already at their limit, so messages wait longer, not shorter.",
         "b": "Delivery guarantees do not switch on their own when the queue grows.",
-        "c": "The DLQ holds failed messages; a growing backlog is a different problem.",
-        "d": "Correct — the lesson says queue depth grows, enqueue-to-process latency rises, and memory or disk can be exhausted."
+        "c": "The DLQ holds failed messages. A growing backlog is a different problem.",
+        "d": "Correct. The lesson says queue depth grows, enqueue-to-process latency rises, and memory or disk can be exhausted."
       },
       "tags": [
         "backpressure"
@@ -338,9 +338,9 @@
       "answer": "d",
       "explanations": {
         "a": "Applying it again is exactly the duplicate effect the table is meant to prevent.",
-        "b": "A retry would bring the same duplicate back again; it is already done.",
-        "c": "The message is not broken; it is just a repeat delivery.",
-        "d": "Correct — the lesson's diagram shows that when the id was already seen, the worker skips the work and still ACKs so it is not redelivered."
+        "b": "A retry would bring the same duplicate back again. It is already done.",
+        "c": "The message is not broken. It is just a repeat delivery.",
+        "d": "Correct. The lesson's diagram shows that when the id was already seen, the worker skips the work and still ACKs so it is not redelivered."
       },
       "tags": [
         "idempotency"
@@ -373,8 +373,8 @@
       "explanations": {
         "a": "ACKing first turns this into at-most-once, so a crash before adding points would lose the reward.",
         "b": "Without retries, a crash before the work is done would lose the message.",
-        "c": "Correct — the lesson pairs at-least-once (ACK after work) with an idempotent consumer that dedupes by message id, so duplicates become harmless.",
-        "d": "More retries mean more chances for repeat deliveries; it does not stop double points."
+        "c": "Correct. The lesson pairs at-least-once (ACK after work) with an idempotent consumer that dedupes by message id, so duplicates become harmless.",
+        "d": "More retries mean more chances for repeat deliveries. It does not stop double points."
       },
       "tags": [
         "idempotency",
@@ -406,7 +406,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 8 consumers handle 1,600 per minute, 400 more than the 1,200 arriving, so 6,000 ÷ 400 = 15 minutes.",
+        "a": "Correct. 8 consumers handle 1,600 per minute, 400 more than the 1,200 arriving, so 6,000 ÷ 400 = 15 minutes.",
         "b": "That divides 6,000 by 1,600 and forgets that 1,200 new messages keep arriving every minute.",
         "c": "That divides 6,000 by the producer rate, which is not the rate the backlog shrinks at.",
         "d": "That divides 6,000 by a single consumer's rate of 200 per minute."
@@ -442,9 +442,9 @@
       "answer": "d",
       "explanations": {
         "a": "The lesson says true end-to-end exactly-once across services is rare, so consumers still need to handle duplicates.",
-        "b": "At-most-once allows loss; the lesson does not say exactly-once claims mean this.",
-        "c": "Never retrying would risk losing messages; it is not how exactly-once is achieved.",
-        "d": "Correct — the lesson says 'exactly-once' claims often mean exactly-once on a stream partition, or effectively-once: at-least-once plus idempotent writes."
+        "b": "At-most-once allows loss. The lesson does not say exactly-once claims mean this.",
+        "c": "Never retrying would risk losing messages. It is not how exactly-once is achieved.",
+        "d": "Correct. The lesson says 'exactly-once' claims often mean exactly-once on a stream partition, or effectively-once: at-least-once plus idempotent writes."
       },
       "tags": [
         "delivery-guarantees"
@@ -475,8 +475,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Bigger prefetch lets consumers hoard more work; it does not favour checkout.",
-        "b": "Correct — the lesson lists priority queues as the backpressure tactic that protects critical traffic.",
+        "a": "Bigger prefetch lets consumers hoard more work. It does not favour checkout.",
+        "b": "Correct. The lesson lists priority queues as the backpressure tactic that protects critical traffic.",
         "c": "Limiting every producer equally slows checkout down along with marketing.",
         "d": "Random dropping would also lose checkout messages, and the lesson says dropping needs explicit product consent."
       },
@@ -510,9 +510,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Discarding with an audit record is for truly toxic messages; these are fine.",
+        "a": "Discarding with an audit record is for truly toxic messages. These are fine.",
         "b": "The playbook includes replaying messages once the problem is fixed.",
-        "c": "Correct — the playbook says to fix the cause, then replay the messages to the main queue.",
+        "c": "Correct. The playbook says to fix the cause, then replay the messages to the main queue.",
         "d": "Unlimited retries let poison messages loop forever, which the DLQ exists to prevent."
       },
       "tags": [

@@ -17,9 +17,9 @@ clips: []
 
 A URL shortener maps a short code (e.g. `abc12`) to a long URL. Core operations:
 
-- **Create** — `POST /urls` → short link (idempotent with client key optional).
-- **Redirect** — `GET /{code}` → `301/302` to long URL (hottest path).
-- **Optional** — analytics (clicks), expiration, custom aliases, abuse scanning.
+- **Create**: `POST /urls` → short link (idempotent with client key optional).
+- **Redirect**: `GET /{code}` → `301/302` to long URL (hottest path).
+- **Optional**: analytics (clicks), expiration, custom aliases, abuse scanning.
 
 The redirect path must be **fast**, **highly available**, and **safe** (no open redirects to internal networks).
 
@@ -31,7 +31,7 @@ The redirect path must be **fast**, **highly available**, and **safe** (no open 
 
 | Feature | Notes |
 |---------|--------|
-| Shorten URL | Given long URL, return short URL; reject invalid/malicious targets |
+| Shorten URL | Given long URL, return short URL, and reject invalid/malicious targets |
 | Redirect | Resolve code → HTTP redirect |
 | Uniqueness | Same long URL may map to same code (optional dedup) or new code (policy) |
 | Custom alias | Premium users pick code if available |
@@ -41,7 +41,7 @@ The redirect path must be **fast**, **highly available**, and **safe** (no open 
 
 | Attribute | Assumption |
 |-----------|------------|
-| Traffic | 100M new URLs/month; **100:1** redirect:create ratio |
+| Traffic | 100M new URLs/month, **100:1** redirect:create ratio |
 | Latency | Redirect p99 &lt; 50 ms (edge-adjacent) |
 | Availability | 99.99% redirects |
 | Durability | Links permanent unless TTL set |
@@ -51,11 +51,11 @@ The redirect path must be **fast**, **highly available**, and **safe** (no open 
 | Metric | Math |
 |--------|------|
 | Creates | 100M/mo ≈ **40 writes/s** avg |
-| Redirects | 40 × 100 ≈ **4k/s** avg; peak **~40k/s** (10×) |
+| Redirects | 40 × 100 ≈ **4k/s** avg, peak **~40k/s** (10×) |
 | Storage (5 years) | 100M/mo × 60 mo × (~500 B row) ≈ **3 TB** metadata (manageable) |
-| Read QPS | Dominated by cache + CDN; DB only on miss |
+| Read QPS | Dominated by cache + CDN, DB only on miss |
 
-Short code length: 7 chars base62 → 62^7 ≈ 3.5T space — plenty with random/counter encoding.
+Short code length: 7 chars base62 → 62^7 ≈ 3.5T space, which is plenty with random/counter encoding.
 
 ### High-level design
 
@@ -81,26 +81,26 @@ flowchart LR
 
 **Read path:** `GET /{code}` at edge. **CDN** or **Redis** holds `code → long_url`. On miss, **redirect service** reads **DB**, populates cache, issues **301** (permanent) or **302** (stats flexibility).
 
-**Write path:** Validate URL (scheme, blocklist, SSRF-safe fetch optional). Generate code in app or DB sequence; **unique index** on `code`; store `(code, long_url, user_id, created_at)`.
+**Write path:** Validate URL (scheme, blocklist, SSRF-safe fetch optional). Generate code in app or DB sequence. Put a **unique index** on `code` and store `(code, long_url, user_id, created_at)`.
 
 ### Deep dives
 
 **1. ID generation**
 
-- **Counter + base62** — monotonic ID from DB/Redis `INCR`; encode; dense, no collision checks.
-- **Random 62^n** — check uniqueness on insert; retry on conflict.
-- **Hash of URL** — fixed length; collision handling required unless dedup is product rule.
+- **Counter + base62**: monotonic ID from DB/Redis `INCR`, then encode. Dense, no collision checks.
+- **Random 62^n**: check uniqueness on insert and retry on conflict.
+- **Hash of URL**: fixed length, but collision handling required unless dedup is product rule.
 
-Interview pick: **counter + base62** for simplicity; mention **distributed ID** (Snowflake) if multi-region writers without single counter.
+Interview pick: **counter + base62** for simplicity. Mention **distributed ID** (Snowflake) if multi-region writers without single counter.
 
 **2. Hot keys**  
-Viral link hammers one code. **CDN caches redirect response** (short TTL if analytics inline; better: async analytics). Redis **replication** for hot codes.
+Viral link hammers one code. **CDN caches redirect response** (short TTL if analytics inline, or better, async analytics). Redis **replication** for hot codes.
 
 **3. Custom aliases**  
-Separate uniqueness check; reserve namespace; rate-limit creates per user.
+Separate uniqueness check, reserve namespace, and rate-limit creates per user.
 
 **4. Analytics without slowing redirect**  
-Redirect returns immediately; **async** event to queue with `(code, ts, referrer, geo from edge)`. Batch insert to columnar store.
+Redirect returns immediately, with an **async** event to queue with `(code, ts, referrer, geo from edge)`. Batch insert to columnar store.
 
 **5. Security**  
 Block `file://`, internal IPs (SSRF), phishing URLs (async scanner). Rate-limit creates per IP/API key.
@@ -119,12 +119,12 @@ Block `file://`, internal IPs (SSRF), phishing URLs (async scanner). Rate-limit 
 
 Lead with **read/write ratio** and **redirect latency**. Draw **edge cache** before database.
 
-**Rubric:** BOE QPS; cache + CDN on read path; unique short codes; 301 vs 302 stated; analytics async; abuse/rate limits mentioned.
+**Rubric:** BOE QPS, cache + CDN on read path, unique short codes, 301 vs 302 stated, analytics async, abuse/rate limits mentioned.
 
-Mistakes: single global DB for every redirect without cache; 7-char codes without collision strategy; open redirect vulnerabilities.
+Mistakes: single global DB for every redirect without cache, 7-char codes without collision strategy, open redirect vulnerabilities.
 
 ## Key takeaways
 
 - URL shorteners are **read-optimized KV lookups** with a thin write API.
-- **Counter-base62** is the classic scalable ID story; **CDN** is mandatory at peak.
+- **Counter-base62** is the classic scalable ID story, and **CDN** is mandatory at peak.
 - Keep **analytics off the critical redirect path**.

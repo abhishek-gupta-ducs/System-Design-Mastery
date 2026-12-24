@@ -1,6 +1,6 @@
 {
   "lessonId": "M3-L05",
-  "title": "NoSQL Overview — Quiz",
+  "title": "NoSQL Overview: Quiz",
   "questions": [
     {
       "id": "M3-L05-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "Horizontal scaling means adding more servers, not upgrading one.",
-        "b": "Correct — the video describes vertical scaling as adding capacity to a single server.",
+        "b": "Correct. The video describes vertical scaling as adding capacity to a single server.",
         "c": "Schema-less describes flexible record shapes, not a way of adding capacity.",
         "d": "This is not one of the two scaling options the video names."
       },
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "This term is not what the video uses for records with different fields.",
         "b": "Vertical refers to scaling one server, not to record shapes.",
-        "c": "Correct — the video calls a structure where records in the same collection have different fields schema-less.",
+        "c": "Correct. The video calls a structure where records in the same collection have different fields schema-less.",
         "d": "Many-to-many is a relationship type between tables, not about varying fields."
       },
       "tags": [
@@ -74,7 +74,7 @@
       "id": "M3-L05-mcq-e3",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "Which company–database pairing did the video give as a real-world NoSQL example?",
+      "question": "Which company-database pairing did the video give as a real-world NoSQL example?",
       "options": [
         {
           "id": "a",
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says Netflix uses Apache Cassandra to maintain user activities.",
+        "a": "Correct. The video says Netflix uses Apache Cassandra to maintain user activities.",
         "b": "The video links HBase to Facebook/Meta and DynamoDB to Amazon.",
         "c": "The video links Uber to MongoDB and DynamoDB to Amazon.",
         "d": "The video links Twitter/X to Redis and MongoDB to Uber."
@@ -132,7 +132,7 @@
         "a": "Varying, unstructured data is where the video points to NoSQL.",
         "b": "The video picks NoSQL when scaling is the top priority.",
         "c": "Nested, self-contained records are the video's example of where NoSQL is easier.",
-        "d": "Correct — the video says payments and transactions, where consistency matters, can easily be managed with SQL."
+        "d": "Correct. The video says payments and transactions, where consistency matters, can easily be managed with SQL."
       },
       "tags": [
         "sql-vs-nosql"
@@ -164,7 +164,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video splits contents, images, videos, texts, comments, and users into separate tables.",
-        "b": "Correct — the video counts contents, images, videos, texts, comments, and users — about six tables.",
+        "b": "Correct. The video counts contents, images, videos, texts, comments, and users: about six tables.",
         "c": "The video's count for this simple feature is much smaller than twenty.",
         "d": "Posts and comments alone are not enough once content types and users are added."
       },
@@ -197,9 +197,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "4 GB was only an example of a server's size; it is not a SQL limit.",
+        "a": "4 GB was only an example of a server's size. It is not a SQL limit.",
         "b": "It is the opposite: SQL relies on relationships, and those are the hard part.",
-        "c": "Correct — the video says that with horizontal scaling we must maintain relationships between entities across all the databases, which is tedious.",
+        "c": "Correct. The video says that with horizontal scaling we must maintain relationships between entities across all the databases, which is tedious.",
         "d": "Horizontal scaling means adding more servers by definition."
       },
       "tags": [
@@ -231,7 +231,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says vertical scaling can only be expanded to an extent, after which horizontal scaling is needed.",
+        "a": "Correct. The video says vertical scaling can only be expanded to an extent, after which horizontal scaling is needed.",
         "b": "Upgrading a server's capacity does not delete its data.",
         "c": "Vertical scaling applies to any server, not just NoSQL.",
         "d": "Vertical scaling is about adding capacity, not about record shapes."
@@ -265,10 +265,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The notes do not reverse the claim; they limit when it is true.",
-        "b": "Correct — the notes say NoSQL is faster only for the access pattern it was designed for, while an indexed SQL lookup can also be very fast.",
+        "a": "The notes do not reverse the claim. They limit when it is true.",
+        "b": "Correct. The notes say NoSQL is faster only for the access pattern it was designed for, while an indexed SQL lookup can also be very fast.",
         "c": "The notes say speed depends on the access pattern, not that they are identical.",
-        "d": "Every record has fields; this is not the nuance the notes add."
+        "d": "Every record has fields. This is not the nuance the notes add."
       },
       "tags": [
         "sql-vs-nosql"
@@ -294,15 +294,15 @@
         },
         {
           "id": "d",
-          "text": "Columns can be added with ALTER TABLE; the cost is migrating large tables."
+          "text": "Columns can be added with ALTER TABLE. The cost is migrating large tables."
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "The notes say tables can be altered; they only correct the strength of the claim.",
-        "b": "Columns are not added automatically; someone must change the table.",
-        "c": "SQL tables are made of columns; this is not what the notes say.",
-        "d": "Correct — the notes say columns can be added with ALTER TABLE, and the true cost is migrations on large tables."
+        "a": "The notes say tables can be altered. They only correct the strength of the claim.",
+        "b": "Columns are not added automatically. Someone must change the table.",
+        "c": "SQL tables are made of columns. This is not what the notes say.",
+        "d": "Correct. The notes say columns can be added with ALTER TABLE, and the true cost is migrations on large tables."
       },
       "tags": [
         "schema-less"
@@ -333,9 +333,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Records still have a shape; it is just not enforced by the database.",
+        "a": "Records still have a shape. It is just not enforced by the database.",
         "b": "That describes a fixed SQL schema, not schema-on-read.",
-        "c": "Correct — the notes explain that the schema still exists, just in your application code rather than in the database.",
+        "c": "Correct. The notes explain that the schema still exists, just in your application code rather than in the database.",
         "d": "Schema-on-read does not mean keeping the schema in another table."
       },
       "tags": [
@@ -368,8 +368,8 @@
       "answer": "b",
       "explanations": {
         "a": "This is reversed: the video picks SQL for consistency-critical payments and NoSQL for varied data at scale.",
-        "b": "Correct — the video picks SQL where consistency and transactions matter, and NoSQL for scale and unstructured data.",
-        "c": "NoSQL can store events; the video even cites Netflix using Cassandra for user activity.",
+        "b": "Correct. The video picks SQL where consistency and transactions matter, and NoSQL for scale and unstructured data.",
+        "c": "NoSQL can store events. The video even cites Netflix using Cassandra for user activity.",
         "d": "The notes warn NoSQL is not always faster, and the video keeps payments in SQL."
       },
       "tags": [
@@ -404,7 +404,7 @@
         "a": "NoSQL in this example avoids separate tables altogether rather than creating them.",
         "b": "The point is about nesting, not about ids being forbidden.",
         "c": "The video's point is that the course is self-contained, not spread out.",
-        "d": "Correct — the video shows a course key holding nested lessons that contain comments, which in SQL would need several tables and relationships."
+        "d": "Correct. The video shows a course key holding nested lessons that contain comments, which in SQL would need several tables and relationships."
       },
       "tags": [
         "nosql-advantages"
@@ -435,10 +435,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — a fixed SQL table has set columns, so varying fields mean many unused columns or altering the table, which the video says NoSQL avoids.",
+        "a": "Correct. A fixed SQL table has set columns, so varying fields mean many unused columns or altering the table, which the video says NoSQL avoids.",
         "b": "In SQL every row in a table has the same columns.",
         "c": "The issue is the table's fixed columns, not the number of servers.",
-        "d": "A table has one primary key to identify rows; this does not solve varying fields."
+        "d": "A table has one primary key to identify rows. This does not solve varying fields."
       },
       "tags": [
         "schema-less"
@@ -471,7 +471,7 @@
       "explanations": {
         "a": "The notes say many NoSQL stores offer transactions and SQL databases can scale across servers.",
         "b": "The notes say many NoSQL stores now offer transactions too.",
-        "c": "Correct — the notes call the SQL vs NoSQL table a starting heuristic, not a law, for exactly these reasons.",
+        "c": "Correct. The notes call the SQL vs NoSQL table a starting heuristic, not a law, for exactly these reasons.",
         "d": "The notes say SQL databases can also scale horizontally."
       },
       "tags": [
@@ -498,15 +498,15 @@
         },
         {
           "id": "d",
-          "text": "Scale horizontally; self-contained NoSQL records can be copied or split across servers."
+          "text": "Scale horizontally. Self-contained NoSQL records can be copied or split across servers."
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "The video says vertical scaling only goes so far, and the server is already at its biggest.",
         "b": "The video says relationships across tables are what make horizontal scaling tedious, not easy.",
-        "c": "Servers still need durable storage; the database stays.",
-        "d": "Correct — the video says after vertical limits you scale horizontally, and NoSQL documents can be copied to or partitioned across servers."
+        "c": "Servers still need durable storage. The database stays.",
+        "d": "Correct. The video says after vertical limits you scale horizontally, and NoSQL documents can be copied to or partitioned across servers."
       },
       "tags": [
         "scaling",

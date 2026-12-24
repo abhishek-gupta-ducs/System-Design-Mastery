@@ -1,7 +1,7 @@
 {
   "id": "M9-exam",
-  "title": "Module 9 Exam — Capstone",
-  "description": "Covers the five case studies: the video's upload-and-stream design, URL shortener, chat, news feed, and rate limiter — requirements, estimates, high-level design, and the main trade-offs of each.",
+  "title": "Module 9 Exam: Capstone",
+  "description": "Covers the five case studies: the video's upload-and-stream design, URL shortener, chat, news feed, and rate limiter, covering requirements, estimates, high-level design, and the main trade-offs of each.",
   "scope": "M9",
   "questions": [
     {
@@ -30,9 +30,9 @@
       "answer": "b",
       "explanations": {
         "a": "Viewers receive segments only at the end of the pipeline, from the CDN.",
-        "b": "Correct — the video sends segments from the transformation service into a priority queue, which feeds the workers.",
+        "b": "Correct. The video sends segments from the transformation service into a priority queue, which feeds the workers.",
         "c": "Segments reach the CDN only after the workers and the second priority queue.",
-        "d": "The upload server is the source; segments move forward, not back."
+        "d": "The upload server is the source. Segments move forward, not back."
       },
       "tags": [
         "streaming",
@@ -64,7 +64,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says network speed and screen size both change the best resolution, and a lower resolution means a smaller, faster segment.",
+        "a": "Correct. The video says network speed and screen size both change the best resolution, and a lower resolution means a smaller, faster segment.",
         "b": "The resolutions exist for adaptivity, not as backups.",
         "c": "A viewer fetches one resolution per segment, not all of them.",
         "d": "Keeping or deleting the original is not why the video makes several resolutions."
@@ -101,8 +101,8 @@
       "explanations": {
         "a": "POST /urls is the create path, which is about 100 times rarer.",
         "b": "The notes do not define a delete endpoint, and it would not be the hottest path.",
-        "c": "Correct — the notes name GET /{code} → 301/302 as the redirect, the hottest path.",
-        "d": "PUT is for updating a resource; the redirect is a read."
+        "c": "Correct. The notes name GET /{code} → 301/302 as the redirect, the hottest path.",
+        "d": "PUT is for updating a resource. The redirect is a read."
       },
       "tags": [
         "url-shortener",
@@ -134,8 +134,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes assume a 100:1 redirect:create ratio, which makes reads dominate.",
-        "b": "The service only looks up the long URL; it never reads the target page.",
+        "a": "Correct. The notes assume a 100:1 redirect:create ratio, which makes reads dominate.",
+        "b": "The service only looks up the long URL. It never reads the target page.",
         "c": "Links are permanent unless a TTL is set.",
         "d": "Creating checks only the code's uniqueness through an index, not every link."
       },
@@ -170,9 +170,9 @@
       "answer": "d",
       "explanations": {
         "a": "Read receipts are optional and separate from the ACK.",
-        "b": "The recipient may be offline; the ACK only confirms the message was stored.",
+        "b": "The recipient may be offline. The ACK only confirms the message was stored.",
         "c": "Messages are kept as history so clients can scroll back and sync.",
-        "d": "Correct — the notes require that messages are never lost once ACKed, so the service persists first."
+        "d": "Correct. The notes require that messages are never lost once ACKed, so the service persists first."
       },
       "tags": [
         "chat",
@@ -205,7 +205,7 @@
       "answer": "b",
       "explanations": {
         "a": "History lives in the message store, not in gateways.",
-        "b": "Correct — the notes describe gateways as the session layer holding connections, forwarding to the messaging service and receiving from the router.",
+        "b": "Correct. The notes describe gateways as the session layer holding connections, forwarding to the messaging service and receiving from the router.",
         "c": "Ordering is per conversation, handled through the conversation_id key in the log.",
         "d": "Media goes to object storage."
       },
@@ -239,9 +239,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Ranking scores posts when a feed is read; it does not fill caches.",
-        "b": "The graph database answers who follows whom; workers use it but it does not write feeds.",
-        "c": "Correct — in the notes' diagram the post service publishes to the event bus, and fan-out workers write to the feed cache.",
+        "a": "Ranking scores posts when a feed is read. It does not fill caches.",
+        "b": "The graph database answers who follows whom. Workers use it but it does not write feeds.",
+        "c": "Correct. In the notes' diagram the post service publishes to the event bus, and fan-out workers write to the feed cache.",
         "d": "The load balancer only spreads incoming client requests."
       },
       "tags": [
@@ -274,9 +274,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say tokens refill up to a capacity ('burst'), so a full bucket allows at most that many requests at once.",
+        "a": "Correct. The notes say tokens refill up to a capacity ('burst'), so a full bucket allows at most that many requests at once.",
         "b": "Server count does not change the bucket's rules.",
-        "c": "Retry-After tells a rejected client when to try again; it does not set the burst.",
+        "c": "Retry-After tells a rejected client when to try again. It does not set the burst.",
         "d": "The bucket counts requests, not bytes."
       },
       "tags": [
@@ -309,8 +309,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The workers encode once; the CDN copies the same segments to each region.",
-        "b": "Correct — the video has viewers read from their region's server, and growing from 100 to 100,000 viewers needs more servers and caching rather than one machine.",
+        "a": "The workers encode once. The CDN copies the same segments to each region.",
+        "b": "Correct. The video has viewers read from their region's server, and growing from 100 to 100,000 viewers needs more servers and caching rather than one machine.",
         "c": "Players still switch quality per segment wherever the segments come from.",
         "d": "Copies in several regions use more storage, not less."
       },
@@ -344,7 +344,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says resolution depends on screen size as well as network: TV needs 4K, phones work well with HD.",
+        "a": "Correct. The video says resolution depends on screen size as well as network: TV needs 4K, phones work well with HD.",
         "b": "Phones play segments like any other client.",
         "c": "Region depends on where the viewer is, not the device type.",
         "d": "The video links device choice to screen size, not to a fixed frame rate."
@@ -379,10 +379,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Fixed length alone does not prevent clashes; random 7-character codes can collide.",
+        "a": "Fixed length alone does not prevent clashes. Random 7-character codes can collide.",
         "b": "Building codes from the long URL is the hash approach, which can collide.",
-        "c": "Correct — the notes say counter + base62 gives dense codes with no collision checks, because each counter number is unique.",
-        "d": "Caches hold copies; they do not fix duplicates in the database."
+        "c": "Correct. The notes say counter + base62 gives dense codes with no collision checks, because each counter number is unique.",
+        "d": "Caches hold copies. They do not fix duplicates in the database."
       },
       "tags": [
         "url-shortener",
@@ -414,7 +414,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes keep a total order per conversation via conversation_id and say order across conversations is irrelevant.",
+        "a": "Correct. The notes keep a total order per conversation via conversation_id and say order across conversations is irrelevant.",
         "b": "The design deliberately avoids a global order.",
         "c": "The router looks up users' gateways from presence data, not conversation_id.",
         "d": "message_id is still needed to identify messages and drop duplicates."
@@ -444,15 +444,15 @@
         },
         {
           "id": "d",
-          "text": "Copies multiply with members; the log is written once"
+          "text": "Copies multiply with members, while the log is written once"
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "Members still receive live messages through their gateways.",
-        "b": "Per-member copies can be stored; they are just expensive for big groups.",
+        "b": "Per-member copies can be stored. They are just expensive for big groups.",
         "c": "The design always persists first.",
-        "d": "Correct — the notes say fan-out on write explodes for large groups, so they prefer one write to a shared log that members read."
+        "d": "Correct. The notes say fan-out on write explodes for large groups, so they prefer one write to a shared log that members read."
       },
       "tags": [
         "chat",
@@ -485,7 +485,7 @@
       "answer": "b",
       "explanations": {
         "a": "That describes the pull model.",
-        "b": "Correct — the notes' table gives push a high write cost on post and a low read cost.",
+        "b": "Correct. The notes' table gives push a high write cost on post and a low read cost.",
         "c": "Push makes reading cheap, since the feed is ready in the cache.",
         "d": "Posting gets very expensive with many followers, which is the celebrity problem."
       },
@@ -519,10 +519,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "That is what a cursor would give; an offset counts from the new top.",
+        "a": "That is what a cursor would give. An offset counts from the new top.",
         "b": "Offset 20 skips the first 20 items of the new list, which include the 5 new posts.",
-        "c": "Correct — the new posts push old items down, so offset 20 starts 5 posts too early; the notes use a (score, post_id) cursor because it is stable under inserts.",
-        "d": "The offset still works; it just points to the wrong items."
+        "c": "Correct. The new posts push old items down, so offset 20 starts 5 posts too early. The notes use a (score, post_id) cursor because it is stable under inserts.",
+        "d": "The offset still works. It just points to the wrong items."
       },
       "tags": [
         "news-feed",
@@ -554,7 +554,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes' trade-off table lists central Redis as accurate globally but with latency and hot-key cons.",
+        "a": "Correct. The notes' trade-off table lists central Redis as accurate globally but with latency and hot-key cons.",
         "b": "Faster but less accurate describes local counters.",
         "c": "Every limiter still needs an identity to count against.",
         "d": "The 429 and Retry-After response is the same whichever counter is used."
@@ -590,8 +590,8 @@
       "answer": "b",
       "explanations": {
         "a": "The rejected request never reaches the backend.",
-        "b": "Correct — the notes pair 429 with Retry-After, and earlier lessons taught that Retry-After guides when a client should retry.",
-        "c": "The header gives timing only; limits are set in the rules config.",
+        "b": "Correct. The notes pair 429 with Retry-After, and earlier lessons taught that Retry-After guides when a client should retry.",
+        "c": "The header gives timing only. Limits are set in the rules config.",
         "d": "Retry-After implies the client may try again later."
       },
       "tags": [
@@ -627,7 +627,7 @@
         "a": "1,200 is the segment count for 20 minutes, not 10.",
         "b": "The count is right, but the size uses the 20-minute total instead of half of it.",
         "c": "This makes one segment per minute, not per second.",
-        "d": "Correct — 10 × 60 = 600 segments, half the video is 10 GB, and 10,000 MB ÷ 600 ≈ 16.7 MB, the same per-segment size as in the video's table."
+        "d": "Correct. 10 × 60 = 600 segments, half the video is 10 GB, and 10,000 MB ÷ 600 ≈ 16.7 MB, the same per-segment size as in the video's table."
       },
       "tags": [
         "streaming",
@@ -660,7 +660,7 @@
       "answer": "b",
       "explanations": {
         "a": "This multiplies by 10 one extra time.",
-        "b": "Correct — 50M ÷ 2.6M s ≈ 20 creates/s, × 100 ≈ 2,000 redirects/s, × 10 ≈ 20,000/s at peak.",
+        "b": "Correct. 50M ÷ 2.6M s ≈ 20 creates/s, × 100 ≈ 2,000 redirects/s, × 10 ≈ 20,000/s at peak.",
         "c": "About 20/s is the create rate, not the redirect rate.",
         "d": "These are the notes' figures for 100M links per month, twice this app's volume."
       },
@@ -694,10 +694,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes list 302 as easier for URL updates and better for stats, while 301 is cached and harder to change.",
+        "a": "Correct. The notes list 302 as easier for URL updates and better for stats, while 301 is cached and harder to change.",
         "b": "A cached 301 may skip the service entirely, so clicks are missed.",
         "c": "301 is the cache-friendly status, so CDNs and browsers do cache it.",
-        "d": "A shortener redirects; it does not serve destination pages."
+        "d": "A shortener redirects. It does not serve destination pages."
       },
       "tags": [
         "url-shortener",
@@ -729,10 +729,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "With the entry expired there is no gateway to forward to; she is treated as offline.",
-        "b": "Messages are never rejected for an offline recipient; they are stored.",
-        "c": "Correct — combining presence (expired entry means offline) with the offline flow: persist, push notification, then sync since cursor.",
-        "d": "The server stores the message and ACKs Ravi; it does not depend on his app."
+        "a": "With the entry expired there is no gateway to forward to. She is treated as offline.",
+        "b": "Messages are never rejected for an offline recipient. They are stored.",
+        "c": "Correct. Combining presence (expired entry means offline) with the offline flow: persist, push notification, then sync since cursor.",
+        "d": "The server stores the message and ACKs Ravi. It does not depend on his app."
       },
       "tags": [
         "chat",
@@ -765,8 +765,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Pulling everyone is the pure pull model; hybrid already has normal posts in her cache.",
-        "b": "Correct — hybrid pushes posts from normal accounts ahead of time and pulls only the celebrity slice at read time, then merges.",
+        "a": "Pulling everyone is the pure pull model. Hybrid already has normal posts in her cache.",
+        "b": "Correct. Hybrid pushes posts from normal accounts ahead of time and pulls only the celebrity slice at read time, then merges.",
         "c": "The cache holds pushed posts from the 297 normal accounts.",
         "d": "Pushing happens when the posts are created, not when she opens the feed."
       },
@@ -801,8 +801,8 @@
       "answer": "c",
       "explanations": {
         "a": "This is the result of keeping only 50 ids, not 200.",
-        "b": "This multiplies instead of reducing; fewer ids means less memory.",
-        "c": "Correct — 100,000,000 × 200 × 8 bytes = 160 × 10^9 bytes ≈ 160 GB, showing how capping the cached feed length saves memory.",
+        "b": "This multiplies instead of reducing. Fewer ids means less memory.",
+        "c": "Correct. 100,000,000 × 200 × 8 bytes = 160 × 10^9 bytes ≈ 160 GB, showing how capping the cached feed length saves memory.",
         "d": "Memory scales with ids kept per user, so it falls when the cap falls."
       },
       "tags": [
@@ -814,7 +814,7 @@
       "id": "M9-exam-mcq-h7",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A token bucket has capacity 5 and refills 1 token per second. It starts full. At time 0 the client sends 5 requests; at 2 seconds it sends 3 more. How many of the 3 later requests are allowed?",
+      "question": "A token bucket has capacity 5 and refills 1 token per second. It starts full. At time 0 the client sends 5 requests. At 2 seconds it sends 3 more. How many of the 3 later requests are allowed?",
       "options": [
         {
           "id": "a",
@@ -838,7 +838,7 @@
         "a": "The 5 requests at time 0 emptied the bucket.",
         "b": "Tokens refill over time, so the bucket is not empty at 2 seconds.",
         "c": "Both seconds count toward refilling.",
-        "d": "Correct — the first burst uses all 5 tokens, 2 seconds × 1 token/s refills 2, so 2 of the 3 are allowed."
+        "d": "Correct. The first burst uses all 5 tokens, 2 seconds × 1 token/s refills 2, so 2 of the 3 are allowed."
       },
       "tags": [
         "rate-limiter",
@@ -849,7 +849,7 @@
       "id": "M9-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "The limiter's Redis goes down. One API serves a public product catalogue (read-only); another takes payments. Following the notes, how should each behave?",
+      "question": "The limiter's Redis goes down. One API serves a public product catalogue (read-only). Another takes payments. Following the notes, how should each behave?",
       "options": [
         {
           "id": "a",
@@ -861,18 +861,18 @@
         },
         {
           "id": "c",
-          "text": "The catalogue fails open with an alert; payments fail closed"
+          "text": "The catalogue fails open with an alert, while payments fail closed"
         },
         {
           "id": "d",
-          "text": "The catalogue fails closed; payments fail open with an alert"
+          "text": "The catalogue fails closed, while payments fail open with an alert"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Blocking a harmless public read API hurts users for little gain.",
         "b": "Letting unlimited payment traffic through is the risk the notes avoid with fail-closed.",
-        "c": "Correct — the notes say public read APIs often fail open with an alert, while payments often fail closed.",
+        "c": "Correct. The notes say public read APIs often fail open with an alert, while payments often fail closed.",
         "d": "This reverses the notes' guidance."
       },
       "tags": [
@@ -923,7 +923,7 @@
         "Placed before the write API (after the gateway/load balancer)",
         "Counts by an identity such as API key or IP, with a stated rule",
         "Token bucket (or another named algorithm) with atomic updates in a shared store",
-        "Returns 429 with Retry-After; mentions fail-open or fail-closed"
+        "Returns 429 with Retry-After, and mentions fail-open or fail-closed"
       ],
       "tags": [
         "url-shortener",

@@ -1,6 +1,6 @@
 {
   "lessonId": "M8-L01",
-  "title": "Fault and Error — Quiz",
+  "title": "Fault and Error: Quiz",
   "questions": [
     {
       "id": "M8-L01-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "These are components that can fail, but the video groups faults by source, not by component.",
-        "b": "Correct — The video names hardware, software, and human faults as its three categories.",
+        "b": "Correct. The video names hardware, software, and human faults as its three categories.",
         "c": "These sound like status-code classes, not the video's fault categories.",
         "d": "These are severity levels, which the video does not use to classify faults."
       },
@@ -63,8 +63,8 @@
       "explanations": {
         "a": "The video stresses the opposite: hardware usually fails abruptly.",
         "b": "That is how the video describes software faults, not hardware faults.",
-        "c": "Correct — The video says hardware can fail at any time, mostly abruptly, and that such failures are inevitable.",
-        "d": "Code changes cause software faults; hardware fails on its own (disk, power, cables)."
+        "c": "Correct. The video says hardware can fail at any time, mostly abruptly, and that such failures are inevitable.",
+        "d": "Code changes cause software faults. Hardware fails on its own (disk, power, cables)."
       },
       "tags": [
         "fault-categories",
@@ -99,7 +99,7 @@
         "a": "The video lists damaged cables under hardware faults.",
         "b": "The video lists power supply issues under hardware faults.",
         "c": "The video lists overheating under hardware faults.",
-        "d": "Correct — The video lists badly written code and unhandled exceptions as software faults."
+        "d": "Correct. The video lists badly written code and unhandled exceptions as software faults."
       },
       "tags": [
         "fault-categories",
@@ -131,7 +131,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes define an error as incorrect internal state, for example a corrupted row or a stale cache entry.",
+        "a": "Correct. The notes define an error as incorrect internal state, for example a corrupted row or a stale cache entry.",
         "b": "That is a fault, the root condition that can lead to errors.",
         "c": "That is a failure, the observable break in promised behaviour.",
         "d": "A log line is a record, not the reliability term \"error\"."
@@ -166,7 +166,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video treats a database crash as a hardware fault, but it does not call databases the most unreliable component.",
-        "b": "Correct — The video says humans are considered the most unreliable component because they are unpredictable.",
+        "b": "Correct. The video says humans are considered the most unreliable component because they are unpredictable.",
         "c": "Cables appear as a hardware example, not as the most unreliable component.",
         "d": "Queues are mentioned as components that can fail, not as the most unreliable part."
       },
@@ -200,9 +200,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Extra machines do not remove bugs in the code; that is a software concern.",
+        "a": "Extra machines do not remove bugs in the code. That is a software concern.",
         "b": "The video says hardware faults are random, so they cannot be reproduced on demand.",
-        "c": "Correct — The video says hardware faults are inevitable and abrupt, so others must take over when one machine goes down.",
+        "c": "Correct. The video says hardware faults are inevitable and abrupt, so others must take over when one machine goes down.",
         "d": "Human faults are handled by good habits and root-cause fixes, not by adding machines."
       },
       "tags": [
@@ -235,8 +235,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says a deterministic error happens again and again, so it must be fixed carefully and ASAP.",
-        "b": "That describes hardware faults; the video says software faults are not random.",
+        "a": "Correct. The video says a deterministic error happens again and again, so it must be fixed carefully and ASAP.",
+        "b": "That describes hardware faults. The video says software faults are not random.",
         "c": "Software faults are fixed in code or configuration, not with new hardware.",
         "d": "The video's examples include errors that real users hit in production."
       },
@@ -272,7 +272,7 @@
         "a": "The video says even AI-written code needs a human to review and own it.",
         "b": "The video warns against bandage or quick fixes done the wrong way.",
         "c": "More servers address hardware faults, not careless human changes.",
-        "d": "Correct — The video says human issues are solved by good habits: no bandage fixes, and fixing the thing entirely."
+        "d": "Correct. The video says human issues are solved by good habits: no bandage fixes, and fixing the thing entirely."
       },
       "tags": [
         "human"
@@ -303,8 +303,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The notes agree that many software faults are reproducible; they only point out exceptions.",
-        "b": "Correct — The notes say race conditions, memory leaks, and timing bugs are non-deterministic, which is why observability matters.",
+        "a": "The notes agree that many software faults are reproducible. They only point out exceptions.",
+        "b": "Correct. The notes say race conditions, memory leaks, and timing bugs are non-deterministic, which is why observability matters.",
         "c": "The notes keep software as its own category alongside hardware and human faults.",
         "d": "The video and notes both recommend thorough testing to catch software faults."
       },
@@ -339,8 +339,8 @@
       "explanations": {
         "a": "Repeating a deploy does not help when the problem is in someone else's service.",
         "b": "Removing error handling makes dependency problems worse, not better.",
-        "c": "Correct — The notes list timeouts and fallbacks as mitigations for a slow or down upstream service.",
-        "d": "You usually do not control the other service's database; you protect your own side."
+        "c": "Correct. The notes list timeouts and fallbacks as mitigations for a slow or down upstream service.",
+        "d": "You usually do not control the other service's database. You protect your own side."
       },
       "tags": [
         "dependency"
@@ -354,27 +354,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Hardware fault; add more production servers so that another one can take over"
+          "text": "Hardware fault: add more production servers so that another one can take over"
         },
         {
           "id": "b",
-          "text": "Human fault; nothing can be done because humans are unpredictable"
+          "text": "Human fault: nothing can be done because humans are unpredictable"
         },
         {
           "id": "c",
-          "text": "Hardware fault; wait for it to pass, because the video says hardware faults are random"
+          "text": "Hardware fault: wait for it to pass, because the video says hardware faults are random"
         },
         {
           "id": "d",
-          "text": "Software fault; configure each environment carefully and mirror production in development"
+          "text": "Software fault: configure each environment carefully and mirror production in development"
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "Nothing physical broke; more servers with the same wrong setting would crash the same way.",
+        "a": "Nothing physical broke. More servers with the same wrong setting would crash the same way.",
         "b": "The video gives a concrete fix for environment problems, so this is not a hopeless case.",
         "c": "The crash happens every time with the same setting, which is not random.",
-        "d": "Correct — The video lists dev vs production mismatch as a software fault and says to configure each environment carefully and replicate the setup in development."
+        "d": "Correct. The video lists dev vs production mismatch as a software fault and says to configure each environment carefully and replicate the setup in development."
       },
       "tags": [
         "software",
@@ -406,10 +406,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The disk death is a hardware fault, and because another database took over, it never became a failure users could see.",
-        "b": "A fault is the underlying defect; it exists whether or not users notice it.",
+        "a": "Correct. The disk death is a hardware fault, and because another database took over, it never became a failure users could see.",
+        "b": "A fault is the underlying defect. It exists whether or not users notice it.",
         "c": "The cause was a dead disk, which the video files under hardware faults.",
-        "d": "A failure is a break users can observe; here the fault was contained."
+        "d": "A failure is a break users can observe. Here the fault was contained."
       },
       "tags": [
         "fault-error-failure",
@@ -428,7 +428,7 @@
         },
         {
           "id": "b",
-          "text": "It is a software fault; test both features together after the merge"
+          "text": "It is a software fault, so test both features together after the merge"
         },
         {
           "id": "c",
@@ -441,8 +441,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The staging server did nothing wrong; the conflict came from the merged code.",
-        "b": "Correct — The video calls parallel work on the same file a major software pain point and says both functionalities must be tested thoroughly.",
+        "a": "The staging server did nothing wrong. The conflict came from the merged code.",
+        "b": "Correct. The video calls parallel work on the same file a major software pain point and says both functionalities must be tested thoroughly.",
         "c": "The broken merge will fail the same way every time, so it is not random.",
         "d": "The video treats merge problems on any environment, including staging, as faults to catch."
       },
@@ -477,8 +477,8 @@
       "explanations": {
         "a": "The notes say some software faults are also hard to reproduce, so this rule is too strong.",
         "b": "Being hard to reproduce does not by itself make something a human mistake.",
-        "c": "Correct — The notes correct the video: race conditions and timing bugs are software faults that do not reproduce reliably.",
-        "d": "The notes explicitly correct this; not every software fault is reproducible."
+        "c": "Correct. The notes correct the video: race conditions and timing bugs are software faults that do not reproduce reliably.",
+        "d": "The notes explicitly correct this. Not every software fault is reproducible."
       },
       "tags": [
         "software"
@@ -509,10 +509,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video does recommend alerts on early risk signals; the issue is relying on them alone.",
+        "a": "The video does recommend alerts on early risk signals. The issue is relying on them alone.",
         "b": "The notes correct this claim: hardware often fails without warning.",
-        "c": "Watching a server's health is a reasonable hardware practice; the gap is the missing backup.",
-        "d": "Correct — The notes say hardware frequently fails without warning, so design for redundancy rather than relying on early signals."
+        "c": "Watching a server's health is a reasonable hardware practice. The gap is the missing backup.",
+        "d": "Correct. The notes say hardware frequently fails without warning, so design for redundancy rather than relying on early signals."
       },
       "tags": [
         "hardware",
@@ -524,11 +524,11 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Name the video's three categories of faults. For each one, give one example and one way to reduce it.",
-      "modelAnswer": "The video sorts faults into hardware, software, and human faults. A hardware fault is something like a disk failing or a server going down; because it is random and abrupt, you run multiple servers and databases so another can take over. A software fault is something like an unhandled exception or a dev vs production mismatch; you reduce it by handling exceptions, covering edge cases, testing each build, and configuring environments carefully. A human fault is a mistake by a developer or operator; you reduce it by avoiding bandage fixes and fixing the root cause.",
+      "modelAnswer": "The video sorts faults into hardware, software, and human faults. A hardware fault is something like a disk failing or a server going down. Because it is random and abrupt, you run multiple servers and databases so another can take over. A software fault is something like an unhandled exception or a dev vs production mismatch. You reduce it by handling exceptions, covering edge cases, testing each build, and configuring environments carefully. A human fault is a mistake by a developer or operator. You reduce it by avoiding bandage fixes and fixing the root cause.",
       "rubric": [
         "Names hardware, software, and human as the three categories",
         "Gives a correct example for each category (e.g. disk failure, unhandled exception, careless quick fix)",
-        "Gives a matching mitigation for each (redundancy; testing/exception handling/config; root-cause fixes)"
+        "Gives a matching mitigation for each (redundancy, testing/exception handling/config, root-cause fixes)"
       ],
       "tags": [
         "fault-categories"

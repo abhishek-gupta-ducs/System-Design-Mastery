@@ -1,6 +1,6 @@
 {
   "id": "M5-exam",
-  "title": "Module 5 Exam — Load Balancing",
+  "title": "Module 5 Exam: Load Balancing",
   "description": "Covers load balancers, routing algorithms, health checks, and L4 versus L7 trade-offs.",
   "scope": "M5",
   "questions": [
@@ -29,9 +29,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says DNS returns the load balancer's IP, so the app connects to the load balancer, which then picks a server.",
-        "b": "The app no longer gets a server's IP; it gets the load balancer's.",
-        "c": "Clients do not connect to the database; the servers do.",
+        "a": "Correct. The video says DNS returns the load balancer's IP, so the app connects to the load balancer, which then picks a server.",
+        "b": "The app no longer gets a server's IP. It gets the load balancer's.",
+        "c": "Clients do not connect to the database. The servers do.",
         "d": "The app makes one connection to the load balancer, which forwards the request."
       },
       "tags": [
@@ -66,7 +66,7 @@
       "explanations": {
         "a": "That is horizontal scaling, the step the video takes next.",
         "b": "That relates to geo-based routing, not vertical scaling.",
-        "c": "Correct — the video's 128 GB example shows a single machine can only grow so far, which is vertical scaling.",
+        "c": "Correct. The video's 128 GB example shows a single machine can only grow so far, which is vertical scaling.",
         "d": "That is a health check setting, not a way of scaling."
       },
       "tags": [
@@ -101,7 +101,7 @@
         "a": "Measuring response times is least time, which the video calls complex.",
         "b": "Location is used by geo-based routing.",
         "c": "Hashing IPs is the IP hash algorithm.",
-        "d": "Correct — the video says round robin manages no server state, just a counter for the next server."
+        "d": "Correct. The video says round robin manages no server state, just a counter for the next server."
       },
       "tags": [
         "round-robin"
@@ -133,7 +133,7 @@
       "answer": "b",
       "explanations": {
         "a": "Least connections picks by open connection count, not location.",
-        "b": "Correct — the video uses Google.com and Facebook.com as examples of routing to the closest server.",
+        "b": "Correct. The video uses Google.com and Facebook.com as examples of routing to the closest server.",
         "c": "Weighted round robin splits by server capacity, not location.",
         "d": "IP hash maps an IP to a fixed hash range, not to the nearest server."
       },
@@ -169,7 +169,7 @@
         "a": "The video links legacy apps with IP hash.",
         "b": "That simple case is where round robin works fine.",
         "c": "VPNs are a problem the video raises for geo-based routing.",
-        "d": "Correct — the video names trading apps and search engines as latency-sensitive uses of least time."
+        "d": "Correct. The video names trading apps and search engines as latency-sensitive uses of least time."
       },
       "tags": [
         "least-time"
@@ -201,7 +201,7 @@
       "answer": "b",
       "explanations": {
         "a": "Timeout is how long to wait for a response.",
-        "b": "Correct — the video defines interval as how often we check the server, e.g. every 5 seconds.",
+        "b": "Correct. The video defines interval as how often we check the server, e.g. every 5 seconds.",
         "c": "This is the count of failures before acting.",
         "d": "This is the count of successes before a server is trusted again."
       },
@@ -237,8 +237,8 @@
       "explanations": {
         "a": "The active way sends extra requests, which adds some load.",
         "b": "Only the active way sends additional requests.",
-        "c": "Correct — the video says the passive way only observes real responses and adds no new requests.",
-        "d": "Both are ways of checking health; they differ in whether they send extra requests."
+        "c": "Correct. The video says the passive way only observes real responses and adds no new requests.",
+        "d": "Both are ways of checking health. They differ in whether they send extra requests."
       },
       "tags": [
         "health-checks"
@@ -269,10 +269,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the L4 vs L7 notes list hostname, path, headers and cookies as L7 routing keys.",
+        "a": "Correct. The L4 vs L7 notes list hostname, path, headers and cookies as L7 routing keys.",
         "b": "Layer 4 only uses IP address and port.",
         "c": "Layer 4 does not read the HTTP request, so it cannot use these.",
-        "d": "DNS turns names into addresses; it does not route by path or headers."
+        "d": "DNS turns names into addresses. It does not route by path or headers."
       },
       "tags": [
         "l4-vs-l7"
@@ -303,10 +303,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The load balancer routes traffic; it does not install updates.",
-        "b": "Correct — the notes list maintenance as a benefit: servers behind one stable address can be updated one at a time.",
+        "a": "The load balancer routes traffic. It does not install updates.",
+        "b": "Correct. The notes list maintenance as a benefit: servers behind one stable address can be updated one at a time.",
         "c": "The point is that users keep the same load balancer address.",
-        "d": "DNS keeps returning the load balancer's address; no pause is needed."
+        "d": "DNS keeps returning the load balancer's address. No pause is needed."
       },
       "tags": [
         "load-balancer"
@@ -339,8 +339,8 @@
       "explanations": {
         "a": "That is vertical scaling, which the video says eventually runs out.",
         "b": "Round robin moves users between servers, which would lose in-memory sessions.",
-        "c": "Correct — the notes prefer shared session stores like Redis so requests are not tied to one server.",
-        "d": "Health checks protect users from broken servers; the notes do not suggest turning them off."
+        "c": "Correct. The notes prefer shared session stores like Redis so requests are not tied to one server.",
+        "d": "Health checks protect users from broken servers. The notes do not suggest turning them off."
       },
       "tags": [
         "sessions"
@@ -371,10 +371,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says with JWT tokens or Redis, the session stays consistent even if the server changes.",
-        "b": "The notes point out mobile IPs change often; that is not the reason.",
+        "a": "Correct. The video says with JWT tokens or Redis, the session stays consistent even if the server changes.",
+        "b": "The notes point out mobile IPs change often. That is not the reason.",
         "c": "Geo-based routing is about location, not keeping session data.",
-        "d": "Modern apps still use many servers; JWT or Redis removes the need to pin users."
+        "d": "Modern apps still use many servers. JWT or Redis removes the need to pin users."
       },
       "tags": [
         "ip-hash",
@@ -406,10 +406,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "VPN settings are unrelated; the issue is having the users' data.",
-        "b": "Rerouting is done by the load balancer; India B needs the data, not A's address.",
+        "a": "VPN settings are unrelated. The issue is having the users' data.",
+        "b": "Rerouting is done by the load balancer. India B needs the data, not A's address.",
         "c": "Hash ranges belong to IP hash, not geo-based routing.",
-        "d": "Correct — the video says India B needs all the information tracked by India A, so the data must be shared even before a crash."
+        "d": "Correct. The video says India B needs all the information tracked by India A, so the data must be shared even before a crash."
       },
       "tags": [
         "geo-routing"
@@ -441,7 +441,7 @@
       "answer": "b",
       "explanations": {
         "a": "Averaging response times is the cost of least time.",
-        "b": "Correct — the video gives the example of a count dropping from 50 to 49 that must be updated again and again.",
+        "b": "Correct. The video gives the example of a count dropping from 50 to 49 that must be updated again and again.",
         "c": "Tracking locations is the cost of geo-based routing.",
         "d": "Hash ranges belong to IP hash."
       },
@@ -474,10 +474,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Algorithms choose servers; health checks are still needed to know which servers work.",
+        "a": "Algorithms choose servers. Health checks are still needed to know which servers work.",
         "b": "That is geo-based routing.",
         "c": "Equal requests is round robin's behaviour, not this combination's goal.",
-        "d": "Correct — the video says real load balancers combine algorithms; least connections ignores speed, and least time adds it."
+        "d": "Correct. The video says real load balancers combine algorithms. Least connections ignores speed, and least time adds it."
       },
       "tags": [
         "hybrid"
@@ -491,7 +491,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Active adds load but probes on purpose; passive adds none but reacts late"
+          "text": "Active adds load but probes on purpose, while passive adds none but reacts late"
         },
         {
           "id": "b",
@@ -508,8 +508,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video and notes say active sends its own requests, while passive only watches real traffic and reacts after users are affected.",
-        "b": "This is reversed; passive adds no extra requests.",
+        "a": "Correct. The video and notes say active sends its own requests, while passive only watches real traffic and reacts after users are affected.",
+        "b": "This is reversed. Passive adds no extra requests.",
         "c": "The lessons do not tie passive checks to any layer.",
         "d": "Active checks run at their interval at any time."
       },
@@ -544,7 +544,7 @@
       "explanations": {
         "a": "That is the unhealthy threshold.",
         "b": "That is the timeout.",
-        "c": "Correct — the notes say the healthy threshold is the number of consecutive successes before a server is added back.",
+        "c": "Correct. The notes say the healthy threshold is the number of consecutive successes before a server is added back.",
         "d": "The threshold is per server, not a count of servers."
       },
       "tags": [
@@ -564,7 +564,7 @@
         },
         {
           "id": "b",
-          "text": "L4 sees only bytes and connections; L7 sees paths and status codes"
+          "text": "L4 sees only bytes and connections, while L7 sees paths and status codes"
         },
         {
           "id": "c",
@@ -577,8 +577,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "This is reversed; L7 routes by path, L4 by IP and port.",
-        "b": "Correct — the notes say L4 observes bytes and connections, and L7 sees status codes, paths and latency per route.",
+        "a": "This is reversed. L7 routes by path, L4 by IP and port.",
+        "b": "Correct. The notes say L4 observes bytes and connections, and L7 sees status codes, paths and latency per route.",
         "c": "L7 uses more CPU per request because it reads the request.",
         "d": "L4 does not read the HTTP request at all."
       },
@@ -614,7 +614,7 @@
         "a": "300 was each server's share with three servers in the pool.",
         "b": "Each server would get 900 only if just one server were left.",
         "c": "This adds the removed server's 300 to just one server instead of splitting it.",
-        "d": "Correct — round robin splits evenly among the servers in the pool; with two left, 900 ÷ 2 = 450."
+        "d": "Correct. Round robin splits evenly among the servers in the pool. With two left, 900 ÷ 2 = 450."
       },
       "tags": [
         "round-robin",
@@ -649,7 +649,7 @@
       "explanations": {
         "a": "40 is S2's share (2/6 of 120).",
         "b": "60 is S3's share (3/6 of 120).",
-        "c": "Correct — the weights total 6, so S1 gets 1/6 of 120 = 20.",
+        "c": "Correct. The weights total 6, so S1 gets 1/6 of 120 = 20.",
         "d": "S1 has the lowest weight, so it gets the smallest share, not every request."
       },
       "tags": [
@@ -682,7 +682,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — each new request goes to the server with fewer connections, so S1 takes all of them until it reaches 50, which takes 20 requests.",
+        "a": "Correct. Each new request goes to the server with fewer connections, so S1 takes all of them until it reaches 50, which takes 20 requests.",
         "b": "After 10 requests S1 has 40, still fewer than S2's 50.",
         "c": "After 20 requests they are already equal at 50 each.",
         "d": "80 is the total of the two counts, not the number of new requests needed."
@@ -696,7 +696,7 @@
       "id": "M5-exam-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "With IP hash, S1 owns hash values 1–10 and S2 owns 11–20, and sessions live only on each server. S1 crashes while a user whose IP hashes to 5 is mid-session. What does the video say happens?",
+      "question": "With IP hash, S1 owns hash values 1-10 and S2 owns 11-20, and sessions live only on each server. S1 crashes while a user whose IP hashes to 5 is mid-session. What does the video say happens?",
       "options": [
         {
           "id": "a",
@@ -717,10 +717,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The load balancer sends the request to another server; it does not wait for S1.",
-        "b": "Correct — the video says if the connection breaks, the request moves to S2 and the session data is missing unless it was copied over.",
-        "c": "IP hash does not copy data; that is why the video warns about this case.",
-        "d": "The IP stays the same; the request moves because S1 is down."
+        "a": "The load balancer sends the request to another server. It does not wait for S1.",
+        "b": "Correct. The video says if the connection breaks, the request moves to S2 and the session data is missing unless it was copied over.",
+        "c": "IP hash does not copy data. That is why the video warns about this case.",
+        "d": "The IP stays the same. The request moves because S1 is down."
       },
       "tags": [
         "ip-hash",
@@ -755,7 +755,7 @@
         "a": "This counts only one second of total traffic, not the dead server's share over 30 seconds.",
         "b": "This uses all 300 requests per second, but the dead server gets only a third of them.",
         "c": "This uses one 10-second interval instead of the three needed to reach the threshold.",
-        "d": "Correct — it gets 100 requests per second, and removal takes about 3 × 10 = 30 seconds, so about 100 × 30 = 3,000 requests hit it."
+        "d": "Correct. It gets 100 requests per second, and removal takes about 3 × 10 = 30 seconds, so about 100 × 30 = 3,000 requests hit it."
       },
       "tags": [
         "health-checks",
@@ -788,9 +788,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "That only shows liveness; the notes say pool membership should use readiness.",
+        "a": "That only shows liveness. The notes say pool membership should use readiness.",
         "b": "Zero connections would attract traffic under least connections, which is exactly why readiness must be checked first.",
-        "c": "Correct — the notes say the load balancer should use readiness, meaning the server can actually accept new traffic, not just that the process is up.",
+        "c": "Correct. The notes say the load balancer should use readiness, meaning the server can actually accept new traffic, not just that the process is up.",
         "d": "Failed calls relate to the unhealthy threshold, not to a server warming up."
       },
       "tags": [
@@ -823,7 +823,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the L4 vs L7 notes say L7 can route by path prefix, while L4 only sees IP and port.",
+        "a": "Correct. The L4 vs L7 notes say L7 can route by path prefix, while L4 only sees IP and port.",
         "b": "Weights split traffic by share, but L4 still cannot tell /upload from /menu.",
         "c": "Least connections balances by count and L4 cannot see paths.",
         "d": "Geo routing picks by user location, not by URL path."
@@ -859,7 +859,7 @@
       "answer": "b",
       "explanations": {
         "a": "Cookies are inside the HTTP request, which only L7 reads.",
-        "b": "Correct — L4 sees IP and port, which is exactly what IP hash uses; cookie-based stickiness would need L7.",
+        "b": "Correct. L4 sees IP and port, which is exactly what IP hash uses. Cookie-based stickiness would need L7.",
         "c": "L4 cannot read paths.",
         "d": "Headers are part of the HTTP request, so this needs L7."
       },
@@ -873,7 +873,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain why a single server eventually stops being enough, and how a load balancer lets an app use several servers, using the video's example.",
-      "modelAnswer": "A single server can only scale so far; the video's app is already on a 128 GB machine and traffic keeps growing from around the world. The fix is to run several servers, but then clients would not know which one to call. With a load balancer, DNS returns the load balancer's IP, clients send all requests there, and the load balancer chooses a server for each one and checks their health.",
+      "modelAnswer": "A single server can only scale so far. The video's app is already on a 128 GB machine and traffic keeps growing from around the world. The fix is to run several servers, but then clients would not know which one to call. With a load balancer, DNS returns the load balancer's IP, clients send all requests there, and the load balancer chooses a server for each one and checks their health.",
       "rubric": [
         "Explains the single server's limit (vertical scaling runs out)",
         "States that DNS returns the load balancer's IP",
@@ -906,7 +906,7 @@
       "type": "descriptive",
       "difficulty": "hard",
       "question": "A photo sharing app has many users in India and some in the US, with two equal servers in each country. Sketch how requests should be routed and how failing servers are handled, using only ideas from this module.",
-      "modelAnswer": "Use geo-based routing so users in India reach the India servers and US users reach the US servers, which cuts latency; note that VPNs can misroute some users. Within each country, a load balancer spreads requests across the two servers, for example with round robin since they are equal in size. Health checks with an interval, timeout and unhealthy threshold remove a failing server from the pool, and the healthy threshold adds it back once it recovers. Each region needs the users' data available on both of its servers so traffic can move when one fails.",
+      "modelAnswer": "Use geo-based routing so users in India reach the India servers and US users reach the US servers, which cuts latency. Note that VPNs can misroute some users. Within each country, a load balancer spreads requests across the two servers, for example with round robin since they are equal in size. Health checks with an interval, timeout and unhealthy threshold remove a failing server from the pool, and the healthy threshold adds it back once it recovers. Each region needs the users' data available on both of its servers so traffic can move when one fails.",
       "rubric": [
         "Uses geo-based routing by user location and mentions a limitation (e.g. VPNs or per-region data)",
         "Picks a reasonable algorithm for equal servers within a region",

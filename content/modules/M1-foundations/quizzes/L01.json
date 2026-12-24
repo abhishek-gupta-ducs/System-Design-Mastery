@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L01",
-  "title": "Hello System Design \u2014 Quiz",
+  "title": "Hello System Design: Quiz",
   "questions": [
     {
       "id": "M1-L01-mcq-e1",
@@ -28,9 +28,9 @@
       "answer": "b",
       "explanations": {
         "a": "The quote is about scale, not about removing bugs.",
-        "b": "Correct \u2014 the video's opening statement says system design is what makes working code work for a million people at once.",
-        "c": "Shorter, readable code is a coding concern; the quote is about serving many people at once.",
-        "d": "Visual layout is not what the quote is about; it is about serving millions of users."
+        "b": "Correct. The video's opening statement says system design is what makes working code work for a million people at once.",
+        "c": "Shorter, readable code is a coding concern. The quote is about serving many people at once.",
+        "d": "Visual layout is not what the quote is about. It is about serving millions of users."
       },
       "tags": [
         "why-system-design"
@@ -64,7 +64,7 @@
         "a": "The video does not define a system in terms of code and servers.",
         "b": "Users and data matter, but they are not the video's definition.",
         "c": "Requirements guide design, but the definition of a system is different.",
-        "d": "Correct \u2014 the video writes \"system is equal to components plus common goal\"."
+        "d": "Correct. The video writes \"system is equal to components plus common goal\"."
       },
       "tags": [
         "what-is-a-system"
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video names the digestive and respiratory systems as systems we discovered rather than built.",
+        "a": "Correct. The video names the digestive and respiratory systems as systems we discovered rather than built.",
         "b": "A shopping app is built by engineers, so it is an engineered system.",
         "c": "YouTube is built by engineers, so it is an engineered system.",
         "d": "WhatsApp is built by engineers, so it is an engineered system."
@@ -130,7 +130,7 @@
       "answer": "b",
       "explanations": {
         "a": "Compiling is a coding question, not the scale question the video raises.",
-        "b": "Correct \u2014 the video asks whether the app still works when 10 million users access it at the same time.",
+        "b": "Correct. The video asks whether the app still works when 10 million users access it at the same time.",
         "c": "User taste is not the question the video raises.",
         "d": "The video's question is about many more users, not about changing devices."
       },
@@ -164,8 +164,8 @@
       "answer": "c",
       "explanations": {
         "a": "The lesson says design happens by choosing components to fit requirements, not by drawing after the fact.",
-        "b": "That is visual design; the lesson means choosing system components.",
-        "c": "Correct \u2014 the lesson says design is choosing components and how they fit, based on requirement analysis of the application.",
+        "b": "That is visual design. The lesson means choosing system components.",
+        "c": "Correct. The lesson says design is choosing components and how they fit, based on requirement analysis of the application.",
         "d": "Writing code fast is not what the lesson calls design."
       },
       "tags": [
@@ -198,8 +198,8 @@
       "answer": "c",
       "explanations": {
         "a": "The video does not say IT systems have fewer components.",
-        "b": "The video does not make this claim; the difference is who built the system.",
-        "c": "Correct \u2014 the video explains we only discovered natural systems, but IT systems are built by us, so we can pick and change their components.",
+        "b": "The video does not make this claim. The difference is who built the system.",
+        "c": "Correct. The video explains we only discovered natural systems, but IT systems are built by us, so we can pick and change their components.",
         "d": "The video says every system, including IT systems, has components working toward a common goal."
       },
       "tags": [
@@ -232,9 +232,9 @@
       "answer": "b",
       "explanations": {
         "a": "The video says the opposite: they will not say \"this is a system design round\".",
-        "b": "Correct \u2014 the video says companies will not call it a system design round but will expect you to understand these concepts.",
+        "b": "Correct. The video says companies will not call it a system design round but will expect you to understand these concepts.",
         "c": "The video does not limit system design questions to senior roles.",
-        "d": "The video does not mention typing speed; it says system design knowledge is expected."
+        "d": "The video does not mention typing speed. It says system design knowledge is expected."
       },
       "tags": [
         "why-system-design"
@@ -248,26 +248,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Functional = how well it works; non-functional = what it does"
+          "text": "Functional = how well it works, non-functional = what it does"
         },
         {
           "id": "b",
-          "text": "Functional = the code; non-functional = the servers"
+          "text": "Functional = the code, non-functional = the servers"
         },
         {
           "id": "c",
-          "text": "Functional = what it does; non-functional = how well it does it"
+          "text": "Functional = what it does, non-functional = how well it does it"
         },
         {
           "id": "d",
-          "text": "Functional = the features users pay for; non-functional = free features"
+          "text": "Functional = the features users pay for, non-functional = free features"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "This swaps the two meanings.",
         "b": "The split is about behaviour versus quality, not code versus servers.",
-        "c": "Correct \u2014 the lesson defines functional needs as what the product does and non-functional needs as how well it does it.",
+        "c": "Correct. The lesson defines functional needs as what the product does and non-functional needs as how well it does it.",
         "d": "Payment is not part of the lesson's definition."
       },
       "tags": [
@@ -300,7 +300,7 @@
       "answer": "b",
       "explanations": {
         "a": "The lesson lists this as something system design is.",
-        "b": "Correct \u2014 the lesson lists optimizing one hot loop without asking who calls it as something system design is not.",
+        "b": "Correct. The lesson lists optimizing one hot loop without asking who calls it as something system design is not.",
         "c": "The lesson lists reasoning about growth as part of system design.",
         "d": "The lesson lists making trade-offs explicit as part of system design."
       },
@@ -333,10 +333,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says we can improve our system based on the requests, load, and traffic it is getting.",
+        "a": "Correct. The video says we can improve our system based on the requests, load, and traffic it is getting.",
         "b": "The video ties improvement to load and traffic, not just early bugs.",
         "c": "The video says components are picked based on requirements, not popularity.",
-        "d": "That describes natural systems; engineered systems can keep improving."
+        "d": "That describes natural systems. Engineered systems can keep improving."
       },
       "tags": [
         "what-is-a-system"
@@ -367,9 +367,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The lesson says code that works is not enough; changing language does not address the scale gap.",
+        "a": "The lesson says code that works is not enough. Changing language does not address the scale gap.",
         "b": "More features do not help an app that cannot handle the load it already has.",
-        "c": "Correct \u2014 the lesson says code that works for 10 users is not the same as a system that works for millions at once, and that gap is system design.",
+        "c": "Correct. The lesson says code that works for 10 users is not the same as a system that works for millions at once, and that gap is system design.",
         "d": "Testing with 10 people would hide the problem, which only appears at large scale."
       },
       "tags": [
@@ -402,7 +402,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video says a system can have more than one component.",
-        "b": "Correct \u2014 the video says the components may solve one or multiple use cases, but the common purpose of the application stays the same.",
+        "b": "Correct. The video says the components may solve one or multiple use cases, but the common purpose of the application stays the same.",
         "c": "The video explicitly allows multiple use cases.",
         "d": "A common goal is half of the definition: components + common goal."
       },
@@ -435,10 +435,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "That describes natural systems; engineered systems can be changed.",
+        "a": "That describes natural systems. Engineered systems can be changed.",
         "b": "The lesson says engineered systems can be improved as load grows, so this is unnecessary.",
         "c": "Discovering components is how we learned about natural systems, not how engineered ones grow.",
-        "d": "Correct \u2014 the video says in engineered systems we pick components based on requirements and improve the system based on load and traffic."
+        "d": "Correct. The video says in engineered systems we pick components based on requirements and improve the system based on load and traffic."
       },
       "tags": [
         "what-is-a-system"
@@ -470,7 +470,7 @@
       "answer": "b",
       "explanations": {
         "a": "The lesson says picking a framework in isolation is not system design.",
-        "b": "Correct \u2014 the lesson says system design connects requirements, scale, and the choice of components.",
+        "b": "Correct. The lesson says system design connects requirements, scale, and the choice of components.",
         "c": "The lesson draws a clear line: framework choice in isolation is not system design.",
         "d": "The lesson's ideas apply to any app that must work as it grows, not only famous ones."
       },
@@ -503,7 +503,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the lesson says design is choosing components based on requirement analysis, so different requirements lead to different components.",
+        "a": "Correct. The lesson says design is choosing components based on requirement analysis, so different requirements lead to different components.",
         "b": "Components are chosen to match requirements, not at random.",
         "c": "Both are built by engineers, so both are engineered systems.",
         "d": "The lesson says requirement analysis comes first and drives the choice of components."
@@ -517,7 +517,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain what a \"system\" means in this course and how an engineered (IT) system differs from a natural system such as the digestive system.",
-      "modelAnswer": "A system is one or more components working together toward a common goal, so system = components + common goal. Natural systems like the digestive or respiratory system were not built by us; we discovered their components over time and can change very little about them. Engineered systems are built by engineers, so we choose the components based on requirements and keep improving the system as its load and traffic grow.",
+      "modelAnswer": "A system is one or more components working together toward a common goal, so system = components + common goal. Natural systems like the digestive or respiratory system were not built by us. We discovered their components over time and can change very little about them. Engineered systems are built by engineers, so we choose the components based on requirements and keep improving the system as its load and traffic grow.",
       "rubric": [
         "States system = components + common goal (one or more components, shared purpose).",
         "Says natural systems were discovered, not built, and can hardly be changed.",
@@ -533,7 +533,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "The course says \"Anyone can write code that works.\" Explain why code that works for 10 users is not the same as a system that works for 10 million users, using the lesson's examples.",
-      "modelAnswer": "A project built with a language and a framework can work fine for 10 users, but the real test is whether it still works when 10 million users use it at the same time. Apps like WhatsApp, YouTube, Instagram, and Amazon serve millions of users at once and keep working. That does not happen by writing correct code alone; it comes from system design, which means choosing the right components and improving them as load grows.",
+      "modelAnswer": "A project built with a language and a framework can work fine for 10 users, but the real test is whether it still works when 10 million users use it at the same time. Apps like WhatsApp, YouTube, Instagram, and Amazon serve millions of users at once and keep working. That does not happen by writing correct code alone. It comes from system design, which means choosing the right components and improving them as load grows.",
       "rubric": [
         "Contrasts working for 10 users with millions of users at the same time.",
         "Mentions at least one example app from the video (WhatsApp, YouTube, Instagram, Amazon).",

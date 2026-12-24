@@ -1,6 +1,6 @@
 {
   "lessonId": "M4-L01",
-  "title": "Cache Fundamentals — Quiz",
+  "title": "Cache Fundamentals: Quiz",
   "questions": [
     {
       "id": "M4-L01-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "6 is only the number of courses; each course needs 4 resources.",
+        "a": "6 is only the number of courses. Each course needs 4 resources.",
         "b": "10 adds the numbers instead of multiplying them.",
-        "c": "Correct — The video multiplies 6 courses by 4 resources and gets 24 requests for every homepage view.",
+        "c": "Correct. The video multiplies 6 courses by 4 resources and gets 24 requests for every homepage view.",
         "d": "60 comes from the video's 60,000 figure (10,000 users × 6 courses), not from one view."
       },
       "tags": [
@@ -62,7 +62,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video defines a cache hit as finding the data in the cache so the database is not touched.",
+        "a": "Correct. The video defines a cache hit as finding the data in the cache so the database is not touched.",
         "b": "A cache miss is the opposite case: the data is not in the cache and the database must be queried.",
         "c": "Refreshing is replacing old cache contents with newer, more relevant data, not finding data.",
         "d": "Expiry is when an entry's TTL runs out and it is removed."
@@ -96,7 +96,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says TTL specifies how long data stays in the cache, i.e. after how much time it expires.",
+        "a": "Correct. The video says TTL specifies how long data stays in the cache, i.e. after how much time it expires.",
         "b": "Counting requests is about popularity, not TTL.",
         "c": "Database response time is latency, not TTL.",
         "d": "Entry size is a memory concern, not what TTL measures."
@@ -130,10 +130,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Joining tables is how the database builds the data; the cache stores the ready result.",
+        "a": "Joining tables is how the database builds the data. The cache stores the ready result.",
         "b": "The video stresses that the cache holds only frequently used data, not whole tables.",
         "c": "The video does not describe storing one file per session.",
-        "d": "Correct — The video says data is stored as key-value pairs and read by key, with a TTL kept alongside each pair."
+        "d": "Correct. The video says data is stored as key-value pairs and read by key, with a TTL kept alongside each pair."
       },
       "tags": [
         "key-value",
@@ -167,7 +167,7 @@
       "explanations": {
         "a": "Client-side cache lives on the user's browser or mobile app.",
         "b": "Server-side cache is kept in the backend systems.",
-        "c": "Correct — The video calls caching inside the database itself a database cache.",
+        "c": "Correct. The video calls caching inside the database itself a database cache.",
         "d": "A browser cache is a kind of client-side cache, not something inside the database."
       },
       "tags": [
@@ -199,9 +199,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video explains that on a miss we must go to the database to fetch the data, so the response is slower.",
-        "b": "A miss does not clear the cache; the entry is simply not there.",
-        "c": "The backend handles the miss itself; it does not ask the client to retry.",
+        "a": "Correct. The video explains that on a miss we must go to the database to fetch the data, so the response is slower.",
+        "b": "A miss does not clear the cache. The entry is simply not there.",
+        "c": "The backend handles the miss itself. It does not ask the client to retry.",
         "d": "A miss does not touch the TTL of other entries."
       },
       "tags": [
@@ -235,8 +235,8 @@
       "explanations": {
         "a": "The video puts course names, prices, and sections in the cache, so it is not limited to numbers.",
         "b": "A cache can live on the server or in the database too, not only on a phone.",
-        "c": "The database remains the full source of truth; copying data to a cache does not remove it.",
-        "d": "Correct — The video says the cache collects only the frequently used information, while the database has all the data the site needs."
+        "c": "The database remains the full source of truth. Copying data to a cache does not remove it.",
+        "d": "Correct. The video says the cache collects only the frequently used information, while the database has all the data the site needs."
       },
       "tags": [
         "cache-size"
@@ -267,9 +267,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video does not say to wipe the cache every night; it says to replace content that is no longer relevant.",
-        "b": "Correct — The video uses the Java-to-AI switch to show that a size-limited cache must keep refreshing to hold what users want now.",
-        "c": "Both Java and AI content live in the database; the question is which one is worth caching.",
+        "a": "The video does not say to wipe the cache every night. It says to replace content that is no longer relevant.",
+        "b": "Correct. The video uses the Java-to-AI switch to show that a size-limited cache must keep refreshing to hold what users want now.",
+        "c": "Both Java and AI content live in the database. The question is which one is worth caching.",
         "d": "The video says the AI content should replace Java in the cache, not be kept out."
       },
       "tags": [
@@ -304,7 +304,7 @@
       "explanations": {
         "a": "Server-side cache is stored in the backend, not on the user's phone.",
         "b": "Database cache lives inside the database.",
-        "c": "Correct — The video calls caches kept on the user's device, such as a mobile app or browser, client-side caches.",
+        "c": "Correct. The video calls caches kept on the user's device, such as a mobile app or browser, client-side caches.",
         "d": "A backend cache is another name for a server-side cache, which is not on the phone."
       },
       "tags": [
@@ -336,7 +336,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says staleness is fine when the product allows it, like a catalog or trending list, and the homepage courses barely change.",
+        "a": "Correct. The lesson says staleness is fine when the product allows it, like a catalog or trending list, and the homepage courses barely change.",
         "b": "The lesson gives an account balance as an example where stale data is not acceptable without careful design.",
         "c": "Showing an old gift card amount at checkout could let someone spend money they do not have.",
         "d": "An old seat count during booking could sell seats that are already gone."
@@ -372,8 +372,8 @@
       "explanations": {
         "a": "24,000 would mean only about 2.4 lookups per user instead of 24.",
         "b": "60,000 is the video's 10,000 × 6 courses figure, which leaves out the 4 resources per course.",
-        "c": "Correct — Each view needs 6 × 4 = 24 lookups, and 24 × 10,000 users = 240,000 lookups a day.",
-        "d": "2,400,000 is ten times too large; it multiplies by an extra 10."
+        "c": "Correct. Each view needs 6 × 4 = 24 lookups, and 24 × 10,000 users = 240,000 lookups a day.",
+        "d": "2,400,000 is ten times too large. It multiplies by an extra 10."
       },
       "tags": [
         "cache-basics",
@@ -388,25 +388,25 @@
       "options": [
         {
           "id": "a",
-          "text": "900 requests; hit ratio 90%"
+          "text": "900 requests, hit ratio 90%"
         },
         {
           "id": "b",
-          "text": "100 requests; hit ratio 90%"
+          "text": "100 requests, hit ratio 90%"
         },
         {
           "id": "c",
-          "text": "100 requests; hit ratio 10%"
+          "text": "100 requests, hit ratio 10%"
         },
         {
           "id": "d",
-          "text": "900 requests; hit ratio 10%"
+          "text": "900 requests, hit ratio 10%"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "The 900 found in the cache are hits and do not reach the database.",
-        "b": "Correct — Only the 100 misses go to the database, and hit ratio = hits / (hits + misses) = 900 / 1,000 = 90%.",
+        "b": "Correct. Only the 100 misses go to the database, and hit ratio = hits / (hits + misses) = 900 / 1,000 = 90%.",
         "c": "100 reach the database, but 10% is the miss ratio, not the hit ratio.",
         "d": "This mixes up hits and misses on both counts."
       },
@@ -442,8 +442,8 @@
       "explanations": {
         "a": "The cache does not know the database changed, so hits keep returning the old value.",
         "b": "The entry is still present, so reads are hits, not errors.",
-        "c": "TTL exists exactly so that entries expire; after 11:00 the old value is removed.",
-        "d": "Correct — Reads stay hits on the stale entry until its TTL ends at 11:00; the next read is a miss that loads the new price from the database."
+        "c": "TTL exists exactly so that entries expire. After 11:00 the old value is removed.",
+        "d": "Correct. Reads stay hits on the stale entry until its TTL ends at 11:00. The next read is a miss that loads the new price from the database."
       },
       "tags": [
         "ttl",
@@ -475,8 +475,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say the real reasons are cost (RAM is much more expensive than disk), volatility (memory is lost on restart), and keeping many copies fresh.",
-        "b": "This is the video's claim; the notes say key lookups stay roughly constant time regardless of size.",
+        "a": "Correct. The notes say the real reasons are cost (RAM is much more expensive than disk), volatility (memory is lost on restart), and keeping many copies fresh.",
+        "b": "This is the video's claim. The notes say key lookups stay roughly constant time regardless of size.",
         "c": "The notes do not give any such hard limit on the number of keys.",
         "d": "The video's own homepage example caches data that came from tables."
       },
@@ -511,8 +511,8 @@
       "answer": "c",
       "explanations": {
         "a": "More items with rare repeats means the cache seldom has the requested item.",
-        "b": "Equal cache size does not mean equal hit ratio; the access pattern matters.",
-        "c": "Correct — The lesson says caching helps when access is skewed, so a small set of hot items in App A stays cached and keeps getting hits.",
+        "b": "Equal cache size does not mean equal hit ratio. The access pattern matters.",
+        "c": "Correct. The lesson says caching helps when access is skewed, so a small set of hot items in App A stays cached and keeps getting hits.",
         "d": "Spreading reads evenly over many items is exactly when a small cache helps least."
       },
       "tags": [

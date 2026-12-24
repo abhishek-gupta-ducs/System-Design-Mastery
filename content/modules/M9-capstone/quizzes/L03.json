@@ -1,6 +1,6 @@
 {
   "lessonId": "M9-L03",
-  "title": "Chat Application Design — Quiz",
+  "title": "Chat Application Design: Quiz",
   "questions": [
     {
       "id": "M9-L03-mcq-e1",
@@ -30,7 +30,7 @@
         "a": "The sync layer helps clients catch up on history and missed messages.",
         "b": "The messaging layer accepts, orders, stores, and fans out messages.",
         "c": "The message store keeps message history, not live connection details.",
-        "d": "Correct — the notes describe the session layer as 'who is connected where' (the WebSocket gateways)."
+        "d": "Correct. The notes describe the session layer as 'who is connected where' (the WebSocket gateways)."
       },
       "tags": [
         "architecture"
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes' requirements table limits group chat to up to 500 members.",
+        "a": "Correct. The notes' requirements table limits group chat to up to 500 members.",
         "b": "The notes set the cap at 500, not 50.",
         "c": "10 million is the peak number of concurrent connections, not a group size.",
         "d": "Two members describes a 1:1 chat, not a group."
@@ -97,7 +97,7 @@
       "explanations": {
         "a": "The notes keep large media out of message rows.",
         "b": "Gateway memory is temporary and would lose the photo.",
-        "c": "Correct — the notes put media in object storage, while the database stores the URL plus metadata.",
+        "c": "Correct. The notes put media in object storage, while the database stores the URL plus metadata.",
         "d": "The presence cache only tracks who is online and where."
       },
       "tags": [
@@ -130,9 +130,9 @@
       "answer": "b",
       "explanations": {
         "a": "The notes require that messages are never lost once acknowledged.",
-        "b": "Correct — the notes say persist first, trigger a push notification, and the client syncs 'since cursor' when the app opens.",
+        "b": "Correct. The notes say persist first, trigger a push notification, and the client syncs 'since cursor' when the app opens.",
         "c": "The server stores the message, so the sender's device does not need to hold it.",
-        "d": "An offline user has no gateway connection; the design uses push plus sync instead."
+        "d": "An offline user has no gateway connection. The design uses push plus sync instead."
       },
       "tags": [
         "offline-delivery"
@@ -163,10 +163,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — as taught in the API types lesson, WebSockets give a persistent two-way channel, and the notes list them as full duplex and efficient for chat.",
+        "a": "Correct. As taught in the API types lesson, WebSockets give a persistent two-way channel, and the notes list them as full duplex and efficient for chat.",
         "b": "History is kept in the message store and fetched by sync, not by the connection.",
-        "c": "A WebSocket stays open; that is what makes it stateful.",
-        "d": "Gateways pass messages to the messaging service; they do not bypass it."
+        "c": "A WebSocket stays open. That is what makes it stateful.",
+        "d": "Gateways pass messages to the messaging service. They do not bypass it."
       },
       "tags": [
         "websockets"
@@ -197,10 +197,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Saving adds a step; the reason is safety, not speed.",
+        "a": "Saving adds a step. The reason is safety, not speed.",
         "b": "The ACK carries the message_id, not routing details.",
         "c": "The order is the other way round: save first, then ACK.",
-        "d": "Correct — the notes require that messages are never lost once ACKed, so the design persists first and then sends the ACK."
+        "d": "Correct. The notes require that messages are never lost once ACKed, so the design persists first and then sends the ACK."
       },
       "tags": [
         "durability"
@@ -232,7 +232,7 @@
       "answer": "b",
       "explanations": {
         "a": "Saving is done by the messaging service before routing.",
-        "b": "Correct — the notes say the router looks up which gateway holds the recipient's connection and forwards the payload.",
+        "b": "Correct. The notes say the router looks up which gateway holds the recipient's connection and forwards the payload.",
         "c": "Membership is validated by the messaging service.",
         "d": "Push notifications come from the push notification service."
       },
@@ -265,10 +265,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Long polling is the one the notes say causes more load; WebSockets are more efficient.",
+        "a": "Long polling is the one the notes say causes more load. WebSockets are more efficient.",
         "b": "WebSockets are full duplex, so the server can send to the client.",
-        "c": "Correct — the notes' trade-off table says WebSockets mean stateful gateways and a sticky load balancer, while long polling has simpler infrastructure.",
-        "d": "Messages share one store; nothing in the design needs a database per user."
+        "c": "Correct. The notes' trade-off table says WebSockets mean stateful gateways and a sticky load balancer, while long polling has simpler infrastructure.",
+        "d": "Messages share one store. Nothing in the design needs a database per user."
       },
       "tags": [
         "websockets",
@@ -300,10 +300,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes give each conversation its own total order and say cross-conversation order is irrelevant.",
-        "b": "Messages in different chats are sent at all sorts of times; that is not the reason.",
+        "a": "Correct. The notes give each conversation its own total order and say cross-conversation order is irrelevant.",
+        "b": "Messages in different chats are sent at all sorts of times. That is not the reason.",
         "c": "The design orders by conversation key, not one global sort.",
-        "d": "Push notifications only alert offline users; they do not order messages."
+        "d": "Push notifications only alert offline users. They do not order messages."
       },
       "tags": [
         "ordering"
@@ -337,7 +337,7 @@
         "a": "With no signal the phone cannot send anything, which is why expiry is used.",
         "b": "Presence is tracked by the server, not guessed by other users' apps.",
         "c": "Going offline never deletes conversation history.",
-        "d": "Correct — the notes say heartbeats refresh a user → gateway entry with an expiry, and the expiry (TTL) marks the user offline."
+        "d": "Correct. The notes say heartbeats refresh a user → gateway entry with an expiry, and the expiry (TTL) marks the user offline."
       },
       "tags": [
         "presence"
@@ -370,8 +370,8 @@
       "explanations": {
         "a": "Sending to extra gateways would create more duplicates, not fewer.",
         "b": "At-most-once could lose messages, which breaks the durability requirement.",
-        "c": "Correct — the notes pair at-least-once delivery with client dedup using an idempotent message_id.",
-        "d": "The sender cannot delete a message stored on the server; it does not know the first one arrived."
+        "c": "Correct. The notes pair at-least-once delivery with client dedup using an idempotent message_id.",
+        "d": "The sender cannot delete a message stored on the server. It does not know the first one arrived."
       },
       "tags": [
         "delivery-guarantees",
@@ -404,7 +404,7 @@
       "answer": "b",
       "explanations": {
         "a": "Storage is count × size, so a bigger average message means more storage.",
-        "b": "Correct — 10 × 10^9 messages × 500 bytes = 5 × 10^12 bytes ≈ 5 TB per day, using the notes' count × size method.",
+        "b": "Correct. 10 × 10^9 messages × 500 bytes = 5 × 10^12 bytes ≈ 5 TB per day, using the notes' count × size method.",
         "c": "This is ten times too large.",
         "d": "This is ten times too small."
       },
@@ -437,10 +437,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "This is ten times too few; 40 × 25,000 is only 1 million connections.",
-        "b": "This is ten times too many; 4,000 × 25,000 is 100 million connections.",
+        "a": "This is ten times too few. 40 × 25,000 is only 1 million connections.",
+        "b": "This is ten times too many. 4,000 × 25,000 is 100 million connections.",
         "c": "25 confuses the per-gateway figure (in thousands) with the answer.",
-        "d": "Correct — 10,000,000 ÷ 25,000 = 400 gateways, within the notes' range of 10–50k connections per gateway."
+        "d": "Correct. 10,000,000 ÷ 25,000 = 400 gateways, within the notes' range of 10-50k connections per gateway."
       },
       "tags": [
         "estimation",
@@ -472,10 +472,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say persist once and prefer reading from the shared conversation log for large groups, since per-member copies explode with member count.",
-        "b": "Per-member copies make writes more expensive, not cheaper; they make reads fast.",
+        "a": "Correct. The notes say persist once and prefer reading from the shared conversation log for large groups, since per-member copies explode with member count.",
+        "b": "Per-member copies make writes more expensive, not cheaper. They make reads fast.",
         "c": "A log keyed by conversation_id is exactly how the design keeps order.",
-        "d": "The shared log is the stored copy; messages are still persisted."
+        "d": "The shared log is the stored copy. Messages are still persisted."
       },
       "tags": [
         "fan-out",
@@ -508,9 +508,9 @@
       "answer": "b",
       "explanations": {
         "a": "An offline user has no gateway connection, and gateways do not keep history.",
-        "b": "Correct — the notes use cursor-based backfill (after={cursor}, limit=50), so the app pages forward from its last seen message.",
-        "c": "A push notification only alerts the user; the app then syncs the messages.",
-        "d": "Downloading everything wastes bandwidth; the cursor lets the app fetch only what is new."
+        "b": "Correct. The notes use cursor-based backfill (after={cursor}, limit=50), so the app pages forward from its last seen message.",
+        "c": "A push notification only alerts the user. The app then syncs the messages.",
+        "d": "Downloading everything wastes bandwidth. The cursor lets the app fetch only what is new."
       },
       "tags": [
         "sync",
@@ -537,11 +537,11 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Walk through the 1:1 send flow, from the sender's app to the recipient's app, naming each component the message passes through.",
-      "modelAnswer": "The sender's app sends the message over its WebSocket to a gateway. The gateway passes it to the messaging service, which checks the sender is a member of the conversation, gives the message a message_id, and saves it in the append-only message store. It then hands the message to the router with the recipient's user id; the router finds the gateway holding the recipient's connection and forwards it. The sender receives an ACK with the message_id.",
+      "modelAnswer": "The sender's app sends the message over its WebSocket to a gateway. The gateway passes it to the messaging service, which checks the sender is a member of the conversation, gives the message a message_id, and saves it in the append-only message store. It then hands the message to the router with the recipient's user id. The router finds the gateway holding the recipient's connection and forwards it. The sender receives an ACK with the message_id.",
       "rubric": [
         "Sender → WebSocket gateway → messaging service",
         "Messaging service validates membership, assigns message_id, and persists",
-        "Router finds the recipient's gateway and forwards; sender gets an ACK"
+        "Router finds the recipient's gateway and forwards, and sender gets an ACK"
       ],
       "tags": [
         "send-flow"

@@ -1,6 +1,6 @@
 {
   "lessonId": "M3-L03",
-  "title": "DB Constraints — Quiz",
+  "title": "DB Constraints: Quiz",
   "questions": [
     {
       "id": "M3-L03-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "NOT NULL only makes sure a value is present; it does not stop two users sharing it.",
-        "b": "DEFAULT fills in a value when none is given; it does not prevent duplicates.",
-        "c": "Correct — the video adds a UNIQUE constraint to username so no two users can have the same value.",
+        "a": "NOT NULL only makes sure a value is present. It does not stop two users sharing it.",
+        "b": "DEFAULT fills in a value when none is given. It does not prevent duplicates.",
+        "c": "Correct. The video adds a UNIQUE constraint to username so no two users can have the same value.",
         "d": "CHECK tests a rule on a value, like its length, but the video uses UNIQUE to stop duplicates."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says first_name comes under NOT NULL because it is a required field.",
+        "a": "Correct. The video says first_name comes under NOT NULL because it is a required field.",
         "b": "UNIQUE would stop two users from sharing a first name, which is not the goal.",
-        "c": "A foreign key links to another table; it does not make a value required.",
-        "d": "DEFAULT supplies a value when none is given; it is not what the video uses to make first name required."
+        "c": "A foreign key links to another table. It does not make a value required.",
+        "d": "DEFAULT supplies a value when none is given. It is not what the video uses to make first name required."
       },
       "tags": [
         "constraints"
@@ -95,10 +95,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "CHECK validates a value against a rule; it does not fill in a value.",
-        "b": "A primary key uniquely identifies a row; it does not supply a starting role.",
+        "a": "CHECK validates a value against a rule. It does not fill in a value.",
+        "b": "A primary key uniquely identifies a row. It does not supply a starting role.",
         "c": "UNIQUE would mean only one user could be a student, which is the opposite of the goal.",
-        "d": "Correct — the video uses DEFAULT so role is student for new users unless set otherwise."
+        "d": "Correct. The video uses DEFAULT so role is student for new users unless set otherwise."
       },
       "tags": [
         "constraints"
@@ -129,9 +129,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "UNIQUE prevents duplicate values; it does not test length or allowed characters.",
-        "b": "Correct — the video uses CHECK for rules such as digits-only phone numbers and a minimum first-name length.",
-        "c": "DEFAULT supplies a missing value; it does not validate the value given.",
+        "a": "UNIQUE prevents duplicate values. It does not test length or allowed characters.",
+        "b": "Correct. The video uses CHECK for rules such as digits-only phone numbers and a minimum first-name length.",
+        "c": "DEFAULT supplies a missing value. It does not validate the value given.",
         "d": "NOT NULL only requires that a value exists, not what it looks like."
       },
       "tags": [
@@ -163,10 +163,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "DEFAULT fills in values; it does not identify rows.",
+        "a": "DEFAULT fills in values. It does not identify rows.",
         "b": "CHECK validates values but does not make them identify a single row.",
-        "c": "NOT NULL only requires a value; many rows could share it.",
-        "d": "Correct — the video says the primary key uniquely identifies a record and is what other tables use as a foreign key."
+        "c": "NOT NULL only requires a value. Many rows could share it.",
+        "d": "Correct. The video says the primary key uniquely identifies a record and is what other tables use as a foreign key."
       },
       "tags": [
         "primary-key"
@@ -197,8 +197,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Posts do store content; the question is about how author details are linked.",
-        "b": "Correct — the video says we don't write the author's details again; the primary key, used as a foreign key, identifies the author.",
+        "a": "Posts do store content. The question is about how author details are linked.",
+        "b": "Correct. The video says we don't write the author's details again. The primary key, used as a foreign key, identifies the author.",
         "c": "DEFAULT has nothing to do with linking posts to authors.",
         "d": "The video stresses that authors write many posts, which is why posts need a separate table."
       },
@@ -231,8 +231,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say constraints are enforced on every insert and update, protecting data from buggy code and other writers like batch jobs or admin scripts.",
-        "b": "Forms do validate; the notes call application validation the first line of defence.",
+        "a": "Correct. The notes say constraints are enforced on every insert and update, protecting data from buggy code and other writers like batch jobs or admin scripts.",
+        "b": "Forms do validate. The notes call application validation the first line of defence.",
         "c": "The notes say friendly error messages come from the application, not the database.",
         "d": "The notes recommend both: validation in the app for good experience and constraints as the last line of defence."
       },
@@ -268,7 +268,7 @@
         "a": "The video says the default value is NULL, not an empty string.",
         "b": "The video does not say columns default to zero.",
         "c": "Databases do not copy values from other rows by default.",
-        "d": "Correct — the video says null is the default value, which is why NOT NULL is needed for required fields."
+        "d": "Correct. The video says null is the default value, which is why NOT NULL is needed for required fields."
       },
       "tags": [
         "constraints"
@@ -301,8 +301,8 @@
       "explanations": {
         "a": "posts.id is the primary key of the posts table.",
         "b": "content holds the text of the post, not a link to an author.",
-        "c": "Correct — the video says the author's primary key is stored in posts as author_id, which acts as the foreign key.",
-        "d": "authors.id is the primary key that the foreign key points to; it lives in the authors table, not posts."
+        "c": "Correct. The video says the author's primary key is stored in posts as author_id, which acts as the foreign key.",
+        "d": "authors.id is the primary key that the foreign key points to. It lives in the authors table, not posts."
       },
       "tags": [
         "foreign-key"
@@ -320,7 +320,7 @@
         },
         {
           "id": "b",
-          "text": "Their role is updated to trainer; DEFAULT only set the starting value."
+          "text": "Their role is updated to trainer. DEFAULT only set the starting value."
         },
         {
           "id": "c",
@@ -333,9 +333,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video simply updates the role; no re-creation is needed.",
-        "b": "Correct — the video says the default role is student and, when someone is hired, their role is updated to trainer.",
-        "c": "DEFAULT only supplies a value at insert time; it does not lock the value.",
+        "a": "The video simply updates the role. No re-creation is needed.",
+        "b": "Correct. The video says the default role is student and, when someone is hired, their role is updated to trainer.",
+        "c": "DEFAULT only supplies a value at insert time. It does not lock the value.",
         "d": "The video keeps everyone in the same table and just changes the role value."
       },
       "tags": [
@@ -369,8 +369,8 @@
       "explanations": {
         "a": "The notes correct this: DEFAULT only applies when the column is left out of the insert.",
         "b": "The notes say DEFAULT is not the same as NOT NULL, so nothing here rejects NULL.",
-        "c": "Correct — the notes explain that an explicit NULL is still accepted unless the column is also NOT NULL.",
-        "d": "DEFAULT does not convert NULL into anything; the explicit NULL is stored."
+        "c": "Correct. The notes explain that an explicit NULL is still accepted unless the column is also NOT NULL.",
+        "d": "DEFAULT does not convert NULL into anything. The explicit NULL is stored."
       },
       "tags": [
         "constraints"
@@ -401,10 +401,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video itself applies CHECK to text, such as first-name length; that is not the problem.",
+        "a": "The video itself applies CHECK to text, such as first-name length. That is not the problem.",
         "b": "The notes' objection is not about speed but about what the database can see.",
-        "c": "UNIQUE stops duplicates; it has nothing to do with password strength.",
-        "d": "Correct — the notes say passwords are stored as a hash, never as plain text, so password rules must be checked in the application before hashing."
+        "c": "UNIQUE stops duplicates. It has nothing to do with password strength.",
+        "d": "Correct. The notes say passwords are stored as a hash, never as plain text, so password rules must be checked in the application before hashing."
       },
       "tags": [
         "constraints"
@@ -435,10 +435,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — a foreign key keeps references valid, so a post cannot point to an author that does not exist.",
-        "b": "Foreign keys do not create missing rows; they reject the bad reference.",
-        "c": "The database does not silently change values; it rejects the insert.",
-        "d": "author_id is not unique — one author writes many posts — so the rejection comes from the foreign key."
+        "a": "Correct. A foreign key keeps references valid, so a post cannot point to an author that does not exist.",
+        "b": "Foreign keys do not create missing rows. They reject the bad reference.",
+        "c": "The database does not silently change values. It rejects the insert.",
+        "d": "author_id is not unique (one author writes many posts), so the rejection comes from the foreign key."
       },
       "tags": [
         "foreign-key"
@@ -471,8 +471,8 @@
       "explanations": {
         "a": "A DEFAULT email would give many users the same address, breaking the no-sharing rule.",
         "b": "Neither CHECK nor DEFAULT stops two users from using the same email.",
-        "c": "Correct — UNIQUE stops two users sharing a value, and NOT NULL makes the value required — exactly the two rules asked for.",
-        "d": "A foreign key links to another table's primary key; email does not point to another table here."
+        "c": "Correct. UNIQUE stops two users sharing a value, and NOT NULL makes the value required, which are exactly the two rules asked for.",
+        "d": "A foreign key links to another table's primary key, but email does not point to another table here."
       },
       "tags": [
         "constraints"
@@ -490,7 +490,7 @@
         },
         {
           "id": "b",
-          "text": "It is rejected, since + is not a digit; the notes warn this blocks valid numbers."
+          "text": "It is rejected, since + is not a digit. The notes warn this blocks valid numbers."
         },
         {
           "id": "c",
@@ -504,9 +504,9 @@
       "answer": "b",
       "explanations": {
         "a": "The CHECK in the video is about allowed characters, so the plus sign matters.",
-        "b": "Correct — the notes say real numbers are often stored as +919876543210, so a digits-only CHECK would reject valid numbers.",
-        "c": "A CHECK constraint accepts or rejects a value; it does not edit it.",
-        "d": "Uniqueness is a separate question; the rejection comes from the digits-only CHECK."
+        "b": "Correct. The notes say real numbers are often stored as +919876543210, so a digits-only CHECK would reject valid numbers.",
+        "c": "A CHECK constraint accepts or rejects a value. It does not edit it.",
+        "d": "Uniqueness is a separate question. The rejection comes from the digits-only CHECK."
       },
       "tags": [
         "constraints"
@@ -532,7 +532,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Using the video's authors and posts tables, explain how a primary key and a foreign key work together.",
-      "modelAnswer": "In the authors table, id is the primary key, so each author such as 1 Akshay or 2 Gaurav has a value no other row shares. The posts table stores author_id, which holds an author's primary key; there it acts as a foreign key. So a post about HTML stores author_id = 1 instead of copying Akshay's details, and the database can make sure author_id always points to an author that exists.",
+      "modelAnswer": "In the authors table, id is the primary key, so each author such as 1 Akshay or 2 Gaurav has a value no other row shares. The posts table stores author_id, which holds an author's primary key. There it acts as a foreign key. So a post about HTML stores author_id = 1 instead of copying Akshay's details, and the database can make sure author_id always points to an author that exists.",
       "rubric": [
         "Identifies authors.id as the primary key that uniquely identifies an author.",
         "Identifies posts.author_id as the foreign key holding that value.",

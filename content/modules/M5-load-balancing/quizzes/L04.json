@@ -1,6 +1,6 @@
 {
   "lessonId": "M5-L04",
-  "title": "L4 vs L7 Load Balancing — Quiz",
+  "title": "L4 vs L7 Load Balancing: Quiz",
   "questions": [
     {
       "id": "M5-L04-mcq-e1",
@@ -30,7 +30,7 @@
         "a": "Reading the path requires looking inside the HTTP request, which is L7's job.",
         "b": "Routing by hostname is listed as an L7 feature.",
         "c": "Cookies are part of the HTTP request, which only L7 reads.",
-        "d": "Correct — the notes say L4 forwards traffic based on IP and port and does not read the HTTP request."
+        "d": "Correct. The notes say L4 forwards traffic based on IP and port and does not read the HTTP request."
       },
       "tags": [
         "l4-vs-l7"
@@ -62,9 +62,9 @@
       "answer": "b",
       "explanations": {
         "a": "L4 only looks at IP and port, so it cannot see the path.",
-        "b": "Correct — the notes list routing by path prefix such as /v1/* and /admin/* as an L7 feature.",
-        "c": "Round robin is a way to pick servers; it does not read paths.",
-        "d": "DNS turns names into IP addresses; it never sees the request path."
+        "b": "Correct. The notes list routing by path prefix such as /v1/* and /admin/* as an L7 feature.",
+        "c": "Round robin is a way to pick servers. It does not read paths.",
+        "d": "DNS turns names into IP addresses. It never sees the request path."
       },
       "tags": [
         "l4-vs-l7",
@@ -96,7 +96,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say L4 gives very high throughput with low CPU per connection because it does not read HTTP.",
+        "a": "Correct. The notes say L4 gives very high throughput with low CPU per connection because it does not read HTTP.",
         "b": "L7 reads each request, which the notes say costs more CPU per request.",
         "c": "The notes contrast them: L4 is lighter, L7 does more work per request.",
         "d": "The notes say the layer itself affects how much work the load balancer does."
@@ -126,14 +126,14 @@
         },
         {
           "id": "d",
-          "text": "Neither; the layers describe server hardware"
+          "text": "Neither, the layers describe server hardware"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "The notes call Layer 4 the transport layer.",
-        "b": "Only Layer 7 is the application layer; Layer 4 is the transport layer.",
-        "c": "Correct — the notes name Layer 7 the application layer and Layer 4 the transport layer.",
+        "b": "Only Layer 7 is the application layer. Layer 4 is the transport layer.",
+        "c": "Correct. The notes name Layer 7 the application layer and Layer 4 the transport layer.",
         "d": "The layers describe how deeply the load balancer looks at traffic, and Layer 7 is the application layer."
       },
       "tags": [
@@ -168,7 +168,7 @@
         "a": "The notes put the fast L4 layer first and the request-reading L7 layer behind it.",
         "b": "Clients reach the load balancers first, not the app servers.",
         "c": "The database is not part of this load balancing chain.",
-        "d": "Correct — the notes describe L4 in front spreading connections, then L7 adding detailed routing, then the apps."
+        "d": "Correct. The notes describe L4 in front spreading connections, then L7 adding detailed routing, then the apps."
       },
       "tags": [
         "l4-vs-l7"
@@ -199,10 +199,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say L4 does not parse HTTP and only knows IP and port.",
-        "b": "L4 is very fast and handles many connections; the issue is that it cannot see paths.",
-        "c": "DNS only finds addresses; paths are still in the request, L4 just doesn't read them.",
-        "d": "L4 balancers spread traffic across many servers; they just route by IP and port."
+        "a": "Correct. The notes say L4 does not parse HTTP and only knows IP and port.",
+        "b": "L4 is very fast and handles many connections. The issue is that it cannot see paths.",
+        "c": "DNS only finds addresses. Paths are still in the request, L4 just doesn't read them.",
+        "d": "L4 balancers spread traffic across many servers. They just route by IP and port."
       },
       "tags": [
         "l4-vs-l7"
@@ -234,9 +234,9 @@
       "answer": "c",
       "explanations": {
         "a": "Both names share one address here, so IP alone cannot tell them apart.",
-        "b": "A hostname is not part of the port; reading it needs L7.",
-        "c": "Correct — the notes list hostname-based routing (api.example.com vs www.example.com) as an L7 feature.",
-        "d": "Only L7 reads the hostname; L4 sees just IP and port."
+        "b": "A hostname is not part of the port. Reading it needs L7.",
+        "c": "Correct. The notes list hostname-based routing (api.example.com vs www.example.com) as an L7 feature.",
+        "d": "Only L7 reads the hostname. L4 sees just IP and port."
       },
       "tags": [
         "l4-vs-l7",
@@ -269,7 +269,7 @@
       "answer": "b",
       "explanations": {
         "a": "L4 sees bytes and connections, not status codes or paths.",
-        "b": "Correct — the notes say L7 can see status codes, paths and latency per route, while L4 sees only bytes and connections.",
+        "b": "Correct. The notes say L7 can see status codes, paths and latency per route, while L4 sees only bytes and connections.",
         "c": "Speed does not help if it never reads the status code or path.",
         "d": "The notes list per-route status codes as something L7 can observe."
       },
@@ -303,10 +303,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "L7 still sends each request to one server; the extra work is reading the request.",
-        "b": "Correct — the notes say L7 inspects the HTTP request, which costs more CPU per request than L4's simple forwarding.",
+        "a": "L7 still sends each request to one server. The extra work is reading the request.",
+        "b": "Correct. The notes say L7 inspects the HTTP request, which costs more CPU per request than L4's simple forwarding.",
         "c": "The extra cost the notes mention comes from inspecting requests, not DNS lookups.",
-        "d": "Load balancers do not hold database copies; the cost comes from reading requests."
+        "d": "Load balancers do not hold database copies. The cost comes from reading requests."
       },
       "tags": [
         "l4-vs-l7",
@@ -341,7 +341,7 @@
         "a": "Path and host rules need L7, which is why most product APIs use it.",
         "b": "REST APIs still run on several servers that need a load balancer.",
         "c": "L7 is built to read HTTP requests such as REST calls.",
-        "d": "Correct — the notes say most product APIs use L7, or L7 behind L4, for host and path rules."
+        "d": "Correct. The notes say most product APIs use L7, or L7 behind L4, for host and path rules."
       },
       "tags": [
         "l4-vs-l7"
@@ -374,7 +374,7 @@
       "explanations": {
         "a": "Headers belong to the HTTP request, not the IP address.",
         "b": "L4 is faster precisely because it does not read headers.",
-        "c": "Correct — the notes list header-based routing (e.g. X-Canary: true) as an L7 feature; L4 never reads headers.",
+        "c": "Correct. The notes list header-based routing (e.g. X-Canary: true) as an L7 feature. L4 never reads headers.",
         "d": "The notes give header routing as a standard L7 ability."
       },
       "tags": [
@@ -407,7 +407,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes recommend L4 when traffic is not HTTP or connection counts are extreme, and say HTTP parsing would be irrelevant.",
+        "a": "Correct. The notes recommend L4 when traffic is not HTTP or connection counts are extreme, and say HTTP parsing would be irrelevant.",
         "b": "The messages are not HTTP, so there are no paths for L7 to read.",
         "c": "The notes say L7 uses more CPU per request, not less.",
         "d": "The notes give a gaming service as an example of L4 load balancing."
@@ -441,10 +441,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "L4 never reads paths; that work stays with L7.",
-        "b": "L7 is the heavier layer; it is placed behind L4 for its routing ability, not speed.",
+        "a": "L4 never reads paths. That work stays with L7.",
+        "b": "L7 is the heavier layer. It is placed behind L4 for its routing ability, not speed.",
         "c": "Load balancing layers have nothing to do with removing the database.",
-        "d": "Correct — the notes say in this stacked setup L4 spreads connections and L7 enriches routing."
+        "d": "Correct. The notes say in this stacked setup L4 spreads connections and L7 enriches routing."
       },
       "tags": [
         "l4-vs-l7"
@@ -475,10 +475,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say L4 gives connection-level stickiness: the same connection goes to the same backend.",
+        "a": "Correct. The notes say L4 gives connection-level stickiness: the same connection goes to the same backend.",
         "b": "L4 does not look at individual requests inside a connection, so it cannot spread them one by one.",
-        "c": "L4 cannot read paths; path routing is L7.",
-        "d": "DNS only returns the load balancer's address; it does not pick per request."
+        "c": "L4 cannot read paths. Path routing is L7.",
+        "d": "DNS only returns the load balancer's address. It does not pick per request."
       },
       "tags": [
         "l4-vs-l7",
@@ -510,8 +510,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "A cookie is not part of the IP address; L4 never reads it.",
-        "b": "Correct — the notes list cookies among the things L7 can route on; L4 only sees IP and port.",
+        "a": "A cookie is not part of the IP address. L4 never reads it.",
+        "b": "Correct. The notes list cookies among the things L7 can route on. L4 only sees IP and port.",
         "c": "L4's stickiness is per connection, and it cannot read cookies at all.",
         "d": "The notes list cookies as a valid L7 routing key."
       },

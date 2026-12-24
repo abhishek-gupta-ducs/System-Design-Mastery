@@ -1,6 +1,6 @@
 {
   "lessonId": "M4-L03",
-  "title": "Eviction Policies — Quiz",
+  "title": "Eviction Policies: Quiz",
   "questions": [
     {
       "id": "M4-L03-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A hit does not make the value older; staleness comes from changes in the database.",
-        "b": "The database keeps its data; eviction only removes the cached copy.",
-        "c": "Correct — The video's examples assume a fixed size (such as 180 MB), and eviction decides which data to remove when that limit is reached.",
+        "a": "A hit does not make the value older. Staleness comes from changes in the database.",
+        "b": "The database keeps its data. Eviction only removes the cached copy.",
+        "c": "Correct. The video's examples assume a fixed size (such as 180 MB), and eviction decides which data to remove when that limit is reached.",
         "d": "Nothing in the lesson says cached data becomes unreadable overnight."
       },
       "tags": [
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says LRU evicts the data that has not been used recently.",
+        "a": "Correct. The video says LRU evicts the data that has not been used recently.",
         "b": "Removing the first-added entry is FIFO.",
         "c": "Removing the entry with the fewest uses is LFU.",
         "d": "Removing the most recently used entry is MRU, the opposite of LRU."
@@ -98,7 +98,7 @@
         "a": "The new phone is being used constantly, so LRU keeps it.",
         "b": "The most-clicked pages are recently used and stay in the cache.",
         "c": "LRU keeps the newest, recently used results.",
-        "d": "Correct — The video says hardly anyone looks at the iPhone 11 any more, so it is the least recently used data and is evicted."
+        "d": "Correct. The video says hardly anyone looks at the iPhone 11 any more, so it is the least recently used data and is evicted."
       },
       "tags": [
         "lru",
@@ -132,7 +132,7 @@
       "explanations": {
         "a": "Gadgets are viewed again and again, so their use count is high.",
         "b": "Clothes are also viewed repeatedly, so LFU keeps them.",
-        "c": "Correct — The video says the plant was searched only once, so it is the least frequently used item and goes first.",
+        "c": "Correct. The video says the plant was searched only once, so it is the least frequently used item and goes first.",
         "d": "LFU looks at how often an item is used, not how recently."
       },
       "tags": [
@@ -166,7 +166,7 @@
       "answer": "b",
       "explanations": {
         "a": "Looking at how often data is used is LFU.",
-        "b": "Correct — The video says FIFO removes the first data that entered the cache, without looking at frequency or recency.",
+        "b": "Correct. The video says FIFO removes the first data that entered the cache, without looking at frequency or recency.",
         "c": "Removing the most recently used entry is MRU.",
         "d": "Removing the most recently added entry is LIFO."
       },
@@ -203,7 +203,7 @@
         "a": "The video's point is about what one viewer just watched, not about popularity.",
         "b": "This is the reasoning for LRU, which keeps recently used data.",
         "c": "Removing the earliest-loaded data is FIFO reasoning.",
-        "d": "Correct — The video explains that once you are past a part of the video, the chance of going back is low, so that recently used data can be dropped."
+        "d": "Correct. The video explains that once you are past a part of the video, the chance of going back is low, so that recently used data can be dropped."
       },
       "tags": [
         "mru",
@@ -218,26 +218,26 @@
       "options": [
         {
           "id": "a",
-          "text": "LIFO counts how often entries are used; MRU counts nothing"
+          "text": "LIFO counts how often entries are used, while MRU counts nothing"
         },
         {
           "id": "b",
-          "text": "LIFO looks at when an entry was last used; MRU looks at when it was added"
+          "text": "LIFO looks at when an entry was last used, while MRU looks at when it was added"
         },
         {
           "id": "c",
-          "text": "LIFO looks at when an entry was added; MRU looks at when it was last used"
+          "text": "LIFO looks at when an entry was added, while MRU looks at when it was last used"
         },
         {
           "id": "d",
-          "text": "There is no difference; they are two names for the same policy"
+          "text": "There is no difference, because they are two names for the same policy"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Counting uses is LFU, not LIFO.",
         "b": "This swaps the two definitions.",
-        "c": "Correct — The notes say LIFO uses insertion order (like popping a stack) while MRU uses access time.",
+        "c": "Correct. The notes say LIFO uses insertion order (like popping a stack) while MRU uses access time.",
         "d": "The notes explicitly say they differ: insertion order versus access time."
       },
       "tags": [
@@ -270,7 +270,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — LFU evicts the item with the lowest use count, and the notes say it suits items that stay popular over long periods.",
+        "a": "Correct. LFU evicts the item with the lowest use count, and the notes say it suits items that stay popular over long periods.",
         "b": "LRU looks at recency, so the best-seller, unused for an hour, would be the one evicted.",
         "c": "FIFO would remove the entry added first, which could be the best-seller.",
         "d": "The best-seller was not used most recently, and MRU would remove the most recent item anyway."
@@ -288,11 +288,11 @@
       "options": [
         {
           "id": "a",
-          "text": "TTL limits how long an entry lives; LRU picks a victim when memory is full"
+          "text": "TTL limits how long an entry lives, while LRU picks a victim when memory is full"
         },
         {
           "id": "b",
-          "text": "TTL picks which entry to remove when memory is full; LRU sets an expiry time"
+          "text": "TTL picks which entry to remove when memory is full, while LRU sets an expiry time"
         },
         {
           "id": "c",
@@ -300,12 +300,12 @@
         },
         {
           "id": "d",
-          "text": "TTL removes the least used entries; LRU removes entries that are too old"
+          "text": "TTL removes the least used entries, while LRU removes entries that are too old"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say TTL is expiration, which limits an entry's lifetime, while a capacity policy such as LRU decides what to remove when the cache is full.",
+        "a": "Correct. The notes say TTL is expiration, which limits an entry's lifetime, while a capacity policy such as LRU decides what to remove when the cache is full.",
         "b": "This swaps the two roles.",
         "c": "The notes say to use both, because TTL alone does not stop the cache from filling up.",
         "d": "LRU looks at the last use, not at age, and TTL does not look at usage."
@@ -343,7 +343,7 @@
         "a": "Removing the newest entry is LIFO, not FIFO.",
         "b": "Use counts are LFU's signal, not FIFO's.",
         "c": "FIFO does remove entries, the oldest-added ones first.",
-        "d": "Correct — The notes say FIFO evicts the oldest inserted entry regardless of use, so a popular early item can be thrown out."
+        "d": "Correct. The notes say FIFO evicts the oldest inserted entry regardless of use, so a popular early item can be thrown out."
       },
       "tags": [
         "fifo"
@@ -375,7 +375,7 @@
       "answer": "b",
       "explanations": {
         "a": "A was used again just before D, so it is the most recently used of the old items.",
-        "b": "Correct — After A is used again, the order from oldest use to newest is B, C, A, so B is the least recently used and is evicted.",
+        "b": "Correct. After A is used again, the order from oldest use to newest is B, C, A, so B is the least recently used and is evicted.",
         "c": "C was used after B, so it is more recent than B.",
         "d": "D is the item being added, not removed."
       },
@@ -391,26 +391,26 @@
       "options": [
         {
           "id": "a",
-          "text": "FIFO evicts Z; LRU evicts Y"
+          "text": "FIFO evicts Z, LRU evicts Y"
         },
         {
           "id": "b",
-          "text": "FIFO evicts Y; LRU evicts X"
+          "text": "FIFO evicts Y, LRU evicts X"
         },
         {
           "id": "c",
-          "text": "FIFO evicts X; LRU evicts Y"
+          "text": "FIFO evicts X, LRU evicts Y"
         },
         {
           "id": "d",
-          "text": "FIFO evicts X; LRU evicts Z"
+          "text": "FIFO evicts X, LRU evicts Z"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Z was added last, so FIFO removes it last.",
         "b": "Y was not the first added, and X is the most recently used, so LRU keeps it.",
-        "c": "Correct — FIFO ignores the reads and removes X, the first added; LRU removes Y, which now has the oldest last use.",
+        "c": "Correct. FIFO ignores the reads and removes X, the first added. LRU removes Y, which now has the oldest last use.",
         "d": "Z was used after Y, so Y is the least recently used, not Z."
       },
       "tags": [
@@ -444,8 +444,8 @@
       "answer": "c",
       "explanations": {
         "a": "K was added first, so LIFO keeps it the longest.",
-        "b": "L is the most recently used item; MRU would evict it, but LIFO looks at insertion order.",
-        "c": "Correct — LIFO works like a stack and evicts the last item inserted, which is M, no matter what was read recently.",
+        "b": "L is the most recently used item. MRU would evict it, but LIFO looks at insertion order.",
+        "c": "Correct. LIFO works like a stack and evicts the last item inserted, which is M, no matter what was read recently.",
         "d": "N is the item being added."
       },
       "tags": [
@@ -473,15 +473,15 @@
         },
         {
           "id": "d",
-          "text": "Nothing; S is rejected"
+          "text": "Nothing, because S is rejected"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "P has the highest count, so LFU keeps it.",
-        "b": "Correct — LFU evicts the lowest use count, so Q goes even though it was used most recently.",
+        "b": "Correct. LFU evicts the lowest use count, so Q goes even though it was used most recently.",
         "c": "R's count of 3 is higher than Q's count of 1.",
-        "d": "The lesson's policies make room for new data; they do not refuse it."
+        "d": "The lesson's policies make room for new data. They do not refuse it."
       },
       "tags": [
         "lfu"
@@ -515,7 +515,7 @@
         "a": "Equal counts give LFU nothing useful to choose by.",
         "b": "The item added last is needed again last in this loop, not first.",
         "c": "FIFO behaves like LRU here and would also keep evicting the next item needed.",
-        "d": "Correct — The notes say repeated sequential scans larger than the cache are the classic MRU case, because LRU always throws out the item that comes next."
+        "d": "Correct. The notes say repeated sequential scans larger than the cache are the classic MRU case, because LRU always throws out the item that comes next."
       },
       "tags": [
         "mru",
@@ -546,7 +546,7 @@
       "rubric": [
         "FIFO removes the first-added entry, ignoring frequency and recency.",
         "LIFO removes the last-added entry, like a stack.",
-        "LIFO uses insertion order; MRU uses last access time."
+        "LIFO uses insertion order. MRU uses last access time."
       ],
       "tags": [
         "fifo",

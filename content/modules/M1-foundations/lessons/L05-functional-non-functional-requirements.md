@@ -19,7 +19,7 @@ clips: ["09-types-of-requirement", "10-functional-requirement", "11-non-function
 
 | Category | Question answered | Examples |
 |----------|-------------------|----------|
-| **Functional (FR)** | What must the system **do**? | “User can reset password,” “Transfer between accounts,” “Search products by keyword” |
+| **Functional (FR)** | What must the system **do**? | "User can reset password," "Transfer between accounts," "Search products by keyword" |
 | **Non-functional (NFR)** | How well must it **behave**? | Latency, throughput, availability, durability, security, compliance, cost, operability |
 
 ```mermaid
@@ -32,11 +32,11 @@ flowchart LR
   QUALITY --> ARCH
 ```
 
-The video's one-line split: **functional requirements = what the system is going to do** (every feature, every action a user can take); **non-functional requirements = how the system is going to perform**.
+The video's one-line split: **functional requirements = what the system is going to do** (every feature, every action a user can take). **Non-functional requirements = how the system is going to perform**.
 
 ### The video's Amazon example
 
-**Functional requirements** (e-commerce, Amazon-style)—every user-visible feature:
+**Functional requirements** (e-commerce, Amazon-style), meaning every user-visible feature:
 
 1. User can **register**
 2. User can **log in**
@@ -49,7 +49,7 @@ The video's one-line split: **functional requirements = what the system is going
 9. User can **make the payment**
 10. User can **track the order**
 
-**Non-functional requirements** for the same app—note that each one is **quantified** where possible ("response time should be low" is not enough; say *how* low):
+**Non-functional requirements** for the same app. Note that each one is **quantified** where possible ("response time should be low" is not enough, so say *how* low):
 
 | NFR | Video's Amazon example |
 |-----|------------------------|
@@ -58,37 +58,37 @@ The video's one-line split: **functional requirements = what the system is going
 | Availability | Up **99.9%** of the time (bounded downtime per year), captured in **SLAs/SLOs** |
 | Security | **Encrypt** data |
 | Peak load | Handle **10×** normal traffic on sale days (Black Friday, Diwali, Holi sales) |
-| Fault tolerance | Faults *will* happen; detect, track, and recover from them fast |
+| Fault tolerance | Faults *will* happen, so detect, track, and recover from them fast |
 
 **Generic NFR categories the video lists:**
 
-- **Scalability** — when a server can't keep up, will you scale **vertically or horizontally**?
-- **Availability** — uptime, written into **SLAs/SLOs** (e.g., a cloud provider promises a maximum downtime).
-- **Reliability** — the video defines it as **no data loss**.
-- **Performance** — latency percentiles: **p90, p95, p99**.
-- **Security** — **authentication, authorization, encryption**.
-- **Observability** — **monitoring and logging**, because real user behavior and bugs only show up after release.
+- **Scalability**: when a server can't keep up, will you scale **vertically or horizontally**?
+- **Availability**: uptime, written into **SLAs/SLOs** (e.g., a cloud provider promises a maximum downtime).
+- **Reliability**: the video defines it as **no data loss**.
+- **Performance**: latency percentiles: **p90, p95, p99**.
+- **Security**: **authentication, authorization, encryption**.
+- **Observability**: **monitoring and logging**, because real user behavior and bugs only show up after release.
 
 > **Precision notes (where the video is loose):**
-> - **SLA vs SLO:** an **SLO** is an internal target (e.g., 99.9% monthly availability); an **SLA** is the external contract built on it. Cloud SLAs (AWS, etc.) usually compensate breaches with **service credits**, not lawsuits as the video suggests.
-> - **Reliability vs durability:** "no data loss" is strictly **durability**. **Reliability** is broader—the system keeps working correctly over time despite faults.
-> - **Modular code** is mentioned under security in the video; it is really a **maintainability** concern (good modularity can *help* security by limiting blast radius).
+> - **SLA vs SLO:** an **SLO** is an internal target (e.g., 99.9% monthly availability). An **SLA** is the external contract built on it. Cloud SLAs (AWS, etc.) usually compensate breaches with **service credits**, not lawsuits as the video suggests.
+> - **Reliability vs durability:** "no data loss" is strictly **durability**. **Reliability** is broader: the system keeps working correctly over time despite faults.
+> - **Modular code** is mentioned under security in the video, but it is really a **maintainability** concern (good modularity can *help* security by limiting blast radius).
 
-**Types of requirement** in practice also include **constraints** (must use existing IdP, budget cap, ship in Q2) and **assumptions** (mobile-first, single region v1). State assumptions aloud in interviews—they are not cheating; they show judgment.
+**Types of requirement** in practice also include **constraints** (must use existing IdP, budget cap, ship in Q2) and **assumptions** (mobile-first, single region v1). State assumptions aloud in interviews. They are not cheating. They show judgment.
 
-### Functional requirements — depth
+### Functional requirements: depth
 
 Good FRs are **testable** and **scoped**:
 
 - In scope: internal transfers between Alien Bank accounts with daily limit $10k.
 - Out of scope: international wires in v1.
-- Edge: insufficient funds → clear error; closed account → reject.
+- Edge: insufficient funds → clear error, closed account → reject.
 
-Avoid solution words in FRs when clarifying with stakeholders (“use Kafka”) unless that is a real constraint.
+Avoid solution words in FRs when clarifying with stakeholders ("use Kafka") unless that is a real constraint.
 
-### Non-functional requirements — common dimensions
+### Non-functional requirements: common dimensions
 
-Use **SPECIFIC** targets when you can; otherwise give ranges and ask.
+Use **SPECIFIC** targets when you can. Otherwise, give ranges and ask.
 
 | NFR | Sample target | Design lever |
 |-----|---------------|--------------|
@@ -125,8 +125,8 @@ Architecture shifts because of NFRs: **cache hot codes**, **KV store** for looku
 
 **Alien Bank transfer FR/NFR split:**
 
-- FR: debit/credit paired; idempotent POST.
-- NFR: ACID on ledger; audit log 7 years; fraud check &lt; 500 ms or async per policy.
+- FR: debit/credit paired, idempotent POST.
+- NFR: ACID on ledger, audit log 7 years, fraud check &lt; 500 ms or async per policy.
 
 ## Trade-offs
 
@@ -137,21 +137,21 @@ Architecture shifts because of NFRs: **cache hot codes**, **KV store** for looku
 | Low cost early | Runway | Headroom for spikes |
 | Feature breadth | Market appeal | Operational load |
 
-NFRs **conflict**. Interview skill: pick a **default** and say what would change it (“If legal requires linearizable reads globally, I’d…”).
+NFRs **conflict**. Interview skill: pick a **default** and say what would change it ("If legal requires linearizable reads globally, I'd...").
 
 ## In interviews / at work
 
-Spend the first minutes on **FR scope** and **3–5 NFRs with numbers**. Write them on the whiteboard. Refer back when choosing components (“We said 99.9%, so one AZ is not enough”).
+Spend the first minutes on **FR scope** and **3-5 NFRs with numbers**. Write them on the whiteboard. Refer back when choosing components ("We said 99.9%, so one AZ is not enough").
 
 At work, product tickets often state FRs only. Engineering adds **NFR acceptance criteria** in RFCs. SREs translate NFRs to **SLOs** and error budgets.
 
-Red flags: vague “it should scale” without read/write mix; ignoring privacy; promising five nines on a single-region MVP.
+Red flags: vague "it should scale" without read/write mix, ignoring privacy, promising five nines on a single-region MVP.
 
-**Practice from the video:** next time you use Instagram, YouTube, Netflix, Flipkart, or WhatsApp, pause and write down 3–4 functional and 3–4 non-functional requirements the team must have designed for.
+**Practice from the video:** next time you use Instagram, YouTube, Netflix, Flipkart, or WhatsApp, pause and write down 3-4 functional and 3-4 non-functional requirements the team must have designed for.
 
 ## Key takeaways
 
-- **FR = behavior**, **NFR = quality**—both drive the diagram.
+- **FR = behavior**, **NFR = quality**. Both drive the diagram.
 - The video's Amazon NFRs are a good template: users (1M DAU), latency (< 200 ms), availability (99.9%), security (encryption), peak load (10× on sale days), fault tolerance.
 - Quantify latency, availability, and scale when possible.
-- Conflicting NFRs are features of real systems—name trade-offs, do not hide them.
+- Conflicting NFRs are features of real systems. Name trade-offs, do not hide them.

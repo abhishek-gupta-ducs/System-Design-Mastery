@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L05",
-  "title": "CAP Theorem — Quiz",
+  "title": "CAP Theorem: Quiz",
   "questions": [
     {
       "id": "M6-L05-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "Always responding, even with old data, is the video's definition of availability.",
-        "b": "Correct — The video says consistency stands for providing the latest information to every user.",
+        "b": "Correct. The video says consistency stands for providing the latest information to every user.",
         "c": "Holding more data is about capacity, which is not what C stands for.",
         "d": "Dividing data across nodes is partitioning, not consistency."
       },
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says availability means always responding to every request; instead of a loading icon, the user may see stale data.",
+        "a": "Correct. The video says availability means always responding to every request. Instead of a loading icon, the user may see stale data.",
         "b": "Always seeing the newest data is consistency.",
         "c": "Showing a loading screen until data is fresh is the video's consistency behaviour.",
         "d": "One database is the CA case, not the meaning of availability."
@@ -97,7 +97,7 @@
       "explanations": {
         "a": "The video says CA only works with a single database, not a large app like Instagram.",
         "b": "CP is the video's choice for banking, where every transaction matters.",
-        "c": "Correct — The video says Instagram follows AP: followers seeing a new photo a second or two late is fine.",
+        "c": "Correct. The video says Instagram follows AP: followers seeing a new photo a second or two late is fine.",
         "d": "The video clearly places Instagram under AP."
       },
       "tags": [
@@ -132,7 +132,7 @@
         "a": "Showing wrong money data is exactly what the video says banking cannot accept.",
         "b": "The video says CA only works for small single-database systems.",
         "c": "The video's point is that correctness matters more than speed for transactions.",
-        "d": "Correct — The video says banking needs CP: each change matters, so the receiver waits for the transaction to process before seeing it."
+        "d": "Correct. The video says banking needs CP: each change matters, so the receiver waits for the transaction to process before seeing it."
       },
       "tags": [
         "cap"
@@ -163,7 +163,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says CA is only possible with a single database or node, because with two nodes any update takes time to reach the other.",
+        "a": "Correct. The video says CA is only possible with a single database or node, because with two nodes any update takes time to reach the other.",
         "b": "With two data centers the video says you must choose between showing stale data and waiting.",
         "c": "Even a fast network takes some time to copy an update, which forces the choice.",
         "d": "The video puts banking under CP, not CA."
@@ -199,7 +199,7 @@
       "explanations": {
         "a": "The notes say P is not data partitioning from the previous lesson.",
         "b": "The number of copies is a replication setting, not what P means.",
-        "c": "Correct — The notes explicitly correct the video: in CAP, P means a network partition (nodes cannot communicate), not sharding.",
+        "c": "Correct. The notes explicitly correct the video: in CAP, P means a network partition (nodes cannot communicate), not sharding.",
         "d": "Passwords are unrelated to CAP."
       },
       "tags": [
@@ -232,8 +232,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Two nodes can hold the same data; the issue is the time it takes to copy updates.",
-        "b": "Correct — The video says an update takes at least some time to reach the other node; showing the data then compromises consistency, and waiting compromises availability.",
+        "a": "Two nodes can hold the same data. The issue is the time it takes to copy updates.",
+        "b": "Correct. The video says an update takes at least some time to reach the other node. Showing the data then compromises consistency, and waiting compromises availability.",
         "c": "No minimum number of nodes is mentioned for availability.",
         "d": "Consistency is about fresh data, not whether data is partitioned."
       },
@@ -261,7 +261,7 @@
         },
         {
           "id": "d",
-          "text": "It stops serving them; they are sent to nodes with the latest data"
+          "text": "It stops serving them, and they are sent to nodes with the latest data"
         }
       ],
       "answer": "d",
@@ -269,7 +269,7 @@
         "a": "Answering with whatever it has is the AP behaviour.",
         "b": "Nothing in the lesson says a node deletes its data.",
         "c": "Accepting writes on both sides and merging later is closer to AP behaviour.",
-        "d": "Correct — The video says no request is processed by that node until it gets the latest data, and requests are redirected to nodes that have consistent data."
+        "d": "Correct. The video says no request is processed by that node until it gets the latest data, and requests are redirected to nodes that have consistent data."
       },
       "tags": [
         "cap"
@@ -283,7 +283,7 @@
       "options": [
         {
           "id": "a",
-          "text": "That is right; any pair of letters works equally well at any size"
+          "text": "That is right: any pair of letters works equally well at any size"
         },
         {
           "id": "b",
@@ -301,7 +301,7 @@
       "answer": "b",
       "explanations": {
         "a": "The notes list \"pick two of three forever\" as a myth.",
-        "b": "Correct — The notes say P is mandatory in distributed systems, and the video concludes that once a system scales you choose between consistency and availability.",
+        "b": "Correct. The notes say P is mandatory in distributed systems, and the video concludes that once a system scales you choose between consistency and availability.",
         "c": "CAP says you cannot have all three during a partition.",
         "d": "A single node is the one case where CAP's trade-off does not bite."
       },
@@ -317,7 +317,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing; the type of database alone decides the CAP choice for it"
+          "text": "Nothing, because the type of database alone decides the CAP choice for it"
         },
         {
           "id": "b",
@@ -335,8 +335,8 @@
       "answer": "c",
       "explanations": {
         "a": "The notes list both statements as myths.",
-        "b": "Swapping the labels is just as wrong; the database type does not fix the choice.",
-        "c": "Correct — The notes' myths table says SQL on one node is CA until you replicate it, and many NoSQL systems offer strong options.",
+        "b": "Swapping the labels is just as wrong. The database type does not fix the choice.",
+        "c": "Correct. The notes' myths table says SQL on one node is CA until you replicate it, and many NoSQL systems offer strong options.",
         "d": "CAP applies to any database spread across nodes, SQL or NoSQL."
       },
       "tags": [
@@ -369,7 +369,7 @@
       "answer": "b",
       "explanations": {
         "a": "Waiting with a loading screen is the consistency choice.",
-        "b": "Correct — The video says in AP the system keeps answering requests by showing stale data, compromising consistency.",
+        "b": "Correct. The video says in AP the system keeps answering requests by showing stale data, compromising consistency.",
         "c": "Refusing and redirecting is the CP behaviour.",
         "d": "The link is broken, so node 2 cannot have received the new address."
       },
@@ -405,7 +405,7 @@
         "a": "This is reversed: a slightly old like count is harmless, but money must be correct.",
         "b": "A stale wallet balance is the kind of problem the video's banking example avoids.",
         "c": "The video says CA is not an option once a system scales across nodes.",
-        "d": "Correct — Like Instagram, a like count can be a second or two stale (AP), while money changes need the latest data like the banking example (CP)."
+        "d": "Correct. Like Instagram, a like count can be a second or two stale (AP), while money changes need the latest data like the banking example (CP)."
       },
       "tags": [
         "cap"
@@ -415,7 +415,7 @@
       "id": "M6-L05-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Two databases hold identical full copies of all data; the data is not split up at all. Does the CAP trade-off apply to them?",
+      "question": "Two databases hold identical full copies of all data. The data is not split up at all. Does the CAP trade-off apply to them?",
       "options": [
         {
           "id": "a",
@@ -437,9 +437,9 @@
       "answer": "b",
       "explanations": {
         "a": "The notes say even a fully replicated, unsplit system faces CAP, because P is about the network.",
-        "b": "Correct — The notes say P means a network partition, so even a fully replicated, unsharded system faces CAP when nodes cannot talk.",
+        "b": "Correct. The notes say P means a network partition, so even a fully replicated, unsharded system faces CAP when nodes cannot talk.",
         "c": "Copies are only identical until an update arrives on one side and the link breaks.",
-        "d": "Location doesn't matter; any broken link between nodes creates the choice."
+        "d": "Location doesn't matter. Any broken link between nodes creates the choice."
       },
       "tags": [
         "cap",
@@ -454,7 +454,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing changes; it can stay CA because the nodes copy data to each other"
+          "text": "Nothing changes: it can stay CA because the nodes copy data to each other"
         },
         {
           "id": "b",
@@ -462,7 +462,7 @@
         },
         {
           "id": "c",
-          "text": "It can no longer be CA; when links fail it must pick C or A"
+          "text": "It can no longer be CA: when links fail it must pick C or A"
         },
         {
           "id": "d",
@@ -473,8 +473,8 @@
       "explanations": {
         "a": "The video says CA only works with a single database.",
         "b": "CAP says you cannot have all three when a partition happens.",
-        "c": "Correct — The video says CA works for a single database, but once a system scales out the choice is between consistency and availability.",
-        "d": "Each feature can choose; the video picks CP for banking and AP for Instagram."
+        "c": "Correct. The video says CA works for a single database, but once a system scales out the choice is between consistency and availability.",
+        "d": "Each feature can choose. The video picks CP for banking and AP for Instagram."
       },
       "tags": [
         "cap"
@@ -508,7 +508,7 @@
         "a": "A cut cable stops the nodes communicating, which is exactly a network partition.",
         "b": "Dropped messages between nodes are what CAP's P is about.",
         "c": "A failed switch that separates nodes is a network partition.",
-        "d": "Correct — Splitting users by range is data partitioning; the notes stress CAP's P means nodes cannot talk to each other, which is not happening here."
+        "d": "Correct. Splitting users by range is data partitioning. The notes stress CAP's P means nodes cannot talk to each other, which is not happening here."
       },
       "tags": [
         "partition-tolerance"
@@ -519,7 +519,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Using the video's Instagram and banking examples, explain the difference between choosing AP and choosing CP when the link between two nodes breaks.",
-      "modelAnswer": "When the link breaks, one node may not have the latest update. In AP the system keeps answering every request, even though some users may see stale data; Instagram fits because followers seeing a new photo a second or two late is fine. In CP the node without the latest data stops serving those requests, so users wait or are redirected until data is up to date. Banking fits CP, because when you send ₹100 the receiver should wait for the transaction to process rather than see a wrong balance.",
+      "modelAnswer": "When the link breaks, one node may not have the latest update. In AP the system keeps answering every request, even though some users may see stale data. Instagram fits because followers seeing a new photo a second or two late is fine. In CP the node without the latest data stops serving those requests, so users wait or are redirected until data is up to date. Banking fits CP, because when you send ₹100 the receiver should wait for the transaction to process rather than see a wrong balance.",
       "rubric": [
         "Explains AP: always respond, possibly with stale data",
         "Explains CP: refuse/wait/redirect until data is consistent",

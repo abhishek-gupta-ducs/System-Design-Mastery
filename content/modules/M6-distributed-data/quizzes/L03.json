@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L03",
-  "title": "Replication Algorithms — Quiz",
+  "title": "Replication Algorithms: Quiz",
   "questions": [
     {
       "id": "M6-L03-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video says the server does not communicate with the followers directly.",
-        "b": "Correct — The instructor says every write request goes to the leader, and it is the leader that replicates the data to the followers.",
+        "b": "Correct. The instructor says every write request goes to the leader, and it is the leader that replicates the data to the followers.",
         "c": "Followers do not accept writes from the server in single-leader replication.",
         "d": "Writes always go to the leader, not to a random node."
       },
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "In synchronous replication the leader waits for OK from every follower before confirming.",
         "b": "Partitioning is about splitting data, not about when the user gets a confirmation.",
-        "c": "Correct — The video calls it async when the leader confirms to the user right after updating, while the followers update in the background.",
+        "c": "Correct. The video calls it async when the leader confirms to the user right after updating, while the followers update in the background.",
         "d": "A quorum waits for more than half of the nodes in leaderless replication."
       },
       "tags": [
@@ -97,8 +97,8 @@
       "explanations": {
         "a": "Both users renamed the file, so it does not stay A.",
         "b": "B was the earlier write, so last write wins discards it.",
-        "c": "A file ends up with one name; last write wins picks a single value.",
-        "d": "Correct — The video says the rename to C happened later, so under last write wins the file ends up named C."
+        "c": "A file ends up with one name. Last write wins picks a single value.",
+        "d": "Correct. The video says the rename to C happened later, so under last write wins the file ends up named C."
       },
       "tags": [
         "multi-leader",
@@ -130,7 +130,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video lists Amazon Dynamo, Riak, Cassandra and Voldemort (the notes fix the transcript's \"React\" and \"VM\").",
+        "a": "Correct. The video lists Amazon Dynamo, Riak, Cassandra and Voldemort (the notes fix the transcript's \"React\" and \"VM\").",
         "b": "These are examples of databases usually run with a single primary, not the video's leaderless list.",
         "c": "Google Docs and Sheets come up as an example of collaborative editing in multi-leader, not leaderless databases.",
         "d": "Using an index has nothing to do with which replication algorithm a database uses."
@@ -147,15 +147,15 @@
       "options": [
         {
           "id": "a",
-          "text": "FsImage holds the list of leaders; edit logs hold the list of followers"
+          "text": "FsImage holds the list of leaders, and edit logs hold the list of followers"
         },
         {
           "id": "b",
-          "text": "FsImage is a full metadata snapshot; edit logs record changes since"
+          "text": "FsImage is a full metadata snapshot, and edit logs record changes since"
         },
         {
           "id": "c",
-          "text": "FsImage holds user profile photos; edit logs hold error messages"
+          "text": "FsImage holds user profile photos, and edit logs hold error messages"
         },
         {
           "id": "d",
@@ -164,9 +164,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Neither one is a list of nodes; they are a snapshot and a change record.",
-        "b": "Correct — The video says FsImage contains the full metadata snapshot and edit logs are used to record the current changes.",
-        "c": "They are not about photos or errors; they are a snapshot and a log of changes.",
+        "a": "Neither one is a list of nodes. They are a snapshot and a change record.",
+        "b": "Correct. The video says FsImage contains the full metadata snapshot and edit logs are used to record the current changes.",
+        "c": "They are not about photos or errors. They are a snapshot and a log of changes.",
         "d": "One is a full snapshot and the other is only the changes, so they are not the same."
       },
       "tags": [
@@ -198,10 +198,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "In sync mode followers store every change; that is why they are always up to date.",
+        "a": "In sync mode followers store every change. That is why they are always up to date.",
         "b": "That describes asynchronous replication.",
         "c": "Conflicts come from multiple leaders, not from waiting on followers.",
-        "d": "Correct — The video says sync takes a long time because the leader waits for every follower, and the resource stays blocked so other operations on it wait too."
+        "d": "Correct. The video says sync takes a long time because the leader waits for every follower, and the resource stays blocked so other operations on it wait too."
       },
       "tags": [
         "sync-async"
@@ -232,9 +232,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says that with sync, every node has the current data, so it is easy to move the leader role to any follower.",
+        "a": "Correct. The video says that with sync, every node has the current data, so it is easy to move the leader role to any follower.",
         "b": "Sync replication does not restart failed machines.",
-        "c": "Users keep sending writes; they just go to the new leader.",
+        "c": "Users keep sending writes. They just go to the new leader.",
         "d": "In sync mode followers do not hold different values, so there is nothing to merge."
       },
       "tags": [
@@ -268,8 +268,8 @@
       "answer": "b",
       "explanations": {
         "a": "The video says the second capture is for changes, not for checking the first one.",
-        "b": "Correct — The video says the second capture only holds the difference between the snapshot and the current time, which is then loaded into F3.",
-        "c": "F3 joins as a follower; becoming leader is a separate process.",
+        "b": "Correct. The video says the second capture only holds the difference between the snapshot and the current time, which is then loaded into F3.",
+        "c": "F3 joins as a follower. Becoming leader is a separate process.",
         "d": "Nothing is deleted from the leader when a follower is added."
       },
       "tags": [
@@ -301,9 +301,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Join order is not the rule; the video picks by most recent data.",
-        "b": "A random choice could pick a follower that is behind; the video checks timestamps.",
-        "c": "Correct — The video says to check which follower has the latest update by its timestamp, then make it the leader and have the other follower see it as leader.",
+        "a": "Join order is not the rule. The video picks by most recent data.",
+        "b": "A random choice could pick a follower that is behind. The video checks timestamps.",
+        "c": "Correct. The video says to check which follower has the latest update by its timestamp, then make it the leader and have the other follower see it as leader.",
         "d": "Asking the user is one of the conflict strategies for multi-leader, not how a leader is elected."
       },
       "tags": [
@@ -335,10 +335,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video says a leader does not talk to every node; it talks to the other leader.",
-        "b": "The user writes once to their own data center; leaders pass it on.",
+        "a": "The video says a leader does not talk to every node. It talks to the other leader.",
+        "b": "The user writes once to their own data center. Leaders pass it on.",
         "c": "Followers receive changes from their leader, not from users.",
-        "d": "Correct — The video shows L1 updating its followers and sending the change to L2, which then updates its own followers."
+        "d": "Correct. The video shows L1 updating its followers and sending the change to L2, which then updates its own followers."
       },
       "tags": [
         "multi-leader"
@@ -352,11 +352,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Higher ID wins gives C; last write wins gives B"
+          "text": "Higher ID wins gives C, and last write wins gives B"
         },
         {
           "id": "b",
-          "text": "Higher ID wins gives B; last write wins gives C"
+          "text": "Higher ID wins gives B, and last write wins gives C"
         },
         {
           "id": "c",
@@ -369,7 +369,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — L2 has the higher ID, so its rename to C wins no matter when it happened; under last write wins, L1's 10:05 rename to B is later, so B wins.",
+        "a": "Correct. L2 has the higher ID, so its rename to C wins no matter when it happened. Under last write wins, L1's 10:05 rename to B is later, so B wins.",
         "b": "This swaps the two results: L2's higher ID picks C, while the later time picks B.",
         "c": "Higher ID wins ignores time, so L2's C beats L1's B.",
         "d": "Last write wins looks at time, and B at 10:05 is later than C at 10:01."
@@ -406,7 +406,7 @@
       "explanations": {
         "a": "2 is not more than half of 5 (2.5).",
         "b": "This is a valid trade-off in the general rule, but it is not the video's majority-for-both quorum.",
-        "c": "Correct — The video says both reads and writes need more than N/2; for N = 5 that is more than 2.5, so 3 and 3.",
+        "c": "Correct. The video says both reads and writes need more than N/2. For N = 5 that is more than 2.5, so 3 and 3.",
         "d": "Reading 2 nodes is not more than half of 5, so it does not follow the video's rule."
       },
       "tags": [
@@ -417,7 +417,7 @@
       "id": "M6-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "With N = 3, a profile-picture write was confirmed after nodes 1 and 2 said OK; node 3 is still stale. A reader asks nodes 2 and 3 and gets two different answers. Following the video, what happens next?",
+      "question": "With N = 3, a profile-picture write was confirmed after nodes 1 and 2 said OK. Node 3 is still stale. A reader asks nodes 2 and 3 and gets two different answers. Following the video, what happens next?",
       "options": [
         {
           "id": "a",
@@ -425,7 +425,7 @@
         },
         {
           "id": "b",
-          "text": "It also asks node 1; two say updated, one stale, so it returns updated"
+          "text": "It also asks node 1. Two say updated, one stale, so it returns updated"
         },
         {
           "id": "c",
@@ -438,10 +438,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video does not trust arrival order; it breaks the tie with another response.",
-        "b": "Correct — The video says that when responses disagree it considers a third response; with two updated and one stale it goes with the updated value.",
+        "a": "The video does not trust arrival order. It breaks the tie with another response.",
+        "b": "Correct. The video says that when responses disagree it considers a third response. With two updated and one stale it goes with the updated value.",
         "c": "The video shows the reader resolving the disagreement, not failing.",
-        "d": "Node 3 is the stale one; the video goes with the majority, which is updated."
+        "d": "Node 3 is the stale one. The video goes with the majority, which is updated."
       },
       "tags": [
         "quorum",
@@ -476,7 +476,7 @@
         "a": "1 + 1 = 2, which is not greater than 3, so a read can miss the write.",
         "b": "2 + 1 = 3, which is not greater than 3, so the one node read might be the one that missed the write.",
         "c": "1 + 2 = 3, which is not greater than 3, so the two nodes read might both have missed the write.",
-        "d": "Correct — 3 + 1 = 4 is greater than 3; the notes give W = 3, R = 1 as a valid read-heavy trade-off, since every node has the write."
+        "d": "Correct. 3 + 1 = 4 is greater than 3. The notes give W = 3, R = 1 as a valid read-heavy trade-off, since every node has the write."
       },
       "tags": [
         "quorum"
@@ -498,7 +498,7 @@
         },
         {
           "id": "c",
-          "text": "The user gets \"done\"; F2 applies the change on recovery"
+          "text": "The user gets \"done\", and F2 applies the change on recovery"
         },
         {
           "id": "d",
@@ -509,7 +509,7 @@
       "explanations": {
         "a": "Waiting for every follower is synchronous replication.",
         "b": "Async does not need followers to be up before confirming.",
-        "c": "Correct — The video says in async the leader has already confirmed to the user, and when failed followers recover the operations are performed again to keep them in sync.",
+        "c": "Correct. The video says in async the leader has already confirmed to the user, and when failed followers recover the operations are performed again to keep them in sync.",
         "d": "The video says the change is re-applied when the follower recovers, not lost."
       },
       "tags": [

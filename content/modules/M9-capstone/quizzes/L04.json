@@ -1,6 +1,6 @@
 {
   "lessonId": "M9-L04",
-  "title": "News Feed Design — Quiz",
+  "title": "News Feed Design: Quiz",
   "questions": [
     {
       "id": "M9-L04-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "The feed is built from the accounts the user follows, not the whole platform.",
         "b": "A single user's posts is the profile feed, a separate requirement.",
-        "c": "Correct — the notes define the feed as a chronological or ranked list of posts from people you follow.",
+        "c": "Correct. The notes define the feed as a chronological or ranked list of posts from people you follow.",
         "d": "Likes may affect ranking, but the feed is still built from followed accounts."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes list the graph service as the one that holds follow relationships.",
+        "a": "Correct. The notes list the graph service as the one that holds follow relationships.",
         "b": "The post service creates posts and their media references.",
         "c": "The ranking service scores posts on the read path.",
-        "d": "The feed service merges posts into a timeline; it uses follow data but does not own it."
+        "d": "The feed service merges posts into a timeline. It uses follow data but does not own it."
       },
       "tags": [
         "architecture"
@@ -98,7 +98,7 @@
         "a": "Waiting until read time describes fan-out on read (pull).",
         "b": "The design delivers posts through feed caches, not email.",
         "c": "The graph database holds follow relationships, not posts.",
-        "d": "Correct — the notes say a worker loads the follower list and prepends the post id to each follower's feed cache."
+        "d": "Correct. The notes say a worker loads the follower list and prepends the post id to each follower's feed cache."
       },
       "tags": [
         "fan-out",
@@ -131,7 +131,7 @@
       "answer": "b",
       "explanations": {
         "a": "A ready-made cached feed is the result of the push model.",
-        "b": "Correct — the notes describe pull as loading the followee list, querying recent posts per followee, and merge-sorting by time.",
+        "b": "Correct. The notes describe pull as loading the followee list, querying recent posts per followee, and merge-sorting by time.",
         "c": "Only the accounts the user follows are queried.",
         "d": "Posts are read from the servers' post storage, not from other users' apps."
       },
@@ -167,8 +167,8 @@
       "explanations": {
         "a": "How often celebrities post is not the issue the notes describe.",
         "b": "Following many accounts makes pull expensive, but that is a different problem.",
-        "c": "Correct — the notes' worst case is one post × 50M followers, which makes the push model impractical.",
-        "d": "Post size is the same for everyone; the issue is the number of followers."
+        "c": "Correct. The notes' worst case is one post × 50M followers, which makes the push model impractical.",
+        "d": "Post size is the same for everyone. The issue is the number of followers."
       },
       "tags": [
         "celebrity-problem"
@@ -186,7 +186,7 @@
         },
         {
           "id": "b",
-          "text": "It keeps cache memory bounded; people read recent posts"
+          "text": "It keeps cache memory bounded, and people read recent posts"
         },
         {
           "id": "c",
@@ -199,9 +199,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Posts stay in the posts database; only the cached list is trimmed.",
-        "b": "Correct — the notes cap each feed list at K items to keep the cache size bounded ('cap cached feed length').",
-        "c": "Ranking works on candidates from the cache; K is a cache limit, not a ranking rule.",
+        "a": "Posts stay in the posts database. Only the cached list is trimmed.",
+        "b": "Correct. The notes cap each feed list at K items to keep the cache size bounded ('cap cached feed length').",
+        "c": "Ranking works on candidates from the cache. K is a cache limit, not a ranking rule.",
         "d": "The follow cap (5k) is a separate limit from the cached feed length."
       },
       "tags": [
@@ -234,9 +234,9 @@
       "answer": "d",
       "explanations": {
         "a": "The notes do cache post bodies, keyed by post_id.",
-        "b": "Sorting is not the reason; posts can be ordered by their ids or time either way.",
-        "c": "Pull reads posts from the posts store; copying bodies does not stop it.",
-        "d": "Correct — the notes say store post bodies separately and fetch them in batch, keeping feed lists of small ids per user."
+        "b": "Sorting is not the reason. Posts can be ordered by their ids or time either way.",
+        "c": "Pull reads posts from the posts store. Copying bodies does not stop it.",
+        "d": "Correct. The notes say store post bodies separately and fetch them in batch, keeping feed lists of small ids per user."
       },
       "tags": [
         "caching",
@@ -251,7 +251,7 @@
       "options": [
         {
           "id": "a",
-          "text": "New posts shift offsets so pages repeat; a cursor does not"
+          "text": "New posts shift offsets so pages repeat, but a cursor does not"
         },
         {
           "id": "b",
@@ -268,10 +268,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes use a cursor based on (score, post_id) because it is stable under new inserts, as taught in the pagination lesson.",
+        "a": "Correct. The notes use a cursor based on (score, post_id) because it is stable under new inserts, as taught in the pagination lesson.",
         "b": "Cursor pagination still returns one page at a time.",
         "c": "The offset problem appears with any feed that gets new items, push or pull.",
-        "d": "A cursor continues past the last item seen; it does not restart at the top."
+        "d": "A cursor continues past the last item seen. It does not restart at the top."
       },
       "tags": [
         "pagination"
@@ -302,9 +302,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Background work may take a moment; the benefit is that posting is not held up.",
-        "b": "The post is still saved in the posts database; the event only triggers fan-out.",
-        "c": "Correct — the notes say event-driven fan-out keeps post creation fast and resilient, like the async queues taught in Module 7.",
+        "a": "Background work may take a moment. The benefit is that posting is not held up.",
+        "b": "The post is still saved in the posts database. The event only triggers fan-out.",
+        "c": "Correct. The notes say event-driven fan-out keeps post creation fast and resilient, like the async queues taught in Module 7.",
         "d": "Fan-out goes from the poster to followers' feeds, not the other way."
       },
       "tags": [
@@ -337,8 +337,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Scoring the whole platform per request would be far too expensive; candidates come from the cached feed.",
-        "b": "Correct — the notes describe candidate generation from cached ids, scoring on recency, engagement, and affinity, then truncating to a page.",
+        "a": "Scoring the whole platform per request would be far too expensive. Candidates come from the cached feed.",
+        "b": "Correct. The notes describe candidate generation from cached ids, scoring on recency, engagement, and affinity, then truncating to a page.",
         "c": "Post length is not one of the signals the notes list.",
         "d": "Engagement is one signal among several, not the only ordering rule."
       },
@@ -371,10 +371,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Pulling every account is the pure pull model; hybrid uses the push cache for normal users.",
+        "a": "Pulling every account is the pure pull model. Hybrid uses the push cache for normal users.",
         "b": "Hybrid adds a pull step so celebrity posts do appear.",
-        "c": "This is reversed; normal users are pushed and celebrities are pulled.",
-        "d": "Correct — the notes say hybrid pushes for normal users, only stores celebrity posts, and merges the cached feed with a pull slice from followed celebrities at read time."
+        "c": "This is reversed. Normal users are pushed and celebrities are pulled.",
+        "d": "Correct. The notes say hybrid pushes for normal users, only stores celebrity posts, and merges the cached feed with a pull slice from followed celebrities at read time."
       },
       "tags": [
         "hybrid",
@@ -406,10 +406,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 50M × 20 = 1 billion reads a day, the same total as 100M × 10, and 1 billion ÷ 86,400 ≈ 12,000 per second.",
+        "a": "Correct. 50M × 20 = 1 billion reads a day, the same total as 100M × 10, and 1 billion ÷ 86,400 ≈ 12,000 per second.",
         "b": "Halving the users is cancelled out by doubling the refreshes.",
         "c": "This doubles the refreshes but forgets that the users were halved.",
-        "d": "This is ten times too large; recheck the division by 86,400."
+        "d": "This is ten times too large. Recheck the division by 86,400."
       },
       "tags": [
         "estimation"
@@ -423,27 +423,27 @@
       "options": [
         {
           "id": "a",
-          "text": "One update, because the post is stored once; hybrid changes nothing"
+          "text": "One update, because the post is stored once, and hybrid changes nothing"
         },
         {
           "id": "b",
-          "text": "50 updates, one per thousand followers; hybrid removes the cache"
+          "text": "50 updates, one per thousand followers, and hybrid removes the cache"
         },
         {
           "id": "c",
-          "text": "About 50 million; hybrid stores it once and followers pull it"
+          "text": "About 50 million, and hybrid stores it once and followers pull it"
         },
         {
           "id": "d",
-          "text": "About 50 million updates; hybrid sends them all inside the post request to finish faster"
+          "text": "About 50 million updates, and hybrid sends them all inside the post request to finish faster"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Push writes the post id into every follower's feed, not just once.",
         "b": "Push makes one update per follower, not per thousand.",
-        "c": "Correct — push means one cache update per follower (50M), so the notes' hybrid only stores celebrity posts and pulls them at read time.",
-        "d": "The count is right, but doing it inside the request would make posting very slow; hybrid avoids the fan-out instead."
+        "c": "Correct. Push means one cache update per follower (50M), so the notes' hybrid only stores celebrity posts and pulls them at read time.",
+        "d": "The count is right, but doing it inside the request would make posting very slow. Hybrid avoids the fan-out instead."
       },
       "tags": [
         "celebrity-problem",
@@ -476,7 +476,7 @@
       "answer": "b",
       "explanations": {
         "a": "This is ten times too small.",
-        "b": "Correct — 10,000,000 × 200 × 8 bytes = 16 × 10^9 bytes ≈ 16 GB, using the notes' sizing method.",
+        "b": "Correct. 10,000,000 × 200 × 8 bytes = 16 × 10^9 bytes ≈ 16 GB, using the notes' sizing method.",
         "c": "This is ten times too large.",
         "d": "This is a thousand times too large."
       },
@@ -510,10 +510,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Push suits many readers with modest followers; here reads are cheap anyway with few followees.",
+        "a": "Push suits many readers with modest followers. Here reads are cheap anyway with few followees.",
         "b": "Hybrid exists for social graphs with celebrities, which this small app does not have.",
         "c": "Rare posts make writes cheap, not expensive, so this reasoning is backwards.",
-        "d": "Correct — the notes' table says pull is best for rare posts and small follow lists, since its read cost only hurts users following thousands."
+        "d": "Correct. The notes' table says pull is best for rare posts and small follow lists, since its read cost only hurts users following thousands."
       },
       "tags": [
         "fan-out",
@@ -525,11 +525,11 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain the difference between fan-out on write (push) and fan-out on read (pull), including which operation each makes expensive.",
-      "modelAnswer": "With push, when someone posts, workers add the post id to every follower's cached feed, so writing is expensive but reading a feed is cheap. With pull, nothing is done at post time; when a user opens the feed, the system loads who they follow, fetches their recent posts, and merges them by time. Pull keeps writes cheap but makes reads expensive, especially for users who follow thousands of accounts.",
+      "modelAnswer": "With push, when someone posts, workers add the post id to every follower's cached feed, so writing is expensive but reading a feed is cheap. With pull, nothing is done at post time. When a user opens the feed, the system loads who they follow, fetches their recent posts, and merges them by time. Pull keeps writes cheap but makes reads expensive, especially for users who follow thousands of accounts.",
       "rubric": [
         "Push: post id added to each follower's cached feed at post time",
         "Pull: posts of followees fetched and merged at read time",
-        "Push makes writes costly and reads cheap; pull is the reverse"
+        "Push makes writes costly and reads cheap, and pull is the reverse"
       ],
       "tags": [
         "fan-out"

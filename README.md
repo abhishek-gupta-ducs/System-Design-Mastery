@@ -6,7 +6,7 @@ Career-focused local course built from a ~5h system design video: **9 modules**,
 
 ## Disclaimer
 
-The video lessons are sections of [Telusko's free System Design course on YouTube](https://www.youtube.com/watch?v=Vnm-ycSfJx4). All rights to the videos belong to Telusko; please support the original channel.
+The video lessons are sections of [Telusko's free System Design course on YouTube](https://www.youtube.com/watch?v=Vnm-ycSfJx4). All rights to the videos belong to Telusko. Please support the original channel.
 
 This project is a personal study aid made only for educational purposes. It is not monetized and nothing in it is sold. The notes, quizzes and exams are my own study material built around the videos. If you are the rights holder and want anything removed, please [open an issue](https://github.com/abhishek-gupta-ducs/System-Design-Mastery/issues) and it will be taken down promptly.
 
@@ -14,7 +14,7 @@ This project is a personal study aid made only for educational purposes. It is n
 
 - The site is built and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 - Lessons play the original YouTube video through the embedded YouTube player, limited to each lesson's section (`scripts/youtube-clips.json`, `src/lib/youtube.ts`).
-- YouTube's own controls are hidden; the app draws its own control bar so viewers can only move within the lesson's section.
+- YouTube's own controls are hidden. The app draws its own control bar so viewers can only move within the lesson's section.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Open **http://sysdesign.localhost:5173/** (the port is fixed; `*.localhost` resolves to this machine without any `/etc/hosts` entry). Prefer **Node.js 20+**.
+Open **http://sysdesign.localhost:5173/** (the port is fixed, and `*.localhost` resolves to this machine without any `/etc/hosts` entry). Prefer **Node.js 20+**.
 
 Shortcut: run `sdcourse` in any terminal. It starts the dev server if needed and opens the app.
 
@@ -64,12 +64,12 @@ Shortcut: run `sdcourse` in any terminal. It starts the dev server if needed and
 
 ## Content layout
 
-- `content/modules/<slug>/` — `module.json`, `lessons/*.md`, `quizzes/*.json`, `exams/module.json`
-- `content/final-exam.json` — course final
-- `content/SCHEMA.md` — content contract for contributors
-- `source/chapters/<chapter-slug>.{md,json}` — transcripts of each lesson's section of the video (generated with Whisper)
-- `scripts/chapters.json` — chapter timestamps + module mapping
-- `scripts/youtube-clips.json` — where each lesson's section starts and ends in the YouTube video
+- `content/modules/<slug>/`: `module.json`, `lessons/*.md`, `quizzes/*.json`, `exams/module.json`
+- `content/final-exam.json`: course final
+- `content/SCHEMA.md`: content contract for contributors
+- `source/chapters/<chapter-slug>.{md,json}`: transcripts of each lesson's section of the video (generated with Whisper)
+- `scripts/chapters.json`: chapter timestamps + module mapping
+- `scripts/youtube-clips.json`: where each lesson's section starts and ends in the YouTube video
 
 ## Progress storage
 

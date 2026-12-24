@@ -26,16 +26,16 @@ flowchart LR
   Q -->|no useful index| Full[Full table scan]
 ```
 
-Without a matching index, `WHERE user_id = 9` on a billion-row table reads every page—**O(n)**. With `INDEX(user_id)`, lookup is roughly **O(log n + k)** for matching rows.
+Without a matching index, `WHERE user_id = 9` on a billion-row table reads every page: **O(n)**. With `INDEX(user_id)`, lookup is roughly **O(log n + k)** for matching rows.
 
 **Composite index** `(tenant_id, created_at)` supports:
 
 - `WHERE tenant_id = ?` (prefix rule)
 - `WHERE tenant_id = ? AND created_at > ?`
 
-It generally does **not** help `WHERE created_at > ?` alone—column order matches filter selectivity left-to-right.
+It generally does **not** help `WHERE created_at > ?` alone, because column order matches filter selectivity left-to-right.
 
-**Covering index** includes all columns the query projects, enabling **index-only scans** (no heap fetch)—powerful for hot read paths if you accept write amplification.
+**Covering index** includes all columns the query projects, enabling **index-only scans** (no heap fetch), which is powerful for hot read paths if you accept write amplification.
 
 | Effect | Reads | Writes |
 |--------|-------|--------|
@@ -47,7 +47,7 @@ NoSQL systems index differently (secondary indexes in DynamoDB, MongoDB compound
 
 ### Choosing SQL vs NoSQL
 
-Use a checklist—not a slogan:
+Use a checklist, not a slogan:
 
 1. **Consistency & transactions:** Multi-row invariants? → Relational SQL (or strongly consistent store with explicit transaction API).
 2. **Query flexibility:** Ad-hoc joins, reporting, unpredictable filters? → SQL.
@@ -72,17 +72,17 @@ flowchart TD
   Q5 -->|No| SQL
 ```
 
-Hybrid designs are normal: SQL as source of truth, KV/cache for hot reads, search index (Elasticsearch) for full text—each sync path documented.
+Hybrid designs are normal: SQL as source of truth, KV/cache for hot reads, search index (Elasticsearch) for full text, with each sync path documented.
 
 ## Worked example
 
 Alien Bank transaction history UI: `SELECT * FROM txn WHERE account_id = ? ORDER BY created_at DESC LIMIT 50;`
 
-Index: `(account_id, created_at DESC)`—matches filter + sort, avoids filesort on large histories.
+Index: `(account_id, created_at DESC)`, which matches filter + sort, avoids filesort on large histories.
 
-Choosing store for **rate limit counters** at the API edge: DynamoDB or Redis with TTL beats Postgres row-level lock contention—**but** limits are not financial ledger; loss/repair strategy differs.
+Choosing store for **rate limit counters** at the API edge: DynamoDB or Redis with TTL beats Postgres row-level lock contention, **but** limits are not financial ledger, so loss/repair strategy differs.
 
-Interview sound bite: “PostgreSQL for accounts and transfers; Redis for session and rate limits; we accept eventual consistency on limits but not on balances.”
+Interview sound bite: "PostgreSQL for accounts and transfers, Redis for session and rate limits. We accept eventual consistency on limits but not on balances."
 
 ## Trade-offs
 
@@ -97,11 +97,11 @@ Interview sound bite: “PostgreSQL for accounts and transfers; Redis for sessio
 
 When recommending indexes, cite **exact queries** from the API. Mention `EXPLAIN`, slow-query logs, and p95 SLOs. For SQL vs NoSQL, write a two-column table: entity, store, consistency, reason.
 
-On-call tip: sudden CPU on DB often traces to **new unindexed query** or **cardinality estimate drift**—not always “we need more servers.”
+On-call tip: sudden CPU on DB often traces to **new unindexed query** or **cardinality estimate drift**, not always "we need more servers."
 
 ## Key takeaways
 
 - Indexes trade write cost and storage for read latency on known query shapes.
 - Composite index column order must match how filters run in production.
-- Choose SQL vs NoSQL from transactions, query patterns, and scale—not religion.
-- Hybrid architectures are standard; name sync and consistency per path.
+- Choose SQL vs NoSQL from transactions, query patterns, and scale, not religion.
+- Hybrid architectures are standard, so name sync and consistency per path.

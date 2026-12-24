@@ -1,6 +1,6 @@
 {
   "lessonId": "DEMO-L01",
-  "title": "Smoke Test — Quiz",
+  "title": "Smoke Test: Quiz",
   "questions": [
     {
       "id": "DEMO-L01-mcq-e1",
@@ -16,7 +16,7 @@
       "answer": "b",
       "explanations": {
         "a": "Language is an implementation detail.",
-        "b": "Correct — architecture for functional and non-functional needs.",
+        "b": "Correct. Architecture for functional and non-functional needs.",
         "c": "Tests support quality but do not define architecture.",
         "d": "Branding is unrelated."
       },
@@ -36,7 +36,7 @@
       "answer": "b",
       "explanations": {
         "a": "Features describe what the system does.",
-        "b": "Correct — availability is a quality attribute.",
+        "b": "Correct. Availability is a quality attribute.",
         "c": "Joins are a SQL concept.",
         "d": "Visual design is separate."
       }
@@ -45,7 +45,7 @@
       "id": "DEMO-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 2–3 sentences, why are trade-offs central to system design?",
+      "question": "In 2-3 sentences, why are trade-offs central to system design?",
       "modelAnswer": "Every meaningful choice (consistency vs latency, cost vs reliability) has downsides. Naming trade-offs shows you can ship in production, not just draw boxes.",
       "rubric": [
         "States that choices have costs or downsides",

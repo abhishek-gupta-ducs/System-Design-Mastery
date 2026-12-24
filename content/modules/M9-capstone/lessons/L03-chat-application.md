@@ -17,11 +17,11 @@ clips: []
 
 Chat systems combine:
 
-- **Session layer** — who is connected where (WebSocket gateways).
-- **Messaging layer** — accept, order, persist, fan-out messages.
-- **Sync layer** — clients catch up with history and incremental updates.
+- **Session layer**: who is connected where (WebSocket gateways).
+- **Messaging layer**: accept, order, persist, fan-out messages.
+- **Sync layer**: clients catch up with history and incremental updates.
 
-Distinctions to state early: **1:1** vs **group** vs **channels**; **online** vs **offline** delivery; **at-most-once** vs **at-least-once** (with client dedup).
+Distinctions to state early: **1:1** vs **group** vs **channels**, **online** vs **offline** delivery, and **at-most-once** vs **at-least-once** (with client dedup).
 
 ## Worked example
 
@@ -31,9 +31,9 @@ Distinctions to state early: **1:1** vs **group** vs **channels**; **online** vs
 
 | Feature | Scope |
 |---------|--------|
-| 1:1 chat | Send text, images (metadata + blob URL); read receipts optional |
-| Group chat | Up to 500 members; create, invite, leave |
-| History | Scroll back; search within conversation (phase 2) |
+| 1:1 chat | Send text, images (metadata + blob URL), read receipts optional |
+| Group chat | Up to 500 members: create, invite, leave |
+| History | Scroll back, search within conversation (phase 2) |
 | Presence | Online / last seen |
 | Push | Notify offline users (mobile) |
 
@@ -41,8 +41,8 @@ Distinctions to state early: **1:1** vs **group** vs **channels**; **online** vs
 
 | Attribute | Assumption |
 |-----------|------------|
-| DAU | 50M; 10M concurrent connections peak |
-| Messages | 10B/day (~115k msg/s avg; **500k/s** peak) |
+| DAU | 50M, 10M concurrent connections peak |
+| Messages | 10B/day (~115k msg/s avg, **500k/s** peak) |
 | Latency | Deliver to online recipient p99 &lt; 300 ms |
 | Durability | Messages never lost once ACKed to sender |
 
@@ -50,9 +50,9 @@ Distinctions to state early: **1:1** vs **group** vs **channels**; **online** vs
 
 | Metric | Notes |
 |--------|--------|
-| Storage | 10B × 200 B avg ≈ **2 TB/day** — partition by `conversation_id` + time |
-| Connections | 10M sockets → **thousands of gateway pods**; ~10–50k conn/pod |
-| Fan-out | Group of 500 × 500k grp msg/s worst case — need **caps** and batching |
+| Storage | 10B × 200 B avg ≈ **2 TB/day**, partition by `conversation_id` + time |
+| Connections | 10M sockets → **thousands of gateway pods**, ~10-50k conn/pod |
+| Fan-out | Group of 500 × 500k grp msg/s worst case, so need **caps** and batching |
 
 ### High-level design
 
@@ -86,11 +86,11 @@ flowchart TB
   MSG --> PUSH
 ```
 
-**Send flow (1:1):** Client sends via WebSocket to **gateway**. **Messaging service** validates membership, assigns `message_id` (time-ordered UUID or Snowflake), **persists** append-only row, publishes to **router** with recipient user ids. Router looks up **which gateway** holds recipient connection; forwards payload. Sender gets ACK with `message_id`.
+**Send flow (1:1):** Client sends via WebSocket to **gateway**. **Messaging service** validates membership, assigns `message_id` (time-ordered UUID or Snowflake), **persists** append-only row, publishes to **router** with recipient user ids. Router looks up **which gateway** holds recipient connection and forwards payload. Sender gets ACK with `message_id`.
 
-**Offline:** Persist first; **push** worker triggers APNS/FCM; on open app, client **syncs** `since cursor`.
+**Offline:** Persist first. A **push** worker triggers APNS/FCM, and on open app, client **syncs** `since cursor`.
 
-**Group:** Persist once; **fan-out** via per-member inbox pointers or **read from shared conversation log** (preferred for large groups — clients read same stream).
+**Group:** Persist once, then **fan-out** via per-member inbox pointers or **read from shared conversation log** (preferred for large groups, since clients read same stream).
 
 ### Deep dives
 
@@ -101,10 +101,10 @@ Per-conversation **total order** via single partition key (`conversation_id`) in
 Heartbeats to gateway → aggregate in **Redis** `user_id → gateway_id, expiry`. TTL marks offline.
 
 **3. Storage model**  
-Table keyed `(conversation_id, message_id)` or time bucket. Hot recent tail cached. Media in **object storage**; DB stores URL + metadata.
+Table keyed `(conversation_id, message_id)` or time bucket. Hot recent tail cached. Media in **object storage**, and DB stores URL + metadata.
 
 **4. Sync API**  
-`GET /conversations/{id}/messages?after={cursor}&limit=50` for backfill; live via WebSocket.
+`GET /conversations/{id}/messages?after={cursor}&limit=50` for backfill, and live via WebSocket.
 
 **5. Scale limits**  
 Megagroups (&gt;100k) → shift to **channel** model (Module-style feed fan-out). Cap group size for v1.
@@ -123,12 +123,12 @@ Megagroups (&gt;100k) → shift to **channel** model (Module-style feed fan-out)
 
 Clarify **1:1 vs group** and **max group size**. Say **persist then deliver** for durability.
 
-**Rubric:** Connection layer separate from storage; message IDs and ordering; offline push + sync; fan-out strategy; no single DB for all websocket fan-out.
+**Rubric:** Connection layer separate from storage, message IDs and ordering, offline push + sync, fan-out strategy, no single DB for all websocket fan-out.
 
-Mistakes: no persistence before ACK; broadcasting groups by naive N inserts; ignoring sticky sessions.
+Mistakes: no persistence before ACK, broadcasting groups by naive N inserts, ignoring sticky sessions.
 
 ## Key takeaways
 
 - **Gateway (stateful) + stateless messaging service + append-only store** is the standard pattern.
 - **Conversation-scoped ordering** and **idempotent message IDs** handle retries.
-- Group chat fan-out must match **member count** — shared log beats per-user copies for large rooms.
+- Group chat fan-out must match **member count**: shared log beats per-user copies for large rooms.

@@ -19,10 +19,10 @@ A news feed shows a **chronological or ranked list of posts** from people you fo
 
 Actors:
 
-- **Post service** — create post, media references.
-- **Graph service** — follow relationships.
-- **Feed service** — merge posts into consumable timeline.
-- **Ranking** — optional ML/heuristics on read path.
+- **Post service**: create post, media references.
+- **Graph service**: follow relationships.
+- **Feed service**: merge posts into consumable timeline.
+- **Ranking**: optional ML/heuristics on read path.
 
 The hard part is **fan-out** when a user has many followers or follows many users.
 
@@ -34,7 +34,7 @@ The hard part is **fan-out** when a user has many followers or follows many user
 
 | Feature | Notes |
 |---------|--------|
-| Post | Text + optional media; visibility public/followers |
+| Post | Text + optional media, visibility public/followers |
 | Follow | Follow/unfollow users |
 | Home feed | Posts from followees, ranked or reverse-chron |
 | Profile feed | Single user's posts |
@@ -45,7 +45,7 @@ The hard part is **fan-out** when a user has many followers or follows many user
 | Attribute | Assumption |
 |-----------|------------|
 | Users | 300M MAU, 100M DAU |
-| Follow graph | Avg 200 followees; max 5k (cap) |
+| Follow graph | Avg 200 followees, max 5k (cap) |
 | Posts | 500M posts/day |
 | Feed read | Each DAU refreshes feed 10×/day → **~12k feed reads/s** avg |
 
@@ -54,9 +54,9 @@ The hard part is **fan-out** when a user has many followers or follows many user
 | Metric | Math |
 |--------|------|
 | Post writes | 500M/day ≈ **6k posts/s** avg |
-| Worst celebrity | 1 post × 50M followers — **push** model impractical |
-| Storage | Posts 500M × 1 KB ≈ **500 GB/day** metadata; media in object store |
-| Fan-out cache | If push 100M users × 500 post ids × 8 B — hundreds of GB active |
+| Worst celebrity | 1 post × 50M followers, so **push** model impractical |
+| Storage | Posts 500M × 1 KB ≈ **500 GB/day** metadata, media in object store |
+| Fan-out cache | If push 100M users × 500 post ids × 8 B: hundreds of GB active |
 
 ### High-level design
 
@@ -90,24 +90,24 @@ flowchart TB
 ### Deep dives
 
 **1. Fan-out on write (push)**  
-On new post, worker loads follower list, **prepends post id** to each follower's feed cache (Redis list/ZSET capped at K items). **Read:** O(K) from cache; fetch post bodies batch from Post DB.
+On new post, worker loads follower list, **prepends post id** to each follower's feed cache (Redis list/ZSET capped at K items). **Read:** O(K) from cache, then fetch post bodies batch from Post DB.
 
 Works when followers are modest. **Celebrity problem:** defer high-follower accounts to **pull on read** (hybrid).
 
 **2. Fan-out on read (pull)**  
-On read, load followees list, query recent posts per followee, **merge-sort** by time. Simple writes; expensive reads for users following thousands.
+On read, load followees list, query recent posts per followee, **merge-sort** by time. Simple writes, but expensive reads for users following thousands.
 
 **3. Hybrid (production default)**  
-Push for **normal users**; **only store post** for celebrities; at read time merge **cached push feed** + **pull slice** from celebrity accounts user follows.
+Push for **normal users**, and **only store post** for celebrities. At read time, merge **cached push feed** + **pull slice** from celebrity accounts user follows.
 
 **4. Ranking**  
 Candidate generation from cached ids → score (recency, engagement, affinity) → truncate page. Precompute heavy features async.
 
 **5. Pagination**  
-Cursor based on `(score, post_id)` not offset — stable under new inserts.
+Cursor based on `(score, post_id)` not offset, so it stays stable under new inserts.
 
 **6. Hot path caching**  
-Post bodies by `post_id`; feed list ids per `user_id`.
+Post bodies by `post_id`, and feed list ids per `user_id`.
 
 ## Trade-offs
 
@@ -121,12 +121,12 @@ Post bodies by `post_id`; feed list ids per `user_id`.
 
 Ask **read vs write QPS** and **follower distribution**. Name the **celebrity** case before interviewer does.
 
-**Rubric:** Push/pull/hybrid explained; feed cache structure; cursor pagination; async fan-out workers; ranking optional layer.
+**Rubric:** Push/pull/hybrid explained, feed cache structure, cursor pagination, async fan-out workers, ranking optional layer.
 
-Mistakes: push fan-out to 50M followers synchronously in request path; offset pagination; one SQL join for entire feed.
+Mistakes: push fan-out to 50M followers synchronously in request path, offset pagination, one SQL join for entire feed.
 
 ## Key takeaways
 
-- Feeds are a **fan-out problem** — hybrid push/pull handles celebrities.
-- **Cap cached feed length**; store post bodies separately for batch fetch.
+- Feeds are a **fan-out problem**, and hybrid push/pull handles celebrities.
+- **Cap cached feed length**, and store post bodies separately for batch fetch.
 - **Event-driven fan-out** keeps post creation fast and resilient.

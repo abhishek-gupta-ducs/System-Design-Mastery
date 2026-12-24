@@ -20,10 +20,10 @@ Load balancers operate at different depths in the network stack:
 
 ```mermaid
 flowchart TB
-  subgraph L7 [Layer 7 — Application]
+  subgraph L7 [Layer 7 - Application]
     H[Host, path, headers, cookies, HTTP method]
   end
-  subgraph L4 [Layer 4 — Transport]
+  subgraph L4 [Layer 4 - Transport]
     T[TCP/UDP, IP, port]
   end
   Client --> L7
@@ -67,25 +67,25 @@ Examples: NGINX, Envoy, HAProxy HTTP mode, cloud **Application Load Balancers (A
 
 - **L4** front door for extreme connection counts, gaming UDP, database proxy TCP, or TLS passthrough to backends that must see client certs end-to-end.
 - **L7** for typical REST/GraphQL APIs, path-based microservice routing, canary by header, and central TLS + HTTP policy.
-- **Stacked**: L4 NLB → L7 Envoy fleet → apps is common at scale (L4 spreads connections; L7 enriches routing).
+- **Stacked**: L4 NLB → L7 Envoy fleet → apps is common at scale (L4 spreads connections, L7 enriches routing).
 
 ## Worked example
 
-One company runs `www` static assets and `api` on different Kubernetes services behind one public IP. An **ALB (L7)** uses host-based rules: `api.example.com` → API service, `www.example.com` → CDN origin. A gaming matchmaking service uses **UDP L4** NLB with millions of short packets — L7 HTTP parsing would be irrelevant.
+One company runs `www` static assets and `api` on different Kubernetes services behind one public IP. An **ALB (L7)** uses host-based rules: `api.example.com` → API service, `www.example.com` → CDN origin. A gaming matchmaking service uses **UDP L4** NLB with millions of short packets, so L7 HTTP parsing would be irrelevant.
 
 ## Trade-offs
 
 L7 power brings **complexity** (rule ordering, body buffering limits, request size attacks). Misconfigured buffering can break streaming. L4 simplicity means **routing logic moves to clients or DNS** (multiple hostnames) or to an additional L7 hop.
 
-**gRPC** and **HTTP/2** need L7-aware proxies for advanced routing; blind TCP forward still works for many deployments.
+**gRPC** and **HTTP/2** need L7-aware proxies for advanced routing, but blind TCP forward still works for many deployments.
 
 ## In interviews / at work
 
-Name the layer when you propose a component: “**L7 reverse proxy** for path-based routing and TLS termination.” Ask about **TLS** end-to-end requirements, **WebSockets**, and whether routing is **host/path** or only **port**. In AWS/GCP/Azure interviews, tie NLB≈L4 and ALB≈L7 as shorthand, noting vendor nuance.
+Name the layer when you propose a component: "**L7 reverse proxy** for path-based routing and TLS termination." Ask about **TLS** end-to-end requirements, **WebSockets**, and whether routing is **host/path** or only **port**. In AWS/GCP/Azure interviews, tie NLB≈L4 and ALB≈L7 as shorthand, noting vendor nuance.
 
 ## Key takeaways
 
-- **L4** = fast connection forwarding; **L7** = HTTP-aware routing and policy.
+- **L4** = fast connection forwarding, and **L7** = HTTP-aware routing and policy.
 - Most product APIs use **L7** (or L7 behind L4) for host/path rules and TLS offload.
 - Choose L4 when the protocol is not HTTP or when you need maximum connection efficiency with minimal inspection.
 - Layer choice affects **stickiness**, **observability**, and **deploy/canary** tactics.

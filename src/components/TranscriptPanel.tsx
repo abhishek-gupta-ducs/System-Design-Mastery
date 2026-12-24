@@ -42,7 +42,7 @@ export function TranscriptPanel({
     <aside className="transcript-panel">
       {onToggle ? (
         <button type="button" className="transcript-toggle" onClick={onToggle}>
-          {open ? "Hide transcript" : "Show transcript"} — {transcript.title}
+          {open ? "Hide transcript" : "Show transcript"}: {transcript.title}
         </button>
       ) : (
         <h3 className="transcript-heading">{transcript.title}</h3>

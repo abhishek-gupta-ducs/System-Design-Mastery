@@ -16,7 +16,7 @@ clips: ["28-load-balancing-algorithms"]
 
 ## Core concepts
 
-The **algorithm** chooses a backend from a healthy pool. No algorithm fixes overload if instances are too small — it only spreads work according to its rules.
+The **algorithm** chooses a backend from a healthy pool. No algorithm fixes overload if instances are too small. It only spreads work according to its rules.
 
 ```mermaid
 flowchart TB
@@ -39,7 +39,7 @@ flowchart TB
 
 ### Round robin
 
-Cycle through backends in order: A → B → C → A. Simple and fair when requests are **homogeneous** and work is **short**. Default for many stateless REST APIs. The LB keeps no per-server state — just a counter for "who is next" — which is why it is so easy to implement.
+Cycle through backends in order: A → B → C → A. Simple and fair when requests are **homogeneous** and work is **short**. Default for many stateless REST APIs. The LB keeps no per-server state (just a counter for "who is next"), which is why it is so easy to implement.
 
 **Weakness (video example):** if S1 has 4 GB RAM / 16 cores, S2 8 GB / 32 cores and S3 16 GB / 64 cores, round robin still gives each one-third of the traffic. S3 sits partly idle while S1 struggles and may overheat or fail.
 
@@ -47,7 +47,7 @@ Cycle through backends in order: A → B → C → A. Simple and fair when reque
 
 Same cycle but backends with higher **weight** receive proportionally more traffic. Use when instances differ in capacity (larger VM, canary with 5% weight, mixed hardware). Video example: S1 (8 GB) weight 1, S2 (16 GB) weight 2, S3 (32 GB) weight 3.
 
-> **Note:** the video describes weighted round robin as "the request goes to the server with the most weight." More precisely, weights set the **proportion** of traffic: with weights 3:2:1, S3 gets 3 of every 6 requests, S2 gets 2 and S1 gets 1 — the heaviest server does not receive every request.
+> **Note:** the video describes weighted round robin as "the request goes to the server with the most weight." More precisely, weights set the **proportion** of traffic: with weights 3:2:1, S3 gets 3 of every 6 requests, S2 gets 2 and S1 gets 1. The heaviest server does not receive every request.
 
 ### Least connections
 
@@ -65,34 +65,34 @@ Video's disadvantages:
 
 Send the next request to the server with the **lowest average response time** (often combined with active connections). Video example: S1 averages 50 ms, S2 averages 10 ms → the next request goes to S2. This reflects real server performance, so it suits latency-sensitive systems like **trading apps and search engines**.
 
-Disadvantages: the LB must continuously measure and average response times for every server (more computation), and traffic **spikes** distort the averages. A fast average does not always mean a bigger machine — it may just be serving cheaper requests.
+Disadvantages: the LB must continuously measure and average response times for every server (more computation), and traffic **spikes** distort the averages. A fast average does not always mean a bigger machine. It may just be serving cheaper requests.
 
 ### IP hash (source IP hash)
 
-Hash client IP → pick backend. Same client tends to hit the same server (**stickiness** without cookies). Fragile behind NAT (many users share one IP) and uneven if a few IPs dominate traffic. Video example: S1 owns hash values 1–10, S2 owns 11–20; a client whose IP hashes to 5 always goes to S1, so session data stays on one server.
+Hash client IP → pick backend. Same client tends to hit the same server (**stickiness** without cookies). Fragile behind NAT (many users share one IP) and uneven if a few IPs dominate traffic. Video example: S1 owns hash values 1-10, S2 owns 11-20. A client whose IP hashes to 5 always goes to S1, so session data stays on one server.
 
-Video's disadvantages: if that server fails, the session moves to another server that lacks the data unless it was replicated; and **adding or removing a server** requires reassigning hash ranges, which remaps many clients. That is why the video calls it a fit for legacy monolithic apps — modern systems keep sessions in **JWTs** or a shared store like **Redis**, so any server can serve any request. Mobile clients also change IPs frequently, which breaks IP-based stickiness.
+Video's disadvantages: if that server fails, the session moves to another server that lacks the data unless it was replicated, and **adding or removing a server** requires reassigning hash ranges, which remaps many clients. That is why the video calls it a fit for legacy monolithic apps. Modern systems keep sessions in **JWTs** or a shared store like **Redis**, so any server can serve any request. Mobile clients also change IPs frequently, which breaks IP-based stickiness.
 
 ### Geo-based routing
 
-Route users to the server **closest to them** — users in India to the India server, users in the US to the US server — to cut network latency. Google and Facebook route requests to nearby data centers this way. The LB needs to know where each user is and where each server is.
+Route users to the server **closest to them** (users in India to the India server, users in the US to the US server) to cut network latency. Google and Facebook route requests to nearby data centers this way. The LB needs to know where each user is and where each server is.
 
-Video's disadvantages: more information for the LB to manage; each region typically needs its own **database** with replication/partitioning; if a region's server fails, traffic must be rerouted to another server that has the user's data; and **VPNs/proxies** can misreport a user's location. In practice geo routing is usually done at the **DNS / global load balancer** layer (GeoDNS, anycast) before a regional LB picks a server.
+Video's disadvantages: more information for the LB to manage, each region typically needs its own **database** with replication/partitioning, if a region's server fails, traffic must be rerouted to another server that has the user's data, and **VPNs/proxies** can misreport a user's location. In practice geo routing is usually done at the **DNS / global load balancer** layer (GeoDNS, anycast) before a regional LB picks a server.
 
 ### Hybrid approaches
 
-The video stresses that real load balancers rarely use a single algorithm — they **combine** them, e.g. IP hash with round robin, or least connections with least response time.
+The video stresses that real load balancers rarely use a single algorithm. They **combine** them, e.g. IP hash with round robin, or least connections with least response time.
 
 ### Consistent hashing (overview)
 
-For caches, shards, or gateways with many nodes: map keys and nodes onto a ring so adding/removing one node only moves a **fraction** of keys (unlike `hash % N`). Virtual nodes smooth load. Full deep dive appears in distributed-data modules; here it matters when LB or proxy layer shards by key (e.g., connection tables, custom gateways).
+For caches, shards, or gateways with many nodes: map keys and nodes onto a ring so adding/removing one node only moves a **fraction** of keys (unlike `hash % N`). Virtual nodes smooth load. Full deep dive appears in distributed-data modules. Here it matters when LB or proxy layer shards by key (e.g., connection tables, custom gateways).
 
 | Algorithm | Best when | Watch out |
 |-----------|-----------|-----------|
 | Round robin | Stateless, similar latency | Long requests pile on one host under RR timing |
 | Weighted RR | Heterogeneous capacity | Wrong weights starve or overload |
-| Least connections | Variable request duration | Connection counting cost; HTTP/2 multiplexing |
-| Least response time | Latency-sensitive (trading, search) | Measurement overhead; spikes skew averages |
+| Least connections | Variable request duration | Connection counting cost, HTTP/2 multiplexing |
+| Least response time | Latency-sensitive (trading, search) | Measurement overhead, spikes skew averages |
 | IP hash | Simple stickiness without app cookies | NAT skew, hot IPs, remapping on scale |
 | Geo-based | Global user base | Per-region data, failover, VPN misrouting |
 | Consistent hash | Sharded pools, minimal remapping on scale | Hot keys still hot |
@@ -103,17 +103,17 @@ A video upload API: uploads hold connections for minutes. Pure round robin can l
 
 ## Trade-offs
 
-Simpler algorithms are easier to reason about and debug. Smarter algorithms need more LB state (connection counts, weights) and can interact badly with **keep-alive** and **HTTP/2** (many streams, one connection). For **canary** releases, weighted routing is explicit; feature flags are an alternative at the app layer.
+Simpler algorithms are easier to reason about and debug. Smarter algorithms need more LB state (connection counts, weights) and can interact badly with **keep-alive** and **HTTP/2** (many streams, one connection). For **canary** releases, weighted routing is explicit, and feature flags are an alternative at the app layer.
 
 ## In interviews / at work
 
-Default answer for stateless services: **round robin** (or weighted for canaries). Mention **least connections** when you describe long polls, SSE, WebSockets, or heavy tail latency. Mention **consistent hashing** when discussing shard-aware proxies or minimal redistribution on cluster resize — not as a generic HTTP LB default.
+Default answer for stateless services: **round robin** (or weighted for canaries). Mention **least connections** when you describe long polls, SSE, WebSockets, or heavy tail latency. Mention **consistent hashing** when discussing shard-aware proxies or minimal redistribution on cluster resize, not as a generic HTTP LB default.
 
 ## Key takeaways
 
 - Match the algorithm to **request shape** and **instance homogeneity**.
 - Round robin + stateless apps is the common interview baseline.
 - Least connections helps **long-lived** or **variable-duration** work.
-- IP hash gives crude stickiness; prefer app-level session stores (JWT, Redis) when possible.
-- Least response time and geo-based routing optimize for latency; production LBs usually combine several algorithms.
+- IP hash gives crude stickiness. Prefer app-level session stores (JWT, Redis) when possible.
+- Least response time and geo-based routing optimize for latency. Production LBs usually combine several algorithms.
 - Consistent hashing minimizes remapping when backend **count changes** for keyed traffic.

@@ -1,6 +1,6 @@
 {
   "lessonId": "M9-L05",
-  "title": "Rate Limiter Design — Quiz",
+  "title": "Rate Limiter Design: Quiz",
   "questions": [
     {
       "id": "M9-L05-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "500 signals a server fault, not that the client sent too many requests.",
-        "b": "Correct — the notes say a limited request gets HTTP 429 with Retry-After and a consistent error body.",
+        "b": "Correct. The notes say a limited request gets HTTP 429 with Retry-After and a consistent error body.",
         "c": "404 would wrongly say the resource does not exist.",
         "d": "200 hides the limit, so the client cannot tell it should slow down."
       },
@@ -61,10 +61,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "A limiter decides whether a request may pass; it does not speed up the work itself.",
+        "a": "A limiter decides whether a request may pass. It does not speed up the work itself.",
         "b": "A limiter uses identity (such as an API key) but does not replace authentication.",
         "c": "The limiter keeps counters, not copies of requests.",
-        "d": "Correct — the notes list protection from abuse, fair sharing, and tiered products (free vs paid quotas)."
+        "d": "Correct. The notes list protection from abuse, fair sharing, and tiered products (free vs paid quotas)."
       },
       "tags": [
         "requirements"
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes list IP, API key, user id, or a combination as identities.",
+        "a": "Correct. The notes list IP, API key, user id, or a combination as identities.",
         "b": "Response size describes the request, not who sent it.",
         "c": "CPU usage is a machine metric, not a client identity.",
         "d": "The data center's time zone is the same for every client."
@@ -131,8 +131,8 @@
       "explanations": {
         "a": "This describes the fixed window algorithm.",
         "b": "This describes the sliding window log.",
-        "c": "Correct — the notes say tokens refill at rate r up to a capacity, and a request is allowed if a token is available, which is then used.",
-        "d": "Token bucket lets the client continue once tokens refill; nothing is permanent."
+        "c": "Correct. The notes say tokens refill at rate r up to a capacity, and a request is allowed if a token is available, which is then used.",
+        "d": "Token bucket lets the client continue once tokens refill. Nothing is permanent."
       },
       "tags": [
         "token-bucket"
@@ -163,10 +163,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Client-side limits can be bypassed; the design enforces limits on the server side.",
-        "b": "Correct — the diagram goes client → API gateway/LB → rate limiter middleware → backend services.",
+        "a": "Client-side limits can be bypassed. The design enforces limits on the server side.",
+        "b": "Correct. The diagram goes client → API gateway/LB → rate limiter middleware → backend services.",
         "c": "Checking after the backend would not protect it from the load.",
-        "d": "The config store holds the rules; the limiter reads them but runs separately."
+        "d": "The config store holds the rules. The limiter reads them but runs separately."
       },
       "tags": [
         "architecture"
@@ -197,7 +197,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say fixed window has a boundary spike at rollovers, since each minute's counter starts fresh.",
+        "a": "Correct. The notes say fixed window has a boundary spike at rollovers, since each minute's counter starts fresh.",
         "b": "Growing memory per request is the drawback of the sliding window log.",
         "c": "Counting with INCR is simple and works at high traffic.",
         "d": "Each window has its own counter, so the count does reset."
@@ -231,9 +231,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Precision means it does not allow extra bursts; that is not the problem.",
-        "b": "Any algorithm can lead to a 429; the response is separate from the algorithm.",
-        "c": "Correct — the notes say the log is precise but memory per key grows with the window, so it suits only low-volume strict limits.",
+        "a": "Precision means it does not allow extra bursts. That is not the problem.",
+        "b": "Any algorithm can lead to a 429. The response is separate from the algorithm.",
+        "c": "Correct. The notes say the log is precise but memory per key grows with the window, so it suits only low-volume strict limits.",
         "d": "The notes' concern is memory, not the number of servers."
       },
       "tags": [
@@ -268,7 +268,7 @@
         "a": "A longer window does not stop two servers reading the same value at once.",
         "b": "Separate counters per server make the count less accurate, not more.",
         "c": "Blocking both would wrongly reject a request that was within the limit.",
-        "d": "Correct — the notes run the check atomically in Redis (INCR + EXPIRE), so concurrent servers cannot both see 99."
+        "d": "Correct. The notes run the check atomically in Redis (INCR + EXPIRE), so concurrent servers cannot both see 99."
       },
       "tags": [
         "atomicity",
@@ -283,11 +283,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Payments fail open (allow traffic); public reads fail closed (block traffic)"
+          "text": "Payments fail open (allow traffic), while public reads fail closed (block traffic)"
         },
         {
           "id": "b",
-          "text": "Payments fail closed (block traffic); public reads fail open (allow traffic) with an alert"
+          "text": "Payments fail closed (block traffic), while public reads fail open (allow traffic) with an alert"
         },
         {
           "id": "c",
@@ -301,8 +301,8 @@
       "answer": "b",
       "explanations": {
         "a": "This is reversed from what the notes describe.",
-        "b": "Correct — the notes say payments often fail closed, while public read APIs often fail open with an alert.",
-        "c": "The notes say the choice depends on the API; payments usually fail closed.",
+        "b": "Correct. The notes say payments often fail closed, while public read APIs often fail open with an alert.",
+        "c": "The notes say the choice depends on the API. Payments usually fail closed.",
         "d": "The notes say public read APIs usually fail open, so not both."
       },
       "tags": [
@@ -317,7 +317,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It undercounts, letting extra requests through; fine for abuse"
+          "text": "It undercounts, letting extra requests through, which is fine for abuse"
         },
         {
           "id": "b",
@@ -334,7 +334,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say local counters underestimate global usage (more permissive), fine for abuse protection, while stricter tiers use central Redis.",
+        "a": "Correct. The notes say local counters underestimate global usage (more permissive), fine for abuse protection, while stricter tiers use central Redis.",
         "b": "Each server sees only part of the traffic, so it tends to undercount, not overcount.",
         "c": "Between syncs each server misses the others' requests, so it is approximate.",
         "d": "Each server still limits with its local count between syncs."
@@ -368,9 +368,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Capacity is only the upper limit; the bucket has not refilled that far yet.",
+        "a": "Capacity is only the upper limit. The bucket has not refilled that far yet.",
         "b": "The refill rate applies per second, and 3 seconds have passed.",
-        "c": "Correct — tokens = min(10, 0 + 3 × 2) = 6, so 6 requests are allowed and 2 are rejected, using the notes' refill formula.",
+        "c": "Correct. Tokens = min(10, 0 + 3 × 2) = 6, so 6 requests are allowed and 2 are rejected, using the notes' refill formula.",
         "d": "Tokens refill over time, so the bucket is no longer empty at 3 seconds."
       },
       "tags": [
@@ -406,7 +406,7 @@
         "a": "That would be true for a sliding window, but a fixed window resets at 12:01:00.",
         "b": "The first 100 fit the 12:00 window and the next 100 fit the 12:01 window.",
         "c": "Averaging two windows is a mitigation the notes mention, not how a plain fixed window works.",
-        "d": "Correct — each minute has its own counter, so 200 requests pass in about one second; this is the boundary spike the notes warn about."
+        "d": "Correct. Each minute has its own counter, so 200 requests pass in about one second. This is the boundary spike the notes warn about."
       },
       "tags": [
         "fixed-window",
@@ -439,7 +439,7 @@
       "answer": "b",
       "explanations": {
         "a": "Each server only sees a quarter of the traffic, so none of them reaches 100 until much more has passed.",
-        "b": "Correct — with no syncing each server allows 100, so up to 4 × 100 = 400 pass; this is why the notes say local counters are more permissive.",
+        "b": "Correct. With no syncing each server allows 100, so up to 4 × 100 = 400 pass. This is why the notes say local counters are more permissive.",
         "c": "The servers each enforce the full 100, not a quarter of it.",
         "d": "Without syncing nothing is shared between servers."
       },
@@ -473,7 +473,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — for hot keys the notes say to shard the limit across internal sub-keys or give a dedicated higher quota with monitoring.",
+        "a": "Correct. For hot keys the notes say to shard the limit across internal sub-keys or give a dedicated higher quota with monitoring.",
         "b": "Storing every request makes the key heavier, not lighter.",
         "c": "Removing the limit gives up the protection the limiter exists for.",
         "d": "The limiter would still count every request, and the backend would lose its protection."
@@ -490,26 +490,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Log about 800 MB; token bucket about 16 MB"
+          "text": "Log about 800 MB, token bucket about 16 MB"
         },
         {
           "id": "b",
-          "text": "Log about 8 GB; token bucket about 8 GB"
+          "text": "Log about 8 GB, token bucket about 8 GB"
         },
         {
           "id": "c",
-          "text": "Log about 8 GB; token bucket about 160 MB"
+          "text": "Log about 8 GB, token bucket about 160 MB"
         },
         {
           "id": "d",
-          "text": "Log about 80 GB; token bucket about 1.6 GB"
+          "text": "Log about 80 GB, token bucket about 1.6 GB"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "Both figures are ten times too small.",
         "b": "The log size is right, but the token bucket stores 2 numbers per key, not 100.",
-        "c": "Correct — 10M × 100 × 8 B = 8 GB for the log, and 10M × 2 × 8 B = 160 MB for the bucket, which is why the notes call token bucket about constant memory per key.",
+        "c": "Correct. 10M × 100 × 8 B = 8 GB for the log, and 10M × 2 × 8 B = 160 MB for the bucket, which is why the notes call token bucket about constant memory per key.",
         "d": "Both figures are ten times too large."
       },
       "tags": [
@@ -522,10 +522,10 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain how a token bucket decides whether to allow a request, and why it allows short bursts.",
-      "modelAnswer": "The bucket has a capacity and refills tokens at a steady rate r, never going above the capacity. When a request arrives, the tokens are topped up for the time passed; if at least one token is left, one is used and the request is allowed, otherwise it is rejected with 429. Because a full bucket can hold up to capacity tokens, a client that has been quiet can send a burst, while the refill rate still bounds the average.",
+      "modelAnswer": "The bucket has a capacity and refills tokens at a steady rate r, never going above the capacity. When a request arrives, the tokens are topped up for the time passed. If at least one token is left, one is used and the request is allowed, otherwise it is rejected with 429. Because a full bucket can hold up to capacity tokens, a client that has been quiet can send a burst, while the refill rate still bounds the average.",
       "rubric": [
         "Tokens refill at a steady rate up to a capacity",
-        "A request uses one token if available; otherwise it is rejected (429)",
+        "A request uses one token if available, otherwise it is rejected (429)",
         "Capacity allows bursts while the refill rate bounds the average"
       ],
       "tags": [
@@ -541,7 +541,7 @@
       "rubric": [
         "Central Redis: accurate global count, but extra latency and hot keys",
         "Local counters: fast but underestimate usage (more permissive)",
-        "Local fits abuse protection; central fits strict tiers"
+        "Local fits abuse protection, while central fits strict tiers"
       ],
       "tags": [
         "distributed"

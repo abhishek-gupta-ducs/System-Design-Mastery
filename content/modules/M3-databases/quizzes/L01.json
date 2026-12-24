@@ -1,12 +1,12 @@
 {
   "lessonId": "M3-L01",
-  "title": "Database Intro — Quiz",
+  "title": "Database Intro: Quiz",
   "questions": [
     {
       "id": "M3-L01-mcq-e1",
       "type": "mcq",
       "difficulty": "easy",
-      "question": "In the video's client–server picture, why do we need a database instead of keeping user data only in the server's memory?",
+      "question": "In the video's client-server picture, why do we need a database instead of keeping user data only in the server's memory?",
       "options": [
         {
           "id": "a",
@@ -27,10 +27,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video never says memory is limited to text; the problem is that memory is wiped on restart.",
-        "b": "Correct — the video explains that a restart clears the server's data, so anything users need next time must be stored in a database.",
-        "c": "Clients do send data to the server in the video's picture; the issue is where the server keeps it.",
-        "d": "The video does not tie the number of users to having a database; it focuses on data being lost on restart."
+        "a": "The video never says memory is limited to text. The problem is that memory is wiped on restart.",
+        "b": "Correct. The video explains that a restart clears the server's data, so anything users need next time must be stored in a database.",
+        "c": "Clients do send data to the server in the video's picture. The issue is where the server keeps it.",
+        "d": "The video does not tie the number of users to having a database. It focuses on data being lost on restart."
       },
       "tags": [
         "database-basics"
@@ -62,8 +62,8 @@
       "answer": "c",
       "explanations": {
         "a": "Vertical and horizontal are ways to scale, not the two storage approaches named in this video.",
-        "b": "The video moves data off the server into a database; it does not split approaches into client and server storage.",
-        "c": "Correct — the video says there are two approaches to storing data: SQL (relational) and NoSQL.",
+        "b": "The video moves data off the server into a database. It does not split approaches into client and server storage.",
+        "c": "Correct. The video says there are two approaches to storing data: SQL (relational) and NoSQL.",
         "d": "Caches and cookies are not presented as the two broad ways to store an application's main data."
       },
       "tags": [
@@ -90,15 +90,15 @@
         },
         {
           "id": "d",
-          "text": "NoSQL is not one thing; it covers many different options."
+          "text": "NoSQL is not one thing. It covers many different options."
         }
       ],
       "answer": "d",
       "explanations": {
-        "a": "The analogy is about variety, not about age; the video presents NoSQL as a current option.",
+        "a": "The analogy is about variety, not about age. The video presents NoSQL as a current option.",
         "b": "The analogy has nothing to do with the programming language your app uses.",
         "c": "The analogy shows they are different: one is a single approach and the other is many approaches.",
-        "d": "Correct — just as \"no-Java\" could mean many other languages, NoSQL covers many storage styles such as key-value, column, graph, and document."
+        "d": "Correct. Just as \"no-Java\" could mean many other languages, NoSQL covers many storage styles such as key-value, column, graph, and document."
       },
       "tags": [
         "sql-vs-nosql"
@@ -129,7 +129,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video lists Cassandra and MongoDB as options on the NoSQL side.",
+        "a": "Correct. The video lists Cassandra and MongoDB as options on the NoSQL side.",
         "b": "The video gives PostgreSQL and MySQL as examples of the SQL (relational) approach.",
         "c": "MongoDB is a NoSQL example, but MySQL is one of the video's SQL examples.",
         "d": "Cassandra is a NoSQL example, but PostgreSQL is one of the video's SQL examples."
@@ -165,7 +165,7 @@
       "explanations": {
         "a": "Key-value is one of the NoSQL forms the video lists.",
         "b": "Graphs of nodes are one of the NoSQL forms the video lists.",
-        "c": "Correct — the video describes SQL (RDBMS) as tables, rows, and columns, with tables connected by relationships.",
+        "c": "Correct. The video describes SQL (RDBMS) as tables, rows, and columns, with tables connected by relationships.",
         "d": "Documents are one of the NoSQL forms the video lists."
       },
       "tags": [
@@ -198,8 +198,8 @@
       "answer": "b",
       "explanations": {
         "a": "Uploads happen once per photo while views happen thousands of times, so writes are the minority.",
-        "b": "Correct — the notes describe social feeds and content as read-heavy, meaning reads far outnumber writes.",
-        "c": "Large files do not make a workload analytical; analytics means studying large amounts of past data.",
+        "b": "Correct. The notes describe social feeds and content as read-heavy, meaning reads far outnumber writes.",
+        "c": "Large files do not make a workload analytical. Analytics means studying large amounts of past data.",
         "d": "The scenario says photos are viewed many times, so they are clearly read again."
       },
       "tags": [
@@ -232,8 +232,8 @@
       "answer": "c",
       "explanations": {
         "a": "OLTP is many small reads and writes serving live users, not a big study of years of history.",
-        "b": "Point reads fetch one record at a time; this report scans years of records.",
-        "c": "Correct — the notes define OLAP as analytics over large historical datasets, which is exactly a multi-year sales trend report.",
+        "b": "Point reads fetch one record at a time. This report scans years of records.",
+        "c": "Correct. The notes define OLAP as analytics over large historical datasets, which is exactly a multi-year sales trend report.",
         "d": "Producing one report is mostly reading lots of data, not writing heavily."
       },
       "tags": [
@@ -268,7 +268,7 @@
         "a": "Short-lived working values only matter during the request, so losing them on restart is fine.",
         "b": "This changes every moment and is not something a user needs the next time they log in.",
         "c": "Once the page is sent it is no longer needed, so it does not have to survive a restart.",
-        "d": "Correct — the lesson says data a user needs next time, like orders and accounts, must be durable, so it belongs in the database."
+        "d": "Correct. The lesson says data a user needs next time, like orders and accounts, must be durable, so it belongs in the database."
       },
       "tags": [
         "database-basics"
@@ -299,10 +299,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the whole foundation of how important data is stored is built on this selection.",
+        "a": "Correct. The video says the whole foundation of how important data is stored is built on this selection.",
         "b": "The video presents both approaches as ways to store important data.",
-        "c": "The video's client can be a web or mobile app; nothing ties SQL to one of them.",
-        "d": "The Java vs no-Java comparison is only an analogy; the choice does not fix your server's language."
+        "c": "The video's client can be a web or mobile app. Nothing ties SQL to one of them.",
+        "d": "The Java vs no-Java comparison is only an analogy. The choice does not fix your server's language."
       },
       "tags": [
         "sql-vs-nosql"
@@ -333,10 +333,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Computation can run without a database; the need comes from keeping the results.",
-        "b": "Correct — the notes explain that compute-heavy services still persist results, job status, or user metadata.",
+        "a": "Computation can run without a database. The need comes from keeping the results.",
+        "b": "Correct. The notes explain that compute-heavy services still persist results, job status, or user metadata.",
         "c": "The lesson describes databases as durable storage, not as the place where heavy calculations run.",
-        "d": "Clients reach the server directly in the video's picture; the database sits behind the server."
+        "d": "Clients reach the server directly in the video's picture. The database sits behind the server."
       },
       "tags": [
         "database-basics"
@@ -367,10 +367,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The video says a restart clears the server's data; nothing is saved automatically.",
+        "a": "The video says a restart clears the server's data. Nothing is saved automatically.",
         "b": "A restart clears all the data in memory, not just the newest part.",
-        "c": "Correct — the video explains that when the server restarts it clears all its data, which is why a database is needed.",
-        "d": "In the video's picture the client relies on the server for data; it does not rebuild lost tasks."
+        "c": "Correct. The video explains that when the server restarts it clears all its data, which is why a database is needed.",
+        "d": "In the video's picture the client relies on the server for data. It does not rebuild lost tasks."
       },
       "tags": [
         "database-basics"
@@ -380,7 +380,7 @@
       "id": "M3-L01-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Someone says: \"We are not using SQL, we are using NoSQL — so you now know exactly how our data is laid out.\" Using the lesson's analogy, why is this statement incomplete?",
+      "question": "Someone says: \"We are not using SQL, we are using NoSQL, so you now know exactly how our data is laid out.\" Using the lesson's analogy, why is this statement incomplete?",
       "options": [
         {
           "id": "a",
@@ -404,7 +404,7 @@
         "a": "The video lists key-value, column, graph, and document forms, not tables without relationships.",
         "b": "NoSQL databases like Cassandra and MongoDB store data on servers like any database.",
         "c": "The video contrasts them: SQL uses related tables, while NoSQL uses other methods.",
-        "d": "Correct — like \"no-Java\", NoSQL names many options, so saying \"NoSQL\" alone does not tell you which storage style is used."
+        "d": "Correct. Like \"no-Java\", NoSQL names many options, so saying \"NoSQL\" alone does not tell you which storage style is used."
       },
       "tags": [
         "sql-vs-nosql"
@@ -435,9 +435,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes define OLTP as many small transactional reads and writes for live traffic and OLAP as analytics over large historical data.",
+        "a": "Correct. The notes define OLTP as many small transactional reads and writes for live traffic and OLAP as analytics over large historical data.",
         "b": "This swaps the two: live small transactions are OLTP, and big historical analysis is OLAP.",
-        "c": "Touching the same data does not make the workloads the same; the monthly study is analytical.",
+        "c": "Touching the same data does not make the workloads the same. The monthly study is analytical.",
         "d": "Serving live buyers one small transaction at a time is OLTP, not analytics."
       },
       "tags": [
@@ -456,7 +456,7 @@
         },
         {
           "id": "b",
-          "text": "Because the database keeps the durable data; the cache is only a speed-up."
+          "text": "Because the database keeps the durable data. The cache is only a speed-up."
         },
         {
           "id": "c",
@@ -470,7 +470,7 @@
       "answer": "b",
       "explanations": {
         "a": "Caches are added to speed things up, so they are usually faster, not slower.",
-        "b": "Correct — the lesson calls the database the system of record and caches optimisations around it; on a cache miss the API reads the database.",
+        "b": "Correct. The lesson calls the database the system of record and caches optimisations around it. On a cache miss the API reads the database.",
         "c": "Nothing in the lesson limits a cache to a single user.",
         "d": "In the diagram clients talk to the API, which then uses the cache and the database."
       },
@@ -504,10 +504,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The notes describe social feeds as read-heavy; ledgers are the opposite and need correctness.",
+        "a": "The notes describe social feeds as read-heavy. Ledgers are the opposite and need correctness.",
         "b": "Recording live transfers is transactional work, not analysis over history.",
         "c": "Audit logs are append-mostly, but the notes stress strict correctness for payment ledgers.",
-        "d": "Correct — the notes say payment ledgers skew write-heavy with strict correctness requirements."
+        "d": "Correct. The notes say payment ledgers skew write-heavy with strict correctness requirements."
       },
       "tags": [
         "workload-types"
@@ -517,7 +517,7 @@
       "id": "M3-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "Using the video's client–server picture, explain why most applications cannot live without a database.",
+      "question": "Using the video's client-server picture, explain why most applications cannot live without a database.",
       "modelAnswer": "A client (web or mobile app) talks to a server. If the server keeps user data only in its memory, that data is cleared every time the server restarts. Users expect their data to be there the next time they log in, so it must be stored somewhere durable. That durable place is the database, which is why most applications need one.",
       "rubric": [
         "Describes the client talking to a server.",
@@ -533,7 +533,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Explain the instructor's \"SQL vs NoSQL is like Java vs no-Java\" analogy, and name the NoSQL forms the video mentions.",
-      "modelAnswer": "SQL refers to one approach: relational databases with tables, rows, and columns connected by relationships, such as PostgreSQL or MySQL. NoSQL is not one alternative; just as \"no-Java\" could mean many other languages, NoSQL covers many different storage styles. The video names key-value, column, graph (nodes), and document storage, with examples like Cassandra and MongoDB.",
+      "modelAnswer": "SQL refers to one approach: relational databases with tables, rows, and columns connected by relationships, such as PostgreSQL or MySQL. NoSQL is not one alternative. Just as \"no-Java\" could mean many other languages, NoSQL covers many different storage styles. The video names key-value, column, graph (nodes), and document storage, with examples like Cassandra and MongoDB.",
       "rubric": [
         "Describes SQL as a single relational approach (tables, rows, columns, relationships).",
         "Explains that NoSQL, like \"no-Java\", covers many different options.",

@@ -30,7 +30,7 @@ export function GoogleIcon() {
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
   saved: "Progress saved to your account",
-  saving: "Saving…",
+  saving: "Saving...",
   error: "Couldn't reach your account. Changes are kept here and will sync later.",
 };
 

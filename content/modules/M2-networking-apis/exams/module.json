@@ -1,6 +1,6 @@
 {
   "id": "M2-exam",
-  "title": "Module 2 Exam — Networking and APIs",
+  "title": "Module 2 Exam: Networking and APIs",
   "description": "Covers DNS and its architecture, what APIs are and the main API types, RESTful requests and responses, and API versioning, idempotency and pagination.",
   "scope": "M2",
   "questions": [
@@ -29,9 +29,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "No password is needed to visit a public site; the computer needs an address.",
-        "b": "Correct — the DNS lesson explains that computers communicate through IP addresses, so the name must be turned into an IP first.",
-        "c": "No full list is downloaded; only this one name is looked up.",
+        "a": "No password is needed to visit a public site. The computer needs an address.",
+        "b": "Correct. The DNS lesson explains that computers communicate through IP addresses, so the name must be turned into an IP first.",
+        "c": "No full list is downloaded. Only this one name is looked up.",
         "d": "The language of the site doesn't matter for connecting."
       },
       "tags": [
@@ -65,7 +65,7 @@
       "explanations": {
         "a": "The root server only points to the TLD server.",
         "b": "The TLD server only points to the authoritative server.",
-        "c": "Correct — the third and final call goes to the authoritative name server, which holds telescope.com's IP.",
+        "c": "Correct. The third and final call goes to the authoritative name server, which holds telescope.com's IP.",
         "d": "A cache can reuse an earlier answer, but on a cold lookup the IP comes from the authoritative server."
       },
       "tags": [
@@ -97,7 +97,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says the 13 root servers are named A to M.",
+        "a": "Correct. The lesson says the 13 root servers are named A to M.",
         "b": "They are named with letters, not numbers.",
         "c": "They are named A to M, not after countries.",
         "d": "They are run by different organisations but are named with the letters A to M."
@@ -134,7 +134,7 @@
         "a": "The point of the example is that they did not build their own map.",
         "b": "The maps come through APIs, not by copying a database.",
         "c": "Deleting others' data is the danger of direct database access, not API reuse.",
-        "d": "Correct — the APIs lesson opens with apps like Uber and Zomato using Google Maps APIs instead of building their own maps."
+        "d": "Correct. The APIs lesson opens with apps like Uber and Zomato using Google Maps APIs instead of building their own maps."
       },
       "tags": [
         "apis"
@@ -166,9 +166,9 @@
       "answer": "b",
       "explanations": {
         "a": "GraphQL stands for Graph Query Language.",
-        "b": "Correct — the video says GraphQL stands for Graph Query Language, with a query language similar to SQL.",
+        "b": "Correct. The video says GraphQL stands for Graph Query Language, with a query language similar to SQL.",
         "c": "Queues are not part of GraphQL's name.",
-        "d": "This is not what the letters stand for; GraphQL is Graph Query Language."
+        "d": "This is not what the letters stand for. GraphQL is Graph Query Language."
       },
       "tags": [
         "api-types"
@@ -202,7 +202,7 @@
         "a": "Listing users is GET /users.",
         "b": "Creating a user is POST /users.",
         "c": "Partial updates use PATCH.",
-        "d": "Correct — the video says DELETE with /users/1 deletes the user whose ID is 1."
+        "d": "Correct. The video says DELETE with /users/1 deletes the user whose ID is 1."
       },
       "tags": [
         "rest"
@@ -233,7 +233,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says 500 Internal Server Error is returned when there is a problem in the backend.",
+        "a": "Correct. The video says 500 Internal Server Error is returned when there is a problem in the backend.",
         "b": "That is 400 Bad Request.",
         "c": "That is 301.",
         "d": "That is 201 Created."
@@ -269,7 +269,7 @@
       "explanations": {
         "a": "Pagination returns pages of items, not one item.",
         "b": "Pagination usually uses query parameters like limit or cursor.",
-        "c": "Correct — the pagination lesson says never return unbounded lists; return them in pages instead.",
+        "c": "Correct. The pagination lesson says never return unbounded lists. Return them in pages instead.",
         "d": "Removing old versions is a versioning topic, not pagination."
       },
       "tags": [
@@ -301,10 +301,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Storing such a table is easy; the problem is its size and dependence on one machine.",
+        "a": "Storing such a table is easy. The problem is its size and dependence on one machine.",
         "b": "Browsers contact servers all the time.",
         "c": "There are more than 350 million domains, which is the problem.",
-        "d": "Correct — the video says one machine can't handle 350 million+ entries, and if it broke nobody could use any website or API."
+        "d": "Correct. The video says one machine can't handle 350 million+ entries, and if it broke nobody could use any website or API."
       },
       "tags": [
         "dns"
@@ -335,7 +335,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the TLD server returns the IP of the authoritative name server that holds the domain's IP.",
+        "a": "Correct. The TLD server returns the IP of the authoritative name server that holds the domain's IP.",
         "b": "The TLD server does not know the site's IP.",
         "c": "The resolver starts at the root, so it already knows that.",
         "d": "DNS servers don't control how long pages stay open."
@@ -369,10 +369,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The TLD is .com; there is no 'docs' TLD.",
-        "b": "Correct — the video says a domain and all its subdomains form one zone on the authoritative server, which answers subdomain lookups.",
+        "a": "The TLD is .com. There is no 'docs' TLD.",
+        "b": "Correct. The video says a domain and all its subdomains form one zone on the authoritative server, which answers subdomain lookups.",
         "c": "Subdomains follow the same root → TLD → authoritative path.",
-        "d": "The browser doesn't guess; the subdomain is looked up like any other name."
+        "d": "The browser doesn't guess. The subdomain is looked up like any other name."
       },
       "tags": [
         "dns"
@@ -403,9 +403,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Many apps can use a database; the concern is safety.",
+        "a": "Many apps can use a database. The concern is safety.",
         "b": "APIs are language-agnostic, and language isn't the issue with database access.",
-        "c": "Correct — the APIs lesson warns that direct database access lets another app delete important data, while an API is a controlled gate.",
+        "c": "Correct. The APIs lesson warns that direct database access lets another app delete important data, while an API is a controlled gate.",
         "d": "Speed is not the reason the course gives."
       },
       "tags": [
@@ -440,7 +440,7 @@
         "a": "The video says XML is bulkier than JSON.",
         "b": "Real-time chat uses WebSockets in the course.",
         "c": "Google created gRPC, which is the course's choice for microservices.",
-        "d": "Correct — the video says legacy applications built before JSON still use XML, so you may need to work with it or convert it."
+        "d": "Correct. The video says legacy applications built before JSON still use XML, so you may need to work with it or convert it."
       },
       "tags": [
         "api-types"
@@ -471,7 +471,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says gRPC's small Protocol Buffers make internal communication fast and low-latency.",
+        "a": "Correct. The video says gRPC's small Protocol Buffers make internal communication fast and low-latency.",
         "b": "The course calls XML bulky, which is the opposite of what fast internal calls need.",
         "c": "WebSockets are for real-time features like chat, not general internal calls.",
         "d": "GraphQL is about one endpoint with queries, and it isn't the course's internal choice."
@@ -506,7 +506,7 @@
       "answer": "b",
       "explanations": {
         "a": "Long nested paths for filters become unmanageable, says the video.",
-        "b": "Correct — the lesson says filtering and complex criteria go in query parameters.",
+        "b": "Correct. The lesson says filtering and complex criteria go in query parameters.",
         "c": "POST /products is for creating a product, not filtering.",
         "d": "Paths should name resources with nouns, not actions like 'filterProducts'."
       },
@@ -541,7 +541,7 @@
       "explanations": {
         "a": "The video advises against bare arrays.",
         "b": "The video returns the user's details, wrapped in an object.",
-        "c": "Correct — the video wraps even a single record as {\"user\": {...}} so more information can be added later.",
+        "c": "Correct. The video wraps even a single record as {\"user\": {...}} so more information can be added later.",
         "d": "204 means there is nothing to return, but here the client wants the user's data."
       },
       "tags": [
@@ -576,7 +576,7 @@
         "a": "The lesson says additive changes can stay in the same version.",
         "b": "The lesson treats new optional fields as safe additive changes.",
         "c": "Versioning applies to the whole contract, not just GET.",
-        "d": "Correct — the lesson says to prefer additive changes, such as new optional fields, within the same version."
+        "d": "Correct. The lesson says to prefer additive changes, such as new optional fields, within the same version."
       },
       "tags": [
         "versioning"
@@ -607,10 +607,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Root servers don't store site IPs; they only point to TLD servers.",
-        "b": "Correct — answers are cached in the browser, OS and resolver, and the TTL controls how long those cached copies may be used.",
-        "c": "Browsers don't ship a full domain list; that design was rejected.",
-        "d": "The TLD server only points to the authoritative server; it doesn't hold the site's IP."
+        "a": "Root servers don't store site IPs. They only point to TLD servers.",
+        "b": "Correct. Answers are cached in the browser, OS and resolver, and the TTL controls how long those cached copies may be used.",
+        "c": "Browsers don't ship a full domain list. That design was rejected.",
+        "d": "The TLD server only points to the authoritative server. It doesn't hold the site's IP."
       },
       "tags": [
         "dns"
@@ -624,7 +624,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Three: root, TLD and authoritative; the authoritative gives the IP"
+          "text": "Three: root, TLD and authoritative. The authoritative gives the IP"
         },
         {
           "id": "b",
@@ -632,7 +632,7 @@
         },
         {
           "id": "c",
-          "text": "Two: root and TLD; the TLD server gives the IP"
+          "text": "Two: root and TLD. The TLD server gives the IP"
         },
         {
           "id": "d",
@@ -641,7 +641,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video's three calls are root, then TLD, then authoritative, and only the last returns telescope.com's IP.",
+        "a": "Correct. The video's three calls are root, then TLD, then authoritative, and only the last returns telescope.com's IP.",
         "b": "The root server only knows TLDs.",
         "c": "The TLD server only points to the authoritative server.",
         "d": "The resolver contacts one of the 13 root servers, not all of them."
@@ -678,7 +678,7 @@
         "a": "gRPC is recommended for internal calls and SOAP for legacy XML, so neither fits these needs.",
         "b": "This is swapped: the instant push is the real-time part that suits WebSockets.",
         "c": "Direct database access is dangerous, and polling is what WebSockets avoid.",
-        "d": "Correct — REST is the widely used style that can be opened to other applications, and WebSockets let the backend push real-time messages."
+        "d": "Correct. REST is the widely used style that can be opened to other applications, and WebSockets let the backend push real-time messages."
       },
       "tags": [
         "apis",
@@ -711,8 +711,8 @@
       "answer": "c",
       "explanations": {
         "a": "That would be the result of PATCH, which updates only the sent field.",
-        "b": "PUT does apply the change; it just also resets the missing fields.",
-        "c": "Correct — the video says PUT replaces the whole entity, so fields not sent fall back to default or null values.",
+        "b": "PUT does apply the change. It just also resets the missing fields.",
+        "c": "Correct. The video says PUT replaces the whole entity, so fields not sent fall back to default or null values.",
         "d": "Creating users is done with POST, not PUT."
       },
       "tags": [
@@ -723,7 +723,7 @@
       "id": "M2-exam-mcq-h5",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Match each request to the status code taught in the course: (i) a valid POST /users creates a user; (ii) GET /users/77 where user 77 doesn't exist; (iii) a student opens a lesson from a course they haven't enrolled in.",
+      "question": "Match each request to the status code taught in the course: (i) a valid POST /users creates a user, (ii) GET /users/77 where user 77 doesn't exist, (iii) a student opens a lesson from a course they haven't enrolled in.",
       "options": [
         {
           "id": "a",
@@ -745,7 +745,7 @@
       "answer": "b",
       "explanations": {
         "a": "A missing record is 404 and the not-enrolled case is 403 in the video.",
-        "b": "Correct — the video gives 201 for creating an entity, 404 for a missing resource, and 403 Forbidden for the LMS not-enrolled example.",
+        "b": "Correct. The video gives 201 for creating an entity, 404 for a missing resource, and 403 Forbidden for the LMS not-enrolled example.",
         "c": "204 means no content, 400 is for a bad body, and nothing broke in the backend.",
         "d": "(ii) and (iii) are swapped: missing is 404, not allowed is 403."
       },
@@ -773,7 +773,7 @@
         },
         {
           "id": "d",
-          "text": "The array-to-object change breaks clients; a wrapped v1 could just add \"userCount\""
+          "text": "The array-to-object change breaks clients. A wrapped v1 could just add \"userCount\""
         }
       ],
       "answer": "d",
@@ -781,7 +781,7 @@
         "a": "With a bare array there is no place for a named field, so the shape itself must change.",
         "b": "Clients expect every array element to be a user, so this would confuse them.",
         "c": "Changing a response's shape is exactly the kind of breaking change versions handle.",
-        "d": "Correct — a wrapping object lets you add keys without breaking clients, while changing the whole shape is a breaking change needing care such as a new version."
+        "d": "Correct. A wrapping object lets you add keys without breaking clients, while changing the whole shape is a breaking change needing care such as a new version."
       },
       "tags": [
         "response-body",
@@ -813,9 +813,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the server only recognises a retry by a repeated key, so new keys on each retry defeat the protection.",
+        "a": "Correct. The server only recognises a retry by a repeated key, so new keys on each retry defeat the protection.",
         "b": "In the lesson's pattern, the server matches on the key, not the amount.",
-        "c": "Each key is valid on its own; the problem is that they don't match each other.",
+        "c": "Each key is valid on its own. The problem is that they don't match each other.",
         "d": "The lesson says POST is not naturally idempotent, which is why keys are needed."
       },
       "tags": [
@@ -826,7 +826,7 @@
       "id": "M2-exam-mcq-h8",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Pick the best pagination method for each case: (1) a social feed where new posts arrive constantly; (2) a small internal admin page where staff click numbered pages.",
+      "question": "Pick the best pagination method for each case: (1) a social feed where new posts arrive constantly, (2) a small internal admin page where staff click numbered pages.",
       "options": [
         {
           "id": "a",
@@ -849,7 +849,7 @@
       "explanations": {
         "a": "This is swapped: offsets shift as new posts arrive, while numbered pages suit offset.",
         "b": "Offset struggles with constant inserts in a feed.",
-        "c": "Correct — the lesson says cursors stay stable under constant inserts, while offset is simple and fine for page numbers on small lists.",
+        "c": "Correct. The lesson says cursors stay stable under constant inserts, while offset is simple and fine for page numbers on small lists.",
         "d": "Cursors don't give cheap jumps to a numbered page."
       },
       "tags": [
@@ -861,7 +861,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Explain what happens, in terms of DNS, the first time you open telescope.com, and what is different the second time you open it a few minutes later.",
-      "modelAnswer": "The first time, your DNS resolver (at your ISP or router) asks a root server, which points to the .com TLD server; the TLD server points to the authoritative name server; and the authoritative server returns telescope.com's IP. The browser then connects to that IP. The answer is cached in the browser, the operating system and the resolver, so the second time the IP comes from a cache and the three-call walk is skipped.",
+      "modelAnswer": "The first time, your DNS resolver (at your ISP or router) asks a root server, which points to the .com TLD server. The TLD server points to the authoritative name server, and the authoritative server returns telescope.com's IP. The browser then connects to that IP. The answer is cached in the browser, the operating system and the resolver, so the second time the IP comes from a cache and the three-call walk is skipped.",
       "rubric": [
         "Describes root → TLD → authoritative, ending with the IP",
         "Mentions caching in the browser, OS or resolver",

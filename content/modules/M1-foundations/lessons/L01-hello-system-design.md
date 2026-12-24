@@ -22,13 +22,13 @@ The course opens with one line worth remembering:
 
 > **Anyone can write code that works. System design is what makes it work for a million people at once.**
 
-When you learn a language and a framework, your project works—for 10 users. The real question is whether it still works when **10 million users** hit it at the same time. WhatsApp, YouTube, Instagram, and Amazon all serve millions of concurrent users and keep working; system design is how. Interviewers rarely announce "this is the system design round," but they expect you to reason about these concepts when solving a complex problem.
+When you learn a language and a framework, your project works, for 10 users. The real question is whether it still works when **10 million users** hit it at the same time. WhatsApp, YouTube, Instagram, and Amazon all serve millions of concurrent users and keep working. System design is how. Interviewers rarely announce "this is the system design round," but they expect you to reason about these concepts when solving a complex problem.
 
 ### What is a "system"?
 
 The instructor contrasts two kinds of systems:
 
-- **Natural systems** (the digestive or respiratory system) were not built by us—we discovered their components over time and can change very little about them.
+- **Natural systems** (the digestive or respiratory system) were not built by us. We discovered their components over time and can change very little about them.
 - **Engineered (IT) systems** are built by engineers, so we **choose** the components to match our requirements and keep improving the system based on the load, requests, and traffic it receives.
 
 Splitting the term into its two words gives the working definition used throughout the course:
@@ -83,11 +83,11 @@ flowchart TB
   DD --> OPS
 ```
 
-Senior engineers and staff roles spend much of their time here: RFCs, architecture reviews, incident postmortems that change the shape of the system—not just the line of code that broke.
+Senior engineers and staff roles spend much of their time here: RFCs, architecture reviews, incident postmortems that change the shape of the system, not just the line of code that broke.
 
 ## Worked example
 
-Imagine you join a fintech startup. The CEO says: “We need a mobile app where users can see balances and send money.”
+Imagine you join a fintech startup. The CEO says: "We need a mobile app where users can see balances and send money."
 
 A **system design** framing immediately asks:
 
@@ -95,7 +95,7 @@ A **system design** framing immediately asks:
 2. **What** must happen for a transfer (instant vs batch, limits, fraud checks)?
 3. **How well** must it work (p99 latency, availability during market hours, regulatory audit)?
 
-You would not start with “PostgreSQL vs MongoDB.” You would clarify scope, sketch clients → API → ledger/store → notifications, then justify choices. That structured curiosity is what interviewers mimic with prompts like “design a ride-sharing service” or “design a news feed.”
+You would not start with "PostgreSQL vs MongoDB." You would clarify scope, sketch clients → API → ledger/store → notifications, then justify choices. That structured curiosity is what interviewers mimic with prompts like "design a ride-sharing service" or "design a news feed."
 
 ## Trade-offs
 
@@ -110,16 +110,16 @@ Good system design balances **clarity** with **velocity**: enough structure that
 
 ## In interviews / at work
 
-**Interviews:** Expect 35–45 minutes. Clarify requirements (~5–10 min), do rough math (~5 min), draw HLD (~10–15 min), deep-dive 1–2 areas (~10 min). Communicate trade-offs aloud. “It depends” is fine if you say **on what**.
+**Interviews:** Expect 35-45 minutes. Clarify requirements (~5-10 min), do rough math (~5 min), draw HLD (~10-15 min), deep-dive 1-2 areas (~10 min). Communicate trade-offs aloud. "It depends" is fine if you say **on what**.
 
 **At work:** Design docs and RFCs follow the same spine. Add ownership boundaries (which team runs which service), SLOs, migration plans, and security/compliance early for regulated domains.
 
-**Anti-patterns:** Jumping to Kafka because you used it last week; ignoring read vs write ratio; forgetting failure modes (dependency down, partial outage, duplicate requests).
+**Anti-patterns:** Jumping to Kafka because you used it last week, ignoring read vs write ratio, forgetting failure modes (dependency down, partial outage, duplicate requests).
 
 ## Key takeaways
 
-- Code that works for 10 users is not the same as a system that works for 10 million at once—that gap is system design.
-- **System = components + common goal**; engineered systems let you pick and upgrade components as load grows.
+- Code that works for 10 users is not the same as a system that works for 10 million at once. That gap is system design.
+- **System = components + common goal**. Engineered systems let you pick and upgrade components as load grows.
 - System design connects **requirements**, **scale**, and **component interactions**.
 - Process beats memorized templates: clarify → estimate → diagram → deepen → trade-offs.
-- The goal is a system your team can **build, run, and evolve**—not a perfect diagram.
+- The goal is a system your team can **build, run, and evolve**, not a perfect diagram.

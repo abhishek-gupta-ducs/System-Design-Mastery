@@ -1,6 +1,6 @@
 {
   "lessonId": "M1-L05",
-  "title": "Functional & Non-Functional Requirements \u2014 Quiz",
+  "title": "Functional & Non-Functional Requirements: Quiz",
   "questions": [
     {
       "id": "M1-L05-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "That describes non-functional requirements.",
-        "b": "Correct \u2014 the video says functional requirements are all the features in your application, describing what the system is going to do.",
+        "b": "Correct. The video says functional requirements are all the features in your application, describing what the system is going to do.",
         "c": "Servers and databases are components, not functional requirements.",
         "d": "Budget and deadline are not what the video calls functional requirements."
       },
@@ -63,7 +63,7 @@
       "explanations": {
         "a": "Applying a coupon is a feature, so it is functional.",
         "b": "Tracking an order is a feature, so it is functional.",
-        "c": "Correct \u2014 the video lists response time under 200 ms as a non-functional requirement for Amazon.",
+        "c": "Correct. The video lists response time under 200 ms as a non-functional requirement for Amazon.",
         "d": "Filtering is a feature, so it is functional."
       },
       "tags": [
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says the system should be up 99.9% of the time, defined in SLAs and SLOs.",
+        "a": "Correct. The video says the system should be up 99.9% of the time, defined in SLAs and SLOs.",
         "b": "90% is not the figure used in the video.",
         "c": "50% is not the figure used in the video.",
         "d": "The video says failures are unavoidable, so it sets a target instead of promising zero downtime."
@@ -132,7 +132,7 @@
         "a": "The video uses a bigger multiplier for sale days.",
         "b": "The video uses a bigger multiplier for sale days.",
         "c": "The video's figure is much smaller than this.",
-        "d": "Correct \u2014 the video says on sale days normal users can go up to 10x, and the system should handle that."
+        "d": "Correct. The video says on sale days normal users can go up to 10x, and the system should handle that."
       },
       "tags": [
         "non-functional-requirements"
@@ -164,7 +164,7 @@
       "answer": "b",
       "explanations": {
         "a": "Security covers authentication, authorization, and encryption.",
-        "b": "Correct \u2014 the video says under performance we define how much latency the system has, such as p90, p95, and p99.",
+        "b": "Correct. The video says under performance we define how much latency the system has, such as p90, p95, and p99.",
         "c": "Observability covers monitoring and logging.",
         "d": "Availability is about uptime, written in SLAs and SLOs."
       },
@@ -199,7 +199,7 @@
       "explanations": {
         "a": "Response time describes how the system performs, so it is non-functional.",
         "b": "The video treats response time as important for user experience.",
-        "c": "Correct \u2014 the video says in non-functional requirements we have to define how low, such as less than 200 ms per request.",
+        "c": "Correct. The video says in non-functional requirements we have to define how low, such as less than 200 ms per request.",
         "d": "The video also gives numbers for users, latency, and peak traffic."
       },
       "tags": [
@@ -234,7 +234,7 @@
         "a": "Monitoring and logging belong to observability.",
         "b": "These are components, not the security features the video lists.",
         "c": "These belong to availability.",
-        "d": "Correct \u2014 the video lists authentication, authorization, and encryption under security."
+        "d": "Correct. The video lists authentication, authorization, and encryption under security."
       },
       "tags": [
         "non-functional-requirements"
@@ -265,9 +265,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 the video says we don't know exactly how users will behave, so we track them after release to improve the system and catch bugs.",
-        "b": "Monitoring shows what is happening; it does not speed up requests by itself.",
-        "c": "Logs record events; they do not replace the database.",
+        "a": "Correct. The video says we don't know exactly how users will behave, so we track them after release to improve the system and catch bugs.",
+        "b": "Monitoring shows what is happening. It does not speed up requests by itself.",
+        "c": "Logs record events. They do not replace the database.",
         "d": "Which features exist is a functional question, not what observability is for."
       },
       "tags": [
@@ -300,7 +300,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video does not frame scalability as removing features.",
-        "b": "Correct \u2014 the video says scalability asks whether you will scale horizontally or vertically, the two ideas from the Alien Bank lesson.",
+        "b": "Correct. The video says scalability asks whether you will scale horizontally or vertically, the two ideas from the Alien Bank lesson.",
         "c": "Encryption is part of security.",
         "d": "The video does not suggest turning users away as a scaling plan."
       },
@@ -335,7 +335,7 @@
       "explanations": {
         "a": "The video says no application is perfect and faults are going to happen.",
         "b": "The video says we need to track faults and fix them, not ignore them.",
-        "c": "Correct \u2014 the video says every system has faults, so we must track them and fix them as fast as possible.",
+        "c": "Correct. The video says every system has faults, so we must track them and fix them as fast as possible.",
         "d": "The video does not describe fault tolerance this way."
       },
       "tags": [
@@ -350,25 +350,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Riders can book a ride; drivers can accept rides; riders can pay in the app"
+          "text": "Riders can book a ride, drivers can accept rides, riders can pay in the app"
         },
         {
           "id": "b",
-          "text": "Handle 2 million daily users; respond in under 200 ms; stay up 99.9% of the time"
+          "text": "Handle 2 million daily users, respond in under 200 ms, stay up 99.9% of the time"
         },
         {
           "id": "c",
-          "text": "Riders can rate drivers; respond in under 200 ms; encrypt all payment data in the app"
+          "text": "Riders can rate drivers, respond in under 200 ms, encrypt all payment data in the app"
         },
         {
           "id": "d",
-          "text": "Riders can track the car; handle 10x traffic on holidays; drivers can log in"
+          "text": "Riders can track the car, handle 10x traffic on holidays, drivers can log in"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "These are all features, so they are functional requirements.",
-        "b": "Correct \u2014 scale, response time, and availability describe how the system performs, which the video calls non-functional.",
+        "b": "Correct. Scale, response time, and availability describe how the system performs, which the video calls non-functional.",
         "c": "Rating drivers is a feature, so this list mixes functional and non-functional.",
         "d": "Tracking and logging in are features, so this list is mixed."
       },
@@ -388,7 +388,7 @@
         },
         {
           "id": "b",
-          "text": "Only one of them is a real requirement; the other is optional"
+          "text": "Only one of them is a real requirement, and the other is optional"
         },
         {
           "id": "c",
@@ -404,7 +404,7 @@
         "a": "Both are user actions, so they are functional.",
         "b": "The video lists both as requirements.",
         "c": "The instructor does the opposite and splits them.",
-        "d": "Correct \u2014 the video defines functional requirements as every action a user can take, so search and filter each get their own line."
+        "d": "Correct. The video defines functional requirements as every action a user can take, so search and filter each get their own line."
       },
       "tags": [
         "functional-requirements"
@@ -435,10 +435,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct \u2014 365 x 24 = 8,760 hours, and 0.1% of 8,760 is about 8.76 hours of allowed downtime.",
+        "a": "Correct. 365 x 24 = 8,760 hours, and 0.1% of 8,760 is about 8.76 hours of allowed downtime.",
         "b": "88 hours would be 1% downtime, which matches 99% availability.",
         "c": "53 minutes is roughly 0.01% of a year, which matches 99.99% availability.",
-        "d": "36 days is far too much; that would be about 10% downtime."
+        "d": "36 days is far too much. That would be about 10% downtime."
       },
       "tags": [
         "non-functional-requirements"
@@ -470,8 +470,8 @@
       "answer": "c",
       "explanations": {
         "a": "The promise is about uptime, not a feature of the app.",
-        "b": "Logs record what happened; they are not a written uptime promise.",
-        "c": "Correct \u2014 the video says uptime promises like a cloud provider's maximum downtime are written in SLAs, under availability.",
+        "b": "Logs record what happened. They are not a written uptime promise.",
+        "c": "Correct. The video says uptime promises like a cloud provider's maximum downtime are written in SLAs, under availability.",
         "d": "The promise is about uptime, not about encryption."
       },
       "tags": [
@@ -506,7 +506,7 @@
         "a": "Performance is about how fast the system responds.",
         "b": "Scalability is about handling more traffic by scaling up or out.",
         "c": "Observability is about monitoring and logging.",
-        "d": "Correct \u2014 the video defines reliability as no data loss. The lesson notes add that \"no data loss\" is strictly called durability, while reliability is broader."
+        "d": "Correct. The video defines reliability as no data loss. The lesson notes add that \"no data loss\" is strictly called durability, while reliability is broader."
       },
       "tags": [
         "non-functional-requirements"

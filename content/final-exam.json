@@ -1,6 +1,6 @@
 {
   "id": "final",
-  "title": "Final Exam — System Design Mastery",
+  "title": "Final Exam: System Design Mastery",
   "description": "Comprehensive exam across all modules plus full system design problems.",
   "scope": "final",
   "questions": [
@@ -30,9 +30,9 @@
       "answer": "b",
       "explanations": {
         "a": "A system can have many components, not just one program on one machine.",
-        "b": "Correct — the video splits the term in two and defines a system as components working together for a common goal (one or several use cases).",
-        "c": "A database is only one component; the definition covers any components that share a goal.",
-        "d": "Requirements describe what to build; the system is the set of components built to meet them."
+        "b": "Correct. The video splits the term in two and defines a system as components working together for a common goal (one or several use cases).",
+        "c": "A database is only one component. The definition covers any components that share a goal.",
+        "d": "Requirements describe what to build, and the system is the set of components built to meet them."
       },
       "tags": [
         "M1",
@@ -67,7 +67,7 @@
         "a": "Vertical scaling is the next step in the story: upgrading the counter itself with a cash counting machine and pre-filled forms.",
         "b": "Horizontal scaling is opening a second cash counter.",
         "c": "The load balancer is the middleman who directs customers between counters.",
-        "d": "Correct — the video maps training the cashier, with no new resources, to improving code quality (better algorithms and cleaner low-level design)."
+        "d": "Correct. The video maps training the cashier, with no new resources, to improving code quality (better algorithms and cleaner low-level design)."
       },
       "tags": [
         "M1",
@@ -99,10 +99,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video lists response time under 200 ms per request as a non-functional requirement: it says how well the system performs.",
+        "a": "Correct. The video lists response time under 200 ms per request as a non-functional requirement: it says how well the system performs.",
         "b": "Applying a coupon is something the system does, so it is a functional requirement.",
         "c": "Tracking an order is a user-visible feature, so it is a functional requirement.",
-        "d": "Filtering products is a feature; the video even lists it separately from search as a functional requirement."
+        "d": "Filtering products is a feature. The video even lists it separately from search as a functional requirement."
       },
       "tags": [
         "M1",
@@ -136,8 +136,8 @@
       "explanations": {
         "a": "The video's point is that the same symptom (latency) can have different causes, so user count alone does not decide the type.",
         "b": "This is reversed: waiting on data movement is the sign of a data-intensive app.",
-        "c": "Correct — the video's rule: if time is lost in data movement it is data-intensive; if time is lost in computation (like image processing) it is compute-intensive.",
-        "d": "Adding CPU or GPU only helps App B; the video warns that spending on the wrong component wastes money."
+        "c": "Correct. The video's rule: if time is lost in data movement it is data-intensive, and if time is lost in computation (like image processing) it is compute-intensive.",
+        "d": "Adding CPU or GPU only helps App B, and the video warns that spending on the wrong component wastes money."
       },
       "tags": [
         "M1",
@@ -169,10 +169,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "This is 1,000 times too small; 1 billion writes cannot fit into 12 per second over a day.",
-        "b": "This is 10 times too small; check the number of zeros in 1 billion.",
-        "c": "This is 10 times too large; 1 billion divided by 86,400 is in the ten-thousands, not the hundred-thousands.",
-        "d": "Correct — 50 million × 20 = 1 billion writes per day, and 1,000,000,000 ÷ 86,400 ≈ 11,574, about 11,600 per second (the ~100,000 s shortcut from the notes gives about 10,000)."
+        "a": "This is 1,000 times too small: 1 billion writes cannot fit into 12 per second over a day.",
+        "b": "This is 10 times too small. Check the number of zeros in 1 billion.",
+        "c": "This is 10 times too large: 1 billion divided by 86,400 is in the ten-thousands, not the hundred-thousands.",
+        "d": "Correct. 50 million × 20 = 1 billion writes per day, and 1,000,000,000 ÷ 86,400 ≈ 11,574, about 11,600 per second (the ~100,000 s shortcut from the notes gives about 10,000)."
       },
       "tags": [
         "M1",
@@ -204,10 +204,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The queue does not change the order of saving; the order is still placed first and the SMS follows.",
-        "b": "Correct — the video explains that the order service drops the request in the queue and moves on without waiting, and the queue stores it, delivers it and handles retries and failures.",
-        "c": "The queue holds requests for delivery; the order data still lives in the database.",
-        "d": "The load balancer and the queue are separate components with separate jobs; neither depends on the other this way."
+        "a": "The queue does not change the order of saving. The order is still placed first and the SMS follows.",
+        "b": "Correct. The video explains that the order service drops the request in the queue and moves on without waiting, and the queue stores it, delivers it and handles retries and failures.",
+        "c": "The queue holds requests for delivery, but the order data still lives in the database.",
+        "d": "The load balancer and the queue are separate components with separate jobs, and neither depends on the other this way."
       },
       "tags": [
         "M1",
@@ -241,7 +241,7 @@
       "explanations": {
         "a": "36 minutes is 9 × 4, which counts the customer's own service time and ignores the second counter.",
         "b": "32 minutes (8 people ahead × 4 minutes) is the wait with only one counter, like the video's 10th customer waiting 27 minutes at 3 minutes each.",
-        "c": "Correct — two counters serve customers in pairs starting at 0, 4, 8 and 12 minutes, so the 9th customer starts at 16 minutes; this is the video's waiting-time reasoning with a second counter added.",
+        "c": "Correct. Two counters serve customers in pairs starting at 0, 4, 8 and 12 minutes, so the 9th customer starts at 16 minutes. This is the video's waiting-time reasoning with a second counter added.",
         "d": "20 minutes is when the 9th customer finishes (16 minutes waiting plus 4 minutes of service), not when service starts."
       },
       "tags": [
@@ -274,10 +274,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 1 million × 50 = 50 million requests per day; ÷ 100,000 s ≈ 500 per second on average; × 10 for sale days ≈ 5,000 per second at peak.",
-        "b": "500 per second is the average; it forgets the 10× sale-day peak that the requirement states.",
+        "a": "Correct. 1 million × 50 = 50 million requests per day. ÷ 100,000 s ≈ 500 per second on average, and × 10 for sale days ≈ 5,000 per second at peak.",
+        "b": "500 per second is the average, but it forgets the 10× sale-day peak that the requirement states.",
         "c": "580 per second is the average using exactly 86,400 seconds, still without the 10× peak.",
-        "d": "50,000 per second applies the 10× multiplier twice or slips a zero; the peak is 10 × 500."
+        "d": "50,000 per second applies the 10× multiplier twice or slips a zero. The peak is 10 × 500."
       },
       "tags": [
         "M1",
@@ -309,10 +309,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Encryption is not DNS's job; DNS only answers which address a name points to.",
+        "a": "Encryption is not DNS's job. DNS only answers which address a name points to.",
         "b": "Keeping copies of files close to users is what a CDN does, not DNS.",
-        "c": "Correct — the video explains that humans use names while computers use IP addresses, and DNS resolves the name to an IP.",
-        "d": "Choosing among servers is the load balancer's job; DNS just returns an address."
+        "c": "Correct. The video explains that humans use names while computers use IP addresses, and DNS resolves the name to an IP.",
+        "d": "Choosing among servers is the load balancer's job. DNS just returns an address."
       },
       "tags": [
         "M2",
@@ -345,9 +345,9 @@
       "answer": "b",
       "explanations": {
         "a": "Only the authoritative name server, the last of the three calls, returns the site's own IP.",
-        "b": "Correct — in the video's three-call walk, the root server does not know telescope.com but knows the TLDs, so it returns the IP of the .com TLD server.",
+        "b": "Correct. In the video's three-call walk, the root server does not know telescope.com but knows the TLDs, so it returns the IP of the .com TLD server.",
         "c": "The authoritative name server's address comes from the TLD server in the second call.",
-        "d": "The root server does not read your browser's cache; the browser cache is checked before the resolver even starts."
+        "d": "The root server does not read your browser's cache. The browser cache is checked before the resolver even starts."
       },
       "tags": [
         "M2",
@@ -379,10 +379,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "200 means general success; some APIs use it here, but the video's code for a newly created entity is 201.",
+        "a": "200 means general success. Some APIs use it here, but the video's code for a newly created entity is 201.",
         "b": "204 is for success with nothing to return, such as a successful delete.",
         "c": "302 is a temporary redirect, not a creation result.",
-        "d": "Correct — the video uses 201 Created when a new entity has been created, for example by POST /users."
+        "d": "Correct. The video uses 201 Created when a new entity has been created, for example by POST /users."
       },
       "tags": [
         "M2",
@@ -414,9 +414,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the table is too large for one machine and is a single point of failure: if that server breaks, nobody can reach any website.",
-        "b": "Resolvers routinely query servers run by others; ownership is not the problem the video names.",
-        "c": "Subdomains are ordinary names and can be stored like any other; size and failure are the issues.",
+        "a": "Correct. The video says the table is too large for one machine and is a single point of failure: if that server breaks, nobody can reach any website.",
+        "b": "Resolvers routinely query servers run by others, so ownership is not the problem the video names.",
+        "c": "Subdomains are ordinary names and can be stored like any other. Size and failure are the issues.",
         "d": "Mappings do change, which is why browsers must not hard-code them, but a table can still store them."
       },
       "tags": [
@@ -449,9 +449,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "A unary call is still request-then-response; the backend cannot speak first.",
-        "b": "Correct — the video's live quiz example uses WebSockets: after the connection opens, either side, including the backend, can send messages at any time.",
-        "c": "Polling is exactly the repeated asking the video says WebSockets avoid; it wastes requests and adds delay.",
+        "a": "A unary call is still request-then-response, so the backend cannot speak first.",
+        "b": "Correct. The video's live quiz example uses WebSockets: after the connection opens, either side, including the backend, can send messages at any time.",
+        "c": "Polling is exactly the repeated asking the video says WebSockets avoid. It wastes requests and adds delay.",
         "d": "SOAP is request/response with bulky XML, mainly for legacy systems, and does not let the server push."
       },
       "tags": [
@@ -467,7 +467,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Only username changes; name and age keep their old values"
+          "text": "Only username changes, and name and age keep their old values"
         },
         {
           "id": "b",
@@ -485,9 +485,9 @@
       "answer": "d",
       "explanations": {
         "a": "Changing only the sent fields is what PATCH does, not PUT.",
-        "b": "PUT does carry a body; the video says it must contain the entire object.",
-        "c": "Creating a new resource is what POST /users does; PUT /users/1 targets the existing user 1.",
-        "d": "Correct — the video explains that PUT replaces the whole entity, so fields missing from the body end up default or null; use PATCH for partial updates."
+        "b": "PUT does carry a body, and the video says it must contain the entire object.",
+        "c": "Creating a new resource is what POST /users does. PUT /users/1 targets the existing user 1.",
+        "d": "Correct. The video explains that PUT replaces the whole entity, so fields missing from the body end up default or null. Use PATCH for partial updates."
       },
       "tags": [
         "M2",
@@ -520,9 +520,9 @@
       "answer": "c",
       "explanations": {
         "a": "POST alone is not idempotent, which is exactly why the key exists: it stops this duplicate.",
-        "b": "404 means the resource does not exist; the transfer does exist and the client needs its result.",
-        "c": "Correct — the lesson's pattern stores key → response and, on a duplicate key, returns the stored response, so a retry cannot cause a duplicate write.",
-        "d": "500 signals a server fault; nothing broke, and it would leave the user unsure whether money moved."
+        "b": "404 means the resource does not exist, but the transfer does exist and the client needs its result.",
+        "c": "Correct. The lesson's pattern stores key → response and, on a duplicate key, returns the stored response, so a retry cannot cause a duplicate write.",
+        "d": "500 signals a server fault. Nothing broke, and it would leave the user unsure whether money moved."
       },
       "tags": [
         "M2",
@@ -537,7 +537,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A large offset makes the database skip many rows; a cursor resumes after the last key"
+          "text": "A large offset makes the database skip many rows, but a cursor resumes after the last key"
         },
         {
           "id": "b",
@@ -554,10 +554,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says large offsets scan and skip many rows, while a cursor encodes the last-seen sort key, works with indexes and stays stable as new posts are inserted.",
+        "a": "Correct. The lesson says large offsets scan and skip many rows, while a cursor encodes the last-seen sort key, works with indexes and stays stable as new posts are inserted.",
         "b": "The lesson lists the opposite trade-off: cursors give no cheap random access to a page like 47.",
         "c": "Offset and limit are ordinary query parameters on GET requests.",
-        "d": "Both styles return one bounded page at a time; the lesson says never return unbounded lists."
+        "d": "Both styles return one bounded page at a time, and the lesson says never return unbounded lists."
       },
       "tags": [
         "M2",
@@ -592,7 +592,7 @@
         "a": "This swaps the meanings: 401 is for an unknown caller and 403 for a known caller without permission.",
         "b": "The lesson exists, so 404 (wrong URL or missing resource) is not the honest answer for either request.",
         "c": "Neither request is malformed (400), and nothing broke on the server (500).",
-        "d": "Correct — the video's own 403 example is a user opening a lesson of a course they have not enrolled in; the notes clarify that 401 means the caller is not authenticated, as with no token."
+        "d": "Correct. The video's own 403 example is a user opening a lesson of a course they have not enrolled in. The notes clarify that 401 means the caller is not authenticated, as with no token."
       },
       "tags": [
         "M2",
@@ -624,10 +624,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "NOT NULL only requires a value to be present; two users could still both pick abc.",
-        "b": "DEFAULT supplies a value when none is given; it does not block duplicates.",
-        "c": "Correct — the video's UNIQUE example is exactly this: once abc is taken, a second user cannot register it.",
-        "d": "CHECK tests a rule on each row's own values (like digits only); it does not compare against other rows."
+        "a": "NOT NULL only requires a value to be present, so two users could still both pick abc.",
+        "b": "DEFAULT supplies a value when none is given. It does not block duplicates.",
+        "c": "Correct. The video's UNIQUE example is exactly this: once abc is taken, a second user cannot register it.",
+        "d": "CHECK tests a rule on each row's own values (like digits only). It does not compare against other rows."
       },
       "tags": [
         "M3",
@@ -659,7 +659,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video describes graph databases like a detective's wall: nodes are entities, edges are relationships, and both can have properties.",
+        "a": "Correct. The video describes graph databases like a detective's wall: nodes are entities, edges are relationships, and both can have properties.",
         "b": "Document databases store self-contained JSON documents, not nodes and edges.",
         "c": "Key-value stores map unique keys to values with no relationships between them.",
         "d": "Columnar databases group values by column to speed up analysis like averages."
@@ -697,7 +697,7 @@
         "a": "A column is one attribute, such as first_name, across all records.",
         "b": "The table is the whole users entity holding many such records.",
         "c": "A foreign key is a column that points to another table's primary key.",
-        "d": "Correct — the video calls one complete record a row; fetching it gives all the information about that one user."
+        "d": "Correct. The video calls one complete record a row, and fetching it gives all the information about that one user."
       },
       "tags": [
         "M3",
@@ -730,7 +730,7 @@
       "answer": "b",
       "explanations": {
         "a": "One course_id column lets a student hold only one course, so it cannot express many-to-many.",
-        "b": "Correct — the video explains many-to-many cannot be modelled with a single foreign key column and uses a junction table (students_courses) with student_id and course_id.",
+        "b": "Correct. The video explains many-to-many cannot be modelled with a single foreign key column and uses a junction table (students_courses) with student_id and course_id.",
         "c": "One student_id column lets a course hold only one student, the same limit in reverse.",
         "d": "Mixing two different entities in one table does not record which student takes which course."
       },
@@ -764,10 +764,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Many posts share author_id = 1, so it cannot be unique; each post has its own id as primary key.",
-        "b": "DEFAULT only fills a value when an insert leaves the column out; it does not link tables.",
-        "c": "CHECK tests a condition on a row's values; it does not reference another table.",
-        "d": "Correct — the video shows the post storing the author's primary key, which acts as a foreign key, so author details live once in the authors table."
+        "a": "Many posts share author_id = 1, so it cannot be unique. Each post has its own id as primary key.",
+        "b": "DEFAULT only fills a value when an insert leaves the column out. It does not link tables.",
+        "c": "CHECK tests a condition on a row's values. It does not reference another table.",
+        "d": "Correct. The video shows the post storing the author's primary key, which acts as a foreign key, so author details live once in the authors table."
       },
       "tags": [
         "M3",
@@ -782,11 +782,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Payments in SQL; user profiles whose fields vary per user in a document database"
+          "text": "Payments in SQL, and user profiles whose fields vary per user in a document database"
         },
         {
           "id": "b",
-          "text": "Payments in a document database; user profiles in SQL because profiles are fixed"
+          "text": "Payments in a document database, and user profiles in SQL because profiles are fixed"
         },
         {
           "id": "c",
@@ -799,7 +799,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video picks SQL for payments and transactions where consistency matters, and document databases for user profiles where some users fill every field and others few.",
+        "a": "Correct. The video picks SQL for payments and transactions where consistency matters, and document databases for user profiles where some users fill every field and others few.",
         "b": "This reverses the rule: payments need SQL's consistency, and varying profiles suit flexible documents.",
         "c": "The video says NoSQL is easier to scale horizontally, the opposite of this claim.",
         "d": "The video keeps SQL for cases like payments where consistency matters more than availability."
@@ -834,10 +834,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Nothing is precomputed in the video's example; the store still reads values, just fewer of them.",
-        "b": "Correct — the video explains that a row store reads each row left to right including all other columns, while a columnar store keeps each column together and reads only marks.",
+        "a": "Nothing is precomputed in the video's example. The store still reads values, just fewer of them.",
+        "b": "Correct. The video explains that a row store reads each row left to right including all other columns, while a columnar store keeps each column together and reads only marks.",
         "c": "Sorting has nothing to do with it, and the middle row is not the average.",
-        "d": "Ids are how column values are stitched back into rows; the saving comes from skipping the other columns."
+        "d": "Ids are how column values are stitched back into rows. The saving comes from skipping the other columns."
       },
       "tags": [
         "M3",
@@ -871,7 +871,7 @@
       "explanations": {
         "a": "Filtering on the first column alone uses the index's prefix, which the lesson says works.",
         "b": "First column equal plus a range on the second column is exactly the shape the lesson says this index supports.",
-        "c": "Correct — the lesson's prefix rule: a composite index generally does not help a filter on only the second column, because the index is ordered by the first column first.",
+        "c": "Correct. The lesson's prefix rule: a composite index generally does not help a filter on only the second column, because the index is ordered by the first column first.",
         "d": "Both columns are given in index order, so the index narrows straight to the matching rows."
       },
       "tags": [
@@ -883,7 +883,7 @@
       "id": "final-m3-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A customers table has Asha, Ben, Chen, Dev and Eva. An orders table has 2 orders for Asha, 1 for Ben and 1 for Chen; Dev and Eva have none. How many rows does customers LEFT JOIN orders ON orders.customer_id = customers.id return?",
+      "question": "A customers table has Asha, Ben, Chen, Dev and Eva. An orders table has 2 orders for Asha, 1 for Ben and 1 for Chen. Dev and Eva have none. How many rows does customers LEFT JOIN orders ON orders.customer_id = customers.id return?",
       "options": [
         {
           "id": "a",
@@ -906,8 +906,8 @@
       "explanations": {
         "a": "4 is the INNER JOIN result, which drops customers with no matching orders.",
         "b": "5 is one row per customer, but Asha has two orders, so she appears twice.",
-        "c": "9 just adds the two table sizes; a join does not work that way.",
-        "d": "Correct — LEFT JOIN keeps every left row: Asha's 2 rows + Ben 1 + Chen 1 = 4 matched rows, plus 1 row each (with empty order columns) for Dev and Eva = 6."
+        "c": "9 just adds the two table sizes, but a join does not work that way.",
+        "d": "Correct. LEFT JOIN keeps every left row: Asha's 2 rows + Ben 1 + Chen 1 = 4 matched rows, plus 1 row each (with empty order columns) for Dev and Eva = 6."
       },
       "tags": [
         "M3",
@@ -941,7 +941,7 @@
       "explanations": {
         "a": "TTL is about time, not a count of reads.",
         "b": "Database response time is not set by the cache entry.",
-        "c": "Correct — the lesson defines TTL as how long an entry may stay in the cache, after which it expires to make room for fresher data.",
+        "c": "Correct. The lesson defines TTL as how long an entry may stay in the cache, after which it expires to make room for fresher data.",
         "d": "The number of copies is a replication question, not what TTL means."
       },
       "tags": [
@@ -975,7 +975,7 @@
       "answer": "b",
       "explanations": {
         "a": "Writing to both is write-through, the video's stock-price strategy.",
-        "b": "Correct — the video says a tweet's importance is decided when it is read, so write-around skips the cache on writes and caches only tweets people actually view.",
+        "b": "Correct. The video says a tweet's importance is decided when it is read, so write-around skips the cache on writes and caches only tweets people actually view.",
         "c": "Writing to the cache first and the database later is write-back, the food-delivery example.",
         "d": "Removing the oldest entries first is the FIFO eviction policy, not a write strategy."
       },
@@ -1012,7 +1012,7 @@
         "a": "Write-back gives the lowest write latency precisely because it does not wait for the database.",
         "b": "First-read misses are the trade-off of write-around, not write-back.",
         "c": "In write-back, customers read the status from the cache.",
-        "d": "Correct — the lesson notes write-back risks data loss if the cache fails before the flush; the video frames it as trading consistency for speed."
+        "d": "Correct. The lesson notes write-back risks data loss if the cache fails before the flush, and the video frames it as trading consistency for speed."
       },
       "tags": [
         "M4",
@@ -1027,11 +1027,11 @@
       "options": [
         {
           "id": "a",
-          "text": "LFU evicts the plant; LRU evicts the phone case"
+          "text": "LFU evicts the plant, LRU evicts the phone case"
         },
         {
           "id": "b",
-          "text": "LFU evicts the phone case; LRU evicts the plant"
+          "text": "LFU evicts the phone case, LRU evicts the plant"
         },
         {
           "id": "c",
@@ -1044,7 +1044,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — LFU removes the entry with the fewest accesses (the plant, viewed once), while LRU removes the one not used for the longest time (the phone case, 2 hours ago).",
+        "a": "Correct. LFU removes the entry with the fewest accesses (the plant, viewed once), while LRU removes the one not used for the longest time (the phone case, 2 hours ago).",
         "b": "This swaps the two policies: the plant was used most recently, and the phone case most often.",
         "c": "LRU looks at recency, and the plant was the most recently viewed entry, so LRU keeps it.",
         "d": "The jacket is neither the least frequently nor the least recently used entry."
@@ -1080,8 +1080,8 @@
       "answer": "b",
       "explanations": {
         "a": "A shorter TTL makes the key expire more often, which causes more stampedes, not fewer.",
-        "b": "Correct — the lesson lists a mutex or per-key lock as a stampede fix: one loader refreshes while the others wait or are served the stale value.",
-        "c": "Eviction policy decides what leaves a full cache; it does not stop many requests missing the same expired key.",
+        "b": "Correct. The lesson lists a mutex or per-key lock as a stampede fix: one loader refreshes while the others wait or are served the stale value.",
+        "c": "Eviction policy decides what leaves a full cache. It does not stop many requests missing the same expired key.",
         "d": "Write-through keeps cache and database in step on writes but does nothing about a burst of misses after expiry."
       },
       "tags": [
@@ -1114,10 +1114,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "DNS does not track server load; choosing a server is the load balancer's job.",
+        "a": "DNS does not track server load. Choosing a server is the load balancer's job.",
         "b": "The point of the load balancer is that the client should not have to pick a server itself.",
-        "c": "Clients never talk to the database directly; requests go through the servers.",
-        "d": "Correct — the video explains that with a load balancer, DNS returns the load balancer's IP instead of a server's, and the load balancer forwards each request."
+        "c": "Clients never talk to the database directly. Requests go through the servers.",
+        "d": "Correct. The video explains that with a load balancer, DNS returns the load balancer's IP instead of a server's, and the load balancer forwards each request."
       },
       "tags": [
         "M5",
@@ -1149,7 +1149,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — weights set the share of traffic: S2 gets 2 of every 6 requests, and 600 × 2/6 = 200.",
+        "a": "Correct. Weights set the share of traffic: S2 gets 2 of every 6 requests, and 600 × 2/6 = 200.",
         "b": "300 is S3's share (3 of every 6 requests).",
         "c": "100 is S1's share (1 of every 6 requests).",
         "d": "The notes correct the video's loose wording here: the heaviest server gets the largest share, not every request."
@@ -1186,7 +1186,7 @@
       "explanations": {
         "a": "Speed is Layer 4's strength, but it does not parse HTTP, so it never sees the path.",
         "b": "Connection stickiness does not help choose a pool by URL path.",
-        "c": "Correct — the lesson says Layer 7 inspects the HTTP request and can route on host, path and headers, while Layer 4 cannot send /api and /static to different pools.",
+        "c": "Correct. The lesson says Layer 7 inspects the HTTP request and can route on host, path and headers, while Layer 4 cannot send /api and /static to different pools.",
         "d": "Layer 4 forwards traffic by IP and port only and never reads the URL."
       },
       "tags": [
@@ -1220,9 +1220,9 @@
       "answer": "b",
       "explanations": {
         "a": "Least connections does not look at how cheap the work is, only at the count.",
-        "b": "Correct — this is the video's own example: S1 has fewer connections so it gets the request, even though its 30 heavy AI calls may be far more work than S2's 50 light ones.",
+        "b": "Correct. This is the video's own example: S1 has fewer connections so it gets the request, even though its 30 heavy AI calls may be far more work than S2's 50 light ones.",
         "c": "The video lists ignoring server capacity as another weakness of least connections.",
-        "d": "Response time is what least response time measures; least connections only counts open connections."
+        "d": "Response time is what least response time measures. Least connections only counts open connections."
       },
       "tags": [
         "M5",
@@ -1237,7 +1237,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Users keep reaching a server that can't serve them; test the database too"
+          "text": "Users keep reaching a server that can't serve them, so test the database too"
         },
         {
           "id": "b",
@@ -1254,10 +1254,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson calls this a false healthy: the load balancer keeps routing to the server, so readiness checks should validate critical dependencies like the database.",
+        "a": "Correct. The lesson calls this a false healthy: the load balancer keeps routing to the server, so readiness checks should validate critical dependencies like the database.",
         "b": "200 means success, so the load balancer keeps the server in the pool.",
-        "c": "The course presents active and passive checks as complements; here the active check itself is misleading.",
-        "d": "A health check only tests what its endpoint tests; this one never touches the database."
+        "c": "The course presents active and passive checks as complements, but here the active check itself is misleading.",
+        "d": "A health check only tests what its endpoint tests, and this one never touches the database."
       },
       "tags": [
         "M5",
@@ -1290,9 +1290,9 @@
       "answer": "b",
       "explanations": {
         "a": "This is reversed: partitioning divides data, replication copies it.",
-        "b": "Correct — the video calls copying the same data across databases replication, and dividing data so each part lives on one database partitioning.",
-        "c": "Caching keeps hot copies for speed and indexing speeds up lookups; neither is what the video describes here.",
-        "d": "Indexing and load balancing solve other problems; they do not copy or divide the dataset."
+        "b": "Correct. The video calls copying the same data across databases replication, and dividing data so each part lives on one database partitioning.",
+        "c": "Caching keeps hot copies for speed and indexing speeds up lookups. Neither is what the video describes here.",
+        "d": "Indexing and load balancing solve other problems. They do not copy or divide the dataset."
       },
       "tags": [
         "M6",
@@ -1326,7 +1326,7 @@
       "explanations": {
         "a": "The bank transfer is the video's CP example: waiting to stay consistent.",
         "b": "A single database is the video's CA case, which only works with one node.",
-        "c": "Correct — the video's AP example is Instagram, where followers seeing your photo 1–2 seconds late is fine.",
+        "c": "Correct. The video's AP example is Instagram, where followers seeing your photo 1-2 seconds late is fine.",
         "d": "Waiting with a loading screen is how the video describes choosing consistency."
       },
       "tags": [
@@ -1359,7 +1359,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — this is asynchronous replication; the video notes a user who reads from a lagging follower can see stale data.",
+        "a": "Correct. This is asynchronous replication, and the video notes a user who reads from a lagging follower can see stale data.",
         "b": "Waiting for every follower is synchronous replication, not what the leader did here.",
         "c": "The video says the server writes only to the leader, which then forwards changes to followers.",
         "d": "Locking the record while waiting is a downside of synchronous replication."
@@ -1373,7 +1373,7 @@
       "id": "final-m6-mcq-m2",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Users user1–user50000 are on partition P1 (mostly Indian users) and user50001–user100000 on P2 (mostly US users). The app is far more popular in the US. What problem does the video warn about?",
+      "question": "Users user1-user50000 are on partition P1 (mostly Indian users) and user50001-user100000 on P2 (mostly US users). The app is far more popular in the US. What problem does the video warn about?",
       "options": [
         {
           "id": "a",
@@ -1394,10 +1394,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The ID values do not matter; P1's users are the less active group.",
+        "a": "The ID values do not matter. P1's users are the less active group.",
         "b": "The two ranges together cover all users, so the completeness rule holds.",
         "c": "With range partitioning, a user's ID tells you exactly which partition to ask.",
-        "d": "Correct — the video's key-range example has P1 at about 100 req/s and P2 at about 10,000 req/s, a hotspot that breaks the even-distribution rule."
+        "d": "Correct. The video's key-range example has P1 at about 100 req/s and P2 at about 10,000 req/s, a hotspot that breaks the even-distribution rule."
       },
       "tags": [
         "M6",
@@ -1429,8 +1429,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Availability versus consistency is the choice during a partition; partition tolerance is not traded away.",
-        "b": "Correct — PACELC says: if partitioned, choose availability or consistency; else (normal operation), choose latency or consistency.",
+        "a": "Availability versus consistency is the choice during a partition. Partition tolerance is not traded away.",
+        "b": "Correct. PACELC says: if partitioned, choose availability or consistency, else (normal operation), choose latency or consistency.",
         "c": "Replication and partitioning are ways to distribute data, not the PACELC trade-off.",
         "d": "PACELC is not about the balance of reads and writes."
       },
@@ -1465,8 +1465,8 @@
       "answer": "c",
       "explanations": {
         "a": "1 + 1 = 2 is not greater than 3, so a read can miss the one replica that took the write.",
-        "b": "2 + 1 = 3 is not greater than 3; the single replica read may be the one that missed the write.",
-        "c": "Correct — the rule is W + R > N; 2 + 2 = 4 > 3, which matches the video's majority quorum for N = 3.",
+        "b": "2 + 1 = 3 is not greater than 3, so the single replica read may be the one that missed the write.",
+        "c": "Correct. The rule is W + R > N, and 2 + 2 = 4 > 3, which matches the video's majority quorum for N = 3.",
         "d": "1 + 2 = 3 is not greater than 3, so both replicas read could be ones that missed the write."
       },
       "tags": [
@@ -1482,11 +1482,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Almost all keys move with % N; about 1% with consistent hashing"
+          "text": "Almost all keys move with % N, about 1% with consistent hashing"
         },
         {
           "id": "b",
-          "text": "About 1% move with % N; almost all keys move with consistent hashing"
+          "text": "About 1% move with % N, almost all keys move with consistent hashing"
         },
         {
           "id": "c",
@@ -1499,9 +1499,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the lesson says changing N from 100 to 101 remaps almost every key with mod N, while consistent hashing moves only the keys next to the new node, about 1/N of them.",
-        "b": "This is reversed; avoiding mass remapping is the whole point of consistent hashing.",
-        "c": "Neither method moves about half; mod N moves nearly all, consistent hashing about 1/N.",
+        "a": "Correct. The lesson says changing N from 100 to 101 remaps almost every key with mod N, while consistent hashing moves only the keys next to the new node, about 1/N of them.",
+        "b": "This is reversed. Avoiding mass remapping is the whole point of consistent hashing.",
+        "c": "Neither method moves about half. Mod N moves nearly all, consistent hashing about 1/N.",
         "d": "With % N nearly every key's result changes when N changes, even by one."
       },
       "tags": [
@@ -1513,7 +1513,7 @@
       "id": "final-m6-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Two leaders accept writes: L1 (replica ID 10) and L2 (replica ID 11). User 1 renames file A to B on L1 at 10:00:05; User 2 renames A to C on L2 at 10:00:01. What is the final name under last-write-wins, and under higher-replica-ID-wins?",
+      "question": "Two leaders accept writes: L1 (replica ID 10) and L2 (replica ID 11). User 1 renames file A to B on L1 at 10:00:05, and User 2 renames A to C on L2 at 10:00:01. What is the final name under last-write-wins, and under higher-replica-ID-wins?",
       "options": [
         {
           "id": "a",
@@ -1525,11 +1525,11 @@
         },
         {
           "id": "c",
-          "text": "C under last-write-wins; B under higher-replica-ID-wins"
+          "text": "C under last-write-wins, B under higher-replica-ID-wins"
         },
         {
           "id": "d",
-          "text": "B under last-write-wins; C under higher-replica-ID-wins"
+          "text": "B under last-write-wins, C under higher-replica-ID-wins"
         }
       ],
       "answer": "d",
@@ -1537,7 +1537,7 @@
         "a": "Higher-ID-wins ignores timing, and L2 has the higher ID, so it gives C.",
         "b": "Last-write-wins uses the later timestamp, which is User 1's rename to B.",
         "c": "This swaps the two rules.",
-        "d": "Correct — last-write-wins keeps the later write (B at 10:00:05); higher replica ID wins always prefers L2 (ID 11), so C, as in the video's rename conflict."
+        "d": "Correct. Last-write-wins keeps the later write (B at 10:00:05), and higher replica ID wins always prefers L2 (ID 11), so C, as in the video's rename conflict."
       },
       "tags": [
         "M6",
@@ -1572,7 +1572,7 @@
         "a": "The video says the email can be a minute late, so it is async.",
         "b": "Notifying the delivery partner is not urgent in the video, so it is async.",
         "c": "SMS and other notifications are the video's classic async examples.",
-        "d": "Correct — the video keeps inventory sync: if one unit is left, it must go out of stock immediately or another buyer may purchase it."
+        "d": "Correct. The video keeps inventory sync: if one unit is left, it must go out of stock immediately or another buyer may purchase it."
       },
       "tags": [
         "M7",
@@ -1604,9 +1604,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video explains that a strict-order FIFO queue does not move on when a message fails, so message 4 waits (head-of-line blocking).",
+        "a": "Correct. The video explains that a strict-order FIFO queue does not move on when a message fails, so message 4 waits (head-of-line blocking).",
         "b": "Moving on and setting the failure aside is how the unordered queue behaves.",
-        "c": "Queues do not merge messages; each one is handled on its own.",
+        "c": "Queues do not merge messages. Each one is handled on its own.",
         "d": "Priorities belong to priority queues, not a strict FIFO queue."
       },
       "tags": [
@@ -1641,7 +1641,7 @@
       "explanations": {
         "a": "In a point-to-point queue each message usually goes to just one consumer, so two services would miss it.",
         "b": "A priority queue changes delivery order but still hands each message out once.",
-        "c": "Correct — the pub-sub lesson describes fan-out: a publisher sends to a topic and every subscriber receives its own copy.",
+        "c": "Correct. The pub-sub lesson describes fan-out: a publisher sends to a topic and every subscriber receives its own copy.",
         "d": "Direct sync calls make the order service wait on all three, which the async lessons try to avoid."
       },
       "tags": [
@@ -1657,26 +1657,26 @@
       "options": [
         {
           "id": "a",
-          "text": "At-most-once; the broker deletes the duplicate on its own"
+          "text": "At-most-once, and the broker deletes the duplicate on its own"
         },
         {
           "id": "b",
-          "text": "At-least-once; the worker skips message ids it has already processed"
+          "text": "At-least-once, and the worker skips message ids it has already processed"
         },
         {
           "id": "c",
-          "text": "Exactly-once; the broker guarantees one delivery even across crashes"
+          "text": "Exactly-once, and the broker guarantees one delivery even across crashes"
         },
         {
           "id": "d",
-          "text": "At-most-once; the worker should ACK before charging so nothing repeats"
+          "text": "At-most-once, and the worker should ACK before charging so nothing repeats"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "Redelivery after a crash means duplicates are possible, which is at-least-once, not at-most-once.",
-        "b": "Correct — ACK after the work gives at-least-once delivery, and the lesson's fix is an idempotent consumer that dedupes by message id.",
-        "c": "The lesson says true end-to-end exactly-once is rare; in practice it is at-least-once plus idempotent handling.",
+        "b": "Correct. ACK after the work gives at-least-once delivery, and the lesson's fix is an idempotent consumer that dedupes by message id.",
+        "c": "The lesson says true end-to-end exactly-once is rare. In practice it is at-least-once plus idempotent handling.",
         "d": "ACKing first would turn this into at-most-once, where a crash loses the message instead."
       },
       "tags": [
@@ -1711,7 +1711,7 @@
       "explanations": {
         "a": "The video calls software faults deterministic: the same steps reproduce the error.",
         "b": "The video calls human faults the least predictable, but its random-and-abrupt label is for hardware.",
-        "c": "Correct — the video describes hardware faults (server down, disk failure, power supply) as random, abrupt and inevitable.",
+        "c": "Correct. The video describes hardware faults (server down, disk failure, power supply) as random, abrupt and inevitable.",
         "d": "Dependency faults are slow or failing upstream services, not sudden machine failures."
       },
       "tags": [
@@ -1744,7 +1744,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video sets a limit on CPU (about 75%), memory (about 90%), disk I/O and network I/O, and alerts when one is crossed.",
+        "a": "Correct. The video sets a limit on CPU (about 75%), memory (about 90%), disk I/O and network I/O, and alerts when one is crossed.",
         "b": "Error codes, latency and throughput belong to API monitoring, the other half of the video's split.",
         "c": "Cache hits, queue depth and logs are not the video's machine resources.",
         "d": "These are components, not the hardware resources the video measures."
@@ -1779,10 +1779,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Cost is not the video's reason; it is about giving the right picture.",
-        "b": "The average includes every request; the problem is that slow ones drag it up.",
+        "a": "Cost is not the video's reason. It is about giving the right picture.",
+        "b": "The average includes every request. The problem is that slow ones drag it up.",
         "c": "Percentiles describe response times, not error counts.",
-        "d": "Correct — the video's 10-request example averages 6.8 s while most requests are much faster, so the average gives a wrong impression."
+        "d": "Correct. The video's 10-request example averages 6.8 s while most requests are much faster, so the average gives a wrong impression."
       },
       "tags": [
         "M8",
@@ -1815,7 +1815,7 @@
       "answer": "b",
       "explanations": {
         "a": "Immediate unlimited retries are the retry storm a breaker exists to prevent.",
-        "b": "Correct — in the open state the breaker stops calling the failing dependency and fails fast with a fallback or error.",
+        "b": "Correct. In the open state the breaker stops calling the failing dependency and fails fast with a fallback or error.",
         "c": "Trial calls happen in the half-open state, after the cooling period.",
         "d": "Passing calls through and tracking failures is the closed (normal) state."
       },
@@ -1849,10 +1849,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the sum is 50 s, so the average is 5 s; sorted, 5 of 10 requests finish within 2 s (P50) and 9 of 10 within 10 s (P90).",
+        "a": "Correct. The sum is 50 s, so the average is 5 s. Sorted, 5 of 10 requests finish within 2 s (P50) and 9 of 10 within 10 s (P90).",
         "b": "P50 is not the average, and 23 s is the slowest request (P100), not P90.",
-        "c": "This swaps the average and P50; the one 23 s request pulls the average up to 5 s.",
-        "d": "P50 and the average are right, but 23 s is the maximum; 90% of requests already finish within 10 s."
+        "c": "This swaps the average and P50. The one 23 s request pulls the average up to 5 s.",
+        "d": "P50 and the average are right, but 23 s is the maximum, and 90% of requests already finish within 10 s."
       },
       "tags": [
         "M8",
@@ -1886,7 +1886,7 @@
       "explanations": {
         "a": "22 minutes is roughly 0.05% of the month, ten times too strict.",
         "b": "43 minutes is the lesson's figure for 99.9%, not 99.5%.",
-        "c": "Correct — 30 days = 43,200 minutes, and the 0.5% error budget is 43,200 × 0.005 = 216 minutes, using the same method as the lesson's 99.9% ≈ 43 minutes.",
+        "c": "Correct. 30 days = 43,200 minutes, and the 0.5% error budget is 43,200 × 0.005 = 216 minutes, using the same method as the lesson's 99.9% ≈ 43 minutes.",
         "d": "360 minutes would be about 0.83% of the month, more than a 99.5% target allows."
       },
       "tags": [
@@ -1920,9 +1920,9 @@
       "answer": "b",
       "explanations": {
         "a": "The video's concern is the viewer's wait and wasted bandwidth, not a storage size limit.",
-        "b": "Correct — the video says downloading 2 GB first adds start-up latency and wastes bandwidth if the viewer quits after 10 seconds, so the client pulls segments one by one.",
-        "c": "Segments are still pulled over the network; only a little ahead of playback is pre-fetched.",
-        "d": "Resolution is a separate choice; each segment is stored at several resolutions."
+        "b": "Correct. The video says downloading 2 GB first adds start-up latency and wastes bandwidth if the viewer quits after 10 seconds, so the client pulls segments one by one.",
+        "c": "Segments are still pulled over the network. Only a little ahead of playback is pre-fetched.",
+        "d": "Resolution is a separate choice. Each segment is stored at several resolutions."
       },
       "tags": [
         "M9",
@@ -1954,10 +1954,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "500 signals a server fault; being over a limit is expected, controlled behaviour.",
+        "a": "500 signals a server fault, but being over a limit is expected, controlled behaviour.",
         "b": "404 means the resource does not exist, which is not the case here.",
-        "c": "403 means the caller is never allowed; a rate-limited client is allowed again later.",
-        "d": "Correct — the rate limiter lesson returns HTTP 429 with Retry-After and a consistent error body when a client exceeds its limit."
+        "c": "403 means the caller is never allowed, but a rate-limited client is allowed again later.",
+        "d": "Correct. The rate limiter lesson returns HTTP 429 with Retry-After and a consistent error body when a client exceeds its limit."
       },
       "tags": [
         "M9",
@@ -1972,7 +1972,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Buffered 4K keeps playing; later segments come at a lower resolution"
+          "text": "Buffered 4K keeps playing, and later segments come at a lower resolution"
         },
         {
           "id": "b",
@@ -1989,9 +1989,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — in the video's walkthrough the already-buffered 4K segments play from local cache, and because throughput is now below the segment bitrate the next segments come at 480p.",
+        "a": "Correct. In the video's walkthrough the already-buffered 4K segments play from local cache, and because throughput is now below the segment bitrate the next segments come at 480p.",
         "b": "Avoiding this stall is the whole purpose of adaptive bitrate streaming.",
-        "c": "Auto is the mode that switches quality automatically; pinning one quality is the manual option.",
+        "c": "Auto is the mode that switches quality automatically. Pinning one quality is the manual option.",
         "d": "Buffered segments are already on the device and are played, not fetched again."
       },
       "tags": [
@@ -2025,8 +2025,8 @@
       "answer": "c",
       "explanations": {
         "a": "The requirements say messages are never lost once acknowledged to the sender.",
-        "b": "There is no open connection to retry on; the design relies on storage and later sync.",
-        "c": "Correct — the lesson's offline flow is to persist the message first, trigger a push notification, and have the client sync everything since its last cursor when the app opens.",
+        "b": "There is no open connection to retry on. The design relies on storage and later sync.",
+        "c": "Correct. The lesson's offline flow is to persist the message first, trigger a push notification, and have the client sync everything since its last cursor when the app opens.",
         "d": "The messaging service stores the message on the server, not on the sender's device."
       },
       "tags": [
@@ -2059,10 +2059,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Push makes reads fast for followers; the problem is the cost of writing, not slow reads.",
-        "b": "Correct — the estimates note that 1 post × 50 million followers makes the push model impractical, because one write fans out into tens of millions of cache updates.",
-        "c": "The post itself is stored once like any other; the cost is in copying its id everywhere.",
-        "d": "Feed caches hold many post ids per user; the issue is the number of followers to update."
+        "a": "Push makes reads fast for followers. The problem is the cost of writing, not slow reads.",
+        "b": "Correct. The estimates note that 1 post × 50 million followers makes the push model impractical, because one write fans out into tens of millions of cache updates.",
+        "c": "The post itself is stored once like any other. The cost is in copying its id everywhere.",
+        "d": "Feed caches hold many post ids per user. The issue is the number of followers to update."
       },
       "tags": [
         "M9",
@@ -2089,15 +2089,15 @@
         },
         {
           "id": "d",
-          "text": "Storage stays 87.5 GB; bandwidth grows from ~0.5 to ~500 Gbps"
+          "text": "Storage stays 87.5 GB, and bandwidth grows from ~0.5 to ~500 Gbps"
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "Storage does not depend on viewers: the video is stored once whoever watches it.",
         "b": "Caching helps deliver the bytes, but every viewer still has to receive their own stream.",
-        "c": "Only bandwidth scales with viewers; storage stays fixed.",
-        "d": "Correct — the notes correct the video: 87.5 GB is stored once, but egress grows from 100 × 5 Mbps ≈ 0.5 Gbps to 100,000 × 5 Mbps ≈ 500 Gbps, which is why a CDN is needed."
+        "c": "Only bandwidth scales with viewers, and storage stays fixed.",
+        "d": "Correct. The notes correct the video: 87.5 GB is stored once, but egress grows from 100 × 5 Mbps ≈ 0.5 Gbps to 100,000 × 5 Mbps ≈ 500 Gbps, which is why a CDN is needed."
       },
       "tags": [
         "M9",
@@ -2109,7 +2109,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "A small photo-sharing app runs as one server with one database. Users grow quickly, pages slow down, and the homepage loads the details of the same popular photos again and again. Using the Alien Bank story and what the course taught about load balancers and caching, describe in order the steps you would take to handle the growth, and name at least one new problem that appears along the way.",
-      "modelAnswer": "First improve the code (better algorithms, fewer wasted database calls), because it is the cheapest fix, then scale vertically by upgrading the server until it reaches its upper limit. Next scale horizontally by adding more servers; as in the Alien Bank story this creates new problems: every server needs the same data, so they share one central database, and traffic can pile onto one server, so a load balancer is added. DNS now returns the load balancer's IP, and the load balancer health-checks the servers and spreads requests across the healthy ones. Finally, keep the popular homepage photo details in a cache so repeat views skip the database, with a TTL so entries refresh, accepting that cached data can be briefly stale; the photo files themselves can be served from a CDN while the database stores only their location.",
+      "modelAnswer": "First improve the code (better algorithms, fewer wasted database calls), because it is the cheapest fix, then scale vertically by upgrading the server until it reaches its upper limit. Next scale horizontally by adding more servers. As in the Alien Bank story this creates new problems: every server needs the same data, so they share one central database, and traffic can pile onto one server, so a load balancer is added. DNS now returns the load balancer's IP, and the load balancer health-checks the servers and spreads requests across the healthy ones. Finally, keep the popular homepage photo details in a cache so repeat views skip the database, with a TTL so entries refresh, accepting that cached data can be briefly stale. The photo files themselves can be served from a CDN while the database stores only their location.",
       "rubric": [
         "Orders the steps cheapest first: optimise code, then vertical scaling, then horizontal scaling",
         "Explains that extra servers need a shared database and a load balancer that health-checks and spreads requests",
@@ -2127,7 +2127,7 @@
       "type": "descriptive",
       "difficulty": "hard",
       "question": "Sketch the upload-to-viewer pipeline for a sports platform that uploads recorded 20-minute matches and serves viewers in India and the US (do not cover live streaming). Describe the path from the uploaded file to the viewer's player, explain why queues and separate workers are used, and explain how the player keeps playback smooth on a changing network. Then use the course's numbers: each match is stored in five resolutions totalling 87.5 GB and cut into 1-second segments. Say how much storage one segment takes across all resolutions, what one viewer actually downloads per segment, and what grows when viewers go from 100 to 100,000 at about 5 Mbps each.",
-      "modelAnswer": "The source video is uploaded into storage, and a transformation service cuts it into short segments. Segments go into a priority queue, and separate workers each produce one resolution (1080p, 720p, 480p, 240p and so on); the queue decouples them so each worker pool scales on its own, a slow high-resolution encode does not hold up the low ones, and priority lets important content or low resolutions be processed first. Encoded segments pass through a second queue to a distributed CDN with regional edges, so Indian viewers read from the India edge and US viewers from the US edge, with caching at the CDN and in the browser. The player pulls segments one by one with adaptive bitrate: if throughput is higher than the bitrate of the segment just downloaded it switches up, and if lower it switches down, while already-buffered segments keep playing. Twenty minutes is 1,200 one-second segments, so storage is about 87.5 GB ÷ 1,200 ≈ 73 MB per segment across all resolutions, but a viewer downloads only one resolution per segment (about 2 MB at 240p or about 17 MB at 1080p). Storage stays 87.5 GB however many people watch; what grows is outgoing bandwidth, from about 0.5 Gbps for 100 viewers to about 500 Gbps for 100,000, which is why a CDN is needed.",
+      "modelAnswer": "The source video is uploaded into storage, and a transformation service cuts it into short segments. Segments go into a priority queue, and separate workers each produce one resolution (1080p, 720p, 480p, 240p and so on). The queue decouples them so each worker pool scales on its own, a slow high-resolution encode does not hold up the low ones, and priority lets important content or low resolutions be processed first. Encoded segments pass through a second queue to a distributed CDN with regional edges, so Indian viewers read from the India edge and US viewers from the US edge, with caching at the CDN and in the browser. The player pulls segments one by one with adaptive bitrate: if throughput is higher than the bitrate of the segment just downloaded it switches up, and if lower it switches down, while already-buffered segments keep playing. Twenty minutes is 1,200 one-second segments, so storage is about 87.5 GB ÷ 1,200 ≈ 73 MB per segment across all resolutions, but a viewer downloads only one resolution per segment (about 2 MB at 240p or about 17 MB at 1080p). Storage stays 87.5 GB however many people watch. What grows is outgoing bandwidth, from about 0.5 Gbps for 100 viewers to about 500 Gbps for 100,000, which is why a CDN is needed.",
       "rubric": [
         "Describes the path: upload, transformation service into segments, queue, per-resolution workers, regional CDN edges, client player",
         "Justifies queues and workers: decoupling, independent scaling, priority ordering, slow encodes not blocking others",
@@ -2147,7 +2147,7 @@
       "type": "descriptive",
       "difficulty": "hard",
       "question": "Design the core of a URL shortener that receives 100 million new links per month and about 100 redirects for every link created. Give (1) the average create rate, the average redirect rate and a 10× peak redirect rate, (2) the two main API endpoints with their success status codes, (3) how the short code is stored so it can never be duplicated, (4) how redirects stay fast, and (5) how click counting is done without slowing redirects. Use only components taught in the course.",
-      "modelAnswer": "A month is about 2.6 million seconds, so 100 million links ÷ 2.6 million s ≈ 40 creates per second; at 100:1 that is about 4,000 redirects per second on average and about 40,000 per second at a 10× peak, so the system is heavily read-dominated. Creating uses POST /urls, which returns 201 Created with the short link, and redirecting uses GET /{code}, which answers with a 301 (permanent) or 302 (temporary) redirect to the long URL. Each database row stores the code, long URL, user and creation time, with a UNIQUE constraint (backed by an index) on the code so the database rejects any duplicate. Redirect requests pass through a load balancer to redirect servers that first check a cache (and a CDN at the edge) for code → long URL; on a miss they read the database and fill the cache, so the database is hit only on misses. Each click is placed on a message queue and counted asynchronously by a worker into an analytics store, so the redirect returns immediately without waiting for that write.",
+      "modelAnswer": "A month is about 2.6 million seconds, so 100 million links ÷ 2.6 million s ≈ 40 creates per second. At 100:1 that is about 4,000 redirects per second on average and about 40,000 per second at a 10× peak, so the system is heavily read-dominated. Creating uses POST /urls, which returns 201 Created with the short link, and redirecting uses GET /{code}, which answers with a 301 (permanent) or 302 (temporary) redirect to the long URL. Each database row stores the code, long URL, user and creation time, with a UNIQUE constraint (backed by an index) on the code so the database rejects any duplicate. Redirect requests pass through a load balancer to redirect servers that first check a cache (and a CDN at the edge) for code → long URL. On a miss they read the database and fill the cache, so the database is hit only on misses. Each click is placed on a message queue and counted asynchronously by a worker into an analytics store, so the redirect returns immediately without waiting for that write.",
       "rubric": [
         "Correct estimates: about 40 creates/s, about 4,000 redirects/s on average and about 40,000/s at peak",
         "Endpoints: POST /urls returning 201, and GET /{code} returning a 301 or 302 redirect",

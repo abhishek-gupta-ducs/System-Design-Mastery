@@ -1,6 +1,6 @@
 {
   "lessonId": "M8-L05",
-  "title": "SLI, SLO, SLA, Retries & Circuit Breakers — Quiz",
+  "title": "SLI, SLO, SLA, Retries & Circuit Breakers: Quiz",
   "questions": [
     {
       "id": "M8-L05-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "That is an SLA (service level agreement).",
-        "b": "Correct — The notes define an SLI as a measurable aspect of service level, for example a success rate.",
+        "b": "Correct. The notes define an SLI as a measurable aspect of service level, for example a success rate.",
         "c": "That is an SLO (service level objective).",
         "d": "A feature list has nothing to do with service levels."
       },
@@ -61,10 +61,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "This swaps the roles; the SLI is the measurement and the SLA is the contract.",
-        "b": "Both can cover any aspect of service; the difference is who they are for.",
+        "a": "This swaps the roles. The SLI is the measurement and the SLA is the contract.",
+        "b": "Both can cover any aspect of service. The difference is who they are for.",
         "c": "The notes say SLAs are usually looser than internal SLOs.",
-        "d": "Correct — The notes define an SLA as a customer contract where a breach has consequences."
+        "d": "Correct. The notes define an SLA as a customer contract where a breach has consequences."
       },
       "tags": [
         "sli-slo-sla"
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes list closed (normal), open (reject immediately), and half-open (trial probes).",
+        "a": "Correct. The notes list closed (normal), open (reject immediately), and half-open (trial probes).",
         "b": "Active and passive describe health checks, not circuit breaker states.",
         "c": "These are not the states the notes describe.",
         "d": "These describe service health, not the breaker's states."
@@ -131,7 +131,7 @@
       "explanations": {
         "a": "About 4 minutes matches 99.99%, which allows ten times less downtime.",
         "b": "That is far more than 0.1% of a month.",
-        "c": "Correct — The notes say a 99.9% monthly target gives an error budget of roughly 43 minutes of downtime.",
+        "c": "Correct. The notes say a 99.9% monthly target gives an error budget of roughly 43 minutes of downtime.",
         "d": "One minute is much less than 0.1% of a month."
       },
       "tags": [
@@ -166,7 +166,7 @@
         "a": "The notes list 503 as a response worth retrying, ideally after Retry-After.",
         "b": "The notes list 429 as retryable once you wait as the Retry-After header asks.",
         "c": "The notes list timeouts as something worth retrying.",
-        "d": "Correct — The notes say to avoid retrying 400, 401, and 404 blindly, because sending the same bad request again will fail again."
+        "d": "Correct. The notes say to avoid retrying 400, 401, and 404 blindly, because sending the same bad request again will fail again."
       },
       "tags": [
         "retries"
@@ -197,10 +197,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say SLAs are usually looser than internal SLOs to leave a margin.",
+        "a": "Correct. The notes say SLAs are usually looser than internal SLOs to leave a margin.",
         "b": "The goal is to avoid breaking the SLA, not to pay credits.",
         "c": "You still need the SLI to know whether you meet the SLO.",
-        "d": "The notes give no such rule; the margin exists to protect the contract."
+        "d": "The notes give no such rule. The margin exists to protect the contract."
       },
       "tags": [
         "sli-slo-sla"
@@ -232,8 +232,8 @@
       "answer": "b",
       "explanations": {
         "a": "That is the problem jitter avoids: synchronised retries hit the server together.",
-        "b": "Correct — The notes warn retries can cause retry storms; random jitter spreads attempts out.",
-        "c": "Jitter does not guarantee success; it only spaces out attempts.",
+        "b": "Correct. The notes warn retries can cause retry storms. Random jitter spreads attempts out.",
+        "c": "Jitter does not guarantee success. It only spaces out attempts.",
         "d": "The notes still require a cap on attempts and a total deadline."
       },
       "tags": [
@@ -267,7 +267,7 @@
       "explanations": {
         "a": "Sending more calls to a failing service is what the breaker prevents.",
         "b": "The open state exists so callers do not wait on a failing service.",
-        "c": "Correct — The notes say an open breaker rejects calls immediately instead of piling up threads on a failing dependency.",
+        "c": "Correct. The notes say an open breaker rejects calls immediately instead of piling up threads on a failing dependency.",
         "d": "Trial probe calls happen in the half-open state, not the open state."
       },
       "tags": [
@@ -299,10 +299,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Idempotent operations can fail; they are simply safe to repeat.",
+        "a": "Idempotent operations can fail. They are simply safe to repeat.",
         "b": "Idempotency keys are about safety, not speed.",
         "c": "Without idempotency, the server may process the retry again, which is the danger.",
-        "d": "Correct — The notes warn that retries without idempotency can create duplicate side effects."
+        "d": "Correct. The notes warn that retries without idempotency can create duplicate side effects."
       },
       "tags": [
         "retries",
@@ -334,7 +334,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say that when the budget burns fast, you slow feature launches and focus on reliability.",
+        "a": "Correct. The notes say that when the budget burns fast, you slow feature launches and focus on reliability.",
         "b": "That would spend even more of the budget.",
         "c": "The notes say SLOs should be achievable and owned, not moved to hide problems.",
         "d": "Without the SLI you cannot know how much budget is left."
@@ -369,7 +369,7 @@
       "answer": "b",
       "explanations": {
         "a": "21.6 minutes is 0.05% of the month, which matches a 99.95% target.",
-        "b": "Correct — 0.5% of 43,200 minutes is 216 minutes, or 3.6 hours.",
+        "b": "Correct. 0.5% of 43,200 minutes is 216 minutes, or 3.6 hours.",
         "c": "43.2 minutes is 0.1% of the month, which matches a 99.9% target.",
         "d": "432 minutes is 1% of the month, which matches a 99% target."
       },
@@ -406,7 +406,7 @@
         "a": "100 × 2^4 is 1,600 ms, but the cap limits it to 1,000 ms and jitter makes the wait random.",
         "b": "The cap of 1,000 ms applies before the random choice.",
         "c": "The cap gives the upper limit, but full jitter picks a random time below it.",
-        "d": "Correct — 100 × 2^4 = 1,600 ms, min(1,000, 1,600) = 1,000 ms, and full jitter picks a random wait from 0 to 1,000 ms."
+        "d": "Correct. 100 × 2^4 = 1,600 ms, min(1,000, 1,600) = 1,000 ms, and full jitter picks a random wait from 0 to 1,000 ms."
       },
       "tags": [
         "retries",
@@ -438,10 +438,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say that in half-open, a failed probe sends the breaker back to open.",
+        "a": "Correct. The notes say that in half-open, a failed probe sends the breaker back to open.",
         "b": "Closed follows a successful probe, not a failed one.",
         "c": "The notes say half-open probes should be limited so recovery is proven without flooding.",
-        "d": "Breakers keep cycling between states; they do not remove themselves."
+        "d": "Breakers keep cycling between states. They do not remove themselves."
       },
       "tags": [
         "circuit-breaker"
@@ -474,7 +474,7 @@
       "explanations": {
         "a": "Extra requests add load to a service that is already down.",
         "b": "Retries only help with brief, transient faults, not a full outage.",
-        "c": "Correct — The notes warn that retries can worsen overload; each call becomes four calls without backoff or a breaker.",
+        "c": "Correct. The notes warn that retries can worsen overload. Each call becomes four calls without backoff or a breaker.",
         "d": "Retrying does not change whether an operation is idempotent."
       },
       "tags": [
@@ -507,9 +507,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "This wrongly counts the 404s as bad; the SLI here only counts 5xx as bad.",
-        "b": "Correct — Only the 300 5xx responses count as bad, so the SLI is 999,700 / 1,000,000 = 99.97%.",
-        "c": "An SLO is a target percentage; a few errors fit inside the error budget.",
+        "a": "This wrongly counts the 404s as bad. The SLI here only counts 5xx as bad.",
+        "b": "Correct. Only the 300 5xx responses count as bad, so the SLI is 999,700 / 1,000,000 = 99.97%.",
+        "c": "An SLO is a target percentage. A few errors fit inside the error budget.",
         "d": "Ignoring 404s still leaves 300 bad 5xx responses, so the SLI is below 100%."
       },
       "tags": [

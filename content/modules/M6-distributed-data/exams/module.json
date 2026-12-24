@@ -1,6 +1,6 @@
 {
   "id": "M6-exam",
-  "title": "Module 6 Exam — Distributed Data",
+  "title": "Module 6 Exam: Distributed Data",
   "description": "Covers distributed databases, replication and its algorithms, partitioning and secondary indexes, the CAP theorem, consistent hashing, and PACELC.",
   "scope": "M6",
   "questions": [
@@ -29,10 +29,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "A database does not split itself; the video says we have to add more databases.",
-        "b": "Correct — The video says the data will eventually get full and there comes a stage where you can't expand the database vertically.",
+        "a": "A database does not split itself. The video says we have to add more databases.",
+        "b": "Correct. The video says the data will eventually get full and there comes a stage where you can't expand the database vertically.",
         "c": "Growing data makes searches slower, not faster, as the partitioning video points out.",
-        "d": "A cache is a separate, smaller store; databases don't turn into caches."
+        "d": "A cache is a separate, smaller store. Databases don't turn into caches."
       },
       "tags": [
         "distributed-db"
@@ -63,9 +63,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Each copy holds the full data, so the amount per node does not shrink; that is partitioning.",
+        "a": "Each copy holds the full data, so the amount per node does not shrink. That is partitioning.",
         "b": "Every copy must apply every write, so writes do not get faster.",
-        "c": "Correct — The video says two copies can serve about twice the reads, so replication increases read throughput.",
+        "c": "Correct. The video says two copies can serve about twice the reads, so replication increases read throughput.",
         "d": "Copies still need indexes for fast searches."
       },
       "tags": [
@@ -100,7 +100,7 @@
         "a": "Single-leader replication sends every write to one leader.",
         "b": "Multi-leader replication has a leader in each data center.",
         "c": "Synchronous describes when the leader confirms, not a setup without leaders.",
-        "d": "Correct — The video says leaderless replication has no leader, and both read and write queries go to multiple nodes."
+        "d": "Correct. The video says leaderless replication has no leader, and both read and write queries go to multiple nodes."
       },
       "tags": [
         "leaderless"
@@ -131,7 +131,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says in the sync approach the leader gives no confirmation until it gets OK from every follower.",
+        "a": "Correct. The video says in the sync approach the leader gives no confirmation until it gets OK from every follower.",
         "b": "Confirming right after its own save is the async approach.",
         "c": "Waiting for more than half is the leaderless quorum idea, not the video's sync approach.",
         "d": "The leader always saves the change before confirming."
@@ -152,7 +152,7 @@
         },
         {
           "id": "b",
-          "text": "Users 1–50,000 are stored on partition 1 and users 50,001–100,000 on partition 2"
+          "text": "Users 1-50,000 are stored on partition 1 and users 50,001-100,000 on partition 2"
         },
         {
           "id": "c",
@@ -166,7 +166,7 @@
       "answer": "b",
       "explanations": {
         "a": "Every database holding all users is replication.",
-        "b": "Correct — The video's key-range example puts user1 to user50000 on partition 1 and the rest up to 100,000 on partition 2.",
+        "b": "Correct. The video's key-range example puts user1 to user50000 on partition 1 and the rest up to 100,000 on partition 2.",
         "c": "Running the ID through a hash function is the hash-of-key approach.",
         "d": "Placement by current load is not one of the video's partitioning strategies."
       },
@@ -201,7 +201,7 @@
       "explanations": {
         "a": "Asking every partition is the drawback of local indexes.",
         "b": "Newness has nothing to do with the index lookup.",
-        "c": "Correct — The video says with a global index you know which partitions hold blue cars and send the request only there, leaving others free.",
+        "c": "Correct. The video says with a global index you know which partitions hold blue cars and send the request only there, leaving others free.",
         "d": "The global index avoids random forwarding by naming the right partitions."
       },
       "tags": [
@@ -233,8 +233,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says C is consistency, A is availability and P is partition tolerance (the notes add that \"capacity\" in the video was a slip).",
-        "b": "The video says \"capacity\" once, but the notes correct it to consistency; the letters are C, A and P tolerance.",
+        "a": "Correct. The video says C is consistency, A is availability and P is partition tolerance (the notes add that \"capacity\" in the video was a slip).",
+        "b": "The video says \"capacity\" once, but the notes correct it to consistency. The letters are C, A and P tolerance.",
         "c": "These are terms from other modules, not the CAP letters.",
         "d": "Atomicity belongs to ACID, not CAP."
       },
@@ -254,7 +254,7 @@
         },
         {
           "id": "b",
-          "text": "Nowhere; they are lost"
+          "text": "Nowhere: they are lost"
         },
         {
           "id": "c",
@@ -267,10 +267,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Only the next node clockwise takes over; the others are unaffected.",
+        "a": "Only the next node clockwise takes over. The others are unaffected.",
         "b": "Keys are reassigned, not lost, because the ring still has an owner for every position.",
         "c": "The smallest node only gets keys that wrap past the end of the ring.",
-        "d": "Correct — Keys go to the first node clockwise from their position, so with the node gone they now reach the next node clockwise."
+        "d": "Correct. Keys go to the first node clockwise from their position, so with the node gone they now reach the next node clockwise."
       },
       "tags": [
         "consistent-hashing"
@@ -302,8 +302,8 @@
       "answer": "b",
       "explanations": {
         "a": "In this split the two databases hold different data, not the same data twice.",
-        "b": "Correct — The video segregates data so each database caters one region's server, making requests faster and the data easier to maintain.",
-        "c": "Each region's database handles its own writes; one database doing everything was the problem.",
+        "b": "Correct. The video segregates data so each database caters one region's server, making requests faster and the data easier to maintain.",
+        "c": "Each region's database handles its own writes. One database doing everything was the problem.",
         "d": "Region has no effect on whether indexes are needed."
       },
       "tags": [
@@ -337,7 +337,7 @@
       "explanations": {
         "a": "The notes give the just-created password reset token as the example that should not come from a lagging follower.",
         "b": "A user waiting to see their own fresh payment would be confused by an old value.",
-        "c": "Correct — The notes say a social feed timeline is often fine with replication lag.",
+        "c": "Correct. The notes say a social feed timeline is often fine with replication lag.",
         "d": "A code sent a second ago may not have reached the follower yet, so the check could fail."
       },
       "tags": [
@@ -369,7 +369,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says async keeps resources unblocked and responses fast, but trades off consistency, so a user may see stale data from a follower.",
+        "a": "Correct. The video says async keeps resources unblocked and responses fast, but trades off consistency, so a user may see stale data from a follower.",
         "b": "Waiting for all followers is synchronous replication.",
         "c": "The leader keeps accepting writes in async mode.",
         "d": "The video names a clear downside: stale data."
@@ -403,10 +403,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "F2 is a follower; writes still go to the leader.",
+        "a": "F2 is a follower. Writes still go to the leader.",
         "b": "F3 ends up connected to the leader once it has caught up.",
         "c": "The video says the snapshot can come from the leader or a follower.",
-        "d": "Correct — The second capture holds only the difference since the snapshot, so it must be taken from the same source the snapshot came from."
+        "d": "Correct. The second capture holds only the difference since the snapshot, so it must be taken from the same source the snapshot came from."
       },
       "tags": [
         "new-follower"
@@ -424,7 +424,7 @@
         },
         {
           "id": "b",
-          "text": "Rearrange the data again; hashing doesn't remove hotspots"
+          "text": "Rearrange the data again, because hashing doesn't remove hotspots"
         },
         {
           "id": "c",
@@ -438,7 +438,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video says the hotspot challenge is still the same with hashing.",
-        "b": "Correct — The video says if requests are bombarded at P1 even with hashing, there is no other way but to rearrange, as in the earlier example.",
+        "b": "Correct. The video says if requests are bombarded at P1 even with hashing, there is no other way but to rearrange, as in the earlier example.",
         "c": "Deleting a partition would break the rule that partitions together hold all the data.",
         "d": "Replication mode does not change how requests are spread across partitions."
       },
@@ -471,7 +471,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says we replicate the partitioned data because it is comparatively smaller and easier to manage.",
+        "a": "Correct. The video says we replicate the partitioned data because it is comparatively smaller and easier to manage.",
         "b": "The completeness and even-distribution rules still apply.",
         "c": "Copies of a partition hold that partition's data, not every other partition's data.",
         "d": "A partition's copy holds only that partition's part of the data."
@@ -501,14 +501,14 @@
         },
         {
           "id": "d",
-          "text": "There is no choice; all three can be kept"
+          "text": "There is no choice: all three can be kept"
         }
       ],
       "answer": "c",
       "explanations": {
         "a": "The video says CA is not an option once the system scales.",
-        "b": "Partitioning and replication are both used together; CAP is about C versus A.",
-        "c": "Correct — The video says that when the system scales we don't have the option of CA, so we choose between consistency and availability.",
+        "b": "Partitioning and replication are both used together. CAP is about C versus A.",
+        "c": "Correct. The video says that when the system scales we don't have the option of CA, so we choose between consistency and availability.",
         "d": "CAP says all three cannot be kept during a partition."
       },
       "tags": [
@@ -540,10 +540,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "That is data partitioning; the notes say CAP's P is not sharding.",
+        "a": "That is data partitioning. The notes say CAP's P is not sharding.",
         "b": "Adding a copy is replication, not a partition.",
         "c": "Indexes are unrelated to CAP's P.",
-        "d": "Correct — The notes correct the video: P means a network partition, where nodes cannot talk to each other."
+        "d": "Correct. The notes correct the video: P means a network partition, where nodes cannot talk to each other."
       },
       "tags": [
         "partition-tolerance"
@@ -574,7 +574,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say in normal operation (Else) you choose Latency or Consistency.",
+        "a": "Correct. The notes say in normal operation (Else) you choose Latency or Consistency.",
         "b": "Availability versus consistency is the choice during a partition.",
         "c": "These are ways to scale data, not the PACELC trade-off.",
         "d": "PACELC is not a choice between reads and writes."
@@ -609,9 +609,9 @@
       "answer": "b",
       "explanations": {
         "a": "Each full copy still holds everything, so copies do not solve the disk problem.",
-        "b": "Correct — Partitioning solves data that is too big for one node, and replicating each partition multiplies read capacity, which is how the lessons combine them.",
+        "b": "Correct. Partitioning solves data that is too big for one node, and replicating each partition multiplies read capacity, which is how the lessons combine them.",
         "c": "The video says a single database eventually cannot be expanded vertically any more.",
-        "d": "Partitioning splits data; the read-doubling idea in the course comes from adding copies."
+        "d": "Partitioning splits data. The read-doubling idea in the course comes from adding copies."
       },
       "tags": [
         "partitioning",
@@ -645,7 +645,7 @@
       "explanations": {
         "a": "Reads scale with copies, but writes don't, because every copy applies every write.",
         "b": "Copies do add read capacity, as the video's 10,000-to-2x example shows.",
-        "c": "Correct — Three copies give about 3 × 12,000 = 36,000 reads, but writes stay around 4,000 because every copy must apply every write.",
+        "c": "Correct. Three copies give about 3 × 12,000 = 36,000 reads, but writes stay around 4,000 because every copy must apply every write.",
         "d": "This counts only two copies and wrongly scales writes too."
       },
       "tags": [
@@ -677,10 +677,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Two is a majority only when N = 3; here N is 5.",
+        "a": "Two is a majority only when N = 3. Here N is 5.",
         "b": "Leaderless replication has no leader node.",
-        "c": "The video says we don't wait for every node; a majority is enough.",
-        "d": "Correct — The video's quorum needs more than N/2 confirmations; for N = 5 that means at least 3."
+        "c": "The video says we don't wait for every node. A majority is enough.",
+        "d": "Correct. The video's quorum needs more than N/2 confirmations. For N = 5 that means at least 3."
       },
       "tags": [
         "quorum"
@@ -711,8 +711,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says to pick the follower with the latest update by timestamp, make it the leader, and point the other follower at it.",
-        "b": "Join order is not the rule; F1 is behind F2.",
+        "a": "Correct. The video says to pick the follower with the latest update by timestamp, make it the leader, and point the other follower at it.",
+        "b": "Join order is not the rule. F1 is behind F2.",
         "c": "Promoting both would turn it into a multi-leader setup with conflicts, not the video's failover.",
         "d": "The video elects a new leader rather than waiting for the old one."
       },
@@ -746,7 +746,7 @@
       "answer": "b",
       "explanations": {
         "a": "Higher replica ID wins ignores timing, and L2 always has the higher ID.",
-        "b": "Correct — Last write wins only looks at time, so a later L1 rename wins; under higher ID wins, L2 (ID 11) always beats L1 (ID 10).",
+        "b": "Correct. Last write wins only looks at time, so a later L1 rename wins. Under higher ID wins, L2 (ID 11) always beats L1 (ID 10).",
         "c": "Last write wins can pick L1 when its write is later.",
         "d": "Replying first does not matter under either rule."
       },
@@ -780,9 +780,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A global index sends searches only to matching partitions; asking every partition is the local approach.",
+        "a": "A global index sends searches only to matching partitions. Asking every partition is the local approach.",
         "b": "The video says writes get harder with a global index, not cheaper.",
-        "c": "Correct — The lesson says local indexes keep writes next to the row, while their drawback (sending queries to every partition) matters little when searches are rare.",
+        "c": "Correct. The lesson says local indexes keep writes next to the row, while their drawback (sending queries to every partition) matters little when searches are rare.",
         "d": "The video shows both local and global secondary indexes on partitioned data."
       },
       "tags": [
@@ -817,7 +817,7 @@
         "a": "AP keeps answering with stale data, so both nodes might think the seat is free.",
         "b": "The video says CA is only possible with a single node.",
         "c": "Selling the seat on both sides is exactly the double sale to avoid.",
-        "d": "Correct — Like the banking example, CP stops a node without the latest data from serving those requests, so the seat isn't sold twice, but some buyers must wait."
+        "d": "Correct. Like the banking example, CP stops a node without the latest data from serving those requests, so the seat isn't sold twice, but some buyers must wait."
       },
       "tags": [
         "cap"
@@ -831,11 +831,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Consistent hashing: about 1/5 of keys; mod N: most keys"
+          "text": "Consistent hashing: about 1/5 of keys, mod N: most keys"
         },
         {
           "id": "b",
-          "text": "Consistent hashing: most keys; mod N: about 1/5 of keys"
+          "text": "Consistent hashing: most keys, mod N: about 1/5 of keys"
         },
         {
           "id": "c",
@@ -848,7 +848,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say a ring moves only the neighbour slice, about 1/N of keys (1/5 here), while mod N remaps almost every key when N changes.",
+        "a": "Correct. The notes say a ring moves only the neighbour slice, about 1/N of keys (1/5 here), while mod N remaps almost every key when N changes.",
         "b": "This is reversed: mod N is the one that remaps most keys.",
         "c": "Mod N changes the remainder for most keys, so it moves far more than 1/5.",
         "d": "Consistent hashing only moves the new node's slice."

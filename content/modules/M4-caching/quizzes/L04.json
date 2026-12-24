@@ -1,6 +1,6 @@
 {
   "lessonId": "M4-L04",
-  "title": "Invalidation & Cache Stampede — Quiz",
+  "title": "Invalidation & Cache Stampede: Quiz",
   "questions": [
     {
       "id": "M4-L04-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "Filling the cache up front is warming, not invalidation.",
-        "b": "Correct — The lesson defines invalidation as making stale entries disappear or become unreachable before TTL.",
+        "b": "Correct. The lesson defines invalidation as making stale entries disappear or become unreachable before TTL.",
         "c": "Picking a victim when memory is full is eviction, covered in the previous lesson.",
         "d": "Checking permissions is not what invalidation means."
       },
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson defines a stampede as many concurrent requests missing the same hot key and all hammering the backing store at once.",
+        "a": "Correct. The lesson defines a stampede as many concurrent requests missing the same hot key and all hammering the backing store at once.",
         "b": "Repeated hits on one key are fast and do not overload the database.",
         "c": "Heavy eviction is a memory problem, not the definition of a stampede.",
         "d": "Writing to the cache first is write-back, from the strategies lesson."
@@ -98,7 +98,7 @@
         "a": "One user's single update does not send many identical requests to the database.",
         "b": "Few requests want a rarely read key, so removing it does not cause a crowd of misses.",
         "c": "Serving from the cache is a hit, which protects the database.",
-        "d": "Correct — The lesson lists an expired TTL on a hot key (and cold starts or new releases) as stampede triggers."
+        "d": "Correct. The lesson lists an expired TTL on a hot key (and cold starts or new releases) as stampede triggers."
       },
       "tags": [
         "stampede"
@@ -131,7 +131,7 @@
       "explanations": {
         "a": "The old value is gone once the key is deleted.",
         "b": "A miss is handled normally by loading from the database, not by failing.",
-        "c": "Correct — The lesson's table says deleting the key means the next read reloads it, so it gets the fresh value from the database.",
+        "c": "Correct. The lesson's table says deleting the key means the next read reloads it, so it gets the fresh value from the database.",
         "d": "The lesson does not describe any automatic redirect to another cache."
       },
       "tags": [
@@ -163,7 +163,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says negative caching stores a 'not found' answer with a short TTL so repeated misses do not keep hitting the database.",
+        "a": "Correct. The lesson says negative caching stores a 'not found' answer with a short TTL so repeated misses do not keep hitting the database.",
         "b": "It has nothing to do with numbers being negative.",
         "c": "Choosing not to cache rarely read data is closer to write-around.",
         "d": "The lesson does not use the cache as a recycle bin for deleted rows."
@@ -198,8 +198,8 @@
       "answer": "c",
       "explanations": {
         "a": "A database does not check the cache before accepting writes.",
-        "b": "Speed is not the reason; correctness of what ends up cached is.",
-        "c": "Correct — Clearing the cache before the database is updated leaves a gap where a miss reloads the old value, so the lesson says commit the database first, then invalidate.",
+        "b": "Speed is not the reason. Correctness of what ends up cached is.",
+        "c": "Correct. Clearing the cache before the database is updated leaves a gap where a miss reloads the old value, so the lesson says commit the database first, then invalidate.",
         "d": "The order of steps does not change the new value's TTL."
       },
       "tags": [
@@ -231,9 +231,9 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Caches do not merge versions; each key is separate.",
-        "b": "Correct — The lesson says bumping the version makes the old cached copy unreachable, so old cache entries are harmless even if they are never deleted.",
-        "c": "Versioning is not about expiry timing; making keys expire together would cause a stampede.",
+        "a": "Caches do not merge versions. Each key is separate.",
+        "b": "Correct. The lesson says bumping the version makes the old cached copy unreachable, so old cache entries are harmless even if they are never deleted.",
+        "c": "Versioning is not about expiry timing. Making keys expire together would cause a stampede.",
         "d": "The version is part of the cache key, not a database clean-up rule."
       },
       "tags": [
@@ -267,8 +267,8 @@
       "explanations": {
         "a": "Sending each request separately is exactly the stampede that singleflight prevents.",
         "b": "Different TTLs are TTL jitter, a separate fix.",
-        "c": "Requests wait for the shared result; they do not fail.",
-        "d": "Correct — The lesson says singleflight makes duplicate in-flight loads share one database call."
+        "c": "Requests wait for the shared result. They do not fail.",
+        "d": "Correct. The lesson says singleflight makes duplicate in-flight loads share one database call."
       },
       "tags": [
         "stampede",
@@ -279,7 +279,7 @@
       "id": "M4-L04-mcq-m4",
       "type": "mcq",
       "difficulty": "medium",
-      "question": "Why add jitter (a small random amount) to TTLs, for example 25–35 seconds instead of exactly 30?",
+      "question": "Why add jitter (a small random amount) to TTLs, for example 25-35 seconds instead of exactly 30?",
       "options": [
         {
           "id": "a",
@@ -300,9 +300,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says jitter spreads out expiry times so expirations do not line up and cause a wave of misses.",
+        "a": "Correct. The lesson says jitter spreads out expiry times so expirations do not line up and cause a wave of misses.",
         "b": "Jitter changes when keys expire, not how often they are read.",
-        "c": "Entries can still be stale until they expire; jitter does not remove staleness.",
+        "c": "Entries can still be stale until they expire. Jitter does not remove staleness.",
         "d": "The size of each entry stays the same."
       },
       "tags": [
@@ -337,7 +337,7 @@
       "explanations": {
         "a": "Making everyone wait is what stale-while-revalidate avoids.",
         "b": "Deleting related keys would cause more misses, not fewer.",
-        "c": "Correct — The lesson says it serves the slightly stale value while a single worker fetches the fresh one asynchronously.",
+        "c": "Correct. The lesson says it serves the slightly stale value while a single worker fetches the fresh one asynchronously.",
         "d": "Caching 'not found' is negative caching."
       },
       "tags": [
@@ -352,25 +352,25 @@
       "options": [
         {
           "id": "a",
-          "text": "5,000 without protection; 1,000 with singleflight"
+          "text": "5,000 without protection and 1,000 with singleflight"
         },
         {
           "id": "b",
-          "text": "1,000 without protection; 1 with singleflight"
+          "text": "1,000 without protection and 1 with singleflight"
         },
         {
           "id": "c",
-          "text": "200 without protection; 1 with singleflight"
+          "text": "200 without protection and 1 with singleflight"
         },
         {
           "id": "d",
-          "text": "1,000 without protection; 200 with singleflight"
+          "text": "1,000 without protection and 200 with singleflight"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "Only 0.2 seconds pass, so it is 1,000 requests, and singleflight cuts it to one call, not 1,000.",
-        "b": "Correct — 5,000 requests/s × 0.2 s = 1,000 misses that each query the database, and singleflight makes them share one call.",
+        "b": "Correct. 5,000 requests/s × 0.2 s = 1,000 misses that each query the database, and singleflight makes them share one call.",
         "c": "200 confuses the milliseconds (200 ms) with the number of requests.",
         "d": "Singleflight shares one call among all waiting requests, so it is not 200."
       },
@@ -408,7 +408,7 @@
         "a": "A lock protects the database, but having requests wait breaks the 'never wait' rule.",
         "b": "Negative caching is for data that does not exist, not for a list that does.",
         "c": "Deleting on every read would turn every request into a miss.",
-        "d": "Correct — The lesson says stale-while-revalidate serves the slightly stale value while one worker refreshes, so the database is protected and nobody waits."
+        "d": "Correct. The lesson says stale-while-revalidate serves the slightly stale value while one worker refreshes, so the database is protected and nobody waits."
       },
       "tags": [
         "stampede"
@@ -441,7 +441,7 @@
       "explanations": {
         "a": "New version numbers make all keys miss, which makes a cold cache worse.",
         "b": "Negative caching helps for data that does not exist, but here the data exists and simply is not cached yet.",
-        "c": "Correct — The lesson lists cold start and new releases as stampede triggers and suggests warming the cache after a release.",
+        "c": "Correct. The lesson lists cold start and new releases as stampede triggers and suggests warming the cache after a release.",
         "d": "A longer TTL does nothing for entries that were never loaded."
       },
       "tags": [
@@ -473,10 +473,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Jitter spreads out expiry for existing keys; it does nothing for a key that is never cached.",
+        "a": "Jitter spreads out expiry for existing keys. It does nothing for a key that is never cached.",
         "b": "Versioned keys help with updates, not with data that does not exist.",
-        "c": "Correct — The lesson says negative caching (a short TTL for 'not found') protects the database from repeated misses caused by a bug or attack.",
-        "d": "Write-back changes how writes reach the database; these are reads."
+        "c": "Correct. The lesson says negative caching (a short TTL for 'not found') protects the database from repeated misses caused by a bug or attack.",
+        "d": "Write-back changes how writes reach the database. These are reads."
       },
       "tags": [
         "negative-caching"
@@ -490,7 +490,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The old price from the CDN; purge it or use a versioned URL"
+          "text": "The old price from the CDN, so purge it or use a versioned URL"
         },
         {
           "id": "b",
@@ -507,10 +507,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The lesson says invalidation must cover every layer, such as purging the CDN on publish, or using versioned keys so old copies are harmless.",
-        "b": "Each cache layer is separate; deleting the server key does not touch the CDN copy.",
+        "a": "Correct. The lesson says invalidation must cover every layer, such as purging the CDN on publish, or using versioned keys so old copies are harmless.",
+        "b": "Each cache layer is separate. Deleting the server key does not touch the CDN copy.",
         "c": "A missing server-side key is just a miss that reloads from the database.",
-        "d": "The database already has the new price; the problem is the stale CDN copy."
+        "d": "The database already has the new price. The problem is the stale CDN copy."
       },
       "tags": [
         "invalidation",
@@ -540,7 +540,7 @@
       "modelAnswer": "With delete key, the app removes the cache entry after a change, so the next read misses and loads the fresh value from the database. With versioned keys, the version is part of the key (for example item:42:v7 becomes v8), so readers ask for the new key and old copies are never used again, which is handy when several cache layers such as a CDN hold copies. Versioned keys use more keys and storage. The database should be updated first because if the cache is cleared before the write, a read in between can reload the old value into the cache.",
       "rubric": [
         "Delete key: remove the entry, next read reloads from the database.",
-        "Versioned keys: new key on change, old copies become unreachable; useful for multiple layers.",
+        "Versioned keys: new key on change, old copies become unreachable. Useful for multiple layers.",
         "Database first, otherwise a read can refill the cache with the old value."
       ],
       "tags": [

@@ -1,6 +1,6 @@
 {
   "lessonId": "M8-L02",
-  "title": "Monitoring and Observability — Quiz",
+  "title": "Monitoring and Observability: Quiz",
   "questions": [
     {
       "id": "M8-L02-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "The video says maintenance usually does not mean adding lots of features.",
         "b": "A rewrite is not what the video describes for the maintenance phase.",
-        "c": "Correct — The video says that after deployment you may not change much code, but you must keep monitoring whether the product works fine.",
+        "c": "Correct. The video says that after deployment you may not change much code, but you must keep monitoring whether the product works fine.",
         "d": "Schema design happens while building, before deployment."
       },
       "tags": [
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says to take care of the APIs and the machine (memory and so on) at the same time.",
+        "a": "Correct. The video says to take care of the APIs and the machine (memory and so on) at the same time.",
         "b": "Neither of these is part of the video's monitoring split.",
         "c": "DNS was covered in Module 2 and is not part of this split.",
         "d": "The video asks about every component, and splits monitoring into APIs and machines."
@@ -97,8 +97,8 @@
       "explanations": {
         "a": "Logs are discrete events with context, not numeric time series.",
         "b": "Traces follow one request's path across services.",
-        "c": "Alerts are triggered from signals; they are not one of the three pillars.",
-        "d": "Correct — The notes define metrics as numeric aggregates over time, cheap at high volume and good for dashboards and alerting."
+        "c": "Alerts are triggered from signals. They are not one of the three pillars.",
+        "d": "Correct. The notes define metrics as numeric aggregates over time, cheap at high volume and good for dashboards and alerting."
       },
       "tags": [
         "pillars",
@@ -131,7 +131,7 @@
       "answer": "b",
       "explanations": {
         "a": "This is not what the video means by RCA.",
-        "b": "Correct — The video wants logs in place so developers can get to the root-cause analysis and debug.",
+        "b": "Correct. The video wants logs in place so developers can get to the root-cause analysis and debug.",
         "c": "This sounds like monitoring, but it is not what RCA stands for.",
         "d": "This is unrelated to debugging an error."
       },
@@ -165,10 +165,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes describe traces as end-to-end paths across services, used to find which hop added delay.",
+        "a": "Correct. The notes describe traces as end-to-end paths across services, used to find which hop added delay.",
         "b": "Metrics are aggregates over many requests, not the path of one request.",
-        "c": "Health checks test whether a component is alive; they are not a pillar.",
-        "d": "Dashboards display signals; they are not one of the three pillars."
+        "c": "Health checks test whether a component is alive. They are not a pillar.",
+        "d": "Dashboards display signals. They are not one of the three pillars."
       },
       "tags": [
         "pillars",
@@ -187,7 +187,7 @@
         },
         {
           "id": "b",
-          "text": "Monitoring flags known thresholds; observability lets you explore new, unexpected problems"
+          "text": "Monitoring flags known thresholds, while observability lets you explore new, unexpected problems"
         },
         {
           "id": "c",
@@ -201,7 +201,7 @@
       "answer": "b",
       "explanations": {
         "a": "Both ideas apply to every part of the system.",
-        "b": "Correct — The notes say monitoring flags known thresholds, while observability lets you explore behaviour you did not plan a dashboard for.",
+        "b": "Correct. The notes say monitoring flags known thresholds, while observability lets you explore behaviour you did not plan a dashboard for.",
         "c": "Both happen while the system is running in production.",
         "d": "The notes contrast them on purpose: known thresholds versus exploring new questions."
       },
@@ -236,7 +236,7 @@
       "explanations": {
         "a": "Logs do not replace the database.",
         "b": "Logging does not reduce traffic.",
-        "c": "Correct — The video says logs should let every customer request be tracked and seen, so developers can reach the RCA.",
+        "c": "Correct. The video says logs should let every customer request be tracked and seen, so developers can reach the RCA.",
         "d": "Logs are for the team that runs the system, not for customers."
       },
       "tags": [
@@ -269,10 +269,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video includes having other systems ready to take over when a component is down as part of maintaining a product.",
-        "b": "Backups and logs solve different problems; the checklist wants both.",
+        "a": "Correct. The video includes having other systems ready to take over when a component is down as part of maintaining a product.",
+        "b": "Backups and logs solve different problems. The checklist wants both.",
         "c": "The checklist asks for alerts as well, so you can act before or when something goes down.",
-        "d": "Testing is still needed; a backup does not prevent software faults."
+        "d": "Testing is still needed. A backup does not prevent software faults."
       },
       "tags": [
         "maintenance",
@@ -304,10 +304,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Structured logs still use storage; their benefit is searchability.",
-        "b": "Logs record what happened; they do not fix anything.",
+        "a": "Structured logs still use storage. Their benefit is searchability.",
+        "b": "Logs record what happened. They do not fix anything.",
         "c": "The notes treat logs, metrics, and traces as three pillars that work together.",
-        "d": "Correct — The notes prefer structured JSON with context such as request ID over messy printed text, so events can be found and grouped."
+        "d": "Correct. The notes prefer structured JSON with context such as request ID over messy printed text, so events can be found and grouped."
       },
       "tags": [
         "logs"
@@ -339,7 +339,7 @@
       "answer": "b",
       "explanations": {
         "a": "This is a logging gap, but it is not what the notes call the cardinality trap.",
-        "b": "Correct — The notes warn that unique IDs as metric labels explode storage; put such IDs in logs or traces instead.",
+        "b": "Correct. The notes warn that unique IDs as metric labels explode storage. Put such IDs in logs or traces instead.",
         "c": "Trace volume is a cost concern, but the cardinality trap is about metric labels.",
         "d": "Too many alerts is noise, but that is not the cardinality trap."
       },
@@ -375,7 +375,7 @@
       "explanations": {
         "a": "An overall metric tells you errors are happening, but not why this one order failed.",
         "b": "Machine graphs show resource use, not the story of one request.",
-        "c": "Correct — The notes say \"why did this request fail?\" is best answered with a trace and correlated logs.",
+        "c": "Correct. The notes say \"why did this request fail?\" is best answered with a trace and correlated logs.",
         "d": "Metric labels do not explain a single request's failure."
       },
       "tags": [
@@ -409,8 +409,8 @@
       "explanations": {
         "a": "That falls into the cardinality trap and still does not show which hop is slow.",
         "b": "One service's logs cannot show where time was spent in the other three.",
-        "c": "The dashboard already shows a problem; you need a tool that locates it.",
-        "d": "Correct — The notes say traces show end-to-end paths so you can find which hop added the extra time."
+        "c": "The dashboard already shows a problem. You need a tool that locates it.",
+        "d": "Correct. The notes say traces show end-to-end paths so you can find which hop added the extra time."
       },
       "tags": [
         "traces"
@@ -420,7 +420,7 @@
       "id": "M8-L02-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "A microservice does no heavy work itself; it only forwards each request to another service. Based on the video, what should be monitored for it?",
+      "question": "A microservice does no heavy work itself. It only forwards each request to another service. Based on the video, what should be monitored for it?",
       "options": [
         {
           "id": "a",
@@ -441,7 +441,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says a service either handles or forwards requests, and either way you watch the APIs and the machine at the same time.",
+        "a": "Correct. The video says a service either handles or forwards requests, and either way you watch the APIs and the machine at the same time.",
         "b": "Forwarding can still fail or slow down, so it must be watched.",
         "c": "It still receives and answers requests, so its API behaviour matters.",
         "d": "The forwarding service itself can be overloaded or return errors, so it needs monitoring too."
@@ -458,26 +458,26 @@
       "options": [
         {
           "id": "a",
-          "text": "A backup system; add a second server"
+          "text": "A backup system: add a second server"
         },
         {
           "id": "b",
-          "text": "Per-request logs; record each request so developers can reach the RCA"
+          "text": "Per-request logs: record each request so developers can reach the RCA"
         },
         {
           "id": "c",
-          "text": "Metrics; add each customer's ID as a metric label"
+          "text": "Metrics: add each customer's ID as a metric label"
         },
         {
           "id": "d",
-          "text": "Alerts; page someone every single time any error happens, even just once"
+          "text": "Alerts: page someone every single time any error happens, even just once"
         }
       ],
       "answer": "b",
       "explanations": {
         "a": "A second server does not explain why a request failed.",
-        "b": "Correct — The video asks for logs that track each customer request so developers can find the root cause; counts alone cannot do that.",
-        "c": "That falls into the cardinality trap the notes warn about; IDs belong in logs or traces.",
+        "b": "Correct. The video asks for logs that track each customer request so developers can find the root cause. Counts alone cannot do that.",
+        "c": "That falls into the cardinality trap the notes warn about. IDs belong in logs or traces.",
         "d": "Paging more often still does not tell developers why a request failed."
       },
       "tags": [
@@ -510,10 +510,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Changing a threshold only tunes known checks; it does not explain a new problem.",
+        "a": "Changing a threshold only tunes known checks. It does not explain a new problem.",
         "b": "Deleting logs removes the very data needed to investigate.",
-        "c": "Correct — The notes say observability lets you explore system behaviour from its outputs to answer questions you did not pre-build dashboards for.",
-        "d": "Monitoring covers expected measures; the notes reserve new, unplanned questions for observability."
+        "c": "Correct. The notes say observability lets you explore system behaviour from its outputs to answer questions you did not pre-build dashboards for.",
+        "d": "Monitoring covers expected measures. The notes reserve new, unplanned questions for observability."
       },
       "tags": [
         "monitoring-vs-observability"
@@ -540,7 +540,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "Describe the three pillars of observability from the notes, and give one question each pillar is best at answering.",
-      "modelAnswer": "Metrics are numbers aggregated over time, like requests per second or error rate; they are cheap and best for dashboards and alerts, for example \"which endpoint got worse?\". Logs are individual events with context such as a request ID; they are best for the story of a specific event, such as \"what did this user do?\". Traces follow one request across several services; they are best for \"which hop made this request slow or fail?\".",
+      "modelAnswer": "Metrics are numbers aggregated over time, like requests per second or error rate. They are cheap and best for dashboards and alerts, for example \"which endpoint got worse?\". Logs are individual events with context such as a request ID. They are best for the story of a specific event, such as \"what did this user do?\". Traces follow one request across several services. They are best for \"which hop made this request slow or fail?\".",
       "rubric": [
         "Describes metrics as numeric aggregates over time with a fitting question",
         "Describes logs as events with context with a fitting question",

@@ -1,6 +1,6 @@
 {
   "lessonId": "M8-L04",
-  "title": "Machine Monitoring — Quiz",
+  "title": "Machine Monitoring: Quiz",
   "questions": [
     {
       "id": "M8-L04-mcq-e1",
@@ -27,9 +27,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "APIs were covered in the previous lesson; machine monitoring is about the hardware underneath.",
+        "a": "APIs were covered in the previous lesson. Machine monitoring is about the hardware underneath.",
         "b": "People are not what the video means by machine.",
-        "c": "Correct — The video says \"by machine, I mean hardware\" and measures how much the hardware is used.",
+        "c": "Correct. The video says \"by machine, I mean hardware\" and measures how much the hardware is used.",
         "d": "Logs are an observability pillar, not the machine itself."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video uses 75% as its example and says you might pick 70% or 90% to suit your system.",
-        "b": "25% is very low; the video's example is much higher.",
+        "a": "Correct. The video uses 75% as its example and says you might pick 70% or 90% to suit your system.",
+        "b": "25% is very low. The video's example is much higher.",
         "c": "Waiting until 100% would leave no time to react.",
-        "d": "The video's example is 75%, with a suggested range of 70–90%."
+        "d": "The video's example is 75%, with a suggested range of 70-90%."
       },
       "tags": [
         "cpu"
@@ -98,7 +98,7 @@
         "a": "This is far below the video's example.",
         "b": "The video's example is higher than this.",
         "c": "75% is the video's CPU example, not its memory example.",
-        "d": "Correct — The video's memory example is when 90% of the memory is already consumed."
+        "d": "Correct. The video's memory example is when 90% of the memory is already consumed."
       },
       "tags": [
         "memory"
@@ -130,7 +130,7 @@
       "answer": "b",
       "explanations": {
         "a": "These are the API checks from the previous lesson.",
-        "b": "Correct — The video covers CPU, memory, and disk and network input-output.",
+        "b": "Correct. The video covers CPU, memory, and disk and network input-output.",
         "c": "These relate to observability, not the video's four machine resources.",
         "d": "These are fault categories from the first lesson of this module."
       },
@@ -165,7 +165,7 @@
       "explanations": {
         "a": "This is not the expansion the notes give.",
         "b": "These are product analytics terms, not the USE method.",
-        "c": "Correct — The notes define USE as Utilization, Saturation, and Errors for each resource.",
+        "c": "Correct. The notes define USE as Utilization, Saturation, and Errors for each resource.",
         "d": "This is not the expansion the notes give."
       },
       "tags": [
@@ -197,10 +197,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says to immediately scale the system or see whether some error is behind the high usage.",
-        "b": "A CPU alert does nothing about memory pressure; the video's advice is about memory itself.",
+        "a": "Correct. The video says to immediately scale the system or see whether some error is behind the high usage.",
+        "b": "A CPU alert does nothing about memory pressure. The video's advice is about memory itself.",
         "c": "The video wants action at around 90%, before memory runs out.",
-        "d": "Disk space is a separate metric; the video says to act on memory itself."
+        "d": "Disk space is a separate metric. The video says to act on memory itself."
       },
       "tags": [
         "memory"
@@ -222,7 +222,7 @@
         },
         {
           "id": "c",
-          "text": "High memory causes slowdowns or crashes; disk space limits stored data"
+          "text": "High memory causes slowdowns or crashes, while disk space limits stored data"
         },
         {
           "id": "d",
@@ -231,9 +231,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The notes disagree; they say this mixes up memory with disk storage.",
+        "a": "The notes disagree. They say this mixes up memory with disk storage.",
         "b": "The notes say to monitor memory and disk space separately, not to drop memory.",
-        "c": "Correct — The notes explain the video mixes up RAM with disk storage: disk space used is the separate metric that limits stored data.",
+        "c": "Correct. The notes explain the video mixes up RAM with disk storage: disk space used is the separate metric that limits stored data.",
         "d": "The CPU does not store database data."
       },
       "tags": [
@@ -266,10 +266,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Readings are accurate; the issue is that brief spikes are often harmless.",
+        "a": "Readings are accurate. The issue is that brief spikes are often harmless.",
         "b": "Alert rules do not change how hard the CPU works.",
-        "c": "The video does recommend a CPU alert; the notes refine it.",
-        "d": "Correct — The notes say to alert on sustained breaches and pair them with app symptoms to avoid noisy alerts."
+        "c": "The video does recommend a CPU alert. The notes refine it.",
+        "d": "Correct. The notes say to alert on sustained breaches and pair them with app symptoms to avoid noisy alerts."
       },
       "tags": [
         "thresholds"
@@ -283,11 +283,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Utilization counts errors; saturation counts successes"
+          "text": "Utilization counts errors, while saturation counts successes"
         },
         {
           "id": "b",
-          "text": "Utilization is how busy it is; saturation is how much work is queued for it"
+          "text": "Utilization is how busy it is, while saturation is how much work is queued for it"
         },
         {
           "id": "c",
@@ -301,7 +301,7 @@
       "answer": "b",
       "explanations": {
         "a": "Errors are the third letter of USE, separate from both.",
-        "b": "Correct — The notes say utilization answers \"how busy?\" and saturation answers \"how much extra work is queued?\".",
+        "b": "Correct. The notes say utilization answers \"how busy?\" and saturation answers \"how much extra work is queued?\".",
         "c": "The notes apply both ideas to CPU, memory, disk, and network.",
         "d": "The notes treat them as different questions about a resource."
       },
@@ -336,8 +336,8 @@
       "explanations": {
         "a": "The notes say neither kind of monitoring is enough alone.",
         "b": "Machines do affect users: saturated resources make requests slow.",
-        "c": "Correct — The notes say users feel latency when CPUs saturate or disks stall even if the code path is correct.",
-        "d": "API monitoring runs all the time; this is not a real limitation."
+        "c": "Correct. The notes say users feel latency when CPUs saturate or disks stall even if the code path is correct.",
+        "d": "API monitoring runs all the time. This is not a real limitation."
       },
       "tags": [
         "machine-monitoring"
@@ -368,10 +368,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "That repeats the video's mix-up; with 60% disk free, the database can still store data.",
-        "b": "Correct — The notes say disk space decides storage capacity, while high memory use leads to problems such as out-of-memory kills.",
+        "a": "That repeats the video's mix-up. With 60% disk free, the database can still store data.",
+        "b": "Correct. The notes say disk space decides storage capacity, while high memory use leads to problems such as out-of-memory kills.",
         "c": "93% memory is past the video's 90% example, so it still needs attention.",
-        "d": "There is no reason for the two metrics to match; they measure different things."
+        "d": "There is no reason for the two metrics to match. They measure different things."
       },
       "tags": [
         "memory",
@@ -406,7 +406,7 @@
         "a": "The notes say high utilization with low saturation can be fine.",
         "b": "Server Y already shows queued work and slower responses, which is a warning sign.",
         "c": "The notes add saturation precisely because utilization alone is misleading.",
-        "d": "Correct — The notes say high saturation predicts growing tail latency, while high utilization with low saturation can be fine."
+        "d": "Correct. The notes say high saturation predicts growing tail latency, while high utilization with low saturation can be fine."
       },
       "tags": [
         "use-method"
@@ -437,7 +437,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says to check whether an error is causing high memory, and the fault lesson lists memory leaks as software faults.",
+        "a": "Correct. The video says to check whether an error is causing high memory, and the fault lesson lists memory leaks as software faults.",
         "b": "Steady growth that resets on restart points to the code, not random hardware failure.",
         "c": "Hiding the alert lets the leak keep growing until the server runs out of memory.",
         "d": "Flat traffic with rising memory is exactly what makes a leak suspicious."
@@ -473,9 +473,9 @@
       "answer": "b",
       "explanations": {
         "a": "The spike lasts only 20 seconds, so a 10-minute sustained rule does not fire.",
-        "b": "Correct — The notes recommend sustained-duration alerts precisely so brief spikes do not create noisy pages.",
-        "c": "An alert notifies people; it does not shut the server down.",
-        "d": "The notes say alerting on every brief spike creates noise; ignoring harmless spikes is the goal."
+        "b": "Correct. The notes recommend sustained-duration alerts precisely so brief spikes do not create noisy pages.",
+        "c": "An alert notifies people. It does not shut the server down.",
+        "d": "The notes say alerting on every brief spike creates noise. Ignoring harmless spikes is the goal."
       },
       "tags": [
         "thresholds"
@@ -508,7 +508,7 @@
       "explanations": {
         "a": "The notes say CPU alone is noisy, especially a brief reading.",
         "b": "This is a healthy picture with nothing to act on.",
-        "c": "Correct — The notes say CPU alone is noisy, but high CPU together with rising tail latency and queue depth is actionable.",
+        "c": "Correct. The notes say CPU alone is noisy, but high CPU together with rising tail latency and queue depth is actionable.",
         "d": "Nothing here crosses a limit or affects users."
       },
       "tags": [
@@ -523,7 +523,7 @@
       "question": "Describe the video's approach to machine monitoring for CPU, memory, disk I/O, and network I/O.",
       "modelAnswer": "The video treats machine monitoring as watching how much hardware each operation consumes. For CPU it suggests an alert at around 75% (anywhere from 70% to 90% depending on the system), and for memory it suggests acting at around 90% by scaling or checking for an error. For disk I/O and network I/O, you set a limit and send an alert when it is exceeded. The pattern is the same for every resource: set a limit and alert when it is crossed, so someone can react before users notice.",
       "rubric": [
-        "Mentions CPU alert around 75% (70–90%)",
+        "Mentions CPU alert around 75% (70-90%)",
         "Mentions memory around 90% with scale-or-investigate",
         "Explains the common pattern: set a limit for disk/network (and all resources) and alert when exceeded"
       ],
@@ -536,7 +536,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "The video says that at 90% memory the database cannot hold more values. Explain what the notes say is wrong with this, and what you should monitor instead.",
-      "modelAnswer": "The notes say the video mixes up memory (RAM) with disk storage. High memory use does not mean the database cannot store more data; it causes problems such as slowdowns, cached data being pushed out, or out-of-memory crashes. Whether the database can store more data depends on disk space used, which is a separate metric. So you should monitor memory and disk space separately and alert on each.",
+      "modelAnswer": "The notes say the video mixes up memory (RAM) with disk storage. High memory use does not mean the database cannot store more data. It causes problems such as slowdowns, cached data being pushed out, or out-of-memory crashes. Whether the database can store more data depends on disk space used, which is a separate metric. So you should monitor memory and disk space separately and alert on each.",
       "rubric": [
         "States that the video confuses memory (RAM) with disk storage",
         "Gives an effect of high memory use (slowdowns, out-of-memory crashes, eviction)",

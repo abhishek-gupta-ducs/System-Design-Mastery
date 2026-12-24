@@ -20,11 +20,11 @@ clips: []
 
 | Guarantee | Meaning | Typical mechanism |
 |-----------|---------|-------------------|
-| **At-most-once** | Message may be **lost**, never duplicated | Fire-and-forget; no retry; consumer ACKs before processing (risky) |
+| **At-most-once** | Message may be **lost**, never duplicated | Fire-and-forget, no retry, consumer ACKs before processing (risky) |
 | **At-least-once** | No loss under retries, but **duplicates** possible | ACK after processing + retry on timeout/crash |
 | **Exactly-once** | Each logical message processed once | Broker transactions + idempotent consumer + dedup store (hard, often scoped) |
 
-True **end-to-end exactly-once** across services is rare; production usually implements **at-least-once delivery** plus **idempotent** consumers (dedupe by `message_id` or business key in DB).
+True **end-to-end exactly-once** across services is rare. Production usually implements **at-least-once delivery** plus **idempotent** consumers (dedupe by `message_id` or business key in DB).
 
 ```mermaid
 sequenceDiagram
@@ -42,13 +42,13 @@ sequenceDiagram
   end
 ```
 
-**Producer idempotency:** include stable `idempotency_key`; broker or consumer dedupes.
+**Producer idempotency:** include stable `idempotency_key`, and the broker or consumer dedupes.
 
 **Consumer crash window:** if you ACK **before** finishing work, you get **at-most-once** (loss on crash). If you ACK **after** work, crash before ACK → **redelivery** (at-least-once). Choose ACK timing deliberately.
 
 ### Exactly-once illusions
 
-Marketing “exactly-once” often means **exactly-once semantics on a stream partition** (Kafka transactions) or **effectively-once** = at-least-once + idempotent writes. Interview answer: “We guarantee at-least-once delivery; handlers are idempotent so duplicates are safe.”
+Marketing "exactly-once" often means **exactly-once semantics on a stream partition** (Kafka transactions) or **effectively-once** = at-least-once + idempotent writes. Interview answer: "We guarantee at-least-once delivery, and handlers are idempotent so duplicates are safe."
 
 ### Backpressure
 
@@ -93,7 +93,7 @@ Operational playbook:
 
 1. Alert on DLQ depth.
 2. Inspect message payload, stack traces, version skew.
-3. Fix bug or bad data; **replay** to main queue after fix.
+3. Fix bug or bad data, then **replay** to main queue after fix.
 4. For toxic messages, discard with audit record.
 
 Combine DLQ with **visibility timeout** / **delay queues** for exponential backoff on transient errors.
@@ -103,27 +103,27 @@ Combine DLQ with **visibility timeout** / **delay queues** for exponential backo
 Payment **webhook processor**:
 
 - Guarantee: at-least-once from SQS → worker.
-- Idempotency: `webhook_event_id` unique in DB; duplicate delivery updates nothing harmful.
-- Backpressure: max 10 concurrent handlers per instance; auto-scale on queue depth; API gateway rate-limits enqueue endpoint.
-- DLQ after 5 failures; on-call replays after partner outage ends.
+- Idempotency: `webhook_event_id` unique in DB, so duplicate delivery updates nothing harmful.
+- Backpressure: max 10 concurrent handlers per instance, auto-scale on queue depth, and API gateway rate-limits enqueue endpoint.
+- DLQ after 5 failures. On-call replays after partner outage ends.
 
 ## Trade-offs
 
 | Choice | Upside | Downside |
 |--------|--------|----------|
-| At-least-once + idempotency | Durable, practical | Dedup storage; design effort |
+| At-least-once + idempotency | Durable, practical | Dedup storage, design effort |
 | At-most-once | Simple, low latency | Silent data loss |
-| Aggressive prefetch | Throughput | One slow message blocks slot; unfair |
+| Aggressive prefetch | Throughput | One slow message blocks slot, unfair |
 | Strict bounded queue | Protects broker | Producers must handle rejection |
 | Infinite retry | No manual DLQ | Poison message stalls partition |
 
 ## In interviews / at work
 
-State guarantees **per hop** (broker → consumer), not hand-wavy “exactly once everywhere.” Describe ACK timing, idempotency keys, and DLQ. For overload: “We scale consumers, cap prefetch, and rate-limit producers; we alert on lag.”
+State guarantees **per hop** (broker → consumer), not hand-wavy "exactly once everywhere." Describe ACK timing, idempotency keys, and DLQ. For overload: "We scale consumers, cap prefetch, and rate-limit producers, and we alert on lag."
 
 ## Key takeaways
 
-- **At-least-once** is the production default; **idempotent** consumers make duplicates safe.
-- ACK **after** successful processing; design dedup with message or business ids.
+- **At-least-once** is the production default, and **idempotent** consumers make duplicates safe.
+- ACK **after** successful processing, and design dedup with message or business ids.
 - **Backpressure** = measure depth/lag and limit or scale before the broker drowns.
 - **DLQ** + replay contains poison messages without stalling the whole pipeline.

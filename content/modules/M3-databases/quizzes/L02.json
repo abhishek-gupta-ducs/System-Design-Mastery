@@ -1,6 +1,6 @@
 {
   "lessonId": "M3-L02",
-  "title": "Relational SQL — Quiz",
+  "title": "Relational SQL: Quiz",
   "questions": [
     {
       "id": "M3-L02-mcq-e1",
@@ -28,8 +28,8 @@
       "answer": "c",
       "explanations": {
         "a": "This is not the expansion given in the video.",
-        "b": "SQL has nothing to do with queues; the video gives a different expansion.",
-        "c": "Correct — the video opens by saying SQL stands for Structured Query Language.",
+        "b": "SQL has nothing to do with queues. The video gives a different expansion.",
+        "c": "Correct. The video opens by saying SQL stands for Structured Query Language.",
         "d": "This is not the expansion given in the video."
       },
       "tags": [
@@ -62,9 +62,9 @@
       "answer": "b",
       "explanations": {
         "a": "A row is one complete record, such as all the details of Akshay.",
-        "b": "Correct — the video explains that an entity's properties are stored as columns (attributes) of the table.",
+        "b": "Correct. The video explains that an entity's properties are stored as columns (attributes) of the table.",
         "c": "These are fields inside one table, the users table.",
-        "d": "Relationships connect separate tables; these are attributes inside one table."
+        "d": "Relationships connect separate tables. These are attributes inside one table."
       },
       "tags": [
         "tables-rows-columns"
@@ -95,10 +95,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video calls one complete record a row, and fetching it gives all the information about that user.",
+        "a": "Correct. The video calls one complete record a row, and fetching it gives all the information about that user.",
         "b": "A column holds one attribute, such as first name, for every record.",
-        "c": "The entity is the whole users table; this is one record inside it.",
-        "d": "The table is users; this is a single record stored in it."
+        "c": "The entity is the whole users table. This is one record inside it.",
+        "d": "The table is users. This is a single record stored in it."
       },
       "tags": [
         "tables-rows-columns"
@@ -132,7 +132,7 @@
         "a": "The video suggests plural names because the table holds many records.",
         "b": "This is singular and does not follow the plural convention from the video.",
         "c": "This is singular and does not follow the plural convention from the video.",
-        "d": "Correct — the video recommends plural table names like users, posts, comments, and videos."
+        "d": "Correct. The video recommends plural table names like users, posts, comments, and videos."
       },
       "tags": [
         "naming"
@@ -163,8 +163,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "INSERT adds new rows; it does not read them.",
-        "b": "Correct — the notes say you query data with SELECT, as in SELECT balance FROM account WHERE id = 42.",
+        "a": "INSERT adds new rows. It does not read them.",
+        "b": "Correct. The notes say you query data with SELECT, as in SELECT balance FROM account WHERE id = 42.",
         "c": "UPDATE changes existing rows rather than reading them.",
         "d": "DELETE removes rows rather than reading them."
       },
@@ -197,10 +197,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The notes point out the database does not enforce this; it is only a convention.",
+        "a": "The notes point out the database does not enforce this. It is only a convention.",
         "b": "The name of a table does not change how fast queries run.",
-        "c": "Correct — the video explains that a table contains many records, so a plural name makes that clear.",
-        "d": "Tables have many columns; the convention is about the table holding many rows."
+        "c": "Correct. The video explains that a table contains many records, so a plural name makes that clear.",
+        "d": "Tables have many columns. The convention is about the table holding many rows."
       },
       "tags": [
         "naming"
@@ -214,7 +214,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It is a convention the database does not enforce; consistency matters most."
+          "text": "It is a convention the database does not enforce. Consistency matters most."
         },
         {
           "id": "b",
@@ -231,8 +231,8 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say plural naming is a convention the database does not enforce, and consistency across the schema is what matters.",
-        "b": "The notes say both styles work; some course snippets even use singular names like account.",
+        "a": "Correct. The notes say plural naming is a convention the database does not enforce, and consistency across the schema is what matters.",
+        "b": "The notes say both styles work. Some course snippets even use singular names like account.",
         "c": "The video applies the convention to posts, comments, and videos too.",
         "d": "The convention exists precisely because each table holds many records."
       },
@@ -266,9 +266,9 @@
       "answer": "d",
       "explanations": {
         "a": "The video separates data into entity tables rather than one table for everything.",
-        "b": "One users table holds all users as rows; you do not make a table per user.",
-        "c": "The video starts from entities; columns come from each entity's properties.",
-        "d": "Correct — the video says we first segregate the entities into tables and then build the relationships between them."
+        "b": "One users table holds all users as rows. You do not make a table per user.",
+        "c": "The video starts from entities. Columns come from each entity's properties.",
+        "d": "Correct. The video says we first segregate the entities into tables and then build the relationships between them."
       },
       "tags": [
         "relational-model"
@@ -299,10 +299,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Durability is about committed data surviving a crash; here the transaction never completed.",
+        "a": "Durability is about committed data surviving a crash. Here the transaction never completed.",
         "b": "Isolation is about transactions running at the same time not interfering with each other.",
-        "c": "Correct — the notes define atomicity as all statements in a transaction succeeding or none of them taking effect.",
-        "d": "Consistency is about rules (like balance never going negative) holding before and after; the key idea here is all-or-nothing."
+        "c": "Correct. The notes define atomicity as all statements in a transaction succeeding or none of them taking effect.",
+        "d": "Consistency is about rules (like balance never going negative) holding before and after. The key idea here is all-or-nothing."
       },
       "tags": [
         "acid"
@@ -333,7 +333,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes say you declare the schema with CREATE TABLE (DDL), while INSERT, UPDATE, and DELETE change data.",
+        "a": "Correct. The notes say you declare the schema with CREATE TABLE (DDL), while INSERT, UPDATE, and DELETE change data.",
         "b": "INSERT adds rows of data to an existing table.",
         "c": "UPDATE changes values in rows that already exist.",
         "d": "DELETE removes rows of data from a table."
@@ -367,10 +367,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Atomicity is about all-or-nothing inside a transaction; the question is about surviving a crash after commit.",
+        "a": "Atomicity is about all-or-nothing inside a transaction. The question is about surviving a crash after commit.",
         "b": "Isolation deals with concurrent transactions, not with surviving a crash.",
         "c": "Consistency is about rules holding before and after a transaction, not about surviving a crash.",
-        "d": "Correct — the notes define durability as committed data surviving a crash once the commit has been acknowledged."
+        "d": "Correct. The notes define durability as committed data surviving a crash once the commit has been acknowledged."
       },
       "tags": [
         "acid"
@@ -401,7 +401,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes describe consistency as constraints holding before and after a transaction, with balances ≥ 0 as the example.",
+        "a": "Correct. The notes describe consistency as constraints holding before and after a transaction, with balances ≥ 0 as the example.",
         "b": "Durability is about committed data surviving crashes, not about enforcing rules on values.",
         "c": "Isolation is about concurrent transactions behaving predictably, not about value rules.",
         "d": "Atomicity guarantees all-or-nothing, but the property that keeps rules like balance ≥ 0 true is consistency."
@@ -436,9 +436,9 @@
       "answer": "b",
       "explanations": {
         "a": "Atomicity is about one transaction being all-or-nothing, not about two transactions running together.",
-        "b": "Correct — the notes define isolation as concurrent transactions behaving predictably.",
+        "b": "Correct. The notes define isolation as concurrent transactions behaving predictably.",
         "c": "Durability is about committed data surviving a crash.",
-        "d": "Consistency is about rules holding before and after; the focus here is two transactions running at the same time."
+        "d": "Consistency is about rules holding before and after. The focus here is two transactions running at the same time."
       },
       "tags": [
         "acid"
@@ -471,7 +471,7 @@
       "explanations": {
         "a": "This swaps the two: each user is a row and each attribute is a column.",
         "b": "id is an attribute stored in its own column, just like the others.",
-        "c": "Correct — each user is one row (3 users) and each attribute is one column (id, first_name, last_name, phone).",
+        "c": "Correct. Each user is one row (3 users) and each attribute is one column (id, first_name, last_name, phone).",
         "d": "A row is a complete record of one user, not a single value."
       },
       "tags": [
@@ -505,8 +505,8 @@
       "explanations": {
         "a": "Reading data is done with SELECT, not UPDATE.",
         "b": "The WHERE id = 42 part limits the change to one account, and it subtracts 100 rather than setting -100.",
-        "c": "Creating rows is done with INSERT; UPDATE changes rows that already exist.",
-        "d": "Correct — UPDATE changes existing data, and this one subtracts 100 from the balance of the row whose id is 42, as in the notes' Alien Bank example."
+        "c": "Creating rows is done with INSERT. UPDATE changes rows that already exist.",
+        "d": "Correct. UPDATE changes existing data, and this one subtracts 100 from the balance of the row whose id is 42, as in the notes' Alien Bank example."
       },
       "tags": [
         "sql-basics"

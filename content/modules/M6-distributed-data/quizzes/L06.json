@@ -1,6 +1,6 @@
 {
   "lessonId": "M6-L06",
-  "title": "Consistent Hashing & PACELC — Quiz",
+  "title": "Consistent Hashing & PACELC: Quiz",
   "questions": [
     {
       "id": "M6-L06-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "The smallest node only gets keys that wrap around past the end of the ring, not every key.",
-        "b": "Correct — The notes say a key maps to the first node clockwise from its hash.",
+        "b": "Correct. The notes say a key maps to the first node clockwise from its hash.",
         "c": "Placement is fixed by the hash, so the same key always goes to the same node.",
         "d": "Each key is assigned to one node by its position, not to all of them."
       },
@@ -44,7 +44,7 @@
       "options": [
         {
           "id": "a",
-          "text": "If there is a Partition, choose Availability or Consistency; Else, choose Latency or Consistency"
+          "text": "If there is a Partition, choose Availability or Consistency. Else, choose Latency or Consistency"
         },
         {
           "id": "b",
@@ -52,7 +52,7 @@
         },
         {
           "id": "c",
-          "text": "If there is a Partition, choose Availability and Consistency; Else, choose Load balancing"
+          "text": "If there is a Partition, choose Availability and Consistency. Else, choose Load balancing"
         },
         {
           "id": "d",
@@ -61,7 +61,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes spell it out: if Partition, A or C; Else (normal operation), Latency or Consistency.",
+        "a": "Correct. The notes spell it out: if Partition, A or C. Else (normal operation), Latency or Consistency.",
         "b": "These are terms from other lessons, not what the letters stand for.",
         "c": "During a partition you choose A or C, not both, and the else branch is about latency.",
         "d": "These are replication words, not the PACELC letters."
@@ -95,9 +95,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Vnodes are not standby machines; they are extra ring positions for existing machines.",
+        "a": "Vnodes are not standby machines. They are extra ring positions for existing machines.",
         "b": "Each vnode owns a slice of keys, so it does store data on its machine.",
-        "c": "Correct — The notes say each physical machine owns many points on the ring, for example 100 vnodes.",
+        "c": "Correct. The notes say each physical machine owns many points on the ring, for example 100 vnodes.",
         "d": "Vnodes are positions on the ring, not copies of the hash function."
       },
       "tags": [
@@ -129,10 +129,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "With mod N there is no notion of a neighbour slice; the remainder changes for most keys.",
+        "a": "With mod N there is no notion of a neighbour slice. The remainder changes for most keys.",
         "b": "The hash is the same, but dividing by 101 instead of 100 gives a different remainder for most keys.",
         "c": "Moving only about one in a hundred keys is what consistent hashing achieves, not mod N.",
-        "d": "Correct — The notes say that when N goes from 100 to 101, almost every key remaps, causing a big data migration."
+        "d": "Correct. The notes say that when N goes from 100 to 101, almost every key remaps, causing a big data migration."
       },
       "tags": [
         "consistent-hashing"
@@ -163,7 +163,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes list Dynamo, the Cassandra token ring (conceptually), memcached clients, and some CDN and load balancer schemes.",
+        "a": "Correct. The notes list Dynamo, the Cassandra token ring (conceptually), memcached clients, and some CDN and load balancer schemes.",
         "b": "A single-node database has nothing to spread across nodes.",
         "c": "DNS root servers are not on the notes' list.",
         "d": "Spreadsheet programs are not distributed storage."
@@ -197,10 +197,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The hash function stays the same; it is the % N step that changes.",
-        "b": "The new node does get keys; the problem is that many other keys move too.",
-        "c": "Correct — The notes say mod N spreads keys evenly only while N is fixed; when N changes almost every key remaps, causing a migration and cache-miss storm.",
-        "d": "Each shard holds many keys; the problem is how many of them move."
+        "a": "The hash function stays the same. It is the % N step that changes.",
+        "b": "The new node does get keys. The problem is that many other keys move too.",
+        "c": "Correct. The notes say mod N spreads keys evenly only while N is fixed. When N changes almost every key remaps, causing a migration and cache-miss storm.",
+        "d": "Each shard holds many keys. The problem is how many of them move."
       },
       "tags": [
         "consistent-hashing"
@@ -232,9 +232,9 @@
       "answer": "b",
       "explanations": {
         "a": "Avoiding a full reshuffle is the whole point of the ring.",
-        "b": "Correct — The notes say only keys between neighbours move when a node joins: the new node takes over the slice just before it.",
+        "b": "Correct. The notes say only keys between neighbours move when a node joins: the new node takes over the slice just before it.",
         "c": "Keys move by position on the ring, not by being even or odd.",
-        "d": "Keys in the new node's slice now go to it straight away; no restart is described."
+        "d": "Keys in the new node's slice now go to it straight away. No restart is described."
       },
       "tags": [
         "consistent-hashing"
@@ -266,9 +266,9 @@
       "answer": "d",
       "explanations": {
         "a": "Vnodes change where machines sit on the ring, not how fast hashing runs.",
-        "b": "Keys still move when machines join or leave; vnodes make the load spread more even.",
-        "c": "Each key still belongs to one owner; vnodes do not copy keys everywhere.",
-        "d": "Correct — The notes say vnodes give smoother load when machines differ in capacity, and recommend weighting vnodes by each host's capacity."
+        "b": "Keys still move when machines join or leave. Vnodes make the load spread more even.",
+        "c": "Each key still belongs to one owner. Vnodes do not copy keys everywhere.",
+        "d": "Correct. The notes say vnodes give smoother load when machines differ in capacity, and recommend weighting vnodes by each host's capacity."
       },
       "tags": [
         "vnodes"
@@ -299,7 +299,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say PACELC covers the Else case: in normal operation, you still choose latency or consistency.",
+        "a": "Correct. The notes say PACELC covers the Else case: in normal operation, you still choose latency or consistency.",
         "b": "During a partition, PACELC keeps the same CAP tension of choosing A or C.",
         "c": "The point of ELC is that the healthy case also has a trade-off.",
         "d": "PACELC is about latency and consistency choices, not a number of copies."
@@ -316,7 +316,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Dynamo/Cassandra: PC/EC; relational database: PA/EL"
+          "text": "Dynamo/Cassandra: PC/EC, relational database: PA/EL"
         },
         {
           "id": "b",
@@ -324,7 +324,7 @@
         },
         {
           "id": "c",
-          "text": "Dynamo/Cassandra: PA/EL; relational database: PC/EC"
+          "text": "Dynamo/Cassandra: PA/EL, relational database: PC/EC"
         },
         {
           "id": "d",
@@ -335,7 +335,7 @@
       "explanations": {
         "a": "This swaps the two labels.",
         "b": "The notes give relational databases strong consistency, not EL.",
-        "c": "Correct — The notes say Dynamo/Cassandra are often PA/EL (available in a partition, low latency otherwise) and a single-region relational database is often PC/EC.",
+        "c": "Correct. The notes say Dynamo/Cassandra are often PA/EL (available in a partition, low latency otherwise) and a single-region relational database is often PC/EC.",
         "d": "The notes say Dynamo/Cassandra favour availability and low latency."
       },
       "tags": [
@@ -369,7 +369,7 @@
       "explanations": {
         "a": "C is closest, but the rule is first node clockwise, and C is behind the key.",
         "b": "B at 50 is further along than A when moving clockwise from 90.",
-        "c": "Correct — Going clockwise from 90 you pass 99, wrap to 0 and reach A at 20 first, following the notes' first-node-clockwise rule.",
+        "c": "Correct. Going clockwise from 90 you pass 99, wrap to 0 and reach A at 20 first, following the notes' first-node-clockwise rule.",
         "d": "The ring wraps around, so every key has a next node."
       },
       "tags": [
@@ -380,15 +380,15 @@
       "id": "M6-L06-mcq-h2",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "On the same 0–99 ring with A at 20, B at 50 and C at 80, a new node D is added at 35. Which keys change owner?",
+      "question": "On the same 0-99 ring with A at 20, B at 50 and C at 80, a new node D is added at 35. Which keys change owner?",
       "options": [
         {
           "id": "a",
-          "text": "Keys 21–35 move from B to D; all others stay"
+          "text": "Keys 21-35 move from B to D, and all others stay"
         },
         {
           "id": "b",
-          "text": "Keys 36–50 move from B to D; all others stay"
+          "text": "Keys 36-50 move from B to D, and all others stay"
         },
         {
           "id": "c",
@@ -396,15 +396,15 @@
         },
         {
           "id": "d",
-          "text": "Keys 21–35 move from A to D; all others stay"
+          "text": "Keys 21-35 move from A to D, and all others stay"
         }
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Keys 21–50 used to go clockwise to B; now keys 21–35 reach D first, and the notes say only keys between neighbours move.",
-        "b": "Keys 36–50 still reach B first going clockwise, so they stay on B.",
-        "c": "Only one neighbour's slice moves on a ring; the rest stay.",
-        "d": "Keys 21–35 belonged to B (the next node clockwise), not A."
+        "a": "Correct. Keys 21-50 used to go clockwise to B. Now keys 21-35 reach D first, and the notes say only keys between neighbours move.",
+        "b": "Keys 36-50 still reach B first going clockwise, so they stay on B.",
+        "c": "Only one neighbour's slice moves on a ring. The rest stay.",
+        "d": "Keys 21-35 belonged to B (the next node clockwise), not A."
       },
       "tags": [
         "consistent-hashing"
@@ -414,7 +414,7 @@
       "id": "M6-L06-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "On the 0–99 ring with A at 20, B at 50 and C at 80, node B is removed. Where do B's keys (hashes 21–50) go?",
+      "question": "On the 0-99 ring with A at 20, B at 50 and C at 80, node B is removed. Where do B's keys (hashes 21-50) go?",
       "options": [
         {
           "id": "a",
@@ -435,10 +435,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Going clockwise from 21–50, you no longer meet B and next meet C, not A.",
+        "a": "Going clockwise from 21-50, you no longer meet B and next meet C, not A.",
         "b": "Keys follow the clockwise rule, so they all go to one node.",
-        "c": "The keys are reassigned to the next node; the ring still has an owner for them.",
-        "d": "Correct — With B gone, going clockwise from 21–50 the first node reached is C at 80, so only B's slice moves, as the notes describe."
+        "c": "The keys are reassigned to the next node. The ring still has an owner for them.",
+        "d": "Correct. With B gone, going clockwise from 21-50 the first node reached is C at 80, so only B's slice moves, as the notes describe."
       },
       "tags": [
         "consistent-hashing"
@@ -469,9 +469,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Only key 20 stays (20 % 4 = 0 and 20 % 5 = 0); the others change.",
+        "a": "Only key 20 stays (20 % 4 = 0 and 20 % 5 = 0). The others change.",
         "b": "Three keys change, not one: 8 goes 0→3, 9 goes 1→4, 27 goes 3→2.",
-        "c": "Correct — 8: 0→3, 9: 1→4, 20: 0→0, 27: 3→2, so three of the four move, showing the notes' point that mod N remaps most keys.",
+        "c": "Correct. 8: 0→3, 9: 1→4, 20: 0→0, 27: 3→2, so three of the four move, showing the notes' point that mod N remaps most keys.",
         "d": "Key 20 gives remainder 0 for both 4 and 5, so it stays."
       },
       "tags": [
@@ -486,19 +486,19 @@
       "options": [
         {
           "id": "a",
-          "text": "PA — choosing availability during a partition"
+          "text": "PA: choosing availability during a partition"
         },
         {
           "id": "b",
-          "text": "EC — choosing consistency in normal operation"
+          "text": "EC: choosing consistency in normal operation"
         },
         {
           "id": "c",
-          "text": "PC — choosing consistency during a partition"
+          "text": "PC: choosing consistency during a partition"
         },
         {
           "id": "d",
-          "text": "EL — choosing low latency in normal operation"
+          "text": "EL: choosing low latency in normal operation"
         }
       ],
       "answer": "d",
@@ -506,7 +506,7 @@
         "a": "There is no partition here, so the P branch does not apply.",
         "b": "Choosing consistency would mean making sure the read sees the latest write, even if slower.",
         "c": "There is no partition, and this system is not waiting for consistency.",
-        "d": "Correct — With no partition the Else branch applies, and answering quickly without confirming the latest write trades consistency for latency (EL)."
+        "d": "Correct. With no partition the Else branch applies, and answering quickly without confirming the latest write trades consistency for latency (EL)."
       },
       "tags": [
         "pacelc"

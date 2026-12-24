@@ -1,6 +1,6 @@
 {
   "lessonId": "M8-L03",
-  "title": "API Handling Monitoring — Quiz",
+  "title": "API Handling Monitoring: Quiz",
   "questions": [
     {
       "id": "M8-L03-mcq-e1",
@@ -28,7 +28,7 @@
       "answer": "b",
       "explanations": {
         "a": "These are the machine-monitoring resources from the next lesson.",
-        "b": "Correct — The video walks through throughput, error codes, health checks, and latency for API monitoring.",
+        "b": "Correct. The video walks through throughput, error codes, health checks, and latency for API monitoring.",
         "c": "These are components, not the four API checks.",
         "d": "Metrics, logs, and traces are the observability pillars from the previous lesson."
       },
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video explains P90 as the time within which 90% of requests are handled.",
-        "b": "The average is a different number; the video says it can give a wrong impression.",
+        "a": "Correct. The video explains P90 as the time within which 90% of requests are handled.",
+        "b": "The average is a different number. The video says it can give a wrong impression.",
         "c": "P90 is a percentile, not a request rate.",
-        "d": "This flips the meaning; 90% are at or under the P90 value."
+        "d": "This flips the meaning, since 90% are at or under the P90 value."
       },
       "tags": [
         "percentiles"
@@ -97,8 +97,8 @@
       "explanations": {
         "a": "The video wants a warning before the limit so the server stays alive.",
         "b": "Low traffic is not the risk the video describes in this example.",
-        "c": "Correct — The video says that at 8k or 9k you should be alerted so traffic can move to other servers before hitting 10k.",
-        "d": "That is already double the server's limit; it would have gone down long before."
+        "c": "Correct. The video says that at 8k or 9k you should be alerted so traffic can move to other servers before hitting 10k.",
+        "d": "That is already double the server's limit. It would have gone down long before."
       },
       "tags": [
         "throughput"
@@ -130,9 +130,9 @@
       "answer": "d",
       "explanations": {
         "a": "Redirects do not confirm that a component is healthy.",
-        "b": "A 404 means a resource was not found; it does not show the component is healthy.",
-        "c": "500s show problems; the video says to watch the positive replies to confirm health.",
-        "d": "Correct — The video says to constantly monitor the 200 responses to see that the component works and gives positive replies."
+        "b": "A 404 means a resource was not found. It does not show the component is healthy.",
+        "c": "500s show problems. The video says to watch the positive replies to confirm health.",
+        "d": "Correct. The video says to constantly monitor the 200 responses to see that the component works and gives positive replies."
       },
       "tags": [
         "health-checks"
@@ -164,7 +164,7 @@
       "answer": "b",
       "explanations": {
         "a": "6.8 seconds was the average, which the video says gives a wrong impression.",
-        "b": "Correct — The video says P50 is 4 seconds, so half the requests finish within 4 seconds.",
+        "b": "Correct. The video says P50 is 4 seconds, so half the requests finish within 4 seconds.",
         "c": "12 seconds was the P90 value in the example.",
         "d": "50 seconds was the unusual time in the alert example, not P50."
       },
@@ -197,10 +197,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Averages can be computed for any number of requests; that is not the problem.",
+        "a": "Averages can be computed for any number of requests. That is not the problem.",
         "b": "The average was actually higher than most requests in the example.",
         "c": "The opposite is true: the slow requests pull the average up.",
-        "d": "Correct — The video points out that most requests finished much faster than 6.8 s, so the average misrepresents the service."
+        "d": "Correct. The video points out that most requests finished much faster than 6.8 s, so the average misrepresents the service."
       },
       "tags": [
         "percentiles"
@@ -214,15 +214,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Throughput is the rate actually served; capacity is the most it can handle"
+          "text": "Throughput is the rate actually served, while capacity is the most it can handle"
         },
         {
           "id": "b",
-          "text": "Throughput is the number of errors per second; capacity is the number of successes"
+          "text": "Throughput is the number of errors per second, while capacity is the number of successes"
         },
         {
           "id": "c",
-          "text": "Throughput is measured in seconds; capacity is measured in bytes"
+          "text": "Throughput is measured in seconds, while capacity is measured in bytes"
         },
         {
           "id": "d",
@@ -231,7 +231,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say throughput is what you are actually serving and the 10k/s figure is capacity, so alert on the ratio between them.",
+        "a": "Correct. The notes say throughput is what you are actually serving and the 10k/s figure is capacity, so alert on the ratio between them.",
         "b": "Neither term counts errors or successes.",
         "c": "Both are about requests handled per unit of time.",
         "d": "The notes make the distinction on purpose so you alert on headroom."
@@ -256,7 +256,7 @@
         },
         {
           "id": "c",
-          "text": "Redirects are not errors; watch them only for loops or misrouting"
+          "text": "Redirects are not errors, so watch them only for loops or misrouting"
         },
         {
           "id": "d",
@@ -267,7 +267,7 @@
       "explanations": {
         "a": "Server errors are 5xx, not 3xx.",
         "b": "The notes say the opposite: redirects are not errors.",
-        "c": "Correct — The notes correct the video: 3xx redirects are not errors, and you watch them only for loops or misrouting.",
+        "c": "Correct. The notes correct the video: 3xx redirects are not errors, and you watch them only for loops or misrouting.",
         "d": "A redirect is a normal answer from a working server."
       },
       "tags": [
@@ -300,7 +300,7 @@
       "answer": "b",
       "explanations": {
         "a": "That would usually show up as more 4xx client errors.",
-        "b": "Correct — The notes say 5xx responses are the server's responsibility, while 4xx usually means a client error.",
+        "b": "Correct. The notes say 5xx responses are the server's responsibility, while 4xx usually means a client error.",
         "c": "Redirects are 3xx, not 5xx.",
         "d": "5xx responses are errors, not successes."
       },
@@ -336,7 +336,7 @@
         "a": "The video says the gap means something is off.",
         "b": "The gap is about latency, not about how many requests the server serves.",
         "c": "Percentiles here measure response time, not error counts.",
-        "d": "Correct — The video says the P50 to P90 gap means something is off and you should optimise the slow APIs."
+        "d": "Correct. The video says the P50 to P90 gap means something is off and you should optimise the slow APIs."
       },
       "tags": [
         "percentiles"
@@ -367,7 +367,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The times add up to 60 s, so the average is 6 s; the 5th and 6th sorted values are both 3 s, so P50 is 3 s.",
+        "a": "Correct. The times add up to 60 s, so the average is 6 s. The 5th and 6th sorted values are both 3 s, so P50 is 3 s.",
         "b": "This swaps the two values: the sum is 60 s (average 6 s) and the middle values are 3 s.",
         "c": "9 s is the 9th sorted value, which is the P90, not the P50.",
         "d": "The single 30-second request pulls the average up to 6 s, so it is not equal to P50."
@@ -402,9 +402,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "Only the single slowest request takes 30 s; 9 of the 10 already finish within 9 s.",
-        "b": "6 s is the average; only 8 of the 10 requests finish within 6 s.",
-        "c": "Correct — Sorted, the 9th value is 9 s, so 9 out of 10 requests (90%) finish within 9 seconds.",
+        "a": "Only the single slowest request takes 30 s, while 9 of the 10 already finish within 9 s.",
+        "b": "6 s is the average. Only 8 of the 10 requests finish within 6 s.",
+        "c": "Correct. Sorted, the 9th value is 9 s, so 9 out of 10 requests (90%) finish within 9 seconds.",
         "d": "Only 8 of the 10 requests (80%) finish within 5 s, so this is too low for P90."
       },
       "tags": [
@@ -416,7 +416,7 @@
       "id": "M8-L03-mcq-h3",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Two APIs both have an average latency of 2 seconds. API A has P90 of 2.5 seconds; API B has P90 of 9 seconds. Based on the lesson, which statement is correct?",
+      "question": "Two APIs both have an average latency of 2 seconds. API A has P90 of 2.5 seconds, and API B has P90 of 9 seconds. Based on the lesson, which statement is correct?",
       "options": [
         {
           "id": "a",
@@ -437,8 +437,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The video shows averages can hide very different behaviour; the P90 values differ a lot.",
-        "b": "Correct — A large gap between typical and P90 values means something is off, and B's slowest 10% are far slower than A's.",
+        "a": "The video shows averages can hide very different behaviour. The P90 values differ a lot.",
+        "b": "Correct. A large gap between typical and P90 values means something is off, and B's slowest 10% are far slower than A's.",
         "c": "A P90 close to the average means latency is consistent, which is better.",
         "d": "Throughput is useful, but the percentiles already show B has a slow tail."
       },
@@ -474,7 +474,7 @@
         "a": "4,600 out of 5,000 is 92%, not 46%.",
         "b": "4,600 is below 5,000, so it has not crossed the limit yet.",
         "c": "The notes say the useful alert is exactly the ratio of throughput to capacity.",
-        "d": "Correct — 4,600 / 5,000 is 92%, which is past the 80–90% point where the video says to alert and shift traffic before the limit."
+        "d": "Correct. 4,600 / 5,000 is 92%, which is past the 80-90% point where the video says to alert and shift traffic before the limit."
       },
       "tags": [
         "throughput",
@@ -506,7 +506,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes list saturation (thread pools, connection pools, queues) as a signal that warns before errors and drops.",
+        "a": "Correct. The notes list saturation (thread pools, connection pools, queues) as a signal that warns before errors and drops.",
         "b": "The notes include saturation precisely because it warns before errors appear.",
         "c": "Invalid requests would show as 4xx, not as longer waits for connections.",
         "d": "Redirects (3xx) are unrelated to waiting for database connections."
@@ -537,7 +537,7 @@
       "question": "Describe the video's throughput alert example and the refinement the notes add to it.",
       "modelAnswer": "The video imagines a server that can handle 10k requests per second and says that when it is already at 8k or 9k, an alert should fire so traffic can be moved to other servers before the limit is hit and the server goes down. The notes clarify that 10k is the server's capacity, while throughput is the rate actually being served. The useful alert is therefore the ratio of throughput to capacity, the headroom, and load testing is how you learn the real capacity.",
       "rubric": [
-        "Describes the 10k/s server with an alert around 8k–9k before the limit",
+        "Describes the 10k/s server with an alert around 8k-9k before the limit",
         "Mentions moving traffic to other servers to keep the server alive",
         "Explains throughput (actual rate) vs capacity (maximum) and alerting on the ratio"
       ],

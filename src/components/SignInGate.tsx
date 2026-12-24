@@ -8,7 +8,7 @@ export function SignInGate({ what, children }: { what: string; children: ReactNo
   const auth = useAuth();
 
   if (auth.status === "signedIn") return <>{children}</>;
-  if (auth.status === "loading") return <p className="signin-gate-loading">Checking your sign-in…</p>;
+  if (auth.status === "loading") return <p className="signin-gate-loading">Checking your sign-in...</p>;
 
   return (
     <div className="panel signin-gate">

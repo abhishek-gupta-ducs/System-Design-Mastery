@@ -75,7 +75,7 @@ Body sections (use these headings):
 ```json
 {
   "lessonId": "M1-L01",
-  "title": "Hello System Design — Quiz",
+  "title": "Hello System Design: Quiz",
   "questions": [
     {
       "id": "M1-L01-mcq-e1",
@@ -91,7 +91,7 @@ Body sections (use these headings):
       "answer": "b",
       "explanations": {
         "a": "Speed matters but is only one non-functional concern.",
-        "b": "Correct — architecture for functional + non-functional needs.",
+        "b": "Correct. Architecture for functional + non-functional needs.",
         "c": "Language choice is an implementation detail.",
         "d": "Query tuning is local optimization, not system design."
       },
@@ -101,7 +101,7 @@ Body sections (use these headings):
       "id": "M1-L01-desc-e1",
       "type": "descriptive",
       "difficulty": "easy",
-      "question": "In 3–5 sentences, explain the difference between functional and non-functional requirements.",
+      "question": "In 3-5 sentences, explain the difference between functional and non-functional requirements.",
       "modelAnswer": "Functional requirements describe what the system must do (features, workflows). Non-functional requirements describe how well it does it (latency, availability, security, cost). Both drive architecture; ignoring NFRs causes designs that work in demos but fail in production.",
       "rubric": [
         "Defines functional as what the system does",
@@ -135,7 +135,7 @@ Difficulty meaning:
 ```json
 {
   "id": "M1-exam",
-  "title": "Module 1 Exam — Foundations",
+  "title": "Module 1 Exam: Foundations",
   "description": "Covers foundations through requirements and estimation.",
   "scope": "M1",
   "questions": []

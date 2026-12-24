@@ -1,6 +1,6 @@
 {
   "lessonId": "M7-L01",
-  "title": "Message Queue — Quiz",
+  "title": "Message Queue: Quiz",
   "questions": [
     {
       "id": "M7-L01-mcq-e1",
@@ -29,7 +29,7 @@
       "explanations": {
         "a": "Being queued and handled in the background is what the video calls async.",
         "b": "Using a third-party service is the video's example of async work, not the definition of sync.",
-        "c": "Correct — the video defines sync requests as ones where an output must be given immediately for the system to keep working.",
+        "c": "Correct. The video defines sync requests as ones where an output must be given immediately for the system to keep working.",
         "d": "Having no hurry, or giving no response at all, is how the video describes async requests."
       },
       "tags": [
@@ -61,10 +61,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video calls the message queue a buffer or broker between two apps or services; the app dumps email requests into it.",
-        "b": "The queue holds requests until they are handled; it is not the permanent store for orders.",
-        "c": "A load balancer spreads incoming web requests across servers (Module 5); that is not how the video introduces the queue.",
-        "d": "A cache keeps copies of data for fast reads (Module 4); the queue holds work waiting to be done."
+        "a": "Correct. The video calls the message queue a buffer or broker between two apps or services. The app dumps email requests into it.",
+        "b": "The queue holds requests until they are handled. It is not the permanent store for orders.",
+        "c": "A load balancer spreads incoming web requests across servers (Module 5). That is not how the video introduces the queue.",
+        "d": "A cache keeps copies of data for fast reads (Module 4). The queue holds work waiting to be done."
       },
       "tags": [
         "message-queue"
@@ -95,9 +95,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A consumer takes requests out of the queue; here that is the email service.",
+        "a": "A consumer takes requests out of the queue. Here that is the email service.",
         "b": "The video uses subscriber as another name for consumer, the side that takes requests.",
-        "c": "Correct — the video says whoever puts requests into the queue is a producer (also called a publisher).",
+        "c": "Correct. The video says whoever puts requests into the queue is a producer (also called a publisher).",
         "d": "The video calls the queue itself the buffer or broker, not the app that sends to it."
       },
       "tags": [
@@ -131,7 +131,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video says financial work should stay sync, not async.",
-        "b": "Correct — the instructor's golden rule is that fire-and-forget requests can move to async calls.",
+        "b": "Correct. The instructor's golden rule is that fire-and-forget requests can move to async calls.",
         "c": "The video says dependent steps that others rely on should stay sync.",
         "d": "If the user is waiting for the result, the video treats it as sync work."
       },
@@ -159,15 +159,15 @@
         },
         {
           "id": "d",
-          "text": "Keep it small; store large data elsewhere and pass a reference id."
+          "text": "Keep it small. Store large data elsewhere and pass a reference id."
         }
       ],
       "answer": "d",
       "explanations": {
         "a": "The notes say to keep payloads small, not to carry whole files.",
-        "b": "The notes do not suggest splitting files into many messages; they suggest passing a reference.",
+        "b": "The notes do not suggest splitting files into many messages. They suggest passing a reference.",
         "c": "Metadata is for things like timestamps and retry counts, not for file data.",
-        "d": "Correct — the notes say to keep payloads small, store large blobs separately, and pass a reference id in the message."
+        "d": "Correct. The notes say to keep payloads small, store large blobs separately, and pass a reference id in the message."
       },
       "tags": [
         "message-format"
@@ -198,10 +198,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "The email does not need the stock count; the video treats the email as async.",
-        "b": "Correct — the video says if only one product is left it must immediately go out of stock, otherwise it can cause blunders.",
-        "c": "The video hands delivery to a delivery service asynchronously; it is not why inventory is sync.",
-        "d": "Message size is not the reason; the reason is that stock must be correct immediately."
+        "a": "The email does not need the stock count. The video treats the email as async.",
+        "b": "Correct. The video says if only one product is left it must immediately go out of stock, otherwise it can cause blunders.",
+        "c": "The video hands delivery to a delivery service asynchronously. It is not why inventory is sync.",
+        "d": "Message size is not the reason. The reason is that stock must be correct immediately."
       },
       "tags": [
         "sync-vs-async"
@@ -232,10 +232,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The queue does not speed up the email service; it decouples the store from it.",
-        "b": "The store does not get the email service's reply through the queue; that is the point of fire-and-forget.",
-        "c": "Correct — the video says with a direct call the store must handle failures itself, but with a queue the queue takes care of failed requests.",
-        "d": "The email service still does the sending; the queue only sits between the two."
+        "a": "The queue does not speed up the email service. It decouples the store from it.",
+        "b": "The store does not get the email service's reply through the queue. That is the point of fire-and-forget.",
+        "c": "Correct. The video says with a direct call the store must handle failures itself, but with a queue the queue takes care of failed requests.",
+        "d": "The email service still does the sending. The queue only sits between the two."
       },
       "tags": [
         "message-queue"
@@ -266,7 +266,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — this is the video's example: priority 1 (message 4) first, then 3 (message 2), then 8 (message 3), then 10 (message 1).",
+        "a": "Correct. This is the video's example: priority 1 (message 4) first, then 3 (message 2), then 8 (message 3), then 10 (message 1).",
         "b": "That is plain FIFO arrival order, which a priority queue does not follow.",
         "c": "That treats larger numbers as more important, the opposite of the rule in this question.",
         "d": "That simply reverses the arrival order instead of sorting by priority."
@@ -301,9 +301,9 @@
       "answer": "d",
       "explanations": {
         "a": "In push delivery the queue sends work when it has some, not when the worker is free.",
-        "b": "Priority changes which message goes first; it does not let the worker choose when to take work.",
+        "b": "Priority changes which message goes first. It does not let the worker choose when to take work.",
         "c": "Strict-order FIFO is about what happens when a message fails, not about who starts delivery.",
-        "d": "Correct — the video says in pull-based delivery the consumer picks a request the moment it gets free."
+        "d": "Correct. The video says in pull-based delivery the consumer picks a request the moment it gets free."
       },
       "tags": [
         "pull-vs-push"
@@ -335,8 +335,8 @@
       "answer": "c",
       "explanations": {
         "a": "The notes add a correction: the validity window is mainly about security, not queue delay.",
-        "b": "The notes keep the point that OTP sending can be queued; only the timer reason is corrected.",
-        "c": "Correct — the notes say OTP validity windows are mainly a security choice, while the sending itself can still go through a queue.",
+        "b": "The notes keep the point that OTP sending can be queued. Only the timer reason is corrected.",
+        "c": "Correct. The notes say OTP validity windows are mainly a security choice, while the sending itself can still go through a queue.",
         "d": "The notes do not link OTP timers to consumer recovery."
       },
       "tags": [
@@ -372,7 +372,7 @@
         "a": "That puts the smallest number first, which is the opposite of this app's rule.",
         "b": "That is arrival (FIFO) order, which ignores the priorities.",
         "c": "That is the order from the video's own example, not the result for these numbers.",
-        "d": "Correct — sorting largest first gives 9 (message 3), 6 (message 1), 4 (message 4), 2 (message 2); the video notes the convention can be reversed."
+        "d": "Correct. Sorting largest first gives 9 (message 3), 6 (message 1), 4 (message 4), 2 (message 2). The video notes the convention can be reversed."
       },
       "tags": [
         "priority-queue"
@@ -394,7 +394,7 @@
         },
         {
           "id": "c",
-          "text": "Messages 4, 5, and 6 keep waiting; the queue will not move past message 3."
+          "text": "Messages 4, 5, and 6 keep waiting. The queue will not move past message 3."
         },
         {
           "id": "d",
@@ -404,9 +404,9 @@
       "answer": "c",
       "explanations": {
         "a": "That describes an unordered queue, which moves on and handles the failed message separately.",
-        "b": "A strict-order queue does not drop the failing message and continue; it stays stuck on it.",
-        "c": "Correct — the video says with strict order the queue will not proceed, and the consumer cannot process request 4 even after it starts working again.",
-        "d": "A queue does not change into a priority queue on its own; priority must be attached to each message."
+        "b": "A strict-order queue does not drop the failing message and continue. It stays stuck on it.",
+        "c": "Correct. The video says with strict order the queue will not proceed, and the consumer cannot process request 4 even after it starts working again.",
+        "d": "A queue does not change into a priority queue on its own. Priority must be attached to each message."
       },
       "tags": [
         "fifo",
@@ -421,11 +421,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Mark the seat sync; email the ticket and notify the snack counter async."
+          "text": "Mark the seat sync. Email the ticket and notify the snack counter async."
         },
         {
           "id": "b",
-          "text": "Email the ticket sync; mark the seat and notify the snack counter async."
+          "text": "Email the ticket sync. Mark the seat and notify the snack counter async."
         },
         {
           "id": "c",
@@ -438,10 +438,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — like inventory in the video, the last seat must be marked taken at once; the email and the offer are fire-and-forget.",
+        "a": "Correct. Like inventory in the video, the last seat must be marked taken at once. The email and the offer are fire-and-forget.",
         "b": "The email can be a little late, but the seat must be marked immediately or two people could book it.",
         "c": "If marking the seat is async, another person could book the same last seat in the meantime.",
-        "d": "The video keeps only critical or dependent steps sync; making everything sync wastes the main flow's time."
+        "d": "The video keeps only critical or dependent steps sync. Making everything sync wastes the main flow's time."
       },
       "tags": [
         "sync-vs-async"
@@ -459,7 +459,7 @@
         },
         {
           "id": "b",
-          "text": "The consumer can be swamped; push needs a cap on how much is sent, but pull lets it set its pace."
+          "text": "The consumer can be swamped. Push needs a cap on how much is sent, but pull lets it set its pace."
         },
         {
           "id": "c",
@@ -472,10 +472,10 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Asking for each message is pull delivery; in push the queue starts the communication.",
-        "b": "Correct — the notes say push needs flow control (limits) so slow consumers are not overwhelmed, while pull lets consumers control their own pace.",
-        "c": "Priority must be attached to messages; it is not switched on automatically for slow consumers.",
-        "d": "With a queue in between, the producer fires and forgets; it does not wait for the consumer's reply."
+        "a": "Asking for each message is pull delivery. In push the queue starts the communication.",
+        "b": "Correct. The notes say push needs flow control (limits) so slow consumers are not overwhelmed, while pull lets consumers control their own pace.",
+        "c": "Priority must be attached to messages. It is not switched on automatically for slow consumers.",
+        "d": "With a queue in between, the producer fires and forgets. It does not wait for the consumer's reply."
       },
       "tags": [
         "pull-vs-push"
@@ -489,19 +489,19 @@
       "options": [
         {
           "id": "a",
-          "text": "50,000 waiting; 50 seconds to clear"
+          "text": "50,000 waiting, 50 seconds to clear"
         },
         {
           "id": "b",
-          "text": "40,000 waiting; 8 seconds to clear"
+          "text": "40,000 waiting, 8 seconds to clear"
         },
         {
           "id": "c",
-          "text": "4,000 waiting; 4 seconds to clear"
+          "text": "4,000 waiting, 4 seconds to clear"
         },
         {
           "id": "d",
-          "text": "40,000 waiting; 40 seconds to clear"
+          "text": "40,000 waiting, 40 seconds to clear"
         }
       ],
       "answer": "d",
@@ -509,7 +509,7 @@
         "a": "50,000 arrived in total, but 10,000 were already sent during the sale.",
         "b": "The backlog drains at the email service's rate of 1,000 per second, not at the 5,000 arrival rate.",
         "c": "That forgets to multiply the per-second gap of 4,000 by the 10 seconds of the sale.",
-        "d": "Correct — 50,000 arrive and 10,000 are sent, leaving 40,000; at 1,000 per second that takes 40 seconds. The queue absorbs the burst so the email service is not flooded."
+        "d": "Correct. 50,000 arrive and 10,000 are sent, leaving 40,000. At 1,000 per second that takes 40 seconds. The queue absorbs the burst so the email service is not flooded."
       },
       "tags": [
         "load-handling",

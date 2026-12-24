@@ -1,6 +1,6 @@
 {
   "lessonId": "M2-L03",
-  "title": "APIs Overview — Quiz",
+  "title": "APIs Overview: Quiz",
   "questions": [
     {
       "id": "M2-L03-mcq-e1",
@@ -30,7 +30,7 @@
         "a": "The video spells API out as Application Programming Interface.",
         "b": "This is not the expansion given in the video.",
         "c": "The 'A' and 'P' stand for Application and Programming, not Advanced and Protocol.",
-        "d": "Correct — the video says API stands for Application Programming Interface."
+        "d": "Correct. The video says API stands for Application Programming Interface."
       },
       "tags": [
         "apis"
@@ -62,7 +62,7 @@
       "answer": "b",
       "explanations": {
         "a": "The video's point is that they did not need to build their own map.",
-        "b": "Correct — the video says Google Maps presents APIs that other applications use to show maps.",
+        "b": "Correct. The video says Google Maps presents APIs that other applications use to show maps.",
         "c": "The video says the maps come through Google's APIs, not by copying its database.",
         "d": "The map is shown inside their own app, made possible by APIs."
       },
@@ -95,7 +95,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says the developer can call the movie app's APIs (endpoints) instead of re-curating all the data.",
+        "a": "Correct. The video says the developer can call the movie app's APIs (endpoints) instead of re-curating all the data.",
         "b": "The video says this wastes time when the work has already been done.",
         "c": "The video calls direct database access dangerous.",
         "d": "The video's suggestion is to use the existing endpoints, not to copy the app."
@@ -131,8 +131,8 @@
       "explanations": {
         "a": "These are database actions, not the two uses of APIs the video names.",
         "b": "These are examples from the video, not the two general uses.",
-        "c": "Correct — the video's two core uses are letting other applications use your endpoints and letting your own frontend (web or mobile) use them.",
-        "d": "APIs sit in front of the database and are used by frontends; they replace neither."
+        "c": "Correct. The video's two core uses are letting other applications use your endpoints and letting your own frontend (web or mobile) use them.",
+        "d": "APIs sit in front of the database and are used by frontends. They replace neither."
       },
       "tags": [
         "apis"
@@ -166,7 +166,7 @@
         "a": "Restriction in the video is about who may use the APIs, not when.",
         "b": "The video's meaning is about who can call the APIs, not how much they return.",
         "c": "Restricting is about which applications may call the APIs.",
-        "d": "Correct — the video says some backends restrict APIs to their own frontends, while others open them to other applications too."
+        "d": "Correct. The video says some backends restrict APIs to their own frontends, while others open them to other applications too."
       },
       "tags": [
         "apis"
@@ -197,8 +197,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Databases can be reached over a network; the concern is safety and control.",
-        "b": "Correct — the video warns that the other application could delete important data that other applications depend on.",
+        "a": "Databases can be reached over a network. The concern is safety and control.",
+        "b": "Correct. The video warns that the other application could delete important data that other applications depend on.",
         "c": "Speed is not the reason the video gives.",
         "d": "The video's concerns are data safety and handling query edge cases, not language."
       },
@@ -231,7 +231,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the video says React and mobile clients just call the APIs and don't care which language the backend used.",
+        "a": "Correct. The video says React and mobile clients just call the APIs and don't care which language the backend used.",
         "b": "The video says the frontends don't care about the backend's language.",
         "c": "The video says direct database access is restricted for security, even for your own frontend.",
         "d": "The video describes one backend serving both frontends."
@@ -267,8 +267,8 @@
       "explanations": {
         "a": "Using an endpoint does not hand over the database.",
         "b": "The review is still saved, just by the movie application through its endpoint.",
-        "c": "Correct — the video says the developer doesn't need to create a new endpoint, because the existing review endpoint already handles that case.",
-        "d": "The owner still controls the endpoint; the benefit is reuse for the developer."
+        "c": "Correct. The video says the developer doesn't need to create a new endpoint, because the existing review endpoint already handles that case.",
+        "d": "The owner still controls the endpoint. The benefit is reuse for the developer."
       },
       "tags": [
         "apis"
@@ -299,10 +299,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "Frontends send requests all the time; they do it through APIs.",
-        "b": "Space is not the concern; data security is.",
+        "a": "Frontends send requests all the time. They do it through APIs.",
+        "b": "Space is not the concern. Data security is.",
         "c": "Data format is not the reason given.",
-        "d": "Correct — the video says direct database access is prohibited for the security of the data, as in the first use case."
+        "d": "Correct. The video says direct database access is prohibited for the security of the data, as in the first use case."
       },
       "tags": [
         "apis"
@@ -333,10 +333,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — the notes describe an API as an agreed way for one piece of software to use another without sharing internal implementation.",
+        "a": "Correct. The notes describe an API as an agreed way for one piece of software to use another without sharing internal implementation.",
         "b": "The 'contract' is an agreement about how to call the API, not a legal signature per request.",
         "c": "The point of the contract is that internals are not shared.",
-        "d": "The notes don't say APIs are frozen; they say callers depend on the agreed shape."
+        "d": "The notes don't say APIs are frozen. They say callers depend on the agreed shape."
       },
       "tags": [
         "apis"
@@ -368,9 +368,9 @@
       "answer": "b",
       "explanations": {
         "a": "The lesson argues against both rebuilding maps and direct database access.",
-        "b": "Correct — like Uber using Google Maps APIs and the movie example's review endpoint, the app reuses existing capabilities through APIs.",
+        "b": "Correct. Like Uber using Google Maps APIs and the movie example's review endpoint, the app reuses existing capabilities through APIs.",
         "c": "Copying data and rebuilding maps is exactly the wasted work the video says APIs avoid.",
-        "d": "That avoids APIs entirely; the lesson shows how APIs let one app use another's features inside it."
+        "d": "That avoids APIs entirely. The lesson shows how APIs let one app use another's features inside it."
       },
       "tags": [
         "apis"
@@ -401,10 +401,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "The video doesn't call for a new database; the existing APIs can be exposed.",
+        "a": "The video doesn't call for a new database. The existing APIs can be exposed.",
         "b": "The video says direct database access is dangerous for other applications.",
         "c": "APIs are language-agnostic, so callers don't care about the backend's language.",
-        "d": "Correct — the video says both uses can happen at the same time; it is up to the owner whether APIs stay restricted or are opened."
+        "d": "Correct. The video says both uses can happen at the same time. It is up to the owner whether APIs stay restricted or are opened."
       },
       "tags": [
         "apis"
@@ -418,15 +418,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Only the buggy app is affected; an API would not have changed anything"
+          "text": "Only the buggy app is affected. An API would not have changed anything"
         },
         {
           "id": "b",
-          "text": "The database automatically restores the rows; an API would only add extra delay"
+          "text": "The database automatically restores the rows. An API would only add extra delay"
         },
         {
           "id": "c",
-          "text": "All three lose data; an API would control which actions callers can perform"
+          "text": "All three lose data. An API would control which actions callers can perform"
         },
         {
           "id": "d",
@@ -437,7 +437,7 @@
       "explanations": {
         "a": "Shared data means all apps are affected, and an API controls what callers can do.",
         "b": "Nothing in the lesson says deleted data restores itself.",
-        "c": "Correct — the video warns direct access lets one app delete data that affects others, while an API is a controlled gate with only the actions the owner exposes.",
+        "c": "Correct. The video warns direct access lets one app delete data that affects others, while an API is a controlled gate with only the actions the owner exposes.",
         "d": "The scenario says they share one database, so all are affected."
       },
       "tags": [
@@ -448,15 +448,15 @@
       "id": "M2-L03-mcq-h4",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Classify these two situations by the video's two core uses: (1) Swiggy's mobile app fetching the restaurant list from Swiggy's own backend; (2) Swiggy's app showing a Google map.",
+      "question": "Classify these two situations by the video's two core uses: (1) Swiggy's mobile app fetching the restaurant list from Swiggy's own backend, (2) Swiggy's app showing a Google map.",
       "options": [
         {
           "id": "a",
-          "text": "(1) is serving your own frontend; (2) is using another application's APIs"
+          "text": "(1) is serving your own frontend, (2) is using another application's APIs"
         },
         {
           "id": "b",
-          "text": "(1) is using another application's APIs; (2) is serving your own frontend app"
+          "text": "(1) is using another application's APIs, (2) is serving your own frontend app"
         },
         {
           "id": "c",
@@ -469,10 +469,10 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — Swiggy's app calling its own backend is the frontend use case, and showing Google Maps is using another application's APIs.",
+        "a": "Correct. Swiggy's app calling its own backend is the frontend use case, and showing Google Maps is using another application's APIs.",
         "b": "These are swapped: Swiggy's backend belongs to Swiggy, while Google Maps is another company's application.",
         "c": "Google Maps is not Swiggy's own backend, so (2) is the other-applications use.",
-        "d": "Neither touches a database directly; both go through APIs."
+        "d": "Neither touches a database directly. Both go through APIs."
       },
       "tags": [
         "apis"
@@ -490,11 +490,11 @@
         },
         {
           "id": "b",
-          "text": "The endpoint user keeps working; the database reader may break"
+          "text": "The endpoint user keeps working. The database reader may break"
         },
         {
           "id": "c",
-          "text": "The direct-database reader keeps working; the endpoint user breaks"
+          "text": "The direct-database reader keeps working. The endpoint user breaks"
         },
         {
           "id": "d",
@@ -504,7 +504,7 @@
       "answer": "b",
       "explanations": {
         "a": "Callers using the endpoint only depend on the agreed response, which did not change.",
-        "b": "Correct — the API is a contract that hides internal implementation, while a direct database reader depends on the internal layout that changed.",
+        "b": "Correct. The API is a contract that hides internal implementation, while a direct database reader depends on the internal layout that changed.",
         "c": "This is reversed: the database layout changed, not the endpoint's response.",
         "d": "The scenario says the storage changed, which affects anything reading it directly."
       },

@@ -326,7 +326,7 @@ function Runner({
           hasDescriptive={descs.length > 0}
           note={
             checking === "result"
-              ? "Checking your answers with AI. This usually takes under 30 seconds…"
+              ? "Checking your answers with AI. This usually takes under 30 seconds..."
               : aiError?.target === "result"
                 ? aiError.message
                 : record.current
@@ -355,7 +355,7 @@ function Runner({
                   disabled={checking !== null}
                   onClick={() => void runCheck("result")}
                 >
-                  {checking === "result" ? "Checking…" : "Check with AI"}
+                  {checking === "result" ? "Checking..." : "Check with AI"}
                 </button>
               )}
             </>
@@ -500,7 +500,7 @@ function Runner({
                   className="descriptive-input"
                   rows={5}
                   readOnly={checking !== null}
-                  placeholder="Write your answer…"
+                  placeholder="Write your answer..."
                   value={draft.drafts[q.id] ?? ""}
                   onChange={(e) => {
                     const text = e.target.value;
@@ -533,14 +533,14 @@ function Runner({
             disabled={checking !== null}
             onClick={submitDescriptive}
           >
-            {checking === "attempt" ? "Checking your answers…" : "Submit answers"}
+            {checking === "attempt" ? "Checking your answers..." : "Submit answers"}
           </button>
         </div>
       )}
       {checking === "attempt" && (
         <p className="assess-checking" role="status">
           <span className="assess-spinner" aria-hidden="true" />
-          Checking your answers with AI. This usually takes under 30 seconds…
+          Checking your answers with AI. This usually takes under 30 seconds...
         </p>
       )}
       {aiError?.target === "attempt" && (

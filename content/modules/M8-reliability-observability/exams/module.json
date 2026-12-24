@@ -1,6 +1,6 @@
 {
   "id": "M8-exam",
-  "title": "Module 8 Exam — Reliability and Observability",
+  "title": "Module 8 Exam: Reliability and Observability",
   "description": "Covers faults and errors, observability pillars, API and machine monitoring, SLI/SLO/SLA, retries, and circuit breakers.",
   "scope": "M8",
   "questions": [
@@ -31,7 +31,7 @@
       "explanations": {
         "a": "The video lists unhandled exceptions as software faults.",
         "b": "The video lists edge cases found by users as software faults.",
-        "c": "Correct — The video names damaged network cables, along with power supply problems and disk failures, as hardware faults.",
+        "c": "Correct. The video names damaged network cables, along with power supply problems and disk failures, as hardware faults.",
         "d": "The video treats careless quick fixes as a human problem."
       },
       "tags": [
@@ -63,7 +63,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The video says software faults are not random and are deterministic, which makes them findable.",
+        "a": "Correct. The video says software faults are not random and are deterministic, which makes them findable.",
         "b": "The video says software faults must be fixed carefully and ASAP, not that they vanish.",
         "c": "The video's examples include edge cases that users hit in production.",
         "d": "More servers address hardware faults, not bugs in code."
@@ -101,7 +101,7 @@
         "a": "The video does not describe these as the two options.",
         "b": "These are not the options the video describes.",
         "c": "The video does not describe ignoring requests as an option.",
-        "d": "Correct — The video says a microservice either works on the request or redirects it to another microservice."
+        "d": "Correct. The video says a microservice either works on the request or redirects it to another microservice."
       },
       "tags": [
         "api-vs-machine"
@@ -133,7 +133,7 @@
       "answer": "b",
       "explanations": {
         "a": "Metrics are numbers aggregated over time, not individual events.",
-        "b": "Correct — The notes describe logs as discrete events with context like request ID and user.",
+        "b": "Correct. The notes describe logs as discrete events with context like request ID and user.",
         "c": "Traces show a request's path across services as linked steps, rather than standalone events.",
         "d": "A threshold is an alert setting, not a pillar."
       },
@@ -168,7 +168,7 @@
       "explanations": {
         "a": "The average in the example was 6.8 seconds, not 4.",
         "b": "P50 is a percentile, not a count of requests.",
-        "c": "Correct — The video says P50 = 4 s means 50% of requests are covered under 4 seconds.",
+        "c": "Correct. The video says P50 = 4 s means 50% of requests are covered under 4 seconds.",
         "d": "P50 describes latency, not throughput."
       },
       "tags": [
@@ -200,7 +200,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — 5xx responses are the server's responsibility, as the notes and the status code lesson explain.",
+        "a": "Correct. 5xx responses are the server's responsibility, as the notes and the status code lesson explain.",
         "b": "2xx responses are successes.",
         "c": "3xx responses are redirects, which the notes say are not errors.",
         "d": "4xx responses usually mean the client sent a bad request."
@@ -237,7 +237,7 @@
         "a": "The video explicitly lists disk and network I/O as things to watch.",
         "b": "The video wants alerts when limits are exceeded, not yearly checks.",
         "c": "The video uses percentiles for API latency, not for disk and network I/O.",
-        "d": "Correct — The video says to set a limit for disk and network I/O and alert once it is exceeded."
+        "d": "Correct. The video says to set a limit for disk and network I/O and alert once it is exceeded."
       },
       "tags": [
         "machine-monitoring"
@@ -269,7 +269,7 @@
       "answer": "b",
       "explanations": {
         "a": "That describes an SLA.",
-        "b": "Correct — The notes define an SLO as a target range for an SLI.",
+        "b": "Correct. The notes define an SLO as a target range for an SLI.",
         "c": "A measurement like this is an SLI, not an SLO.",
         "d": "A log line is a record, not a service level objective."
       },
@@ -302,8 +302,8 @@
       ],
       "answer": "b",
       "explanations": {
-        "a": "Tests catch software faults; they cannot stop a disk or power supply failing.",
-        "b": "Correct — The video says that because hardware fails abruptly and inevitably, you use multiple servers and databases.",
+        "a": "Tests catch software faults. They cannot stop a disk or power supply failing.",
+        "b": "Correct. The video says that because hardware fails abruptly and inevitably, you use multiple servers and databases.",
         "c": "The notes say hardware often fails without warning, so warnings alone are not enough.",
         "d": "The video keeps hardware and human faults as separate categories."
       },
@@ -328,7 +328,7 @@
         },
         {
           "id": "c",
-          "text": "The deploy is the fault and the rows are an error; no failure until users see them"
+          "text": "The deploy is the fault and the rows are an error, with no failure until users see them"
         },
         {
           "id": "d",
@@ -337,9 +337,9 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "A failure is a break users can observe; nobody has seen the bad rows yet.",
+        "a": "A failure is a break users can observe. Nobody has seen the bad rows yet.",
         "b": "The bad deploy is a fault and the corrupted rows are an error, even before users notice.",
-        "c": "Correct — The notes define a fault as the cause, an error as incorrect internal state, and a failure as a user-visible break.",
+        "c": "Correct. The notes define a fault as the cause, an error as incorrect internal state, and a failure as a user-visible break.",
         "d": "This reverses the chain: the deploy is the cause (fault), the rows are the resulting error."
       },
       "tags": [
@@ -354,7 +354,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Monitoring covers known thresholds; observability lets them explore the new issue"
+          "text": "Monitoring covers known thresholds, while observability lets them explore the new issue"
         },
         {
           "id": "b",
@@ -371,9 +371,9 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say monitoring flags expected measures, while observability answers new questions without pre-built dashboards.",
+        "a": "Correct. The notes say monitoring flags expected measures, while observability answers new questions without pre-built dashboards.",
         "b": "An alert can say something is wrong, but not why a new kind of slowdown happens.",
-        "c": "More fixed alerts are still monitoring; observability is about exploring outputs.",
+        "c": "More fixed alerts are still monitoring. Observability is about exploring outputs.",
         "d": "The notes say good observability lets you investigate without redeploying."
       },
       "tags": [
@@ -405,10 +405,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "A backup does not prevent mistakes; the video handles those with root-cause fixes.",
+        "a": "A backup does not prevent mistakes. The video handles those with root-cause fixes.",
         "b": "A second copy of the same code has the same bug.",
         "c": "Here the video means another system that takes over a live workload.",
-        "d": "Correct — The fault video says hardware fails randomly and abruptly, so multiple servers and databases let others take over."
+        "d": "Correct. The fault video says hardware fails randomly and abruptly, so multiple servers and databases let others take over."
       },
       "tags": [
         "redundancy",
@@ -441,9 +441,9 @@
       "answer": "b",
       "explanations": {
         "a": "A redirect is a normal answer from a working server.",
-        "b": "Correct — The notes correct the video: 3xx redirects are not errors.",
-        "c": "They can be counted; the notes just say they are not errors.",
-        "d": "Redirects are not mistakes by anyone; they are ordinary responses."
+        "b": "Correct. The notes correct the video: 3xx redirects are not errors.",
+        "c": "They can be counted. The notes just say they are not errors.",
+        "d": "Redirects are not mistakes by anyone. They are ordinary responses."
       },
       "tags": [
         "error-codes"
@@ -476,7 +476,7 @@
       "explanations": {
         "a": "The video says the jump is unusual and should trigger an alert.",
         "b": "The video rejects the average because it gives a wrong impression.",
-        "c": "Correct — The video says that if responses take 50 seconds when P90 is normally 12, you should get an additional alert.",
+        "c": "Correct. The video says that if responses take 50 seconds when P90 is normally 12, you should get an additional alert.",
         "d": "Throughput limits are unrelated to this latency alert."
       },
       "tags": [
@@ -509,7 +509,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say high utilization with low saturation can be fine, while high saturation predicts slower responses.",
+        "a": "Correct. The notes say high utilization with low saturation can be fine, while high saturation predicts slower responses.",
         "b": "Nothing here shows queued work or user impact.",
         "c": "No work is queued, so saturation is low.",
         "d": "The scenario mentions no errors at all."
@@ -543,10 +543,10 @@
       ],
       "answer": "d",
       "explanations": {
-        "a": "There is no such counting limit; the reason is about the dependency's load.",
-        "b": "Half-open calls are actually sent; that is how recovery is tested.",
-        "c": "Probes should still have timeouts; this is not the reason for limiting them.",
-        "d": "Correct — The notes say half-open probes should be limited so recovery is proven without flooding."
+        "a": "There is no such counting limit. The reason is about the dependency's load.",
+        "b": "Half-open calls are actually sent. That is how recovery is tested.",
+        "c": "Probes should still have timeouts. This is not the reason for limiting them.",
+        "d": "Correct. The notes say half-open probes should be limited so recovery is proven without flooding."
       },
       "tags": [
         "circuit-breaker"
@@ -579,7 +579,7 @@
       "explanations": {
         "a": "Immediate retries add load and can cause a retry storm.",
         "b": "503 is a server-side, often temporary condition that the notes list as retryable.",
-        "c": "Correct — The notes say to retry 429/503 with Retry-After when present, and to cap attempts.",
+        "c": "Correct. The notes say to retry 429/503 with Retry-After when present, and to cap attempts.",
         "d": "A client cannot change a response code, and 400 should not be retried blindly anyway."
       },
       "tags": [
@@ -590,7 +590,7 @@
       "id": "M8-exam-mcq-h1",
       "type": "mcq",
       "difficulty": "hard",
-      "question": "Three incidents happen: (1) the power supply of one server fails; (2) a release crashes every time someone submits an empty form; (3) an engineer applies a quick patch that hides a bug, which returns a week later. Using the video's categories, how should they be classified in order?",
+      "question": "Three incidents happen: (1) the power supply of one server fails, (2) a release crashes every time someone submits an empty form, and (3) an engineer applies a quick patch that hides a bug, which returns a week later. Using the video's categories, how should they be classified in order?",
       "options": [
         {
           "id": "a",
@@ -612,7 +612,7 @@
       "answer": "b",
       "explanations": {
         "a": "The power supply failure is physical, so it is hardware, and the empty-form crash is a code bug.",
-        "b": "Correct — The video lists power supply under hardware, reproducible crashes and edge cases under software, and bandage fixes under human faults.",
+        "b": "Correct. The video lists power supply under hardware, reproducible crashes and edge cases under software, and bandage fixes under human faults.",
         "c": "The empty-form crash is a code bug that reproduces every time, which is a software fault.",
         "d": "A power supply failure is a hardware fault, and a careless patch is a human one."
       },
@@ -645,10 +645,10 @@
       ],
       "answer": "c",
       "explanations": {
-        "a": "The times add up to 10 s, so the average is 1.0 s; 5.4 s is the single slowest request, not P90.",
+        "a": "The times add up to 10 s, so the average is 1.0 s, and 5.4 s is the single slowest request, not P90.",
         "b": "The 5.4 s request pulls the average up to 1.0 s, so it differs from P50.",
-        "c": "Correct — The sum is 10 s (average 1.0 s), the middle sorted values are 0.5 s (P50), and the one slow request inflates the average.",
-        "d": "P90 can never be lower than P50; these values are swapped."
+        "c": "Correct. The sum is 10 s (average 1.0 s), the middle sorted values are 0.5 s (P50), and the one slow request inflates the average.",
+        "d": "P90 can never be lower than P50. These values are swapped."
       },
       "tags": [
         "percentiles",
@@ -683,7 +683,7 @@
         "a": "Machine signals are normal and server errors are flat, so hardware is unlikely.",
         "b": "Running out of capacity would show up as resource pressure or 5xx, not mainly 4xx.",
         "c": "Redirects are 3xx, not 4xx.",
-        "d": "Correct — 4xx usually means bad client requests, and a code change that breaks the request format is a software fault."
+        "d": "Correct. 4xx usually means bad client requests, and a code change that breaks the request format is a software fault."
       },
       "tags": [
         "error-codes",
@@ -715,7 +715,7 @@
       ],
       "answer": "a",
       "explanations": {
-        "a": "Correct — The notes say CPU alone is noisy, but high CPU with growing queue depth and rising tail latency is actionable.",
+        "a": "Correct. The notes say CPU alone is noisy, but high CPU with growing queue depth and rising tail latency is actionable.",
         "b": "A brief spike alone is the noisy kind of signal the notes warn about.",
         "c": "These show plenty of headroom, not trouble.",
         "d": "Redirects say nothing about machine pressure."
@@ -737,7 +737,7 @@
         },
         {
           "id": "b",
-          "text": "It hits the cardinality trap; user IDs belong in logs or traces"
+          "text": "It hits the cardinality trap, since user IDs belong in logs or traces"
         },
         {
           "id": "c",
@@ -751,7 +751,7 @@
       "answer": "b",
       "explanations": {
         "a": "The notes recommend logs and traces for per-request detail, not metric labels.",
-        "b": "Correct — The notes warn that unique IDs as metric labels explode storage, and that high-cardinality details belong in logs and traces.",
+        "b": "Correct. The notes warn that unique IDs as metric labels explode storage, and that high-cardinality details belong in logs and traces.",
         "c": "Averaging does not reduce the number of unique label values.",
         "d": "Logs remain one of the three pillars and are the right place for per-user detail."
       },
@@ -788,7 +788,7 @@
         "a": "43.2 minutes is the budget for 99.9%, not 99.95%.",
         "b": "The total would be 25 minutes, which is more than the 21.6-minute budget.",
         "c": "The error budget comes from the SLO, which is given.",
-        "d": "Correct — 0.05% of 43,200 is 21.6 minutes; only 6.6 minutes remain, so another 10 minutes overspends the budget."
+        "d": "Correct. 0.05% of 43,200 is 21.6 minutes. Only 6.6 minutes remain, so another 10 minutes overspends the budget."
       },
       "tags": [
         "error-budget",
@@ -811,7 +811,7 @@
         },
         {
           "id": "c",
-          "text": "B fails fast and stops calling; A keeps callers waiting and multiplies load"
+          "text": "B fails fast and stops calling, while A keeps callers waiting and multiplies load"
         },
         {
           "id": "d",
@@ -821,8 +821,8 @@
       "answer": "c",
       "explanations": {
         "a": "Retries add load to a service that is already down.",
-        "b": "B returns quickly and stops calling; A ties up callers and multiplies load.",
-        "c": "Correct — The notes say an open breaker rejects calls immediately instead of piling up threads, while retries can worsen overload.",
+        "b": "B returns quickly and stops calling, while A ties up callers and multiplies load.",
+        "c": "Correct. The notes say an open breaker rejects calls immediately instead of piling up threads, while retries can worsen overload.",
         "d": "The breaker goes half-open after a cooling period and closes again if probes succeed."
       },
       "tags": [
@@ -856,8 +856,8 @@
       "answer": "b",
       "explanations": {
         "a": "9,950 / 10,000 is 99.5%, not 99.95%.",
-        "b": "Correct — 9,950 / 10,000 = 99.5%, which misses the 99.9% target.",
-        "c": "An SLO is a precise target; \"most\" is not enough.",
+        "b": "Correct. 9,950 / 10,000 = 99.5%, which misses the 99.9% target.",
+        "c": "An SLO is a precise target. \"Most\" is not enough.",
         "d": "The SLI is defined as a fraction under 300 ms, so the average is not needed."
       },
       "tags": [
@@ -870,7 +870,7 @@
       "type": "descriptive",
       "difficulty": "easy",
       "question": "Compare hardware faults and software faults as the video describes them: how predictable is each, and how should each be handled?",
-      "modelAnswer": "Hardware faults, such as a disk failing, a power supply problem, or a server going down, are random and usually abrupt, so they cannot be predicted or prevented. The answer is redundancy: run multiple servers and databases so another can take over. Software faults, such as unhandled exceptions, edge cases, or configuration mismatches, are not random; the same steps reproduce them. That makes them findable, but they must be fixed quickly through exception handling, testing each build, and careful configuration.",
+      "modelAnswer": "Hardware faults, such as a disk failing, a power supply problem, or a server going down, are random and usually abrupt, so they cannot be predicted or prevented. The answer is redundancy: run multiple servers and databases so another can take over. Software faults, such as unhandled exceptions, edge cases, or configuration mismatches, are not random. The same steps reproduce them. That makes them findable, but they must be fixed quickly through exception handling, testing each build, and careful configuration.",
       "rubric": [
         "Describes hardware faults as random/abrupt with an example",
         "Gives redundancy (multiple servers/databases) as the hardware response",
@@ -886,7 +886,7 @@
       "type": "descriptive",
       "difficulty": "medium",
       "question": "The monitoring video splits monitoring into API monitoring and machine monitoring. Explain why both are needed, and give two signals from each with a sensible alert for each signal.",
-      "modelAnswer": "A service can be overloaded or misbehaving in its API behaviour, its hardware, or both, so the video says to watch both at the same time. For APIs, you can alert when throughput nears capacity (for example 8k–9k of a 10k requests-per-second server) and when P90 latency jumps far above normal (for example from 12 s to 50 s). For machines, you can alert when CPU stays above about 75% and when memory passes about 90%. Users feel slowness when the machine is saturated even if the code is correct, and API problems can appear even when machines look fine, so neither view is enough alone.",
+      "modelAnswer": "A service can be overloaded or misbehaving in its API behaviour, its hardware, or both, so the video says to watch both at the same time. For APIs, you can alert when throughput nears capacity (for example 8k-9k of a 10k requests-per-second server) and when P90 latency jumps far above normal (for example from 12 s to 50 s). For machines, you can alert when CPU stays above about 75% and when memory passes about 90%. Users feel slowness when the machine is saturated even if the code is correct, and API problems can appear even when machines look fine, so neither view is enough alone.",
       "rubric": [
         "Explains why both views are needed (neither alone is sufficient)",
         "Gives two API signals with sensible alerts (e.g. throughput near capacity, error codes, P90 jump)",
