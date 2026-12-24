@@ -6,7 +6,10 @@ import type {
   McqQuestion,
   Question,
 } from "../types";
-import { MAX_SCORE, type ReviewReport } from "../lib/aiReview";
+import { blankReport, MAX_SCORE, type ReviewReport, type ReviewSheet } from "../lib/aiReview";
+import { aiChecksLeft, DAILY_AI_CHECKS, recordAiCheck } from "../lib/aiUsage";
+import { useAuth } from "../hooks/useAuth";
+import { getAuthState } from "../lib/cloudSync";
 import {
   loadAttempt,
   saveAttempt,
@@ -16,9 +19,35 @@ import {
   type AttemptResult,
 } from "../lib/attempts";
 import { stableShuffle } from "../lib/shuffle";
-import { AiReviewDialog, scoreTone } from "./AiReview";
+import { SignInGate } from "./SignInGate";
 
 const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
+
+type CheckTarget = "attempt" | "result";
+
+export function scoreTone(score: number, max: number): string {
+  const pct = max > 0 ? score / max : 0;
+  if (pct >= 0.8) return "is-good";
+  if (pct >= 0.5) return "is-ok";
+  return "is-low";
+}
+
+function describeAiError(err: unknown): string {
+  const text = String((err as { message?: string })?.message ?? err);
+  console.error("AI check failed:", err);
+  const detail = import.meta.env.DEV ? ` (${text})` : "";
+  if (!navigator.onLine) return "You're offline. Connect to the internet and try again.";
+  if (/OVERLOADED|\b503\b|UNAVAILABLE|DEADLINE|INTERNAL|timeout|timed out|abort/i.test(text)) {
+    return `The AI is busy right now. Please try again in a minute.${detail}`;
+  }
+  if (/\b429\b|quota|RESOURCE_EXHAUSTED|rate.?limit/i.test(text)) {
+    return `The free AI checking quota is used up for now. Please try again later.${detail}`;
+  }
+  if (/app.?check/i.test(text)) {
+    return `Google couldn't verify this site for AI checking. Refresh the page and try again.${detail}`;
+  }
+  return `The AI check didn't work this time. Please try again.${detail}`;
+}
 
 type Tally = Record<Difficulty, { score: number; max: number }>;
 
@@ -36,7 +65,7 @@ type Props = {
   legacyKey?: string;
   title: string;
   questions: Question[];
-  /** Course material included in the AI answer sheet. */
+  /** Course material sent to the AI grader as background. */
   getContext?: () => string;
   /** Timer, question navigator and topic tags. */
   examTools?: boolean;
@@ -95,7 +124,15 @@ function formatElapsed(seconds: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function AssessmentRunner({
+export function AssessmentRunner(props: Props) {
+  return (
+    <SignInGate what={props.examTools ? "exam" : "quiz"}>
+      <Runner {...props} />
+    </SignInGate>
+  );
+}
+
+function Runner({
   attemptKey,
   legacyKey,
   title,
@@ -123,7 +160,9 @@ export function AssessmentRunner({
     initial.result && !initial.current ? "result" : "attempt"
   );
   const [tab, setTab] = useState<AttemptPhase>(initial.current?.phase ?? firstPhase);
-  const [aiTarget, setAiTarget] = useState<"attempt" | "result" | null>(null);
+  const auth = useAuth();
+  const [checking, setChecking] = useState<CheckTarget | null>(null);
+  const [aiError, setAiError] = useState<{ target: CheckTarget; message: string } | null>(null);
   const [timerOn, setTimerOn] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -144,8 +183,18 @@ export function AssessmentRunner({
     return () => clearInterval(id);
   }, [timerOn, view]);
 
+  const recordRef = useRef(record);
+  recordRef.current = record;
+
   const draft = record.current ?? blank();
   const result = record.result;
+
+  /** Saved straight away as well: an AI check can finish after the student has left the page. */
+  const commit = (next: AttemptRecord) => {
+    recordRef.current = next;
+    setRecord(next);
+    saveAttempt(attemptKey, next, firstPhase, legacyKey);
+  };
 
   const scrollToTop = () =>
     requestAnimationFrame(() =>
@@ -162,20 +211,67 @@ export function AssessmentRunner({
       ...(review ? { review } : {}),
       finishedAt: new Date().toISOString(),
     };
-    setRecord({ result: next });
+    commit({ result: next });
     setView("result");
-    setAiTarget(null);
+    setAiError(null);
     onFinish(summarize(mcqs, descs, next));
     scrollToTop();
   };
 
   const attachReview = (review: ReviewReport) => {
-    if (!result) return;
-    const next = { ...result, review };
-    setRecord((r) => ({ ...r, result: next }));
-    setAiTarget(null);
+    const latest = recordRef.current;
+    if (!latest.result) return;
+    const next = { ...latest.result, review };
+    commit({ ...latest, result: next });
+    setAiError(null);
     onFinish(summarize(mcqs, descs, next));
     scrollToTop();
+  };
+
+  const runCheck = async (target: CheckTarget) => {
+    if (checking) return;
+    const answers = target === "result" && result ? result.drafts : draft.drafts;
+    const sheet: ReviewSheet = {
+      sheetId: attemptKey,
+      title,
+      questions: descs,
+      answers,
+      context: "",
+    };
+    const deliver = (report: ReviewReport) =>
+      target === "attempt" ? finish(draft, report) : attachReview(report);
+
+    if (!descs.some((q) => (answers[q.id] ?? "").trim())) {
+      deliver(blankReport(sheet));
+      return;
+    }
+    if (auth.status !== "signedIn") {
+      setAiError({ target, message: "Sign in with Google to get your answers checked by AI." });
+      return;
+    }
+    const uid = auth.user.uid;
+    if (aiChecksLeft(uid) === 0) {
+      setAiError({
+        target,
+        message: `You've used today's ${DAILY_AI_CHECKS} AI checks. Please try again tomorrow.`,
+      });
+      return;
+    }
+    setAiError(null);
+    setChecking(target);
+    try {
+      const { gradeSheet } = await import("../lib/aiGrader");
+      recordAiCheck(uid);
+      const report = await gradeSheet({ ...sheet, context: getContext?.() ?? "" });
+      const now = getAuthState();
+      // Signed out (or switched account) while checking: this browser no longer holds that account's data.
+      if (now.status !== "signedIn" || now.user.uid !== uid) return;
+      deliver(report);
+    } catch (err) {
+      setAiError({ target, message: describeAiError(err) });
+    } finally {
+      setChecking(null);
+    }
   };
 
   const submitMcqs = () => {
@@ -194,11 +290,13 @@ export function AssessmentRunner({
     scrollToTop();
   };
 
-  const skipAi = () => {
-    const ok = window.confirm(
-      "See your results without an AI check? Your descriptive answers will show next to the model answers, without a score. You can still get an AI check later from the result page."
-    );
-    if (ok) finish(draft, undefined);
+  const submitDescriptive = () => {
+    const unanswered = descs.filter((q) => !draft.drafts[q.id]?.trim()).length;
+    const message =
+      unanswered > 0
+        ? `${unanswered} question${unanswered === 1 ? " is" : "s are"} not answered and will score 0. Submit anyway?`
+        : "Submit your answers for AI checking? You can't change them after this.";
+    if (window.confirm(message)) void runCheck("attempt");
   };
 
   const startAttempt = () => {
@@ -220,27 +318,6 @@ export function AssessmentRunner({
       cardRefs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" })
     );
 
-  const dialogAnswers = aiTarget === "result" && result ? result.drafts : draft.drafts;
-
-  const aiDialog = descs.length > 0 && (
-    <AiReviewDialog
-      open={aiTarget !== null}
-      onClose={() => setAiTarget(null)}
-      getSheet={() => ({
-        sheetId: attemptKey,
-        title,
-        questions: descs,
-        answers: dialogAnswers,
-        context: getContext?.() ?? "",
-      })}
-      questions={descs}
-      answers={dialogAnswers}
-      onReport={(report) =>
-        aiTarget === "result" ? attachReview(report) : finish(draft, report)
-      }
-    />
-  );
-
   if (view === "result" && result) {
     return (
       <div ref={rootRef} className="assess">
@@ -248,9 +325,13 @@ export function AssessmentRunner({
           summary={summarize(mcqs, descs, result)}
           hasDescriptive={descs.length > 0}
           note={
-            record.current
-              ? "You have an unfinished reattempt. This result stays until you finish it."
-              : undefined
+            checking === "result"
+              ? "Checking your answers with AI. This usually takes under 30 seconds…"
+              : aiError?.target === "result"
+                ? aiError.message
+                : record.current
+                  ? "You have an unfinished reattempt. This result stays until you finish it."
+                  : undefined
           }
         >
           {record.current ? (
@@ -271,9 +352,10 @@ export function AssessmentRunner({
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setAiTarget("result")}
+                  disabled={checking !== null}
+                  onClick={() => void runCheck("result")}
                 >
-                  Get AI check
+                  {checking === "result" ? "Checking…" : "Check with AI"}
                 </button>
               )}
             </>
@@ -311,7 +393,6 @@ export function AssessmentRunner({
           </section>
         )}
         {resultFooter}
-        {aiDialog}
       </div>
     );
   }
@@ -418,6 +499,7 @@ export function AssessmentRunner({
                 <textarea
                   className="descriptive-input"
                   rows={5}
+                  readOnly={checking !== null}
                   placeholder="Write your answer…"
                   value={draft.drafts[q.id] ?? ""}
                   onChange={(e) => {
@@ -445,15 +527,39 @@ export function AssessmentRunner({
           <span className="answered-count" aria-live="polite">
             {answeredInTab} of {descs.length} answered
           </span>
-          <button type="button" className="btn-primary" onClick={() => setAiTarget("attempt")}>
-            Submit for AI check
-          </button>
-          <button type="button" className="link-btn" onClick={skipAi}>
-            Skip AI check and see results
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={checking !== null}
+            onClick={submitDescriptive}
+          >
+            {checking === "attempt" ? "Checking your answers…" : "Submit answers"}
           </button>
         </div>
       )}
-      {aiDialog}
+      {checking === "attempt" && (
+        <p className="assess-checking" role="status">
+          <span className="assess-spinner" aria-hidden="true" />
+          Checking your answers with AI. This usually takes under 30 seconds…
+        </p>
+      )}
+      {aiError?.target === "attempt" && (
+        <div className="assess-error" role="alert">
+          <p>{aiError.message}</p>
+          <div className="assess-callout-actions">
+            <button type="button" className="btn-primary" onClick={() => void runCheck("attempt")}>
+              Try again
+            </button>
+            <button type="button" className="link-btn" onClick={() => finish(draft, undefined)}>
+              See results now
+            </button>
+          </div>
+          <p className="assess-error-hint">
+            With "See results now", descriptive answers show as Not AI-checked, and you can check
+            them with AI later from the result page.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

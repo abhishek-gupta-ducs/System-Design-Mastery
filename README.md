@@ -58,8 +58,8 @@ Shortcut: run `sdcourse` in any terminal. It starts the dev server if needed and
 ## How to learn
 
 1. Open a lesson → watch the **lesson video** → read notes (trade-offs + interview tips).
-2. Take the lesson quiz (filter by difficulty). For descriptive questions, write your answer, reveal the model answer, tick the rubric.
-3. Finish the module exam when lessons are complete (or enable **Unlock all exams** on the dashboard).
+2. Sign in with Google and take the lesson quiz: multiple choice first, then descriptive answers, which are checked by AI (Gemini) against each question's rubric. The result page shows your marks, AI feedback and the model answers.
+3. Take the module exam once the module's lessons are complete.
 4. Take the **final exam** after all modules.
 
 ## Content layout

@@ -11,8 +11,7 @@ import {
   recordMcqScore,
   updateLessonProgress,
 } from "../lib/progress";
-import { AssessmentRunner } from "../components/AssessmentRunner";
-import { Arrow } from "../components/Arrow";
+import { AssessmentRunner } from "../components/AssessmentRunner";import { Arrow } from "../components/Arrow";
 import { useProgress } from "../hooks/useProgress";
 import type { Difficulty } from "../types";
 

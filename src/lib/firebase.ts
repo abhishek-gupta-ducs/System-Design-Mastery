@@ -7,6 +7,9 @@ export const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID as string | undefined,
 };
 
+/** reCAPTCHA Enterprise (Fraud Defense) site key for App Check; public by design. */
+export const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+
 /** Builds without the Firebase values run as before, with sign-in hidden. */
 export function isFirebaseConfigured(): boolean {
   return Boolean(

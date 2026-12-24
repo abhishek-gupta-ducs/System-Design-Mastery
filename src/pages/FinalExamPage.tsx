@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { getAllModules, getFinalExam } from "../lib/content";
-import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";
-import { Arrow } from "../components/Arrow";
+import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";import { Arrow } from "../components/Arrow";
 import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
 import { isFinalExamUnlocked } from "../lib/stats";

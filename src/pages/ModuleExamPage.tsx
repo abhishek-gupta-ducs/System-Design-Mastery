@@ -5,8 +5,7 @@ import {
   getModuleExamBySlug,
 } from "../lib/content";
 import { transcriptContext } from "../lib/aiReview";
-import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";
-import { useProgress } from "../hooks/useProgress";
+import { AssessmentRunner, toExamScore } from "../components/AssessmentRunner";import { useProgress } from "../hooks/useProgress";
 import { getLessonProgress } from "../lib/progress";
 import { isModuleExamUnlocked } from "../lib/stats";
 
