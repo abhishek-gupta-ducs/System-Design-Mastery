@@ -9,16 +9,17 @@ import { app } from "./firebaseClient";
 import { buildGradingPrompt, toReport, type GraderReply, type ReviewReport, type ReviewSheet } from "./aiReview";
 
 /**
- * Tried in order. The larger model grades closer to a careful human; the light model was
- * noticeably more lenient (10/10 where this one and ChatGPT gave 8/10), so it is only the backup.
+ * Tried in order. Every fact the grader needs is in the prompt, so the light model is enough
+ * and answers in a few seconds. The larger free-tier model often stalls for 40s to minutes
+ * (live traces: 1.34min, 2.98min, INTERNAL errors), so it is only the backup.
  */
 const MODELS = [
-  (import.meta.env.VITE_AI_MODEL as string | undefined) || "gemini-3.8-flash",
-  "gemini-3.5-flash-lite",
+  (import.meta.env.VITE_AI_MODEL as string | undefined) || "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
 ];
 
 /** Per try. A stuck request would otherwise hold the student for minutes. */
-const TIMEOUT_MS = 45_000;
+const TIMEOUT_MS = 25_000;
 
 /** The rubric and model answers carry the grading; course material is only background. */
 const MAX_CONTEXT_CHARS = 12_000;
